@@ -37,6 +37,18 @@
     if (!text) { m.hidden = true; m.textContent = ''; return; }
     m.hidden = false; m.textContent = text;
   }
+  /* Kurze Rückmeldung unten: art = ok | info | warn | fehler */
+  let toastTimer = null;
+  function toast(text, art) {
+    const t = $('toast');
+    t.textContent = text;
+    t.className = 'toast ' + (art || 'info');
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, (art === 'warn' || art === 'fehler') ? 5000 : 3000);
+  }
+  function verborgeneLesen() { try { return JSON.parse(localStorage.getItem('jarvis.verborgen') || '[]'); } catch (e) { return []; } }
+  function verborgeneSpeichern(liste) { localStorage.setItem('jarvis.verborgen', JSON.stringify(liste)); }
 
   /* ---------- Anmeldung (Name und Passwort, wie bei den Familien-Apps) ---------- */
   const KONTEN = { pan: 'pan@haushalt.local' };
@@ -87,6 +99,8 @@
     return r.status === 204 ? null : r.json();
   }
 
+  let letzterStand = '';
+  // Gibt { stand, alt, geaendert, leer } zurück, bei Fehler null
   async function datenLaden() {
     try {
       const zeilen = await api('jarvis_daten?select=key,wert,stand');
@@ -94,14 +108,19 @@
       let neuster = '';
       zeilen.forEach((z) => { daten[z.key] = z; if (z.stand > neuster) neuster = z.stand; });
       const alt = !neuster || (Date.now() - new Date(neuster).getTime()) > 20 * 60 * 1000;
+      const geaendert = !!neuster && neuster !== letzterStand;
+      letzterStand = neuster;
+      const stand = neuster ? new Date(neuster).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
       $('stand').textContent = neuster
-        ? 'Stand ' + new Date(neuster).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) + (alt ? ' · veraltet (Mac schläft oder Sync läuft nicht)' : '')
+        ? 'Stand ' + stand + (alt ? ' · veraltet (Mac schläft oder Sync läuft nicht)' : '')
         : 'Noch keine Daten vom Mac';
       $('stand').classList.toggle('warnung', alt);
       meldung('');
       zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte();
+      return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
     } catch (e) {
       if (e.message) meldung(e.message);
+      return null;
     }
   }
   const w = (key) => (daten[key] && daten[key].wert) || null;
@@ -131,9 +150,20 @@
 
     const wa = w('waechter') || [];
     const wk = $('waechter-karte');
+    const verborgen = verborgeneLesen();
+    const sichtbar = wa.filter((x) => !verborgen.includes(x.text));
     wk.replaceChildren(el('h2', { text: 'Wächter' }));
-    if (!wa.length) wk.append(leer('Keine Meldungen.'));
-    wa.forEach((x) => wk.append(el('div', { class: 'zeile' }, [el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])])));
+    if (!sichtbar.length) wk.append(leer('Keine Meldungen.'));
+    sichtbar.forEach((x) => {
+      const aus = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'ausblenden' });
+      aus.addEventListener('click', () => { verborgeneSpeichern([...verborgeneLesen(), x.text]); zeichneHeute(); toast('Ausgeblendet.', 'info'); });
+      wk.append(zeile([el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])], aus));
+    });
+    if (verborgen.length) {
+      const alle = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: verborgen.length + ' ausgeblendet · alle zeigen' });
+      alle.addEventListener('click', () => { verborgeneSpeichern([]); zeichneHeute(); toast('Alle Meldungen wieder sichtbar.', 'ok'); });
+      wk.append(alle);
+    }
 
     const id = w('ideen') || {};
     const il = $('ideen-liste');
@@ -209,8 +239,17 @@
     const f = w('fortschritt') || {};
     const fb = $('fortschritt');
     fb.replaceChildren();
-    fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ' · ' + f.stand : '') }));
-    (f.schritte || []).forEach((s) => {
+    const filter = sessionStorage.getItem('jarvis.filter') || 'alle';
+    const chips = el('div', null);
+    [['alle', 'Alle'], ['laeuft', 'Läuft'], ['wartet', 'Wartet'], ['fertig', 'Fertig']].forEach(([k, t]) => {
+      const b = el('button', { class: 'chip' + (filter === k ? ' aktiv' : ''), type: 'button', text: t });
+      b.addEventListener('click', () => { sessionStorage.setItem('jarvis.filter', k); zeichneProjekte(); toast('Filter: ' + t, 'info'); });
+      chips.append(b);
+    });
+    fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ' · ' + f.stand : '') }), chips);
+    const schritte = (f.schritte || []).filter((s) => filter === 'alle' || s.status === filter);
+    if (!schritte.length) fb.append(leer('Keine Schritte in dieser Ansicht.'));
+    schritte.forEach((s) => {
       const st = s.status === 'fertig' ? 'ok' : (s.status === 'laeuft' ? 'warnung' : '');
       fb.append(zeile([el('div', null, [el('span', { class: 'stufe ' + st }), s.text || ''])], el('span', { class: 'sub', text: s.status || '' })));
     });
@@ -246,6 +285,7 @@
     try {
       await api('jarvis_chat', { methode: 'POST', kopf: { Prefer: 'return=minimal' }, body: { rolle: 'user', text: text } });
       await chatLaden();
+      toast('Gesendet. Die Antwort kommt, sobald der Mac wach ist.', 'ok');
     } finally {
       sendet = false;
       $('chat-form').querySelector('button').disabled = false;
@@ -289,14 +329,38 @@
       sitzungSpeichern(d);
       $('passwort').value = '';
       ansichtApp();
+      toast('Angemeldet.', 'ok');
     } catch (err) {
       $('login-fehler').textContent = /invalid/i.test(err.message) ? 'Name oder Passwort stimmt nicht.' : err.message;
     }
   });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
-  $('neu-laden').addEventListener('click', () => { datenLaden(); if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') chatLaden(); });
-  $('abmelden').addEventListener('click', () => { sitzungSpeichern(null); ansichtAnmelden(); });
+  $('neu-laden').addEventListener('click', async () => {
+    const k = $('neu-laden');
+    k.classList.add('busy'); k.disabled = true;
+    let r = null;
+    try {
+      r = await datenLaden();
+      if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
+    } finally { k.classList.remove('busy'); k.disabled = false; }
+    if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
+    if (r.leer) return toast('Der Mac hat noch keine Daten gesendet.', 'warn');
+    if (r.alt) return toast('Keine frischen Daten. Letzter Stand: ' + r.stand + '. Mac schläft oder Sync läuft nicht.', 'warn');
+    toast((r.geaendert ? 'Neue Daten geladen' : 'Schon aktuell') + ' · Stand ' + r.stand, 'ok');
+  });
+  $('abmelden').addEventListener('click', () => { sitzungSpeichern(null); ansichtAnmelden(); toast('Abgemeldet.', 'info'); });
+  $('vorlesen').addEventListener('click', () => {
+    const t = $('briefing').textContent;
+    if (!t || t === '–') return toast('Noch kein Briefing zum Vorlesen.', 'warn');
+    if (!('speechSynthesis' in window)) return toast('Vorlesen wird auf diesem Gerät nicht unterstützt.', 'fehler');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'de-DE';
+    u.onend = () => toast('Vorlesen beendet.', 'info');
+    speechSynthesis.speak(u);
+    toast('Liest vor …', 'info');
+  });
 
   const text = $('chat-text');
   text.addEventListener('input', () => { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight, 140) + 'px'; });
@@ -312,7 +376,7 @@
     if (!t) return;
     text.value = ''; text.style.height = 'auto';
     try { await chatSenden(t); }
-    catch (err) { meldung(err.message); }
+    catch (err) { toast(err.message || 'Senden hat nicht geklappt.', 'fehler'); }
   });
 
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) datenLaden(); });

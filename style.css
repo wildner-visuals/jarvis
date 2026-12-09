@@ -110,6 +110,21 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .tabs button { flex: 1; background: none; border: 0; color: var(--leise); font: inherit; font-size: 12px; padding: 8px 2px; border-radius: 12px; cursor: pointer; min-height: 48px; }
 .tabs button.aktiv { color: var(--akzent); background: #132038; font-weight: 600; }
 
+/* Rückmeldung: Knöpfe, Chips, Toast */
+button { transition: transform .08s ease, opacity .2s ease; -webkit-tap-highlight-color: transparent; }
+button:active:not(:disabled) { transform: scale(.96); }
+.knopf.busy, .icon.busy { opacity: .6; animation: puls 1s ease-in-out infinite; }
+@keyframes puls { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .knopf.busy, .icon.busy { animation: none; } }
+.klein-knopf { min-height: 36px; padding: 6px 12px; font-size: 13px; margin-top: 8px; }
+.chip { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--leise); margin: 0 6px 10px 0; cursor: pointer; min-height: 36px; }
+.chip.aktiv { color: var(--akzent); border-color: var(--akzent2); }
+.zeile .klein-knopf { margin-top: 0; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom)); width: max-content; max-width: 92%; padding: 10px 16px; border-radius: 14px; background: var(--flaeche2); border: 1px solid var(--linie); color: var(--text); box-shadow: 0 8px 24px #0009; z-index: 5; font-size: 14px; text-align: center; }
+.toast.ok { border-color: #2f6b4f; color: var(--gut); }
+.toast.warn { border-color: #6b5520; color: var(--warn); }
+.toast.fehler { border-color: #6a2a2a; color: var(--schlecht); }
+
 @media (min-width: 720px) {
   .ansicht, .kopf, .tabs { max-width: 720px; margin-left: auto; margin-right: auto; }
   .tabs { left: 50%; right: auto; transform: translateX(-50%); width: 720px; border-radius: 18px 18px 0 0; }
