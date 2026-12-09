@@ -120,6 +120,11 @@ button:active:not(:disabled) { transform: scale(.96); }
 .chip { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--leise); margin: 0 6px 10px 0; cursor: pointer; min-height: 36px; }
 .chip.aktiv { color: var(--akzent); border-color: var(--akzent2); }
 .zeile .klein-knopf { margin-top: 0; }
+.haken { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0 10px 0 0; flex: 0 0 auto; accent-color: var(--akzent2); }
+.zeile label { display: flex; align-items: center; cursor: pointer; min-width: 0; word-break: break-all; font-size: 14px; }
+.stufe.bad { background: var(--schlecht); }
+.stufe.warn { background: var(--warn); }
+#push-an { display: block; margin: 12px auto 0; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom)); width: max-content; max-width: 92%; padding: 10px 16px; border-radius: 14px; background: var(--flaeche2); border: 1px solid var(--linie); color: var(--text); box-shadow: 0 8px 24px #0009; z-index: 5; font-size: 14px; text-align: center; }
 .toast.ok { border-color: #2f6b4f; color: var(--gut); }
 .toast.warn { border-color: #6b5520; color: var(--warn); }

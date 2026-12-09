@@ -116,7 +116,7 @@
         : 'Noch keine Daten vom Mac';
       $('stand').classList.toggle('warnung', alt);
       meldung('');
-      zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte();
+      zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte();
       return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
     } catch (e) {
       if (e.message) meldung(e.message);
@@ -336,19 +336,105 @@
   });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
+  /* Aufträge an den Mac: Stand wird abgefragt, bis der Mac fertig meldet */
+  async function auftragSenden(art, payload) {
+    const z = await api('jarvis_auftraege', { methode: 'POST', kopf: { Prefer: 'return=representation' }, body: { art: art, payload: payload || {} } });
+    if (!z || !z[0]) throw new Error('Auftrag nicht angekommen.');
+    return z[0].id;
+  }
+  async function auftragAbwarten(id, maxSek) {
+    const ende = Date.now() + maxSek * 1000;
+    while (Date.now() < ende) {
+      await new Promise((r) => setTimeout(r, 3000));
+      const z = await api('jarvis_auftraege?id=eq.' + id + '&select=status,ergebnis');
+      if (z[0] && (z[0].status === 'fertig' || z[0].status === 'fehler')) return z[0];
+    }
+    return null;
+  }
+
   $('neu-laden').addEventListener('click', async () => {
     const k = $('neu-laden');
     k.classList.add('busy'); k.disabled = true;
-    let r = null;
+    let r = null, ergebnis = null, grund = '';
     try {
+      // Erst den Mac bitten, frisch zu holen. Klappt das nicht, nur neu laden.
+      try {
+        const id = await auftragSenden('aktualisieren');
+        toast('Der Mac holt die Daten. Das dauert ein paar Minuten …', 'info');
+        ergebnis = await auftragAbwarten(id, 300);
+      } catch (e) { grund = e.message; }
       r = await datenLaden();
       if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
     } finally { k.classList.remove('busy'); k.disabled = false; }
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
+    if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig · Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
+    if (ergebnis && ergebnis.status === 'fehler') return toast('Der Mac konnte nicht aktualisieren. Daten sind vom letzten Stand.', 'fehler');
+    if (!ergebnis && !grund) return toast('Der Mac antwortet noch nicht. Daten vom letzten Stand (' + r.stand + ').', 'warn');
+    if (grund) return toast(grund + ' Daten wurden nur neu geladen.', 'warn');
     if (r.leer) return toast('Der Mac hat noch keine Daten gesendet.', 'warn');
     if (r.alt) return toast('Keine frischen Daten. Letzter Stand: ' + r.stand + '. Mac schläft oder Sync läuft nicht.', 'warn');
     toast((r.geaendert ? 'Neue Daten geladen' : 'Schon aktuell') + ' · Stand ' + r.stand, 'ok');
   });
+
+  /* Festplatte: leere Ordner mit Häkchen auswählen, Mac verschiebt sie in den Prüfordner */
+  function zeichnePlatte() {
+    const p = w('platte');
+    const k = $('platte-karte');
+    k.replaceChildren(el('h2', { text: 'Festplatte' }));
+    if (!p) { k.append(leer('Noch keine Platten-Daten vom Mac.')); return; }
+    k.append(el('p', { class: 'leise klein', text: 'Stand ' + (p.stand || '?') + ' · ' + zahl(p.frei_gb) + ' GB frei von ' + zahl(p.gesamt_gb) + ' GB' }));
+    (p.groesste || []).slice(0, 4).forEach((g) => k.append(zeile([el('div', { text: g.name })], zahl(g.gb) + ' GB')));
+    const leere = (p.leere_ordner || {}).beispiele || [];
+    const anzahl = (p.leere_ordner || {}).anzahl || 0;
+    k.append(el('h2', { text: 'Leere Ordner (' + anzahl + ')' }));
+    if (!leere.length) { k.append(leer('Keine leeren Ordner gefunden.')); return; }
+    const boxen = [];
+    leere.forEach((pfad) => {
+      const box = el('input', { class: 'haken', type: 'checkbox' });
+      boxen.push({ box: box, pfad: pfad });
+      k.append(el('div', { class: 'zeile' }, [el('label', null, [box, pfad])]));
+    });
+    const los = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'Ausgewählte in den Prüfordner verschieben' });
+    los.addEventListener('click', async () => {
+      const ausgewaehlt = boxen.filter((b) => b.box.checked).map((b) => b.pfad);
+      if (!ausgewaehlt.length) return toast('Keine Ordner ausgewählt.', 'warn');
+      if (!confirm(ausgewaehlt.length + ' leere Ordner in „_Jarvis-Prüfen“ verschieben? Es wird nichts gelöscht.')) return;
+      los.classList.add('busy'); los.disabled = true;
+      try {
+        const id = await auftragSenden('platte_verschieben', { pfade: ausgewaehlt });
+        const e = await auftragAbwarten(id, 120);
+        if (!e) return toast('Der Mac antwortet noch nicht. Bitte später nachsehen.', 'warn');
+        if (e.status === 'fehler') return toast('Verschieben hat nicht geklappt.', 'fehler');
+        const v = ((e.ergebnis || {}).verschoben || []).length;
+        const u = ((e.ergebnis || {}).uebersprungen || []).length;
+        toast(v + ' verschoben' + (u ? ' · ' + u + ' übersprungen' : ''), u ? 'warn' : 'ok');
+        datenLaden();
+      } catch (err) { toast(err.message || 'Verschieben hat nicht geklappt.', 'fehler'); }
+      finally { los.classList.remove('busy'); los.disabled = false; }
+    });
+    k.append(los);
+  }
+
+  /* Push-Nachrichten: Erlaubnis holen, Abo beim Server speichern */
+  function base64urlZuBytes(s) {
+    const pad = '='.repeat((4 - (s.length % 4)) % 4);
+    const b = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(b, (c) => c.charCodeAt(0));
+  }
+  async function pushAnmelden() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      return toast('Auf diesem Gerät nicht möglich. iPhone: Jarvis zum Home-Bildschirm hinzufügen und dort öffnen.', 'warn');
+    }
+    const erlaubnis = await Notification.requestPermission();
+    if (erlaubnis !== 'granted') return toast('Benachrichtigungen nicht erlaubt.', 'warn');
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const abo = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64urlZuBytes(C.pushSchluessel) });
+      await api('jarvis_push_abos', { methode: 'POST', kopf: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: { endpoint: abo.endpoint, abo: abo.toJSON() } });
+      toast('Benachrichtigungen sind aktiv.', 'ok');
+    } catch (e) { toast('Aktivieren hat nicht geklappt: ' + (e.message || 'unbekannter Fehler'), 'fehler'); }
+  }
+  $('push-an').addEventListener('click', pushAnmelden);
   $('abmelden').addEventListener('click', () => { sitzungSpeichern(null); ansichtAnmelden(); toast('Abgemeldet.', 'info'); });
   $('vorlesen').addEventListener('click', () => {
     const t = $('briefing').textContent;
