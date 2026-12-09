@@ -18,17 +18,13 @@
     <div class="login-karte">
       <div class="ringe" aria-hidden="true"><span></span><span></span><span></span></div>
       <h1>Jarvis</h1>
-      <p class="leise" id="login-text">Wir schicken dir einen Code per Mail.</p>
-      <form id="login-mail" class="block">
-        <label class="leise" for="mail">Mail-Adresse</label>
-        <input id="mail" type="email" autocomplete="email" inputmode="email" required>
-        <button type="submit" class="knopf">Code senden</button>
-      </form>
-      <form id="login-code" class="block" hidden>
-        <label class="leise" for="code">Code aus der Mail</label>
-        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+      <p class="leise">Mit deinem Familien-Zugang anmelden.</p>
+      <form id="login-form" class="block">
+        <label class="leise" for="name">Name</label>
+        <input id="name" type="text" value="Pan" autocomplete="username" autocapitalize="none" required>
+        <label class="leise" for="passwort">Passwort</label>
+        <input id="passwort" type="password" autocomplete="current-password" required>
         <button type="submit" class="knopf">Anmelden</button>
-        <button type="button" class="knopf zweit" id="code-zurueck">Andere Mail</button>
       </form>
       <p class="fehler" id="login-fehler" role="alert"></p>
     </div>

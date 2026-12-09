@@ -38,7 +38,8 @@
     m.hidden = false; m.textContent = text;
   }
 
-  /* ---------- Anmeldung (Code per Mail, kein Passwort) ---------- */
+  /* ---------- Anmeldung (Name und Passwort, wie bei den Familien-Apps) ---------- */
+  const KONTEN = { pan: 'pan@haushalt.local' };
   function sitzungLesen() { try { return JSON.parse(localStorage.getItem(SITZUNG) || 'null'); } catch (e) { return null; } }
   function sitzungSpeichern(s) {
     if (!s) { localStorage.removeItem(SITZUNG); return; }
@@ -69,11 +70,6 @@
       sitzungSpeichern(null);
       return null;
     }
-  }
-  async function anmelden(mail, code) {
-    const d = await authRuf('/verify', { type: 'email', email: mail, token: code });
-    if (!d.access_token) throw new Error('Keine Sitzung erhalten.');
-    sitzungSpeichern(d);
   }
 
   /* ---------- Daten ---------- */
@@ -272,8 +268,6 @@
     timerChatStop();
     $('app').hidden = true;
     $('login').hidden = false;
-    $('login-mail').hidden = false;
-    $('login-code').hidden = true;
     $('login-fehler').textContent = '';
   }
   function ansichtApp() {
@@ -284,31 +278,20 @@
     timerDatenStart();
   }
 
-  let mailMerken = '';
-  $('login-mail').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const mail = $('mail').value.trim().toLowerCase();
-    $('login-fehler').textContent = '';
-    if (!mail) return;
-    try {
-      await authRuf('/otp', { email: mail, create_user: true });
-      mailMerken = mail;
-      $('login-mail').hidden = true;
-      $('login-code').hidden = false;
-      $('login-text').textContent = 'Code ist unterwegs. Bitte prüfe deine Mails.';
-      $('code').focus();
-    } catch (err) { $('login-fehler').textContent = err.message; }
-  });
-  $('login-code').addEventListener('submit', async (e) => {
+  $('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('login-fehler').textContent = '';
+    const konto = KONTEN[$('name').value.trim().toLowerCase()];
+    if (!konto) { $('login-fehler').textContent = 'Unbekannter Name.'; return; }
     try {
-      await anmelden(mailMerken, $('code').value.trim());
+      const d = await authRuf('/token?grant_type=password', { email: konto, password: $('passwort').value });
+      if (!d.access_token) throw new Error('Keine Sitzung erhalten.');
+      sitzungSpeichern(d);
+      $('passwort').value = '';
       ansichtApp();
-    } catch (err) { $('login-fehler').textContent = err.message || 'Code ungültig.'; }
-  });
-  $('code-zurueck').addEventListener('click', () => {
-    $('login-mail').hidden = false; $('login-code').hidden = true; $('login-text').textContent = 'Wir schicken dir einen Code per Mail.';
+    } catch (err) {
+      $('login-fehler').textContent = /invalid/i.test(err.message) ? 'Name oder Passwort stimmt nicht.' : err.message;
+    }
   });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
