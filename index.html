@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jarvis">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Jarvis</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Anmeldung -->
+  <section id="login" class="ansicht" hidden>
+    <div class="login-karte">
+      <div class="ringe" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1>Jarvis</h1>
+      <p class="leise" id="login-text">Wir schicken dir einen Code per Mail.</p>
+      <form id="login-mail" class="block">
+        <label class="leise" for="mail">Mail-Adresse</label>
+        <input id="mail" type="email" autocomplete="email" inputmode="email" required>
+        <button type="submit" class="knopf">Code senden</button>
+      </form>
+      <form id="login-code" class="block" hidden>
+        <label class="leise" for="code">Code aus der Mail</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+        <button type="submit" class="knopf">Anmelden</button>
+        <button type="button" class="knopf zweit" id="code-zurueck">Andere Mail</button>
+      </form>
+      <p class="fehler" id="login-fehler" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Hauptbereich -->
+  <main id="app" hidden>
+    <header class="kopf">
+      <div class="marke">
+        <div class="ringe klein" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="titel">Jarvis</div>
+          <div class="leise" id="stand">Lade …</div>
+        </div>
+      </div>
+      <div class="kopf-knoepfe">
+        <button class="icon" id="neu-laden" aria-label="Neu laden">↻</button>
+        <button class="icon" id="abmelden" aria-label="Abmelden">⎋</button>
+      </div>
+    </header>
+
+    <div id="meldung" class="meldung" role="status" hidden></div>
+
+    <section class="ansicht" data-ansicht="heute">
+      <div class="karte hervorgehoben">
+        <div class="kleinbuchstaben">Briefing</div>
+        <p id="briefing">–</p>
+      </div>
+      <div class="karte" id="tagesbot-karte"></div>
+      <div class="karte" id="waechter-karte"></div>
+      <div class="karte">
+        <h2>Ideen</h2>
+        <div id="ideen-liste"></div>
+      </div>
+    </section>
+
+    <section class="ansicht" data-ansicht="termine" hidden>
+      <div class="karte">
+        <h2>Nächste Termine</h2>
+        <div id="termine-naechste"></div>
+      </div>
+      <div class="karte">
+        <h2>Überfällig</h2>
+        <div id="termine-ueberfaellig"></div>
+      </div>
+    </section>
+
+    <section class="ansicht" data-ansicht="zahlen" hidden>
+      <div class="karte">
+        <h2>YouTube</h2>
+        <div id="youtube-zahlen"></div>
+        <div id="youtube-balken"></div>
+      </div>
+      <div class="karte">
+        <h2>Paper-Trading Krypto</h2>
+        <div id="krypto"></div>
+      </div>
+    </section>
+
+    <section class="ansicht" data-ansicht="projekte" hidden>
+      <div class="karte">
+        <h2 id="projekte-titel">Projekte</h2>
+        <div id="projekte-liste"></div>
+      </div>
+      <div class="karte">
+        <h2>Fortschritt</h2>
+        <div id="fortschritt"></div>
+      </div>
+    </section>
+
+    <section class="ansicht chat" data-ansicht="chat" hidden>
+      <div id="chat-verlauf" class="verlauf" aria-live="polite"></div>
+      <form id="chat-form" class="eingabe">
+        <textarea id="chat-text" rows="1" placeholder="Schreib Jarvis …" aria-label="Nachricht an Jarvis"></textarea>
+        <button type="submit" class="knopf senden" aria-label="Senden">➤</button>
+      </form>
+      <p class="leise klein" id="chat-hinweis"></p>
+    </section>
+
+    <nav class="tabs" aria-label="Bereiche">
+      <button data-tab="heute" class="aktiv">Heute</button>
+      <button data-tab="termine">Termine</button>
+      <button data-tab="zahlen">Zahlen</button>
+      <button data-tab="projekte">Projekte</button>
+      <button data-tab="chat">Chat</button>
+    </nav>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="zoomsperre.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
