@@ -39,13 +39,51 @@
   }
   /* Kurze Rückmeldung unten: art = ok | info | warn | fehler */
   let toastTimer = null;
-  function toast(text, art) {
+  // aktion (optional): { text: 'Rückgängig', tun: function }
+  function toast(text, art, aktion) {
     const t = $('toast');
-    t.textContent = text;
+    const knopf = $('toast-aktion');
+    $('toast-text').textContent = text;
     t.className = 'toast ' + (art || 'info');
-    t.hidden = false;
+    t.hidden = true; void t.offsetWidth; t.hidden = false;   // Animation neu starten
+    knopf.hidden = !aktion;
+    knopf.onclick = aktion ? () => { t.hidden = true; aktion.tun(); } : null;
+    if (aktion) knopf.textContent = aktion.text;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.hidden = true; }, (art === 'warn' || art === 'fehler') ? 5000 : 3000);
+    toastTimer = setTimeout(() => { t.hidden = true; }, aktion ? 6000 : ((art === 'warn' || art === 'fehler') ? 5000 : 3000));
+  }
+
+  /* Blatt für Hilfe und Neuigkeiten */
+  function blatt(titel, punkte, nachZu) {
+    $('blatt-titel').textContent = titel;
+    const ul = el('ul');
+    punkte.forEach(([kopf, text]) => ul.append(el('li', null, [el('b', { text: kopf }), ' ' + text])));
+    $('blatt-inhalt').replaceChildren(ul);
+    const hg = $('blatt-hg');
+    hg.hidden = false;
+    const zu = () => { hg.hidden = true; if (nachZu) nachZu(); };
+    $('blatt-zu').onclick = zu;
+    hg.onclick = (e) => { if (e.target === hg) zu(); };
+    $('blatt-zu').focus();
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
+  const HILFE = [
+    ['Heute:', 'Briefing, Tagesbot, Wächter und Festplatte auf einen Blick. „Vorlesen“ liest das Briefing laut vor.'],
+    ['Aktualisieren (Pfeil oben):', 'bittet den Mac, frische Daten zu holen. Das dauert ein paar Minuten, solange der Mac wach ist.'],
+    ['Wächter:', '„ausblenden“ versteckt eine Meldung auf diesem Gerät. Direkt danach kannst du es rückgängig machen.'],
+    ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
+    ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
+  ];
+  const NEWS_ID = '2026-12-09-optik';
+  const NEWS = [
+    ['Weicher:', 'Karten gleiten gestaffelt herein, Tabs haben Symbole, beim Laden schimmern Platzhalter.'],
+    ['Chat:', 'Neue Nachrichten erscheinen mit kurzer Animation, drei Punkte zeigen, dass Jarvis noch antwortet.'],
+    ['Rückgängig:', 'Ausgeblendete Wächter-Meldungen lassen sich direkt wieder holen. Abmelden fragt vorher nach.'],
+    ['Hilfe:', 'Das ? oben erklärt alle Bereiche.']
+  ];
+  function neuigkeitenZeigen() {
+    try { if (localStorage.getItem('jarvis.news') === NEWS_ID) return; } catch (e) { return; }
+    blatt('Neu in Jarvis', NEWS, () => localStorage.setItem('jarvis.news', NEWS_ID));
   }
   function verborgeneLesen() { try { return JSON.parse(localStorage.getItem('jarvis.verborgen') || '[]'); } catch (e) { return []; } }
   function verborgeneSpeichern(liste) { localStorage.setItem('jarvis.verborgen', JSON.stringify(liste)); }
@@ -156,8 +194,14 @@
     if (!sichtbar.length) wk.append(leer('Keine Meldungen.'));
     sichtbar.forEach((x) => {
       const aus = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'ausblenden' });
-      aus.addEventListener('click', () => { verborgeneSpeichern([...verborgeneLesen(), x.text]); zeichneHeute(); toast('Ausgeblendet.', 'info'); });
-      wk.append(zeile([el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])], aus));
+      const z = zeile([el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])], aus);
+      aus.addEventListener('click', () => {
+        verborgeneSpeichern([...verborgeneLesen(), x.text]);
+        z.classList.add('weg');
+        setTimeout(zeichneHeute, 200);
+        toast('Ausgeblendet.', 'info', { text: 'Rückgängig', tun: () => { verborgeneSpeichern(verborgeneLesen().filter((v) => v !== x.text)); zeichneHeute(); } });
+      });
+      wk.append(z);
     });
     if (verborgen.length) {
       const alle = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: verborgen.length + ' ausgeblendet · alle zeigen' });
@@ -256,6 +300,7 @@
   }
 
   /* ---------- Chat ---------- */
+  let chatGezeigt = -1;
   function chatZeichnen() {
     const v = $('chat-verlauf');
     const nahe = v.scrollHeight - v.scrollTop - v.clientHeight < 80;
@@ -265,8 +310,12 @@
       let klasse = 'blase ' + z.rolle;
       if (z.rolle === 'user' && !z.erledigt) klasse += ' wartet';
       if (z.rolle === 'assistant' && z.fehler) klasse += ' fehler';
+      if (chatGezeigt >= 0 && z.id > chatGezeigt) klasse += ' neu';
       v.append(el('div', { class: klasse, text: z.text }));
     });
+    const letzte = chatZeilen[chatZeilen.length - 1];
+    if (letzte && letzte.rolle === 'user' && !letzte.erledigt) v.append(el('div', { class: 'tippt', 'aria-label': 'Jarvis antwortet gleich' }, [el('i'), el('i'), el('i')]));
+    chatGezeigt = letzte ? letzte.id : 0;
     if (nahe) v.scrollTop = v.scrollHeight;
   }
   async function chatLaden() {
@@ -294,7 +343,14 @@
 
   /* ---------- Ablauf ---------- */
   function tab(name) {
-    document.querySelectorAll('[data-ansicht]').forEach((s) => { s.hidden = s.dataset.ansicht !== name; });
+    document.querySelectorAll('[data-ansicht]').forEach((s) => {
+      s.hidden = s.dataset.ansicht !== name;
+      if (!s.hidden) {
+        s.classList.remove('auftritt');
+        [...s.children].forEach((k, i) => k.style.setProperty('--i', i));
+        void s.offsetWidth; s.classList.add('auftritt');
+      }
+    });
     document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('aktiv', b.dataset.tab === name));
     sessionStorage.setItem('jarvis.tab', name);
     if (name === 'chat') { chatLaden(); timerChatStart(); } else { timerChatStop(); }
@@ -316,6 +372,7 @@
     tab(sessionStorage.getItem('jarvis.tab') || 'heute');
     datenLaden();
     timerDatenStart();
+    setTimeout(neuigkeitenZeigen, 600);
   }
 
   $('login-form').addEventListener('submit', async (e) => {
@@ -435,7 +492,8 @@
     } catch (e) { toast('Aktivieren hat nicht geklappt: ' + (e.message || 'unbekannter Fehler'), 'fehler'); }
   }
   $('push-an').addEventListener('click', pushAnmelden);
-  $('abmelden').addEventListener('click', () => { sitzungSpeichern(null); ansichtAnmelden(); toast('Abgemeldet.', 'info'); });
+  $('hilfe-knopf').addEventListener('click', () => blatt('So funktioniert Jarvis', HILFE));
+  $('abmelden').addEventListener('click', () => { if (!confirm('Von Jarvis abmelden?')) return; sitzungSpeichern(null); ansichtAnmelden(); toast('Abgemeldet.', 'info'); });
   $('vorlesen').addEventListener('click', () => {
     const t = $('briefing').textContent;
     if (!t || t === '–') return toast('Noch kein Briefing zum Vorlesen.', 'warn');

@@ -13,7 +13,7 @@
   --radius: 16px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); }
+html, body { margin: 0; background: var(--bg); color: var(--text); touch-action: pan-x pan-y; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   font-size: 16px; line-height: 1.45; min-height: 100vh;
@@ -63,8 +63,8 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .kopf { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; position: sticky; top: 0; background: #060b16e6; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 2; }
 .marke { display: flex; align-items: center; gap: 12px; }
 .titel { font-size: 18px; font-weight: 700; letter-spacing: .5px; }
-.kopf-knoepfe { display: flex; gap: 8px; }
-.icon { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linie); background: var(--flaeche); color: var(--text); font-size: 18px; cursor: pointer; }
+.kopf-knoepfe { display: flex; gap: 6px; }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--linie); background: var(--flaeche); color: var(--text); font-size: 18px; cursor: pointer; }
 
 #stand.warnung { color: var(--warn); }
 .meldung { margin: 6px 16px; padding: 10px 12px; border-radius: 12px; background: #3a2a0a; color: var(--warn); font-size: 14px; }
@@ -116,8 +116,8 @@ button:active:not(:disabled) { transform: scale(.96); }
 .knopf.busy, .icon.busy { opacity: .6; animation: puls 1s ease-in-out infinite; }
 @keyframes puls { 50% { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .knopf.busy, .icon.busy { animation: none; } }
-.klein-knopf { min-height: 36px; padding: 6px 12px; font-size: 13px; margin-top: 8px; }
-.chip { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--leise); margin: 0 6px 10px 0; cursor: pointer; min-height: 36px; }
+.klein-knopf { min-height: 44px; padding: 6px 12px; font-size: 13px; margin-top: 8px; }
+.chip { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--leise); margin: 0 6px 10px 0; cursor: pointer; min-height: 44px; }
 .chip.aktiv { color: var(--akzent); border-color: var(--akzent2); }
 .zeile .klein-knopf { margin-top: 0; }
 .haken { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0 10px 0 0; flex: 0 0 auto; accent-color: var(--akzent2); }
@@ -133,4 +133,59 @@ button:active:not(:disabled) { transform: scale(.96); }
 @media (min-width: 720px) {
   .ansicht, .kopf, .tabs { max-width: 720px; margin-left: auto; margin-right: auto; }
   .tabs { left: 50%; right: auto; transform: translateX(-50%); width: 720px; border-radius: 18px 18px 0 0; }
+}
+
+/* ---------- Durchgang 1 (9. Dezember 2026): Bewegung, Lade- und Hilfe-Zustände ---------- */
+.icon svg, .tabs svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon { transition: transform .12s ease-out, border-color .2s ease-out, background .2s ease-out; }
+.icon:hover { border-color: var(--akzent2); }
+#hilfe-knopf { font-weight: 700; color: var(--akzent); }
+.icon.busy svg { animation: drehen 1s linear infinite; }
+.karte h2:not(:first-child) { margin-top: 18px; }
+
+/* Tabs mit Symbol und leuchtendem Punkt */
+.tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transition: color .2s ease-out, background .2s ease-out, transform .08s ease; position: relative; }
+.tabs button svg { width: 22px; height: 22px; }
+.tabs button.aktiv::after { content: ""; position: absolute; top: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--akzent); box-shadow: 0 0 8px var(--akzent); animation: aufleuchten .25s ease-out; }
+@keyframes aufleuchten { from { transform: scale(0); opacity: 0; } }
+
+/* Karten gleiten gestaffelt herein */
+@keyframes einblenden { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.auftritt > .karte, .auftritt > #push-an { animation: einblenden .28s ease-out both; animation-delay: calc(var(--i, 0) * 45ms); }
+.zeile { transition: opacity .2s ease-out, transform .2s ease-out; }
+.zeile.weg { opacity: 0; transform: translateX(24px); }
+
+/* Ladezustand */
+.skelett { display: block; height: 14px; margin: 10px 0; border-radius: 7px; background: linear-gradient(90deg, var(--flaeche2) 0%, #1e3254 50%, var(--flaeche2) 100%); background-size: 200% 100%; animation: schimmer 1.3s ease-in-out infinite; }
+.skelett.kurz { width: 45%; }
+@keyframes schimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Toast mit Rückgängig */
+.toast { display: flex; align-items: center; gap: 12px; animation: toast-rein .22s ease-out; }
+.toast button { font: inherit; font-weight: 700; font-size: 14px; color: var(--akzent); background: none; border: 0; padding: 0 4px; min-height: 44px; cursor: pointer; }
+.toast.ok::before { content: "✓"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1d4a36; color: var(--gut); font-weight: 700; animation: haken .35s cubic-bezier(.2,1.6,.4,1); }
+@keyframes toast-rein { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes haken { from { transform: scale(0); } }
+
+/* Chat: neue Blasen, Jarvis tippt */
+.blase.neu { animation: einblenden .22s ease-out; }
+.tippt { align-self: flex-start; display: flex; gap: 5px; padding: 14px 16px; border-radius: 18px; border-bottom-left-radius: 6px; background: var(--flaeche2); border: 1px solid var(--linie); }
+.tippt i { width: 7px; height: 7px; border-radius: 50%; background: var(--akzent); animation: hopsen 1.2s ease-in-out infinite; }
+.tippt i:nth-child(2) { animation-delay: .15s; } .tippt i:nth-child(3) { animation-delay: .3s; }
+@keyframes hopsen { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-4px); } }
+
+/* Blatt für Hilfe und Neuigkeiten */
+.blatt-hg { position: fixed; inset: 0; z-index: 20; background: #000a; display: flex; align-items: flex-end; justify-content: center; animation: hg-rein .2s ease-out; }
+.blatt { width: 100%; max-width: 560px; max-height: 86vh; overflow: auto; background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid var(--linie); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); animation: blatt-rein .28s cubic-bezier(.2,.9,.3,1); }
+.blatt-griff { width: 40px; height: 5px; border-radius: 3px; background: var(--linie); margin: 0 auto 14px; }
+.blatt h2 { font-size: 19px; color: var(--text); margin-bottom: 12px; }
+.blatt ul { margin: 0 0 18px; padding-left: 20px; }
+.blatt li { margin-bottom: 10px; }
+.blatt li b { color: var(--akzent); font-weight: 600; }
+.blatt .knopf { width: 100%; }
+@keyframes hg-rein { from { opacity: 0; } }
+@keyframes blatt-rein { from { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
