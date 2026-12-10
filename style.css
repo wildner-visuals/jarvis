@@ -129,6 +129,15 @@ button:active:not(:disabled) { transform: scale(.96); }
 .toast.ok { border-color: #2f6b4f; color: var(--gut); }
 .toast.warn { border-color: #6b5520; color: var(--warn); }
 .toast.fehler { border-color: #6a2a2a; color: var(--schlecht); }
+.aktual-stand { position: fixed; left: 50%; transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top)); width: min(340px, 92%); padding: 12px 14px; border-radius: 14px; background: var(--flaeche2); border: 1px solid var(--linie); box-shadow: 0 8px 24px #0009; z-index: 6; font-size: 14px; }
+.aktual-stand h3 { margin: 0 0 8px; font-size: 14px; color: var(--akzent); font-weight: 600; }
+.aktual-stand .schritt { display: flex; align-items: center; gap: 10px; padding: 4px 0; color: var(--leise); }
+.aktual-stand .schritt .zeichen { width: 20px; text-align: center; font-weight: 700; }
+.aktual-stand .schritt.laeuft { color: var(--text); }
+.aktual-stand .schritt.laeuft .zeichen { color: var(--akzent); animation: puls 1s ease-in-out infinite; }
+.aktual-stand .schritt.fertig { color: var(--gut); }
+.aktual-stand .schritt.fehler { color: var(--schlecht); }
+@media (prefers-reduced-motion: reduce) { .aktual-stand .schritt.laeuft .zeichen { animation: none; } }
 
 @media (min-width: 720px) {
   .ansicht, .kopf, .tabs { max-width: 720px; margin-left: auto; margin-right: auto; }

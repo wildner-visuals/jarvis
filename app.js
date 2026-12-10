@@ -399,15 +399,33 @@
     if (!z || !z[0]) throw new Error('Auftrag nicht angekommen.');
     return z[0].id;
   }
-  async function auftragAbwarten(id, maxSek) {
+  async function auftragAbwarten(id, maxSek, beiStand) {
     const ende = Date.now() + maxSek * 1000;
     while (Date.now() < ende) {
       await new Promise((r) => setTimeout(r, 3000));
       const z = await api('jarvis_auftraege?id=eq.' + id + '&select=status,ergebnis');
-      if (z[0] && (z[0].status === 'fertig' || z[0].status === 'fehler')) return z[0];
+      if (!z[0]) continue;
+      if (beiStand && z[0].ergebnis && z[0].ergebnis.schritte) beiStand(z[0].ergebnis.schritte);
+      if (z[0].status === 'fertig' || z[0].status === 'fehler') return z[0];
     }
     return null;
   }
+
+  /* Zeigt, welcher Schritt des Mac-Aktualisierens gerade läuft (○ wartet, ● läuft, ✓ fertig, ✗ Fehler) */
+  const SCHRITT_ZEICHEN = { wartet: '○', laeuft: '●', fertig: '✓', fehler: '✗' };
+  const SCHRITT_WORT = { wartet: 'wartet', laeuft: 'läuft', fertig: 'fertig', fehler: 'Fehler' };
+  function zeigeAktualisieren(schritte) {
+    const box = $('aktual-stand');
+    if (!box || !Array.isArray(schritte)) return;
+    box.hidden = false;
+    box.replaceChildren(
+      el('h3', { text: 'Aktualisieren' }),
+      ...schritte.map((s) => el('div', { class: 'schritt ' + s.status }, [
+        el('span', { class: 'zeichen', text: SCHRITT_ZEICHEN[s.status] || '○', 'aria-hidden': 'true' }),
+        el('span', { text: s.text + ' · ' + (SCHRITT_WORT[s.status] || s.status) }),
+      ])));
+  }
+  function verbergeAktualisieren() { const box = $('aktual-stand'); if (box) box.hidden = true; }
 
   $('neu-laden').addEventListener('click', async () => {
     const k = $('neu-laden');
@@ -418,11 +436,12 @@
       try {
         const id = await auftragSenden('aktualisieren');
         toast('Der Mac holt die Daten. Das dauert ein paar Minuten …', 'info');
-        ergebnis = await auftragAbwarten(id, 300);
+        ergebnis = await auftragAbwarten(id, 300, zeigeAktualisieren);
       } catch (e) { grund = e.message; }
       r = await datenLaden();
       if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
     } finally { k.classList.remove('busy'); k.disabled = false; }
+    if (ergebnis && ergebnis.status === 'fertig') setTimeout(verbergeAktualisieren, 6000);
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
     if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig · Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
     if (ergebnis && ergebnis.status === 'fehler') return toast('Der Mac konnte nicht aktualisieren. Daten sind vom letzten Stand.', 'fehler');
