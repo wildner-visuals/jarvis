@@ -492,14 +492,48 @@
   }
 
   /* Bots: letzter Stand vom Mac, Knopf schickt Auftrag „bots“ (Mac schreibt auch die Telegram-Nachricht) */
-  const BOT_ZEICHEN = { gut: '✓', warnung: '!', schlecht: '✗', info: '○' };
+  /* Bots: oben ein Live-Bereich (nur wenn etwas arbeitet), darunter die komplette Liste */
+  const BOT_TAG = { arbeitet: 'arbeitet', wartet: 'wartet', bereit: 'bereit', ruht: 'ruht', fehler: 'Fehler' };
+  const BOT_KOPF = {
+    arbeitet: '<line class="bot-antenne" x1="40" y1="12" x2="40" y2="4" stroke="#7af0a8" stroke-width="3"/><circle cx="40" cy="3" r="3" fill="#7af0a8"/><rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#7af0a8" stroke-width="2"/><circle class="bot-auge" cx="30" cy="34" r="5" fill="#7af0a8"/><circle class="bot-auge" cx="50" cy="34" r="5" fill="#7af0a8"/><rect x="30" y="46" width="20" height="4" rx="2" fill="#4cd4ff"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
+    wartet: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#ffcf6b" stroke-width="2"/><circle cx="40" cy="36" r="14" fill="#1b2540" stroke="#ffcf6b" stroke-width="2"/><line x1="40" y1="36" x2="40" y2="28" stroke="#ffcf6b" stroke-width="2"/><line x1="40" y1="36" x2="46" y2="36" stroke="#ffcf6b" stroke-width="2"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
+    bereit: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#6f7aa8" stroke-width="2"/><circle cx="30" cy="34" r="4" fill="#6f7aa8"/><circle cx="50" cy="34" r="4" fill="#6f7aa8"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
+    ruht: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#6f7aa8" stroke-width="2"/><path d="M28 34 q5 4 10 0 M42 34 q5 4 10 0" stroke="#6f7aa8" stroke-width="2.5" fill="none"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/><text class="bot-schlaf" x="58" y="16" fill="#b8c1e6" font-size="12">z</text>',
+    fehler: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#ff7a7a" stroke-width="2"/><path d="M26 30 l8 8 M34 30 l-8 8 M46 30 l8 8 M54 30 l-8 8" stroke="#ff7a7a" stroke-width="2.5"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
+  };
+  function botKarte(x) {
+    const st = BOT_KOPF[x.status] ? x.status : 'ruht';
+    const kopf = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    kopf.setAttribute('viewBox', '0 0 80 80');
+    kopf.setAttribute('class', 'bot-kopf');
+    kopf.setAttribute('aria-hidden', 'true');
+    kopf.innerHTML = BOT_KOPF[st];
+    const k = el('div', { class: 'bot ' + st }, [el('span', { class: 'bot-tag', text: BOT_TAG[st] }), kopf, el('h3', { text: x.name || 'Bot' }), el('div', { class: 'bot-text', text: x.zeile || '' })]);
+    if (typeof x.fortschritt === 'number') {
+      const fuellung = el('i', null);
+      fuellung.style.width = Math.max(0, Math.min(100, x.fortschritt)) + '%';
+      k.append(el('div', { class: 'bot-bar', 'aria-label': 'Fortschritt ' + x.fortschritt + ' Prozent' }, [fuellung]));
+    } else if (st === 'arbeitet') {
+      k.append(el('div', { class: 'bot-dots', 'aria-hidden': 'true' }, [el('span', null), el('span', null), el('span', null)]));
+    }
+    k.append(el('div', { class: 'bot-stand', text: 'Stand ' + (x.stand || '?') }));
+    return k;
+  }
   function zeichneBots() {
     const b = w('bots');
-    const liste = $('bots-liste');
-    liste.replaceChildren();
-    if (!b || !Array.isArray(b.bots)) { liste.append(leer('Noch kein Bots-Stand vom Mac.')); return; }
-    liste.append(el('p', { class: 'leise klein', text: 'Stand ' + (b.stand || '?') + ' Uhr' }));
-    b.bots.forEach((x) => liste.append(zeile([el('div', { text: x.name })], (BOT_ZEICHEN[x.status] || '○') + ' ' + x.text)));
+    const liste = b && Array.isArray(b.bots) ? b.bots : null;
+    const live = $('bots-live');
+    const laufend = (liste || []).filter((x) => x.status === 'arbeitet');
+    live.replaceChildren();
+    live.hidden = !laufend.length;
+    if (laufend.length) {
+      live.append(el('div', { class: 'kleinbuchstaben', text: 'Gerade im Einsatz' }), el('div', { class: 'bots-grid' }, laufend.map(botKarte)));
+    }
+    const voll = $('bots-liste');
+    voll.replaceChildren();
+    if (!liste) { voll.append(leer('Noch kein Bots-Stand vom Mac.')); return; }
+    voll.append(el('p', { class: 'leise klein', text: 'Stand ' + (b.stand || '?') + ' Uhr' }));
+    liste.forEach((x) => voll.append(botKarte(x)));
   }
   $('bots-pruefen').addEventListener('click', async () => {
     const k = $('bots-pruefen');

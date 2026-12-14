@@ -198,3 +198,31 @@ button:active:not(:disabled) { transform: scale(.96); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Bots (von der Live-Übersicht übernommen) */
+.bots-live { margin: 12px 0; padding: 12px; border: 1px solid #2a5a8a; border-radius: var(--radius); background: var(--flaeche2); }
+.bots-live[hidden] { display: none; }
+.bots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0; }
+.bot { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid var(--linie); border-radius: 16px; padding: 14px; }
+.bot h3 { font-size: 15px; margin: 8px 0 4px; }
+.bot-text { font-size: 13px; color: var(--leise); line-height: 1.4; }
+.bot-stand { font-size: 11px; color: var(--leise); margin-top: 6px; }
+.bot-tag { position: absolute; top: 12px; right: 12px; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--linie); }
+.bot.arbeitet .bot-tag { background: #1f7a46; color: #d7ffe6; }
+.bot.wartet .bot-tag { background: #7a5a10; color: #fff1cf; }
+.bot.fehler .bot-tag { background: #7a1f1f; color: #ffd7d7; }
+.bot-kopf { width: 64px; height: 64px; }
+.bot-kopf .bot-auge { animation: bot-blink 4s infinite; transform-origin: center; }
+.bot-kopf .bot-antenne { animation: bot-funk 1.6s ease-in-out infinite; transform-origin: center bottom; }
+.bot-kopf .bot-schlaf { animation: bot-zz 3s ease-in-out infinite; opacity: .7; }
+.bot-bar { height: 8px; background: rgba(255, 255, 255, .1); border-radius: 6px; margin-top: 10px; overflow: hidden; }
+.bot-bar i { display: block; height: 100%; background: linear-gradient(90deg, #4cd4ff, #7af0a8); border-radius: 6px; animation: bot-glow 2s ease-in-out infinite; }
+.bot-dots span { display: inline-block; width: 6px; height: 6px; margin: 8px 4px 0 0; border-radius: 50%; background: #7af0a8; animation: bot-hop 1.2s infinite; }
+.bot-dots span:nth-child(2) { animation-delay: .2s; }
+.bot-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes bot-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes bot-funk { 50% { transform: rotate(-12deg); } }
+@keyframes bot-zz { 50% { opacity: .2; } }
+@keyframes bot-glow { 50% { filter: brightness(1.4); } }
+@keyframes bot-hop { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-6px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bot-kopf *, .bot-bar i, .bot-dots span { animation: none !important; } }
