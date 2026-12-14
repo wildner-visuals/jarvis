@@ -74,8 +74,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-09-optik';
+  const NEWS_ID = '2026-12-14-klar';
   const NEWS = [
+    ['Klarer:', 'Kürzere Überschriften und Leertexte. Bei Krypto steht jetzt überall „Testgeld“.'],
     ['Weicher:', 'Karten gleiten gestaffelt herein, Tabs haben Symbole, beim Laden schimmern Platzhalter.'],
     ['Chat:', 'Neue Nachrichten erscheinen mit kurzer Animation, drei Punkte zeigen, dass Jarvis noch antwortet.'],
     ['Rückgängig:', 'Ausgeblendete Wächter-Meldungen lassen sich direkt wieder holen. Abmelden fragt vorher nach.'],
@@ -183,7 +184,7 @@
         tk.append(el('details', null, [el('summary', { class: 'leise', text: 'Hinweise (' + tb.hinweise.length + ')' }), ...tb.hinweise.map((h) => el('p', { class: 'leise klein', text: h }))]));
       }
     } else {
-      tk.append(el('h2', { text: 'Tagesbot' }), leer('Noch kein Lauf vorhanden.'));
+      tk.append(el('h2', { text: 'Tagesbot' }), leer('Noch kein Lauf. Erscheint nach dem nächsten Mac-Lauf.'));
     }
 
     const wa = w('waechter') || [];
@@ -191,7 +192,7 @@
     const verborgen = verborgeneLesen();
     const sichtbar = wa.filter((x) => !verborgen.includes(x.text));
     wk.replaceChildren(el('h2', { text: 'Wächter' }));
-    if (!sichtbar.length) wk.append(leer('Keine Meldungen.'));
+    if (!sichtbar.length) wk.append(leer('Alles ruhig, keine Meldungen.'));
     sichtbar.forEach((x) => {
       const aus = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'ausblenden' });
       const z = zeile([el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])], aus);
@@ -261,9 +262,9 @@
     const k = (w('paper') || {}).krypto;
     const kb = $('krypto');
     kb.replaceChildren();
-    if (!k) { kb.append(leer('Keine Krypto-Daten.')); return; }
+    if (!k) { kb.append(leer('Noch keine Krypto-Daten.')); return; }
     kb.append(el('div', { class: 'raster' }, [
-      el('div', null, [el('div', { class: 'leise klein', text: 'Wert (Papiergeld)' }), el('div', { class: 'kennzahl', text: zahl(k.wert_eur) + ' €' })]),
+      el('div', null, [el('div', { class: 'leise klein', text: 'Depotwert (Testgeld)' }), el('div', { class: 'kennzahl', text: zahl(k.wert_eur) + ' €' })]),
       el('div', null, [el('div', { class: 'leise klein', text: 'Rendite' }), el('div', { class: 'kennzahl', text: zahl(k.rendite_prozent) + ' %' })])
     ]));
     kb.append(zeile([el('div', { text: 'Offene Positionen' })], zahl(k.offene_positionen)));
@@ -292,7 +293,7 @@
     });
     fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ' · ' + f.stand : '') }), chips);
     const schritte = (f.schritte || []).filter((s) => filter === 'alle' || s.status === filter);
-    if (!schritte.length) fb.append(leer('Keine Schritte in dieser Ansicht.'));
+    if (!schritte.length) fb.append(leer('Nichts in dieser Ansicht.'));
     schritte.forEach((s) => {
       const st = s.status === 'fertig' ? 'ok' : (s.status === 'laeuft' ? 'warnung' : '');
       fb.append(zeile([el('div', null, [el('span', { class: 'stufe ' + st }), s.text || ''])], el('span', { class: 'sub', text: s.status || '' })));
