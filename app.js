@@ -424,16 +424,41 @@
     const fuellung = el('i', null);
     if (p !== null) fuellung.style.width = p + '%';
     const sek = typeof erg.verstrichen_s === 'number' ? erg.verstrichen_s : null;
+    // Restzeit: der Mac meldet sie, die Anzeige zählt selbst herunter (sek. Schritt, nicht bei jeder Meldung neu)
+    restAnker = typeof erg.restzeit_s === 'number' ? { rest: erg.restzeit_s, zeit: Date.now() } : null;
     box.replaceChildren(
       el('h3', { text: 'Aktualisieren' + (p !== null ? ' · ca. ' + p + ' %' : '') }),
       el('div', { class: 'bot-bar', 'aria-label': 'Fortschritt ' + (p ?? 0) + ' Prozent' }, [fuellung]),
-      el('p', { class: 'leise klein', text: sek !== null ? 'Bisher ' + Math.floor(sek / 60) + ' Min ' + String(sek % 60).padStart(2, '0') + ' s' : '' }),
+      el('p', { class: 'leise klein', id: 'aktual-zeit', text: zeitText(sek) }),
       ...schritte.map((s) => el('div', { class: 'schritt ' + s.status }, [
         el('span', { class: 'zeichen', text: SCHRITT_ZEICHEN[s.status] || '○', 'aria-hidden': 'true' }),
         el('span', { text: s.text + ' · ' + (SCHRITT_WORT[s.status] || s.status) }),
       ])));
+    if (!restTimer) restTimer = setInterval(() => {
+      const z = $('aktual-zeit');
+      if (!z || box.hidden) { clearInterval(restTimer); restTimer = null; return; }
+      z.textContent = zeitText(bisherSek);
+    }, 1000);
   }
-  function verbergeAktualisieren() { const box = $('aktual-stand'); if (box) box.hidden = true; }
+  let restAnker = null, restTimer = null, bisherSek = null;
+  /* „Bisher 1 Min 05 s · noch ca. 3 Min 10 s“, die Restzeit zählt jede Sekunde herunter */
+  function zeitText(sek) {
+    bisherSek = sek;
+    const fmt = (s) => (s >= 60 ? Math.floor(s / 60) + ' Min ' + String(s % 60).padStart(2, '0') + ' s' : s + ' s');
+    const teile = [];
+    if (sek !== null) teile.push('Bisher ' + fmt(sek));
+    if (restAnker) {
+      const rest = restAnker.rest - Math.round((Date.now() - restAnker.zeit) / 1000);
+      teile.push(rest > 0 ? 'noch ca. ' + fmt(rest) : 'dauert etwas länger als sonst');
+    }
+    return teile.join(' · ');
+  }
+  function verbergeAktualisieren() {
+    const box = $('aktual-stand');
+    if (box) box.hidden = true;
+    restAnker = null;
+    if (restTimer) { clearInterval(restTimer); restTimer = null; }
+  }
 
   $('neu-laden').addEventListener('click', async () => {
     const k = $('neu-laden');
