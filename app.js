@@ -154,7 +154,7 @@
         : 'Noch keine Daten vom Mac';
       $('stand').classList.toggle('warnung', alt);
       meldung('');
-      zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte();
+      zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots();
       return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
     } catch (e) {
       if (e.message) meldung(e.message);
@@ -490,6 +490,32 @@
     });
     k.append(los);
   }
+
+  /* Bots: letzter Stand vom Mac, Knopf schickt Auftrag „bots“ (Mac schreibt auch die Telegram-Nachricht) */
+  const BOT_ZEICHEN = { gut: '✓', warnung: '!', schlecht: '✗', info: '○' };
+  function zeichneBots() {
+    const b = w('bots');
+    const liste = $('bots-liste');
+    liste.replaceChildren();
+    if (!b || !Array.isArray(b.bots)) { liste.append(leer('Noch kein Bots-Stand vom Mac.')); return; }
+    liste.append(el('p', { class: 'leise klein', text: 'Stand ' + (b.stand || '?') + ' Uhr' }));
+    b.bots.forEach((x) => liste.append(zeile([el('div', { text: x.name })], (BOT_ZEICHEN[x.status] || '○') + ' ' + x.text)));
+  }
+  $('bots-pruefen').addEventListener('click', async () => {
+    const k = $('bots-pruefen');
+    k.classList.add('busy'); k.disabled = true;
+    try {
+      const id = await auftragSenden('bots');
+      toast('Der Mac prüft die Bots. Die Telegram-Nachricht kommt danach.', 'info');
+      const e = await auftragAbwarten(id, 120);
+      if (!e) return toast('Der Mac antwortet noch nicht. Bitte später nachsehen.', 'warn');
+      if (e.status === 'fehler') return toast('Bots-Stand hat nicht geklappt.', 'fehler');
+      const erg = e.ergebnis || {};
+      await datenLaden();
+      toast('Bots-Stand ' + (erg.stand || '') + ' · Telegram ' + (erg.telegram || '?'), erg.telegram === 'gesendet' ? 'ok' : 'warn');
+    } catch (err) { toast(err.message || 'Bots-Stand hat nicht geklappt.', 'fehler'); }
+    finally { k.classList.remove('busy'); k.disabled = false; }
+  });
 
   /* Push-Nachrichten: Erlaubnis holen, Abo beim Server speichern */
   function base64urlZuBytes(s) {
