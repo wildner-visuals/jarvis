@@ -405,7 +405,7 @@
       await new Promise((r) => setTimeout(r, 3000));
       const z = await api('jarvis_auftraege?id=eq.' + id + '&select=status,ergebnis');
       if (!z[0]) continue;
-      if (beiStand && z[0].ergebnis && z[0].ergebnis.schritte) beiStand(z[0].ergebnis.schritte);
+      if (beiStand && z[0].ergebnis && z[0].ergebnis.schritte) beiStand(z[0].ergebnis);
       if (z[0].status === 'fertig' || z[0].status === 'fehler') return z[0];
     }
     return null;
@@ -414,12 +414,19 @@
   /* Zeigt, welcher Schritt des Mac-Aktualisierens gerade läuft (○ wartet, ● läuft, ✓ fertig, ✗ Fehler) */
   const SCHRITT_ZEICHEN = { wartet: '○', laeuft: '●', fertig: '✓', fehler: '✗' };
   const SCHRITT_WORT = { wartet: 'wartet', laeuft: 'läuft', fertig: 'fertig', fehler: 'Fehler' };
-  function zeigeAktualisieren(schritte) {
+  function zeigeAktualisieren(erg) {
     const box = $('aktual-stand');
+    const schritte = erg && erg.schritte;
     if (!box || !Array.isArray(schritte)) return;
     box.hidden = false;
+    const p = typeof erg.prozent === 'number' ? Math.max(0, Math.min(100, erg.prozent)) : null;
+    const fuellung = el('i', null);
+    if (p !== null) fuellung.style.width = p + '%';
+    const sek = typeof erg.verstrichen_s === 'number' ? erg.verstrichen_s : null;
     box.replaceChildren(
-      el('h3', { text: 'Aktualisieren' }),
+      el('h3', { text: 'Aktualisieren' + (p !== null ? ' · ca. ' + p + ' %' : '') }),
+      el('div', { class: 'bot-bar', 'aria-label': 'Fortschritt ' + (p ?? 0) + ' Prozent' }, [fuellung]),
+      el('p', { class: 'leise klein', text: sek !== null ? 'Bisher ' + Math.floor(sek / 60) + ' Min ' + String(sek % 60).padStart(2, '0') + ' s' : '' }),
       ...schritte.map((s) => el('div', { class: 'schritt ' + s.status }, [
         el('span', { class: 'zeichen', text: SCHRITT_ZEICHEN[s.status] || '○', 'aria-hidden': 'true' }),
         el('span', { text: s.text + ' · ' + (SCHRITT_WORT[s.status] || s.status) }),
