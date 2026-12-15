@@ -599,7 +599,20 @@
     voll.replaceChildren();
     if (!liste) { voll.append(leer('Noch kein Bots-Stand vom Mac.')); return; }
     voll.append(el('p', { class: 'leise klein', text: 'Stand ' + (b.stand || '?') + ' Uhr' }));
+    // Warnung, wenn die Sitzungsliste älter als 60 Minuten ist (der Mac schreibt sie nur beim Aktualisieren)
+    const sst = b.sitzungen_stand;
+    if (sst) {
+      const m = /^(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2})/.exec(sst);
+      if (m && Date.now() - new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5]).getTime() > 60 * 60 * 1000) {
+        voll.append(el('p', { class: 'warnung klein', text: 'Sitzungen von ' + sst + ' Uhr. Aktualisieren drücken, wenn der Mac läuft.' }));
+      }
+    }
     liste.forEach((x) => voll.append(botKarte(x)));
+    const fertig = b.zuletzt_fertig || [];
+    if (fertig.length) {
+      voll.append(el('div', { class: 'kleinbuchstaben', text: 'Zuletzt fertig (24 Std.)' }),
+        ...fertig.map((x) => zeile([el('div', { text: x.titel || '' })], el('span', { class: 'sub', text: x.stand || '' }))));
+    }
   }
   $('bots-pruefen').addEventListener('click', async () => {
     const k = $('bots-pruefen');
