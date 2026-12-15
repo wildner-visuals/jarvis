@@ -169,6 +169,19 @@
     const b = w('briefing');
     $('briefing').textContent = typeof b === 'string' ? b : '–';
 
+    const ko = w('kontingent');
+    const kk = $('kontingent-karte');
+    kk.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Claude-Kontingent' }));
+    if (ko && ko.fenster) {
+      ko.fenster.forEach((f) => {
+        const rest = Math.max(0, 100 - f.verbraucht);
+        kk.append(zeile([el('div', { text: f.label }), el('div', { class: 'sub', text: rest + ' % übrig' + (f.reset ? ' · Reset ' + new Date(f.reset).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '') })], el('div', { class: 'leise', text: f.verbraucht + ' % verbraucht' })));
+      });
+      if (ko.stand) kk.append(el('div', { class: 'leise klein', text: 'Stand ' + new Date(ko.stand * 1000).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }));
+    } else {
+      kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
+    }
+
     const tb = w('tagesbot');
     const tk = $('tagesbot-karte');
     tk.replaceChildren();
