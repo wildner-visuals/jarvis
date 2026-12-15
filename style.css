@@ -227,3 +227,4 @@ button:active:not(:disabled) { transform: scale(.96); }
 @keyframes bot-glow { 50% { filter: brightness(1.4); } }
 @keyframes bot-hop { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-6px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bot-kopf *, .bot-bar i, .bot-dots span { animation: none !important; } }
+.leise.warnung, p.warnung { color: var(--warn); }
