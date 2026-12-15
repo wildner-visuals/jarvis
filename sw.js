@@ -1,5 +1,5 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v6';
+const CACHE = 'jarvis-v7';
 const FILES = ['./', 'index.html', 'style.css', 'config.js', 'app.js', 'zoomsperre.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
