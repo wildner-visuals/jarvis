@@ -588,8 +588,10 @@
     const liste = b && Array.isArray(b.bots) ? b.bots : null;
     const live = $('bots-live');
     const laufend = (liste || []).filter((x) => x.status === 'arbeitet');
+    const warten = (liste || []).filter((x) => x.status === 'wartet').length;
     live.replaceChildren();
-    live.hidden = !laufend.length;
+    if (typeof b.warten === 'number' || warten) live.append(el('p', { class: 'bots-zaehler', text: (b.warten ?? warten) + (((b.warten ?? warten) === 1) ? ' Sitzung wartet' : ' Sitzungen warten') + ' auf deine Antwort' }));
+    live.hidden = !laufend.length && !(b && b.warten);
     if (laufend.length) {
       live.append(el('div', { class: 'kleinbuchstaben', text: 'Gerade im Einsatz' }), el('div', { class: 'bots-grid' }, laufend.map(botKarte)));
     }
