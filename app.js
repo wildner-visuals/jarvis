@@ -541,6 +541,22 @@
     ruht: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#6f7aa8" stroke-width="2"/><path d="M28 34 q5 4 10 0 M42 34 q5 4 10 0" stroke="#6f7aa8" stroke-width="2.5" fill="none"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/><text class="bot-schlaf" x="58" y="16" fill="#b8c1e6" font-size="12">z</text>',
     fehler: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#ff7a7a" stroke-width="2"/><path d="M26 30 l8 8 M34 30 l-8 8 M46 30 l8 8 M54 30 l-8 8" stroke="#ff7a7a" stroke-width="2.5"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
   };
+  /* Laufzeit und grobe Restzeit: Stand vom Mac plus die Zeit seit dem Laden, alle 30 s neu gerechnet */
+  let botsGeladenUm = Date.now();
+  function minText(s) {
+    s = Math.max(0, Math.round(s));
+    if (s >= 3600) return Math.floor(s / 3600) + ' Std ' + Math.floor((s % 3600) / 60) + ' Min';
+    if (s >= 60) return Math.floor(s / 60) + ' Min';
+    return s + ' s';
+  }
+  function zeitBot(laeuft, rest) {
+    const v = (Date.now() - botsGeladenUm) / 1000;
+    return 'Läuft seit ' + minText(laeuft + v) + (rest == null ? ' · Schätzung folgt, sobald ein Clip fertig ist' : ' · noch ca. ' + minText(rest - v));
+  }
+  setInterval(() => document.querySelectorAll('.bot-zeit').forEach((z) => {
+    z.textContent = zeitBot(Number(z.dataset.laeuft), z.dataset.rest === '' ? null : Number(z.dataset.rest));
+  }), 30000);
+
   function botKarte(x) {
     const st = BOT_KOPF[x.status] ? x.status : 'ruht';
     const kopf = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -556,10 +572,18 @@
     } else if (st === 'arbeitet') {
       k.append(el('div', { class: 'bot-dots', 'aria-hidden': 'true' }, [el('span', null), el('span', null), el('span', null)]));
     }
+    if (typeof x.laeuft_s === 'number' && st === 'arbeitet') {
+      const rest = typeof x.rest_s === 'number' ? x.rest_s : null;
+      const zeit = el('div', { class: 'bot-text bot-zeit', text: zeitBot(x.laeuft_s, rest) });
+      zeit.dataset.laeuft = x.laeuft_s;
+      zeit.dataset.rest = rest == null ? '' : rest;
+      k.append(zeit);
+    }
     k.append(el('div', { class: 'bot-stand', text: 'Stand ' + (x.stand || '?') }));
     return k;
   }
   function zeichneBots() {
+    botsGeladenUm = Date.now();
     const b = w('bots');
     const liste = b && Array.isArray(b.bots) ? b.bots : null;
     const live = $('bots-live');
