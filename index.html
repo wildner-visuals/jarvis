@@ -67,6 +67,8 @@
       <div class="karte" id="tagesbot-karte"><span class="skelett kurz"></span><span class="skelett"></span><span class="skelett"></span></div>
       <div class="karte" id="waechter-karte"><span class="skelett kurz"></span><span class="skelett"></span><span class="skelett"></span></div>
       <div class="karte" id="platte-karte"><span class="skelett kurz"></span><span class="skelett"></span><span class="skelett"></span></div>
+      <div class="karte" id="sitzungen-karte"><span class="skelett kurz"></span><span class="skelett"></span></div>
+      <div class="karte" id="erledigt-karte" hidden></div>
       <div class="karte" id="bots-karte">
         <h2>Bots · wer arbeitet gerade</h2>
         <div id="bots-liste" class="bots-grid"><span class="skelett"></span></div>
@@ -139,6 +141,35 @@
       <div id="blatt-inhalt"></div>
       <button type="button" class="knopf" id="blatt-zu">Verstanden</button>
     </div>
+  </div>
+
+  <!-- Sitzung im Detail -->
+  <div id="detail-hg" class="blatt-hg" hidden>
+    <div class="blatt detail" role="dialog" aria-modal="true" aria-labelledby="detail-titel">
+      <div class="blatt-griff" aria-hidden="true"></div>
+      <div id="detail-inhalt"></div>
+      <div class="detail-knoepfe">
+        <button type="button" class="knopf zweit" id="detail-vorlesen">Vorlesen</button>
+        <button type="button" class="knopf" id="detail-erledigt">Erledigt</button>
+      </div>
+      <button type="button" class="knopf zweit" id="detail-zu">Schließen</button>
+    </div>
+  </div>
+
+  <!-- Karteikarten: alle offenen Sitzungen nacheinander -->
+  <div id="karten-hg" class="karten-hg" role="dialog" aria-modal="true" aria-label="Sitzungen durchlesen" hidden>
+    <div class="karten-kopf">
+      <button type="button" class="icon" id="karten-zu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="karten-zaehler" id="karten-zaehler" aria-live="polite"></div>
+    </div>
+    <div class="karten-fortschritt" aria-hidden="true"><i id="karten-balken"></i></div>
+    <div class="karten-buehne" id="karten-buehne"></div>
+    <div class="karten-nav">
+      <button type="button" class="knopf zweit" id="karten-zurueck">Zurück</button>
+      <button type="button" class="knopf" id="karten-erledigt">Erledigt</button>
+      <button type="button" class="knopf zweit" id="karten-weiter">Weiter</button>
+    </div>
+    <button type="button" class="knopf zweit karten-vorlesen" id="karten-vorlesen">Vorlesen</button>
   </div>
 
   <script src="config.js"></script>

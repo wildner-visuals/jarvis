@@ -11,6 +11,8 @@
   --warn: #ffc857;
   --schlecht: #ff7a7a;
   --radius: 16px;
+  --abstand: 16px;
+  --schrift-klein: 13px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); touch-action: pan-x pan-y; }
@@ -23,11 +25,13 @@ body {
 }
 [hidden] { display: none !important; }
 h1 { font-size: 28px; margin: 6px 0 4px; font-weight: 700; letter-spacing: .5px; }
-h2 { font-size: 15px; margin: 0 0 10px; color: var(--akzent); font-weight: 600; letter-spacing: .2px; }
-p { margin: 6px 0; }
+h2 { font-size: 16px; margin: 0 0 12px; color: var(--akzent); font-weight: 650; letter-spacing: .2px; line-height: 1.3; }
+p { margin: 8px 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 .leise { color: var(--leise); }
-.klein { font-size: 13px; }
-.kleinbuchstaben { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--akzent); margin-bottom: 6px; }
+.klein { font-size: var(--schrift-klein); line-height: 1.4; }
+.kleinbuchstaben { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--akzent); margin-bottom: 8px; }
 .fehler { color: var(--schlecht); min-height: 1.4em; }
 
 /* Ringe, angelehnt an das Jarvis-Icon */
@@ -70,11 +74,11 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .meldung { margin: 6px 16px; padding: 10px 12px; border-radius: 12px; background: #3a2a0a; color: var(--warn); font-size: 14px; }
 
 /* Karten */
-.karte { background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid var(--linie); border-radius: var(--radius); padding: 16px; margin: 12px 0; }
+.karte { background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid var(--linie); border-radius: var(--radius); padding: 18px 16px; margin: 14px 0; }
 .karte.hervorgehoben { border-color: #2a5a8a; }
 .karte p { white-space: pre-line; }
 
-.zeile { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linie); }
+.zeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; min-height: 44px; border-bottom: 1px solid var(--linie); }
 .zeile:last-child { border-bottom: 0; }
 .zeile .wert { font-variant-numeric: tabular-nums; color: var(--text); text-align: right; }
 .zeile .sub { color: var(--leise); font-size: 13px; }
@@ -83,7 +87,7 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .stufe.ok { background: var(--gut); }
 .stufe.warnung { background: var(--warn); }
 .stufe.fehler { background: var(--schlecht); }
-.kennzahl { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kennzahl { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; letter-spacing: -.3px; }
 .raster { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .raster > div { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 12px; }
 
@@ -91,7 +95,7 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .balken { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin-top: 14px; }
 .balken > div { flex: 1; background: linear-gradient(180deg, var(--akzent), var(--akzent2)); border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
 .balken > div[data-wert]:active::after { content: attr(data-wert); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--text); background: var(--flaeche2); padding: 2px 4px; border-radius: 4px; white-space: nowrap; }
-.balken-beschriftung { display: flex; justify-content: space-between; font-size: 11px; color: var(--leise); margin-top: 6px; }
+.balken-beschriftung { display: flex; justify-content: space-between; font-size: 12px; color: var(--leise); margin-top: 6px; }
 
 /* Chat */
 .chat { display: flex; flex-direction: column; height: calc(100vh - 190px); min-height: 360px; }
@@ -207,8 +211,8 @@ button:active:not(:disabled) { transform: scale(.96); }
 .bot { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid var(--linie); border-radius: 16px; padding: 14px; }
 .bot h3 { font-size: 15px; margin: 8px 0 4px; }
 .bot-text { font-size: 13px; color: var(--leise); line-height: 1.4; }
-.bot-stand { font-size: 11px; color: var(--leise); margin-top: 6px; }
-.bot-tag { position: absolute; top: 12px; right: 12px; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--linie); }
+.bot-stand { font-size: 12px; color: var(--leise); margin-top: 6px; }
+.bot-tag { position: absolute; top: 12px; right: 12px; font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--linie); }
 .bot.arbeitet .bot-tag { background: #1f7a46; color: #d7ffe6; }
 .bot.wartet .bot-tag { background: #7a5a10; color: #fff1cf; }
 .bot.fehler .bot-tag { background: #7a1f1f; color: #ffd7d7; }
@@ -228,3 +232,53 @@ button:active:not(:disabled) { transform: scale(.96); }
 @keyframes bot-hop { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-6px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bot-kopf *, .bot-bar i, .bot-dots span { animation: none !important; } }
 .leise.warnung, p.warnung { color: var(--warn); }
+
+/* ---------- Sitzungen: Liste, Badge, Detail, Karteikarten (15. Dezember 2026) ---------- */
+.toast { z-index: 50; }
+.sitzungen { margin-top: 10px; }
+.sitzung { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 2px; text-align: left; font: inherit; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--linie); cursor: pointer; }
+.sitzung:last-child { border-bottom: 0; }
+.sitzung-titel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sitzung .sub { color: var(--leise); font-size: 13px; flex: none; }
+.badge { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--linie); color: var(--text); }
+.badge.arbeitet { background: #1f7a46; color: #d7ffe6; }
+.badge.wartet { background: #7a5a10; color: #fff1cf; }
+.badge.fertig { background: var(--linie); color: var(--leise); }
+#alle-lesen { width: 100%; margin: 4px 0 6px; }
+.erledigt-zahl { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+
+.detail { display: flex; flex-direction: column; }
+.detail-kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.detail h2.detail-titel, .karte-karte h2.detail-titel { font-size: 19px; color: var(--text); margin: 0 0 10px; line-height: 1.3; }
+.antwort { white-space: pre-wrap; word-wrap: break-word; font-size: 15px; line-height: 1.5; max-height: 46vh; overflow-y: auto; padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--linie); -webkit-overflow-scrolling: touch; }
+.detail-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
+.detail > .knopf { width: 100%; }
+
+.karten-hg { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: var(--bg); padding: env(safe-area-inset-top) 16px calc(12px + env(safe-area-inset-bottom)); animation: hg-rein .2s ease-out; max-width: 720px; margin: 0 auto; }
+.karten-kopf { display: flex; align-items: center; gap: 14px; padding: 12px 0 10px; }
+.karten-zaehler { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.karten-fortschritt { height: 6px; border-radius: 3px; background: var(--linie); overflow: hidden; }
+.karten-fortschritt i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--akzent2), var(--akzent)); transition: width .3s ease-out; }
+.karten-buehne { flex: 1; min-height: 0; padding: 14px 0; display: flex; }
+.karte-karte { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; border-radius: 20px; background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid #2a5a8a; animation: karte-rein .25s ease-out; touch-action: pan-y; }
+.karte-karte .antwort { max-height: none; background: var(--bg); }
+.karte-karte.von-links { animation-name: karte-links; }
+.karte-karte.leer-karte { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.gross-haken { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; background: #1d4a36; color: var(--gut); margin-bottom: 10px; }
+.karten-nav { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+.karten-vorlesen { width: 100%; margin-top: 10px; }
+@keyframes karte-rein { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes karte-links { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.detail-knoepfe:has(#detail-erledigt[hidden]) { grid-template-columns: 1fr; }
+
+/* ---------- Runde 1 (15.12.2026): Typografie und Abstände ---------- */
+.titel { font-size: 19px; }
+#stand { font-size: 13px; line-height: 1.3; }
+.ansicht > .karte:first-child { margin-top: 8px; }
+.karte p:first-child { margin-top: 0; }
+.karte p:last-child { margin-bottom: 0; }
+.antwort { font-size: 16px; line-height: 1.55; }
+.sitzung { padding: 10px 2px; }
+.sitzung-titel { font-size: 16px; }
+.bots-zaehler { font-size: 16px; font-weight: 600; margin: 0 0 10px; line-height: 1.35; }
+.blatt li { line-height: 1.5; }

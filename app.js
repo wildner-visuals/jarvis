@@ -586,15 +586,23 @@
     botsGeladenUm = Date.now();
     const b = w('bots');
     const liste = b && Array.isArray(b.bots) ? b.bots : null;
-    const live = $('bots-live');
+    const hatSitzungen = !!(b && Array.isArray(b.sitzungen));
+    const offen = sitzungenOffen();
+    const warten = hatSitzungen ? offen.filter((x) => x.status === 'wartet').length : (b && typeof b.warten === 'number' ? b.warten : 0);
+    const arbeiten = offen.filter((x) => x.status === 'arbeitet').length;
     const laufend = (liste || []).filter((x) => x.status === 'arbeitet');
-    const warten = (liste || []).filter((x) => x.status === 'wartet').length;
+    const live = $('bots-live');
     live.replaceChildren();
-    if (typeof b.warten === 'number' || warten) live.append(el('p', { class: 'bots-zaehler', text: (b.warten ?? warten) + (((b.warten ?? warten) === 1) ? ' Sitzung wartet' : ' Sitzungen warten') + ' auf deine Antwort' }));
-    live.hidden = !laufend.length && !(b && b.warten);
-    if (laufend.length) {
-      live.append(el('div', { class: 'kleinbuchstaben', text: 'Gerade im Einsatz' }), el('div', { class: 'bots-grid' }, laufend.map(botKarte)));
+    if (warten || arbeiten) {
+      const teile = [];
+      if (warten) teile.push(warten + (warten === 1 ? ' Sitzung wartet' : ' Sitzungen warten') + ' auf deine Antwort');
+      if (arbeiten) teile.push(arbeiten + (arbeiten === 1 ? ' arbeitet' : ' arbeiten'));
+      live.append(el('p', { class: 'bots-zaehler', text: teile.join(' · ') }));
     }
+    live.hidden = !laufend.length && !warten && !arbeiten;
+    if (laufend.length) live.append(el('div', { class: 'kleinbuchstaben', text: 'Gerade im Einsatz' }), el('div', { class: 'bots-grid' }, laufend.map(botKarte)));
+    zeichneSitzungen(b, hatSitzungen, offen);
+    zeichneErledigt(b);
     const voll = $('bots-liste');
     voll.replaceChildren();
     if (!liste) { voll.append(leer('Noch kein Bots-Stand vom Mac.')); return; }
@@ -608,12 +616,211 @@
       }
     }
     liste.forEach((x) => voll.append(botKarte(x)));
-    const fertig = b.zuletzt_fertig || [];
+  }
+
+  /* ---------- Sitzungen: Liste, Detail, Karteikarten, Erledigt ---------- */
+  const ERL = 'jarvis.erledigt';
+  const NACHSICHT_MS = 120000;     // Aktivität bis 2 Min. nach „erledigt“ zählt nicht als neu (wie am Mac)
+  function erlLesen() {
+    try {
+      const o = JSON.parse(localStorage.getItem(ERL) || '{}');
+      const grenze = Date.now() - 7 * 86400000;
+      for (const k in o) if (!o[k] || o[k].zeit < grenze) delete o[k];
+      return o;
+    } catch (e) { return {}; }
+  }
+  function erlSpeichern(o) { try { localStorage.setItem(ERL, JSON.stringify(o)); } catch (e) { /* voll: nur Anzeige betroffen */ } }
+  function lokalErledigt(s) {
+    const e = erlLesen()[s.id];
+    return !!e && !e.weg && (s.aktiv_ts || 0) * 1000 <= e.zeit + NACHSICHT_MS;
+  }
+  function sitzungenOffen() {
+    const b = w('bots');
+    const alle = b && Array.isArray(b.sitzungen) ? b.sitzungen : [];
+    return alle.filter((s) => !lokalErledigt(s));
+  }
+  const RANG = { arbeitet: 0, wartet: 1 };
+  function sitzungenListe() { return sitzungenOffen().sort((a, c) => (RANG[a.status] ?? 2) - (RANG[c.status] ?? 2) || (a.alter_min || 0) - (c.alter_min || 0)); }
+  function sitzungenDeck() { return sitzungenOffen().sort((a, c) => (RANG[c.status] ?? 2) - (RANG[a.status] ?? 2) || (a.alter_min || 0) - (c.alter_min || 0)); } // Wartende zuerst
+  const BADGE = { arbeitet: 'arbeitet', wartet: 'wartet', fertig: 'fertig' };
+  function badge(status) { return el('span', { class: 'badge ' + (BADGE[status] ? status : 'fertig'), text: BADGE[status] || status }); }
+
+  function zeichneSitzungen(b, hatSitzungen, offen) {
+    const k = $('sitzungen-karte');
+    k.replaceChildren(el('h2', { text: 'Sitzungen' }));
+    if (!b) { k.append(leer('Noch kein Stand vom Mac.')); return; }
+    if (!hatSitzungen) { k.append(leer('Die Sitzungsliste kommt mit dem nächsten Mac-Lauf (Sync neu starten, dann „Bots-Stand aktualisieren“).')); return; }
+    const liste = sitzungenListe();
+    if (!liste.length) { k.append(leer('Keine offenen Sitzungen.')); return; }
+    const warten = liste.filter((x) => x.status === 'wartet').length;
+    k.append(el('p', { class: 'leise klein', text: warten + (warten === 1 ? ' wartet' : ' warten') + ' auf dich · ' + liste.length + ' offen insgesamt' }));
+    const alle = el('button', { class: 'knopf', type: 'button', id: 'alle-lesen', text: 'Alle durchlesen (' + liste.length + ')' });
+    alle.addEventListener('click', kartenStart);
+    k.append(alle);
+    const ul = el('div', { class: 'sitzungen' });
+    liste.forEach((s) => {
+      const z = el('button', { class: 'sitzung', type: 'button' }, [el('span', { class: 'sitzung-titel', text: s.titel }), badge(s.status)]);
+      z.addEventListener('click', () => detailZeigen(s));
+      ul.append(z);
+    });
+    k.append(ul);
+  }
+
+  /* Heute erledigt: heute abgehakte Sitzungen (Mac plus dieses Handy) und fertige der letzten 24 Stunden */
+  function heuteErledigtListe(b) {
+    const heute = new Date().toDateString();
+    const lokal = erlLesen();
+    const karte = new Map();
+    ((b && b.heute_erledigt && b.heute_erledigt.liste) || []).forEach((x) => { if (!(lokal[x.id] && lokal[x.id].weg)) karte.set(x.id, { id: x.id, titel: x.titel, zeit: x.zeit }); });
+    for (const id in lokal) if (!lokal[id].weg && new Date(lokal[id].zeit).toDateString() === heute) karte.set(id, { id: id, titel: lokal[id].titel, zeit: new Date(lokal[id].zeit).toISOString() });
+    return [...karte.values()].sort((a, c) => String(c.zeit).localeCompare(String(a.zeit)));
+  }
+  function zeichneErledigt(b) {
+    const k = $('erledigt-karte');
+    const erl = heuteErledigtListe(b);
+    const fertig = ((b && b.zuletzt_fertig) || []);
+    k.hidden = !b || !(Array.isArray(b.sitzungen) || fertig.length);
+    if (k.hidden) return;
+    k.replaceChildren(el('h2', { text: 'Heute erledigt' }),
+      el('div', { class: 'erledigt-zahl' }, [el('span', { class: 'kennzahl', text: String(erl.length) }), el('span', { class: 'leise', text: erl.length === 1 ? ' Sitzung abgehakt' : ' Sitzungen abgehakt' })]));
+    erl.slice(0, 8).forEach((x) => {
+      const zurueck = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'Rückgängig' });
+      zurueck.addEventListener('click', () => { zurueckSetzen(x); toast('Wieder offen.', 'info'); });
+      k.append(zeile([el('div', { text: x.titel || x.id })], zurueck));
+    });
     if (fertig.length) {
-      voll.append(el('div', { class: 'kleinbuchstaben', text: 'Zuletzt fertig (24 Std.)' }),
-        ...fertig.map((x) => zeile([el('div', { text: x.titel || '' })], el('span', { class: 'sub', text: x.stand || '' }))));
+      k.append(el('h2', { text: 'Fertig in den letzten 24 Std.' }));
+      fertig.forEach((x) => {
+        const z = el('button', { class: 'sitzung', type: 'button' }, [el('span', { class: 'sitzung-titel', text: x.titel || '' }), el('span', { class: 'sub', text: x.stand || '' })]);
+        z.addEventListener('click', () => detailZeigen({ id: x.id, titel: x.titel, status: 'fertig', stand: x.stand, antwort: x.antwort || '', antwort_laenge: x.antwort_laenge || 0 }));
+        k.append(z);
+      });
     }
   }
+
+  /* Erledigt: sofort ausblenden (nur ausblenden, nichts löschen), Auftrag an den Mac, Rückgängig */
+  async function sendeErledigt(aktion, s) {
+    const nutz = { id: s.id, titel: String(s.titel || '').slice(0, 120) };
+    try { await auftragSenden(aktion, nutz); return; }
+    catch (e1) {
+      try { await auftragSenden('bots', Object.assign({ aktion: aktion }, nutz)); return; }   // Rückfall, falls die SQL-Erweiterung fehlt
+      catch (e2) { toast('Nur auf diesem Handy ausgeblendet, der Mac hat es nicht erhalten.', 'warn'); }
+    }
+  }
+  function erledigen(s, nachUndo) {
+    const e = erlLesen();
+    e[s.id] = { zeit: Date.now(), titel: s.titel || '' };
+    erlSpeichern(e);
+    zeichneBots();
+    toast('Erledigt', 'ok', { text: 'Rückgängig', tun: () => { zurueckSetzen(s); if (nachUndo) nachUndo(); } });
+    sendeErledigt('erledigt', s);
+  }
+  function zurueckSetzen(s) {
+    const e = erlLesen();
+    e[s.id] = Object.assign({}, e[s.id] || { zeit: Date.now(), titel: s.titel || '' }, { weg: true, zeit: Date.now() });
+    erlSpeichern(e);
+    zeichneBots();
+    sendeErledigt('rueckgaengig', s);
+  }
+
+  /* Vorlesen mit der Sprachausgabe des Handys (wie beim Briefing); erneutes Tippen stoppt */
+  function sprich(text) {
+    if (!text) return toast('Nichts zum Vorlesen.', 'warn');
+    if (!('speechSynthesis' in window)) return toast('Vorlesen wird auf diesem Gerät nicht unterstützt.', 'fehler');
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return toast('Vorlesen gestoppt.', 'info'); }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    u.onend = () => toast('Vorlesen beendet.', 'info');
+    speechSynthesis.speak(u);
+    toast('Liest vor …', 'info');
+  }
+  function sprechenStop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+
+  function standText(s) { return s.stand ? 'Stand ' + s.stand.replace(' ', ', ') + ' Uhr' : ''; }
+  function sitzungInhalt(s) {
+    const gekuerzt = s.antwort_laenge && s.antwort && s.antwort_laenge > s.antwort.length;
+    return [
+      el('div', { class: 'detail-kopf' }, [badge(s.status), el('span', { class: 'leise klein', text: standText(s) })]),
+      el('h2', { class: 'detail-titel', id: 'detail-titel', text: s.titel || 'Sitzung' }),
+      el('div', { class: 'antwort', text: s.antwort || 'Noch keine Antwort von Claude.' }),
+      gekuerzt ? el('p', { class: 'leise klein', text: 'Gekürzt: die ersten ' + s.antwort.length + ' von ' + s.antwort_laenge + ' Zeichen. Den Rest findest du in der Desktop-App.' }) : null
+    ];
+  }
+  let detailSitzung = null;
+  function detailZeigen(s) {
+    detailSitzung = s;
+    $('detail-inhalt').replaceChildren(...sitzungInhalt(s).filter(Boolean));
+    $('detail-erledigt').hidden = s.status === 'fertig';
+    const hg = $('detail-hg');
+    hg.hidden = false;
+    $('detail-zu').focus();
+  }
+  function detailZu() { $('detail-hg').hidden = true; sprechenStop(); detailSitzung = null; }
+  $('detail-zu').addEventListener('click', detailZu);
+  $('detail-hg').addEventListener('click', (e) => { if (e.target === $('detail-hg')) detailZu(); });
+  $('detail-vorlesen').addEventListener('click', () => detailSitzung && sprich((detailSitzung.titel || '') + '. ' + (detailSitzung.antwort || '')));
+  $('detail-erledigt').addEventListener('click', () => { const s = detailSitzung; if (s) { detailZu(); erledigen(s); } });
+
+  /* Karteikarten */
+  let deck = [], pos = 0;
+  function kartenStart() {
+    deck = sitzungenDeck();
+    if (!deck.length) return toast('Keine offenen Sitzungen.', 'info');
+    pos = 0;
+    $('karten-hg').hidden = false;
+    kartenZeichnen();
+    $('karten-erledigt').focus();
+  }
+  function kartenZu() { $('karten-hg').hidden = true; sprechenStop(); }
+  function kartenZeichnen(richtung) {
+    const bu = $('karten-buehne');
+    const leerDeck = !deck.length;
+    $('karten-zaehler').textContent = leerDeck ? 'Alles durchgelesen' : (pos + 1) + ' von ' + deck.length;
+    $('karten-balken').style.width = (leerDeck ? 100 : ((pos + 1) / deck.length) * 100) + '%';
+    $('karten-zurueck').disabled = leerDeck || pos === 0;
+    $('karten-weiter').disabled = leerDeck || pos >= deck.length - 1;
+    $('karten-erledigt').disabled = leerDeck;
+    $('karten-vorlesen').hidden = leerDeck;
+    if (leerDeck) {
+      bu.replaceChildren(el('div', { class: 'karte-karte leer-karte' }, [el('div', { class: 'gross-haken', text: '✓', 'aria-hidden': 'true' }), el('h2', { text: 'Alles durchgelesen' }), el('p', { class: 'leise', text: 'Keine offenen Sitzungen mehr. Schließen oder oben links zurück.' })]));
+      return;
+    }
+    const k = el('div', { class: 'karte-karte' + (richtung ? ' ' + richtung : '') }, sitzungInhalt(deck[pos]));
+    k.querySelector('[id]') && k.querySelector('[id]').removeAttribute('id');
+    bu.replaceChildren(k);
+  }
+  function kartenWeiter() { if (pos < deck.length - 1) { sprechenStop(); pos++; kartenZeichnen('von-rechts'); } }
+  function kartenZurueck() { if (pos > 0) { sprechenStop(); pos--; kartenZeichnen('von-links'); } }
+  function kartenErledigt() {
+    if (!deck.length) return;
+    sprechenStop();
+    const s = deck[pos], stelle = pos;
+    deck.splice(pos, 1);
+    if (pos >= deck.length) pos = Math.max(0, deck.length - 1);
+    erledigen(s, () => { if ($('karten-hg').hidden) return; deck.splice(stelle, 0, s); pos = stelle; kartenZeichnen('von-links'); });
+    kartenZeichnen('von-rechts');
+  }
+  $('karten-zu').addEventListener('click', kartenZu);
+  $('karten-weiter').addEventListener('click', kartenWeiter);
+  $('karten-zurueck').addEventListener('click', kartenZurueck);
+  $('karten-erledigt').addEventListener('click', kartenErledigt);
+  $('karten-vorlesen').addEventListener('click', () => deck[pos] && sprich(deck[pos].titel + '. ' + (deck[pos].antwort || '')));
+  (function wischen() {
+    const bu = $('karten-buehne');
+    let x0 = 0, y0 = 0;
+    bu.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    bu.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? kartenWeiter : kartenZurueck)();
+    }, { passive: true });
+  })();
+  document.addEventListener('keydown', (e) => {
+    if (!$('karten-hg').hidden) {
+      if (e.key === 'Escape') kartenZu();
+      else if (e.key === 'ArrowRight') kartenWeiter();
+      else if (e.key === 'ArrowLeft') kartenZurueck();
+    } else if (!$('detail-hg').hidden && e.key === 'Escape') detailZu();
+  });
   $('bots-pruefen').addEventListener('click', async () => {
     const k = $('bots-pruefen');
     k.classList.add('busy'); k.disabled = true;
@@ -655,13 +862,7 @@
   $('vorlesen').addEventListener('click', () => {
     const t = $('briefing').textContent;
     if (!t || t === '–') return toast('Noch kein Briefing zum Vorlesen.', 'warn');
-    if (!('speechSynthesis' in window)) return toast('Vorlesen wird auf diesem Gerät nicht unterstützt.', 'fehler');
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t);
-    u.lang = 'de-DE';
-    u.onend = () => toast('Vorlesen beendet.', 'info');
-    speechSynthesis.speak(u);
-    toast('Liest vor …', 'info');
+    sprich(t);
   });
 
   const text = $('chat-text');
