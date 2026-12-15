@@ -138,6 +138,7 @@ button:active:not(:disabled) { transform: scale(.96); }
 .aktual-stand .schritt.fertig { color: var(--gut); }
 .aktual-stand .schritt.fehler { color: var(--schlecht); }
 @media (prefers-reduced-motion: reduce) { .aktual-stand .schritt.laeuft .zeichen { animation: none; } }
+.aktual-wahl .knopf { display: block; width: 100%; margin-top: 8px; }
 
 @media (min-width: 720px) {
   .ansicht, .kopf, .tabs { max-width: 720px; margin-left: auto; margin-right: auto; }

@@ -460,15 +460,22 @@
     if (restTimer) { clearInterval(restTimer); restTimer = null; }
   }
 
-  $('neu-laden').addEventListener('click', async () => {
+  /* Aktualisieren fragt zuerst: nur die Bots (was gerade läuft) oder alles */
+  function wahlZeigen(an) { $('aktual-wahl').hidden = !an; }
+  $('neu-laden').addEventListener('click', () => wahlZeigen(true));
+  $('aktual-abbruch').addEventListener('click', () => wahlZeigen(false));
+  $('aktual-nur-bots').addEventListener('click', () => { wahlZeigen(false); aktualisieren('bots'); });
+  $('aktual-alles').addEventListener('click', () => { wahlZeigen(false); aktualisieren('alles'); });
+
+  async function aktualisieren(umfang) {
     const k = $('neu-laden');
     k.classList.add('busy'); k.disabled = true;
     let r = null, ergebnis = null, grund = '';
     try {
       // Erst den Mac bitten, frisch zu holen. Klappt das nicht, nur neu laden.
       try {
-        const id = await auftragSenden('aktualisieren');
-        toast('Der Mac holt die Daten. Das dauert ein paar Minuten …', 'info');
+        const id = await auftragSenden('aktualisieren', { umfang: umfang });
+        toast(umfang === 'bots' ? 'Der Mac liest nur die Bots ein …' : 'Der Mac holt alle Daten. Das dauert ein paar Minuten …', 'info');
         ergebnis = await auftragAbwarten(id, 300, zeigeAktualisieren);
       } catch (e) { grund = e.message; }
       r = await datenLaden();
@@ -483,7 +490,7 @@
     if (r.leer) return toast('Der Mac hat noch keine Daten gesendet.', 'warn');
     if (r.alt) return toast('Keine frischen Daten. Letzter Stand: ' + r.stand + '. Mac schläft oder Sync läuft nicht.', 'warn');
     toast((r.geaendert ? 'Neue Daten geladen' : 'Schon aktuell') + ' · Stand ' + r.stand, 'ok');
-  });
+  }
 
   /* Festplatte: leere Ordner mit Häkchen auswählen, Mac verschiebt sie in den Prüfordner */
   function zeichnePlatte() {
