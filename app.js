@@ -768,10 +768,11 @@
     if (!deck.length) return toast('Keine offenen Sitzungen.', 'info');
     pos = 0;
     $('karten-hg').hidden = false;
+    document.body.classList.add('karten-offen');
     kartenZeichnen();
     $('karten-erledigt').focus();
   }
-  function kartenZu() { $('karten-hg').hidden = true; sprechenStop(); }
+  function kartenZu() { $('karten-hg').hidden = true; document.body.classList.remove('karten-offen'); sprechenStop(); }
   function kartenZeichnen(richtung) {
     const bu = $('karten-buehne');
     const leerDeck = !deck.length;

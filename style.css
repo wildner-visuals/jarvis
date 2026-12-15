@@ -338,3 +338,4 @@ button:active:not(:disabled) { transform: scale(.96); }
 .knopf:disabled { opacity: .4; }
 .badge.arbeitet::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; animation: puls 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .badge.arbeitet::before { animation: none; } .karte-karte { animation: none; } }
+body.karten-offen .toast { bottom: calc(176px + env(safe-area-inset-bottom)); }
