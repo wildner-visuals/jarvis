@@ -79,8 +79,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-17-super-app';
+  const NEWS_ID = '2026-12-18-runden';
   const NEWS = [
+    ['Neu:', 'Jarvis öffnet mit „Heute“, das Dashboard liegt daneben. Kacheln, Diagramme und Karten sehen frischer aus und bei schwachem Netz lädt die App schneller.'],
     ['Start:', 'Jarvis ist jetzt dein Startbildschirm. Kachel antippen öffnet die App, „‹ Jarvis“ führt zurück.'],
     ['Apps wählen und Gruppen:', 'unten auf der Startseite bei „Einstellungen“.'],
     ['Jetzt zählt:', 'Oben steht immer der eine Punkt, der gerade am wichtigsten ist. „Später“ schiebt ihn auf morgen.'],

@@ -1,5 +1,13 @@
 # Status: Jarvis
 
+## Stand 18.12.2026: 5 Verbesserungsrunden (Service Worker v16)
+1. Jarvis öffnet mit „Heute“, Start heißt „Dashboard“ und zeigt „Heute“ über den Kacheln. Warum: Julius will zuerst heute sehen, dann das Dashboard. Gruß mit Datum oben.
+2. Dashboard-Kacheln mit App-Farbe und Leuchten. Warum: schneller wiedererkennen.
+3. Diagramm mit Raster, stärkstes Video hervorgehoben, Rendite grün/rot.
+4. Bei schwachem Netz nach 2,5 s der gespeicherte Stand. Vorverbindung zur Datenbank.
+5. Aktiver Reiter als Fläche, Akzentstrich vor Überschriften, sichtbarer Tastaturfokus.
+- Offen: nicht auf dem iPhone und nicht mit echten Daten getestet (ohne Anmeldung, Ansichten im Browser von Hand eingeblendet).
+
 ## Stand 17.12.2026: Super-App Phase 1 (Service Worker v11)
 Gebaut: Start-Reiter mit 7 Kacheln, „‹ Jarvis“ in jeder App, Apps wählen, Gruppen mit Code, Heute-Karte, Anmeldung per E-Mail oder „Pan“, Konto mit Einladungscode, `supabase-super-app.sql`.
 

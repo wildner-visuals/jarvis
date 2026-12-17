@@ -492,3 +492,12 @@ body.blatt-offen { overflow: hidden; }
 .kennzahl { font-variant-numeric: tabular-nums; }
 .kennzahl.plus { color: var(--gut); } .kennzahl.minus { color: var(--schlecht); }
 @media (prefers-reduced-motion: reduce) { .balken > div { animation: none; } }
+
+/* Runde 5: Feinschliff */
+.tabs button.aktiv { background: color-mix(in srgb, var(--akzent) 14%, transparent); }
+.tabs button.aktiv::after { display: none; }
+.karte { box-shadow: 0 10px 26px -18px var(--schatten); }
+.ansicht > .karte > h2::before { content: ""; display: inline-block; width: 4px; height: .95em; margin-right: 8px; vertical-align: -.12em; border-radius: 4px; background: linear-gradient(180deg, var(--akzent), var(--akzent2)); }
+.zeile:active { background: color-mix(in srgb, var(--akzent) 7%, transparent); }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+@media (max-width: 400px) { .tabs button { font-size: 11px; min-width: 0; } }
