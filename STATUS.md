@@ -31,7 +31,7 @@ Gebaut: Start-Reiter mit 7 Kacheln, „‹ Jarvis“ in jeder App, Apps wählen,
 - Push nur in den einzeln installierten Apps, nicht in den Kopien.
 - `jarvis_*`-Regeln bleiben bei `pan@haushalt.local` (bewusst: Regeln liegen nicht vollständig im Repo, Ersetzen könnte sie aufweichen).
 - Finanzrechner und weitere Apps (Lager, Rauchfrei, Bucket-Shot, Level-IRL u. a.) sind nicht im Hub.
-- Kopien aktualisieren: nach Änderungen an einer App `python3 tools/apps-holen.py`, `CACHE` in `sw.js` erhöhen, pushen.
+- **Gleichstand (Julius, 17.12.2026):** nach jeder App-Änderung `python3 tools/apps-holen.py`, committen, pushen; Kontrolle mit `python3 tools/apps-holen.py --pruefen`. Warum: Einzel-App (für andere) und Jarvis-Kopie (für Julius) sollen denselben Stand haben.
 
 ## Stand 17.12.2026 (Service Worker v10)
 - **Idee kopieren:** lang auf eine Idee drücken (ca. 0,6 Sek.), Titel und Text gehen in die Zwischenablage, zum Einfügen in Claude Code. Warum: Die Idee soll dort ohne Nachfrage verständlich sein. Der Mac sendet dafür jetzt den Text der 8 neuesten und der ersten 60 Ideen (gekürzt auf 1.500 Zeichen).

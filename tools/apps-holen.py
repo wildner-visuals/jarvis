@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Holt die Apps als Unterseiten nach apps/<name>/. Die Originale bleiben die Quelle:
 Änderungen dort machen, dann dieses Skript neu laufen lassen. Nur versionierte Laufzeit-Dateien
-werden kopiert (keine Notizen, keine privaten Dateien)."""
+werden kopiert (keine Notizen, keine privaten Dateien).
+Mit --pruefen wird nichts geändert, nur gemeldet, welche Kopie nicht mehr zum Original passt."""
+import filecmp
 import re
 import shutil
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 HUB = Path(__file__).resolve().parent.parent
@@ -29,8 +33,18 @@ def ersetzen(text, muster, neu, datei, anzahl=1):
     return text
 
 
+PRUEFEN = "--pruefen" in sys.argv
+BASIS = Path(tempfile.mkdtemp()) if PRUEFEN else HUB / "apps"
+abweichend = []
+
+
+def gleich(a, b):
+    liste = lambda o: {p.relative_to(o) for p in o.rglob("*") if p.is_file() and p.name != ".DS_Store"}
+    return liste(a) == liste(b) and all(filecmp.cmp(a / p, b / p, shallow=False) for p in liste(a))
+
+
 for name, (ordner, vorsatz) in LISTE.items():
-    quelle, ziel = APPS / ordner, HUB / "apps" / name
+    quelle, ziel = APPS / ordner, BASIS / name
     dateien = subprocess.run(["git", "-C", str(quelle), "ls-files", "-z"], capture_output=True, check=True).stdout.decode().split("\0")
     shutil.rmtree(ziel, ignore_errors=True)   # ziel ist vollständig erzeugt, nie von Hand ändern
     for d in filter(None, dateien):
@@ -50,4 +64,12 @@ for name, (ordner, vorsatz) in LISTE.items():
     # Eigener Offline-Speicher, damit Kopie und Original sich nicht gegenseitig löschen (gleiche Adresse)
     sw = ziel / "sw.js"
     sw.write_text(ersetzen(sw.read_text(), "'" + re.escape(vorsatz), "'hub-" + vorsatz, sw))
-    print(f"{name}: aus {ordner}")
+    if not PRUEFEN:
+        print(f"{name}: aus {ordner}")
+    elif not gleich(ziel, HUB / "apps" / name):
+        abweichend.append(ordner)
+
+if PRUEFEN:
+    shutil.rmtree(BASIS)
+    print("Nicht gleich: " + ", ".join(abweichend) if abweichend else "Alle Kopien passen zu den Originalen.")
+    sys.exit(1 if abweichend else 0)
