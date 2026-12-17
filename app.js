@@ -272,8 +272,30 @@
     const neueste = (allesOffen.ideen && id.alle) || (id.neueste || []).slice(0, 6);
     il.append(el('p', { class: 'leise klein', text: (id.anzahl || 0) + ' Ideen insgesamt' }));
     if (!neueste.length) il.append(leer('Keine Ideen.'));
-    neueste.forEach((x) => il.append(zeile([el('div', { text: x.titel || '' }), el('div', { class: 'sub', text: datumText((x.datum || '').split('-').reverse().join('.')) })])));
+    neueste.forEach((x) => {
+      const z = zeile([el('div', { text: x.titel || '' }), el('div', { class: 'sub', text: datumText((x.datum || '').split('-').reverse().join('.')) })]);
+      ideeKopierbar(z, x);
+      il.append(z);
+    });
     if ((id.alle || []).length > 6) il.append(alleKnopf('ideen', id.alle.length, zeichneHeute));
+  }
+
+  /* Lang drücken (etwa 0,6 Sekunden) kopiert Titel und Text der Idee, zum Einfügen in Claude Code */
+  function ideeKopierbar(z, x) {
+    let timer = null;
+    const abbrechen = () => { clearTimeout(timer); timer = null; };
+    z.classList.add('kopierbar');
+    z.addEventListener('pointerdown', () => { abbrechen(); timer = setTimeout(() => { timer = null; ideeKopieren(x); }, 600); });
+    ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach((n) => z.addEventListener(n, abbrechen));
+    z.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+  async function ideeKopieren(x) {
+    const datum = datumText((x.datum || '').split('-').reverse().join('.'));
+    const text = 'Idee vom ' + datum + ': ' + (x.titel || '') + (x.text ? '\n\n' + x.text : '');
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(x.text ? 'Idee kopiert. In Claude Code einfügen.' : 'Nur Titel kopiert, den Text hat der Mac noch nicht gesendet.', x.text ? 'ok' : 'warn');
+    } catch (e) { toast('Kopieren hat nicht geklappt.', 'warn'); }
   }
 
   function zeichneTermine() {

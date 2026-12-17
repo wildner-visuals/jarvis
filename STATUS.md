@@ -1,6 +1,8 @@
 # Status: Jarvis
 
-## Stand 17.12.2026 (Service Worker v9)
+## Stand 17.12.2026 (Service Worker v10)
+- **Idee kopieren:** lang auf eine Idee drücken (ca. 0,6 Sek.), Titel und Text gehen in die Zwischenablage, zum Einfügen in Claude Code. Warum: Die Idee soll dort ohne Nachfrage verständlich sein. Der Mac sendet dafür jetzt den Text der 8 neuesten und der ersten 60 Ideen (gekürzt auf 1.500 Zeichen).
+- Nicht getestet: echtes iPhone (Zwischenablage und Lang-Drücken), echter Mac-Lauf mit neuem Sync.
 - **Jetzt zählt:** ein einziger wichtigster Punkt, mit „Später“ bis morgen. Warum: Die Heute-Seite war lang, der nächste Schritt ging unter.
 - **Lebendige Ringe:** Tag mit Terminen, 5-Stunden-Limit, Wochenlimit. Warum: Das Zeichen der App zeigt jetzt echte Werte.
 - **Ich habe Zeit:** 5, 15, 30 oder 60 Minuten, immer genau zwei Vorschläge.

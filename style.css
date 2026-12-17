@@ -84,6 +84,7 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .karte p { white-space: pre-line; }
 
 .zeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; min-height: 44px; border-bottom: 1px solid var(--linie); }
+.zeile.kopierbar { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .zeile:last-child { border-bottom: 0; }
 .zeile .wert { font-variant-numeric: tabular-nums; color: var(--text); text-align: right; }
 .zeile .sub { color: var(--leise); font-size: 13px; }
