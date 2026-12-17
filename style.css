@@ -515,3 +515,6 @@ body.blatt-offen { overflow: hidden; }
   #stand { font-size: 12px; }
   .kopf .icon { width: 40px; height: 40px; }
 }
+
+.kleinbuchstaben.gruppe { margin: 14px 0 0; }
+.kleinbuchstaben.gruppe:first-child { margin-top: 0; }

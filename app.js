@@ -352,7 +352,13 @@
       const box = $(id);
       box.replaceChildren();
       if (!liste || !liste.length) { box.append(leer(id === 'termine-naechste' ? 'Keine offenen Termine.' : 'Nichts überfällig.')); continue; }
-      liste.forEach((x) => {
+      const tageVon = (x) => (typeof x === 'string' ? null : P.terminZeit(x, new Date()).tage);
+      let gruppe = '';
+      [...liste].sort((a, c) => (tageVon(a) ?? 9999) - (tageVon(c) ?? 9999)).forEach((x) => {
+        const g = tageVon(x);
+        const neu = id !== 'termine-naechste' || g === null ? '' : g <= 0 ? 'Heute' : g <= 7 ? 'Nächste 7 Tage' : 'Später';
+        if (neu && neu !== gruppe) box.append(el('div', { class: 'kleinbuchstaben gruppe', text: neu }));
+        gruppe = neu;
         const titel = typeof x === 'string' ? x : feld(x, ['titel', 'text', 'name', 'was']);
         const datum = typeof x === 'string' ? '' : feld(x, ['datum', 'zeit', 'frist', 'stand']);
         const tage = typeof x === 'string' ? null : P.terminZeit(x, new Date()).tage;
