@@ -1,5 +1,5 @@
 /* Service Worker: macht die App offline nutzbar. Bei Änderungen an Dateien VERSION erhöhen. */
-const VERSION = 'v12';
+const VERSION = 'v14';
 const CACHE = 'hub-anouk-' + VERSION;
 const FILES = ['./', 'index.html', 'style.css', 'kopf.svg', 'cloud.js', 'app.js', 'wachsen.js', 'kalender.js', 'news.js', 'hilfe.js', 'ziehen.js', 'zoomsperre.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

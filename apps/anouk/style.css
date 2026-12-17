@@ -227,6 +227,7 @@ button.card{width:100%;text-align:left}.card .cbody>span{display:block}
 .dosen input:checked{background:var(--green);border-color:var(--green)}
 .dosen input:checked::after{content:"";width:7px;height:13px;margin-top:-3px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .btnrow>*{min-width:0}
+.mk.idee{background:var(--accent);border-color:var(--accent);opacity:.55}
 .mk.arzt{background:var(--accent);border-color:var(--accent);border-radius:2px}
 /* Meilensteine als Zeitstrahl, der neueste oben */
 .strahl{list-style:none;margin:4px 0 0;padding:0 0 0 26px;position:relative}
