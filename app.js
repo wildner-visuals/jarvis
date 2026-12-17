@@ -500,6 +500,7 @@
     try { ich = window.JHub.anmelden(sitzungLesen().access); }
     catch (e) { abmelden(); ansichtAnmelden(); return; }   // unlesbare Sitzung: neu anmelden
     rolle(ich.admin);
+    if (!navigator.onLine) meldung(KEIN_NETZ);
     tab(ich.admin ? sessionStorage.getItem('jarvis.tab') || 'heute' : 'start');
     ich = await window.JHub.abgleichen();
     if (!ich) return;    // inzwischen abgemeldet
@@ -1073,7 +1074,9 @@
 
   function zurueckImBild() { window.JHub.heuteLaden(); if (admin) datenLaden(); }
   document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) { if (admin) besuchMerken(); } else zurueckImBild(); } });
-  window.addEventListener('online', () => { if (!$('app').hidden) zurueckImBild(); });
+  window.addEventListener('online', () => { if (!$('app').hidden) { meldung(''); zurueckImBild(); } });
+  // Netz weg: sofort sagen, nicht erst beim nächsten Abgleich
+  window.addEventListener('offline', () => { if (!$('app').hidden) meldung(KEIN_NETZ); });
   // Zurück aus einer App (Seite kommt aus dem Browser-Speicher): Heute neu holen
   window.addEventListener('pageshow', (e) => { if (e.persisted && !$('app').hidden) zurueckImBild(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
