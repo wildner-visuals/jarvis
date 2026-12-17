@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-17-blau';
+  const NEWS_ID = '2026-12-18-lebenstag';
   const TITLE = 'Neu in der Anouk-App';
   const NEWS = [
+    ['Lebenstag:', 'Oben siehst du, der wievielte Lebenstag heute ist und wann der nächste Monatstag kommt.'],
     ['Ruhigeres Blau:', 'Das Gelb ist weg, App und Symbol sind jetzt durchgehend blau.'],
     ['Abends besser lesbar:', 'Im Dunkelmodus siehst du wieder, was gerade dran ist, und die Datumsfelder sind hell genug.'],
   ];

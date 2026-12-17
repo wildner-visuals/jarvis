@@ -266,7 +266,16 @@ function renderHome() {
   const alter = lebensMonate(t);
   const heroText = GEBURT ? altersText(alter) : 'Noch kein Geburtstag';
   const heroSub = GEBURT ? 'seit dem ' + deDate(state.geburt) : 'Trag ihn unter Mehr ein';
-  let h = '<div class="hero"><div class="big">' + esc(heroText) + '</div><div class="small">' + esc(heroSub) + '</div></div>';
+  /* Lebenstag und Abstand zum nächsten Monatstag */
+  let tagInfo = '';
+  if (GEBURT && t >= GEBURT) {
+    const lebenstag = Math.round((t - GEBURT) / 86400000);
+    const naechster = new Date(t.getFullYear(), t.getMonth(), GEBURT.getDate());
+    if (naechster < t) naechster.setMonth(naechster.getMonth() + 1);
+    const n = tageBis(naechster);
+    tagInfo = 'Lebenstag ' + lebenstag + ' · ' + (n === 0 ? 'heute ist Monatstag 🎉' : n === 1 ? 'morgen ist Monatstag' : 'noch ' + n + ' Tage bis zum Monatstag');
+  }
+  let h = '<div class="hero"><div class="big">' + esc(heroText) + '</div><div class="small">' + esc(heroSub) + '</div>' + (tagInfo ? '<div class="small">' + esc(tagInfo) + '</div>' : '') + '</div>';
 
   /* Hinweis: Frist morgen oder heute, unabhängig von der Vorwarnung */
   const hinweise = [];
