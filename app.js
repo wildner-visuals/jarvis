@@ -933,6 +933,14 @@
     sendeErledigt('rueckgaengig', s);
   }
 
+  /* Teilen über das iPhone-Menü, sonst in die Zwischenablage */
+  async function teilen(titel, text) {
+    if (!text) return toast('Nichts zum Teilen.', 'warn');
+    try {
+      if (navigator.share) await navigator.share({ title: titel, text: text });
+      else { await navigator.clipboard.writeText(text); toast('Kopiert.', 'ok'); }
+    } catch (err) { if (err.name !== 'AbortError') toast('Teilen hat nicht geklappt.', 'warn'); }
+  }
   /* Vorlesen mit der Sprachausgabe des Handys (wie beim Briefing); erneutes Tippen stoppt */
   function sprich(text) {
     if (!text) return toast('Nichts zum Vorlesen.', 'warn');
@@ -1073,6 +1081,8 @@
   $('push-an').addEventListener('click', pushAnmelden);
   $('hilfe-knopf').addEventListener('click', () => blatt('So funktioniert Jarvis', HILFE));
   $('abmelden').addEventListener('click', abmeldenFragen);
+  $('teilen').addEventListener('click', () => { const t = $('briefing').textContent; teilen('Briefing', t === '–' ? '' : t); });
+  $('detail-teilen').addEventListener('click', () => detailSitzung && teilen(detailSitzung.titel || 'Sitzung', (detailSitzung.titel || '') + '\n\n' + (detailSitzung.antwort || '')));
   $('vorlesen').addEventListener('click', () => {
     const t = $('briefing').textContent;
     if (!t || t === '–') return toast('Noch kein Briefing zum Vorlesen.', 'warn');
