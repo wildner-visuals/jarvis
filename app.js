@@ -182,7 +182,8 @@
       letzterStand = neuster;
       const stand = standZeigen();
       meldung('');
-      if (zeilen.length || !gezeichnet) allesZeichnen(); else zeichneJetzt();
+      // Neuer Tag: auch ohne neue Daten alles neu rechnen (heute, morgen, Gruß)
+      if (zeilen.length || !gezeichnet || gezeichnetTag !== new Date().toDateString()) allesZeichnen(); else zeichneJetzt();
       besuchPruefen();
       ideenNachsenden();
       return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
@@ -203,8 +204,11 @@
     $('stand').classList.toggle('warnung', alt);
     return stand;
   }
+  let gezeichnetTag = '';
   function allesZeichnen() {
     gezeichnet = true;
+    gezeichnetTag = new Date().toDateString();
+    gruss();
     zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
   }
   // Letzten Stand sofort zeigen, das Netz liefert danach nach
