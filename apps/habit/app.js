@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = 'habit-v16';
+  const NEWS_ID = 'habit-v17';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
+    'Neu: Der Wochenrückblick lässt sich als Bild teilen, mit deinen Tagesbalken und deiner Serie.',
     'Ruhigere Farben: Violett, Türkis und helles Grün statt Rosa, Gelb und Orange. Deine Routinen behalten ihren Platz und Verlauf.',
     'Häkchen-Routinen sind jetzt eine Zeile: rechts auf den Kreis tippen, fertig. Dazu ein neues Symbol mit deinem Capybara.',
   ];
@@ -588,12 +589,45 @@
   }
   $('rb-zurueck').addEventListener('click', () => { wocheZurueck++; renderRueckblick(); });
   $('rb-vor').addEventListener('click', () => { wocheZurueck = Math.max(0, wocheZurueck - 1); renderRueckblick(); });
+  // Rückblick als Bild (1080 x 1350), nur auf dem Gerät gezeichnet
+  function rueckblickBild() {
+    const { w, diff } = rueckblickDaten();
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = 1350;
+    const x = c.getContext('2d');
+    const schrift = (px, fett) => { x.font = `${fett ? 800 : 500} ${px}px -apple-system, system-ui, sans-serif`; };
+    const text = (t, px, farbe, y, fett) => { schrift(px, fett); x.fillStyle = farbe; x.fillText(t, 540, y); };
+    const g = x.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, '#141a33'); g.addColorStop(1, '#0b0d1c');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.textAlign = 'center';
+    text('Meine Woche', 66, '#ffffff', 140, true);
+    text(`${kurzDatum(w.a)} bis ${kurzDatum(w.b)}`, 36, '#a9bcff', 200);
+    text(`${Math.round(w.schnitt * 100)} %`, 220, '#5ef2c2', 460, true);
+    if (diff !== null) text(`${diff >= 0 ? '+' : ''}${diff} zur Vorwoche`, 38, '#a9bcff', 530);
+    WOCHENTAGE.forEach((name, i) => {
+      const k = w.tage[i];
+      const q = !k ? 0 : frei(k) ? 1 : anteil(k);
+      const links = 90 + i * 132;
+      const h = Math.max(14, Math.round(q * 420));
+      x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(links, 600, 108, 420);
+      x.fillStyle = k && frei(k) ? '#3a4270' : '#8f7bff'; if (k) x.fillRect(links, 1020 - h, 108, h);
+      schrift(34); x.fillStyle = '#a9bcff'; x.fillText(name, links + 54, 1070);
+    });
+    text(`${w.voll} von ${w.gezaehlt} Tagen ganz geschafft`, 46, '#ffffff', 1170, true);
+    text(`Serie: ${serie()} ${serie() === 1 ? 'Tag' : 'Tage'}`, 46, '#5ef2c2', 1245, true);
+    return c;
+  }
   $('rb-teilen').addEventListener('click', async () => {
-    const { w, diff, beste } = rueckblickDaten();
-    const text = `Meine Woche (${kurzDatum(w.a)} bis ${kurzDatum(w.b)}): ${Math.round(w.schnitt * 100)} % geschafft${diff === null ? '' : ` (${diff >= 0 ? '+' : ''}${diff} zur Vorwoche)`}, ${w.voll} volle Tage, Serie ${serie()} Tage.${beste && beste.q > 0 ? ` Am besten lief ${beste.r.name}.` : ''}`;
+    const [kopf, daten] = rueckblickBild().toDataURL('image/png').split(',');
+    const datei = new File([Uint8Array.from(atob(daten), (z) => z.charCodeAt(0))], 'meine-woche.png', { type: 'image/png' });
     try {
-      if (navigator.share) await navigator.share({ text });
-      else { await navigator.clipboard.writeText(text); toast('Text kopiert'); }
+      if (navigator.canShare && navigator.canShare({ files: [datei] })) await navigator.share({ files: [datei] });
+      else {
+        const a = document.createElement('a');
+        a.href = kopf + ',' + daten; a.download = datei.name; a.click();
+        toast('Bild gespeichert');
+      }
     } catch (e) { if (!e || e.name !== 'AbortError') toast('Teilen hat nicht geklappt'); }
   });
 
