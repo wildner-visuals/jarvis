@@ -308,8 +308,23 @@
     } catch (e) { toast('Kopieren hat nicht geklappt.', 'warn'); }
   }
 
+  /* Zahl am Termine-Reiter: heute plus überfällig; Überfälliges steht dann zuerst */
+  function terminZaehler(t) {
+    const heute = (t.naechste || []).filter((x) => typeof x !== 'string' && P.terminZeit(x, new Date()).tage === 0).length;
+    const n = heute + (t.ueberfaellig || []).length;
+    const knopf = document.querySelector('.tabs [data-tab="termine"]');
+    let z = knopf.querySelector('.reiter-zahl');
+    if (!z) { z = el('span', { class: 'reiter-zahl' }); knopf.append(z); }
+    z.hidden = !n;
+    z.textContent = n > 9 ? '9+' : String(n);
+    knopf.setAttribute('aria-label', n ? 'Termine, ' + n + ' heute oder überfällig' : 'Termine');
+    const karte = $('termine-ueberfaellig').parentNode;
+    karte.hidden = !(t.ueberfaellig || []).length;
+    if (!karte.hidden && karte.parentNode.firstElementChild !== karte) karte.parentNode.prepend(karte);
+  }
   function zeichneTermine() {
     const t = w('termine') || {};
+    terminZaehler(t);
     for (const [id, liste] of [['termine-naechste', t.naechste], ['termine-ueberfaellig', t.ueberfaellig]]) {
       const box = $(id);
       box.replaceChildren();
