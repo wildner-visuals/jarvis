@@ -8,6 +8,7 @@
   let daten = {};        // key -> { wert, stand }
   let chatLetzteId = 0;
   let chatZeilen = [];
+  let admin = false;     // Julius: nur er sieht die Mac-Bereiche (die Daten schützt die Datenbank)
   let timerDaten = null;
   let timerChat = null;
 
@@ -78,8 +79,10 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-17-jarvis-plus';
+  const NEWS_ID = '2026-12-17-super-app';
   const NEWS = [
+    ['Start:', 'Jarvis ist jetzt dein Startbildschirm. Kachel antippen öffnet die App, „‹ Jarvis“ führt zurück.'],
+    ['Apps wählen und Gruppen:', 'unten auf der Startseite bei „Einstellungen“.'],
     ['Jetzt zählt:', 'Oben steht immer der eine Punkt, der gerade am wichtigsten ist. „Später“ schiebt ihn auf morgen.'],
     ['Ich habe Zeit:', 'Sag, ob du 5, 15, 30 oder 60 Minuten hast. Jarvis sucht dir genau zwei passende Sachen heraus.'],
     ['Lebendige Ringe:', 'Die Jarvis-Ringe zeigen jetzt deinen Tag mit Terminen und dein Claude-Kontingent.'],
@@ -133,7 +136,8 @@
   function abmelden() {
     sitzungSpeichern(null);
     ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter'].forEach((k) => localStorage.removeItem(k));
-    daten = {}; chatZeilen = []; letzterStand = '';
+    daten = {}; chatZeilen = []; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false;
+    window.JHub.abmelden();
   }
 
   /* ---------- Daten ---------- */
@@ -148,8 +152,10 @@
       body: o.body ? JSON.stringify(o.body) : undefined
     }); } catch (e) { throw Object.assign(new Error(KEIN_NETZ), { netz: true }); }
     if (r.status === 401) { abmelden(); ansichtAnmelden(); throw new Error('Sitzung abgelaufen.'); }
-    if (!r.ok) throw new Error('Serverfehler ' + r.status);
-    return r.status === 204 ? null : r.json();
+    if (!r.ok) throw Object.assign(new Error('Serverfehler ' + r.status), { status: r.status });
+    if (r.status === 204) return null;
+    const text = await r.text();
+    return text ? JSON.parse(text) : null;
   }
 
   let letzterStand = '';
@@ -452,33 +458,79 @@
     $('login').hidden = false;
     $('login-fehler').textContent = '';
   }
-  function ansichtApp() {
+  async function ansichtApp() {
     $('login').hidden = true;
     $('app').hidden = false;
     vollGeladen = false; gezeichnet = false;
-    schnellstart();
-    tab(sessionStorage.getItem('jarvis.tab') || 'heute');
-    datenLaden();
-    timerDatenStart();
-    setTimeout(neuigkeitenZeigen, 600);
+    let ich;
+    try { ich = window.JHub.anmelden(sitzungLesen().access); }
+    catch (e) { abmelden(); ansichtAnmelden(); return; }   // unlesbare Sitzung: neu anmelden
+    rolle(ich.admin);
+    tab((ich.admin && sessionStorage.getItem('jarvis.tab')) || 'start');
+    ich = await window.JHub.abgleichen();
+    if (!ich) return;    // inzwischen abgemeldet
+    if (ich.admin !== admin) { rolle(ich.admin); tab('start'); }
+    if (admin) setTimeout(neuigkeitenZeigen, 600);
+  }
+  // Mac-Bereiche, Suche und Aktualisieren nur für Julius
+  function rolle(istAdmin) {
+    admin = istAdmin;
+    document.querySelector('.tabs').hidden = !admin;
+    document.querySelector('.kopf-knoepfe').hidden = !admin;
+    if (admin) { schnellstart(); datenLaden(); timerDatenStart(); return; }
+    if (timerDaten) clearInterval(timerDaten);
+    timerChatStop();
+    meldung('');
+    $('stand').textContent = 'Deine Apps';
+    $('stand').classList.remove('warnung');
   }
 
+  let neuesKonto = false;
+  function loginArt(neu) {
+    neuesKonto = neu;
+    $('neu-felder').hidden = !neu;
+    $('einladung').required = neu;
+    $('login-fehler').textContent = '';
+    $('login-text').textContent = neu ? 'Eigenes Konto mit Einladungscode erstellen.' : 'Mit deinem Konto anmelden.';
+    $('login-knopf').textContent = neu ? 'Konto erstellen' : 'Anmelden';
+    $('login-wechsel').textContent = neu ? 'Ich habe schon ein Konto' : 'Neu hier? Konto erstellen';
+    $('passwort').autocomplete = neu ? 'new-password' : 'current-password';
+    $('passwort').minLength = neu ? 8 : 0;
+  }
+  $('login-wechsel').addEventListener('click', () => loginArt(!neuesKonto));
   $('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('login-fehler').textContent = '';
-    const konto = KONTEN[$('name').value.trim().toLowerCase()];
-    if (!konto) { $('login-fehler').textContent = 'Unbekannter Name.'; return; }
+    const eingabe = $('name').value.trim().toLowerCase();
+    const konto = eingabe.includes('@') ? eingabe : KONTEN[eingabe];
+    if (!konto) { $('login-fehler').textContent = neuesKonto ? 'Bitte eine E-Mail-Adresse eingeben.' : 'Unbekannter Name. Bitte die E-Mail-Adresse eingeben.'; return; }
     try {
-      const d = await authRuf('/token?grant_type=password', { email: konto, password: $('passwort').value });
-      if (!d.access_token) throw new Error('Keine Sitzung erhalten.');
-      sitzungSpeichern(d);
+      const passwort = $('passwort').value;
+      const d = neuesKonto
+        ? await authRuf('/signup', { email: konto, password: passwort, data: { einladungscode: $('einladung').value.trim() } })
+        : await authRuf('/token?grant_type=password', { email: konto, password: passwort });
       $('passwort').value = '';
+      if (!d.access_token) {
+        if (!neuesKonto) throw new Error('Keine Sitzung erhalten.');
+        loginArt(false);
+        $('login-fehler').textContent = 'Konto angelegt. Bitte die Mail bestätigen und dann anmelden.';
+        return;
+      }
+      sitzungSpeichern(d);
+      loginArt(false);
       ansichtApp();
       toast('Angemeldet.', 'ok');
     } catch (err) {
-      $('login-fehler').textContent = /invalid/i.test(err.message) ? 'Name oder Passwort stimmt nicht.' : err.message;
+      $('login-fehler').textContent = /invalid login/i.test(err.message) ? 'E-Mail oder Passwort stimmt nicht.'
+        : /signups? not allowed|signup is disabled|signups not allowed/i.test(err.message) ? 'Neue Konten sind noch nicht freigeschaltet.' : err.message;
     }
   });
+
+  function abmeldenFragen() { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); }
+  $('hub-abmelden').addEventListener('click', abmeldenFragen);
+  $('einstellungen-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); });
+  $('einstellungen-zu').addEventListener('click', () => tab('start'));
+  window.JHub.init({ api, el, toast, blatt });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
   /* Aufträge an den Mac: Stand wird abgefragt, bis der Mac fertig meldet */
@@ -946,7 +998,7 @@
   }
   $('push-an').addEventListener('click', pushAnmelden);
   $('hilfe-knopf').addEventListener('click', () => blatt('So funktioniert Jarvis', HILFE));
-  $('abmelden').addEventListener('click', () => { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); });
+  $('abmelden').addEventListener('click', abmeldenFragen);
   $('vorlesen').addEventListener('click', () => {
     const t = $('briefing').textContent;
     if (!t || t === '–') return toast('Noch kein Briefing zum Vorlesen.', 'warn');
@@ -970,8 +1022,11 @@
     catch (err) { toast(err.message || 'Senden hat nicht geklappt.', 'fehler'); }
   });
 
-  document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) besuchMerken(); else datenLaden(); } });
-  window.addEventListener('online', () => { if (!$('app').hidden) datenLaden(); });
+  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) datenLaden(); }
+  document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) { if (admin) besuchMerken(); } else zurueckImBild(); } });
+  window.addEventListener('online', () => { if (!$('app').hidden) zurueckImBild(); });
+  // Zurück aus einer App (Seite kommt aus dem Browser-Speicher): Heute neu holen
+  window.addEventListener('pageshow', (e) => { if (e.persisted && !$('app').hidden) zurueckImBild(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* ---------- Jarvis Plus (17. Dezember 2026): Jetzt zählt, Ringe, Zeitfenster, Besuch, Idee, Suche ---------- */

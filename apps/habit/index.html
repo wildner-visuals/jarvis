@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Habit">
+<meta name="theme-color" content="#0b0d1e">
+<title>Habit-Tracker</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>html,body{touch-action:pan-x pan-y}</style>
+<script src="zoomsperre.js"></script>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="top">
+  <div>
+    <p id="datum" class="eyebrow"></p>
+    <h1 id="titel">Heute</h1>
+  </div>
+  <div id="serie" class="serie" hidden></div>
+</header>
+
+<main>
+  <!-- HEUTE -->
+  <section id="view-heute" class="view active">
+    <div class="tagwahl">
+      <button id="tag-zurueck" class="pfeil" aria-label="Einen Tag zurück">‹</button>
+      <label class="tagwahl-mitte">
+        <b id="tag-titel">Heute</b>
+        <span id="tag-hinweis">Tippen für einen anderen Tag</span>
+        <input id="tag-datum" type="date" aria-label="Tag auswählen">
+      </label>
+      <button id="tag-vor" class="pfeil" aria-label="Einen Tag vor">›</button>
+    </div>
+    <button id="tag-heute" class="heute-btn" hidden>Zurück zu heute</button>
+
+    <div id="woche" class="woche" aria-label="Die 7 Tage bis zum angezeigten Tag"></div>
+
+    <div class="ring-card">
+      <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+        <circle class="spur" cx="60" cy="60" r="52"/>
+        <circle id="ring-fg" class="fg" cx="60" cy="60" r="52"/>
+      </svg>
+      <div class="ring-text">
+        <b id="ring-pct">0%</b>
+        <span id="ring-sub">Noch nichts angelegt</span>
+      </div>
+    </div>
+
+    <button id="ruhe" class="ruhe-btn" type="button" hidden></button>
+    <div id="liste" class="liste"></div>
+    <p id="pause" class="hint pause" hidden></p>
+    <details class="tagesnotiz" id="tagesnotiz">
+      <summary>📝 Notiz zu diesem Tag</summary>
+      <textarea id="tag-notiz" rows="3" maxlength="400" placeholder="Wie war der Tag? Was lief gut, was nicht?"></textarea>
+    </details>
+
+    <div id="leer" class="leer" hidden>
+      <p class="leer-emo">🌱</p>
+      <p>Noch keine Routinen. Such dir unter „Routinen“ eine Idee aus oder leg selbst eine an, dein Begleiter wartet.</p>
+      <button class="cta" data-goto="routinen">Erste Routine anlegen</button>
+    </div>
+    <div class="push-platz" data-push-platz></div>
+  </section>
+
+  <!-- CAPYBARA -->
+  <section id="view-pet" class="view">
+    <div class="pet-buehne">
+      <div id="pet" class="pet-wrap" data-mood="zufrieden"></div>
+      <button id="pet-name" class="pet-name"></button>
+      <p id="pet-stufe" class="stufe"></p>
+    </div>
+
+    <div id="sprech" class="sprech"></div>
+
+    <div class="messer">
+      <div class="messer-kopf"><span>Energie</span><b id="energie-wert">0</b></div>
+      <div class="bar"><i id="energie-bar"></i></div>
+    </div>
+    <div class="messer">
+      <div class="messer-kopf"><span>Wachstum <em id="naechste"></em></span><b id="wachstum-wert"></b></div>
+      <div class="bar bar-xp"><i id="wachstum-bar"></i></div>
+    </div>
+
+    <p class="hint">Erfüllst du deine Routinen, wächst er. Lässt du sie liegen, wird er müde und traurig. Die Energie zählt den heutigen Tag am meisten, dazu die letzten Tage.</p>
+  </section>
+
+  <!-- STATISTIK -->
+  <section id="view-statistik" class="view">
+    <div id="stat-leer" class="stat-leer" hidden>
+      <span aria-hidden="true">📈</span>
+      <div><b>Hier wächst dein Verlauf</b><p>Sobald du etwas abhakst, füllen sich Kennzahlen, Kalender und Kurve. Schon ein Tag reicht für den Anfang.</p></div>
+    </div>
+    <section class="karte-stat rueckblick" aria-label="Wochenrückblick">
+      <div class="rb-kopf">
+        <button id="rb-zurueck" class="pfeil" aria-label="Eine Woche zurück">‹</button>
+        <div><h2 id="rb-titel">Diese Woche</h2><span id="rb-zeit"></span></div>
+        <button id="rb-vor" class="pfeil" aria-label="Eine Woche vor">›</button>
+      </div>
+      <div id="rb-inhalt"></div>
+      <button id="rb-teilen" class="ghost" type="button">Rückblick teilen</button>
+    </section>
+
+    <div id="zeitraum" class="seg" role="group" aria-label="Zeitraum">
+      <button data-tage="7">7 Tage</button>
+      <button data-tage="30" class="an">30 Tage</button>
+      <button data-tage="90">90 Tage</button>
+      <button data-tage="0">Alles</button>
+    </div>
+
+    <div id="kennzahlen" class="kennzahlen"></div>
+
+    <h2 class="sec">Verlauf</h2>
+    <div class="karte-stat">
+      <svg id="verlauf" viewBox="0 0 320 150" preserveAspectRatio="none" class="verlauf" role="img" aria-label="Erfüllung pro Tag"></svg>
+      <div id="verlauf-achse" class="achse"></div>
+    </div>
+
+    <h2 class="sec">Kalender, 12 Wochen</h2>
+    <div class="karte-stat">
+      <div id="kalender" class="kalender" aria-label="Erfüllung pro Tag im Kalender"></div>
+      <p class="hint kl">Je heller das Feld, desto mehr hast du an diesem Tag geschafft.</p>
+    </div>
+
+    <h2 class="sec">Wochentage</h2>
+    <div id="wochentage" class="karte-stat wochentage"></div>
+
+    <h2 class="sec">Pro Routine</h2>
+    <div id="routinen-stat" class="routinen-stat"></div>
+    <p class="hint">Zählt Tage ab dem ersten Eintrag. Bei Höchstgrenzen zählen nur Tage, an denen du etwas eingetragen hast.</p>
+  </section>
+
+  <!-- ROUTINEN -->
+  <section id="view-routinen" class="view">
+    <button id="btn-neu" class="cta">+ Neue Routine</button>
+    <div id="verwalten" class="liste"></div>
+
+    <section id="vorschlaege" class="vorschlaege">
+      <h2 class="sec">Vorschläge</h2>
+      <p class="hint">Tippe auf eine Idee, dann landet sie in deiner Liste. Dort kannst du sie antippen und Ziel, Schritt, Symbol und Farbe selbst einstellen.</p>
+      <div id="vorschlaege-liste"></div>
+    </section>
+
+    <h2 class="sec">Dein Tag</h2>
+    <label class="feld">Mein Tag endet um
+      <select id="grenze">
+        <option value="0">00:00 Uhr (Mitternacht)</option>
+        <option value="1">01:00 Uhr</option>
+        <option value="2">02:00 Uhr</option>
+        <option value="3">03:00 Uhr</option>
+        <option value="4">04:00 Uhr</option>
+        <option value="5">05:00 Uhr</option>
+        <option value="6">06:00 Uhr</option>
+      </select>
+    </label>
+    <p class="hint">Gehst du zum Beispiel um 2 Uhr nachts schlafen, wähl 02:00 Uhr. Bis dahin zählt noch der Vortag. Vergangene Tage trägst du jederzeit über die Pfeile im Reiter Heute nach.</p>
+
+    <h2 class="sec">Sicherung</h2>
+    <div class="row">
+      <button id="btn-export" class="ghost">⬇︎ Sichern</button>
+      <button id="btn-import" class="ghost">⬆︎ Laden</button>
+      <input id="datei-import" type="file" accept="application/json" hidden>
+    </div>
+    <p class="hint">Alles bleibt auf diesem Gerät. Sichern legt eine Kopie als Datei an.</p>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Hauptnavigation">
+  <button data-view="heute" class="nav active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>
+    <span>Heute</span>
+  </button>
+  <button data-view="pet" class="nav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5.5"/><circle cx="9" cy="11.5" r=".9" fill="currentColor"/><circle cx="15" cy="11.5" r=".9" fill="currentColor"/><path d="M10.5 15.5h3"/></svg>
+    <span>Capybara</span>
+  </button>
+  <button data-view="statistik" class="nav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-7"/></svg>
+    <span>Statistik</span>
+  </button>
+  <button data-view="routinen" class="nav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h11M5 12h11M5 18h7"/><path d="M18 15l2 2 3-4"/></svg>
+    <span>Routinen</span>
+  </button>
+</nav>
+
+<!-- Routine anlegen / bearbeiten -->
+<div id="sheet" class="sheet" hidden>
+  <form id="form" class="sheet-card" autocomplete="off">
+    <div class="grab"></div>
+    <h2 id="form-titel">Neue Routine</h2>
+
+    <label class="feld">Name
+      <input id="f-name" required maxlength="40" placeholder="z. B. Liegestütze">
+    </label>
+
+    <label class="feld">Kategorie
+      <select id="f-kat">
+        <option value="routine">Routine</option>
+        <option value="wasser">Wasser</option>
+        <option value="essen">Essen</option>
+        <option value="supp">Supplement</option>
+        <option value="rauchen">Rauchen</option>
+      </select>
+    </label>
+    <label class="feld">Einheit (optional, z. B. ml oder Stück)
+      <input id="f-einheit" maxlength="12" placeholder="leer lassen für nichts">
+    </label>
+
+    <label class="check"><input id="f-limit" type="checkbox"> Höchstgrenze (nicht überschreiten, z. B. Zigaretten)</label>
+
+    <p class="feld-titel">Symbol</p>
+    <div id="f-emojis" class="emojis"></div>
+
+    <div class="zwei">
+      <label class="feld">Ziel pro Tag
+        <input id="f-ziel" type="number" min="1" max="10000" value="1" inputmode="numeric">
+      </label>
+      <label class="feld">Schritt
+        <input id="f-schritt" type="number" min="1" max="1000" value="1" inputmode="numeric">
+      </label>
+    </div>
+
+    <p class="feld-titel">An diesen Tagen</p>
+    <div id="f-tage" class="wt-wahl" role="group" aria-label="Wochentage"></div>
+
+    <p class="feld-titel">Farbe</p>
+    <div id="f-farben" class="farben"></div>
+
+    <p class="hint">Ziel 1 ist eine Häkchen-Routine, zum Beispiel Kreatin. Ziel 100 mit Schritt 5 heißt: du bestätigst 5er-Schritte, wann du Zeit hast.</p>
+
+    <div class="row">
+      <button type="button" id="f-abbruch" class="ghost">Abbrechen</button>
+      <button type="submit" class="cta">Speichern</button>
+    </div>
+    <button type="button" id="f-loeschen" class="danger" hidden>Routine löschen</button>
+  </form>
+</div>
+
+<!-- Neuigkeiten nach einem Update -->
+<div id="news" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="news-titel">
+    <div class="grab"></div>
+    <h2 id="news-titel">✨ Neu im Habit-Tracker</h2>
+    <ul id="news-liste" class="news"></ul>
+    <button id="btn-news" class="cta">Verstanden</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+<script src="hilfe.js" data-app="Habit-Tracker" data-accent="#5ef2c2" data-bottom="90" defer></script>
+<script src="ziehen.js"></script>
+</body>
+</html>

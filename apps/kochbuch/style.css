@@ -1,0 +1,295 @@
+:root {
+  --bg: #faf6f0; --card: #ffffff; --text: #1a2520; --muted: #8a7a6c; --line: #e8dfd3;
+  --accent: #2f6b4c; --accent-soft: #e0eee5; --danger: #c0392b;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121815; --card: #1b2420; --text: #f3e9df; --muted: #a8988a; --line: #2d3a34; --accent-soft: #213a2d; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, textarea { font: inherit; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* Handschrift: Systemschrift, die auf iPhone und Mac vorhanden ist */
+.hand, textarea.hand { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", "Snell Roundhand", cursive; font-size: 19px; line-height: 1.6; }
+
+#app { min-height: 100vh; padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(96px + var(--safe-b)); max-width: 640px; margin: 0 auto; }
+.top { padding: 8px 4px 12px; }
+.top h1 { font-size: 26px; margin: 0; }
+#view:focus { outline: none; }
+
+/* Tab-Leiste unten */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 6px 8px calc(6px + var(--safe-b)); background: var(--card); border-top: 1px solid var(--line); z-index: 10; }
+.tabbar button { flex: 1; background: none; border: 0; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; padding: 6px 0; min-height: 48px; }
+.tabbar button.on { color: var(--accent); font-weight: 600; }
+.tabbar .ti { font-size: 22px; line-height: 1; }
+
+/* Karten und Listen */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 12px 0; }
+.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card p { margin: 0 0 10px; }
+.hinweis { color: var(--muted); font-size: 14px; margin: 10px 2px; }
+.meta { color: var(--muted); margin: 4px 2px 10px; }
+.label { margin: 14px 0 6px; font-size: 13px; color: var(--muted); }
+
+.raster { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.gkarte { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 14px; min-height: 96px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.gkarte .gname { font-size: 18px; font-weight: 600; }
+.gkarte .gzahl { color: var(--muted); font-size: 14px; }
+.gkarte.neu { border-style: dashed; color: var(--accent); align-items: center; justify-content: center; font-weight: 600; }
+
+.liste { list-style: none; padding: 0; margin: 8px 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.liste li + li { border-top: 1px solid var(--line); }
+.liste button { width: 100%; background: none; border: 0; text-align: left; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-height: 56px; }
+.rtitel { font-weight: 600; font-size: 17px; }
+.rsub { color: var(--muted); font-size: 14px; }
+
+.suche { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); margin: 8px 0; }
+
+/* Buttons */
+button { cursor: pointer; }
+.primary, .ghost { border-radius: 14px; padding: 13px 16px; min-height: 48px; border: 0; font-weight: 600; }
+.primary { background: var(--accent); color: #fff; width: 100%; margin-top: 10px; }
+.ghost { background: var(--accent-soft); color: var(--accent); margin-top: 6px; }
+.klein { padding: 8px 12px; min-height: 36px; font-size: 14px; margin-top: 0; }
+.gefahr { color: var(--danger); }
+.knopfreihe { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.knopfreihe > * { flex: 1 1 auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
+.zur { background: none; border: 0; color: var(--accent); font-weight: 600; font-size: 16px; padding: 8px 0; min-height: 44px; }
+
+/* Chips für Geräte */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px; font-size: 14px; min-height: 40px; }
+.chip.wahl.an { background: var(--accent); color: #fff; border-color: var(--accent); }
+.rkopf { font-size: 26px; margin: 4px 2px 4px; }
+
+/* Rezepttext */
+.text { white-space: normal; }
+.text.hand { color: var(--text); }
+.notiz { border-top: 1px dashed var(--line); padding: 10px 0; }
+.notiz p { margin: 0 0 4px; }
+.notiz small { color: var(--muted); font-size: 12px; }
+textarea#neue-notiz { width: 100%; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); resize: vertical; }
+
+/* Fotos und Screenshots */
+.fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.fotos figure { margin: 0; }
+.fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.fotos figcaption { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.x { background: none; border: 0; color: var(--muted); font-size: 18px; padding: 2px 6px; min-height: 28px; }
+.scrollbilder { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; }
+.scrollbilder img { height: 60vh; width: auto; border-radius: 12px; scroll-snap-align: start; border: 1px solid var(--line); }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; }
+.thumbs img { height: 120px; width: auto; border-radius: 10px; border: 1px solid var(--line); }
+
+/* Formular */
+form label { display: block; margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+form input, form textarea { display: block; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); margin-top: 4px; }
+form textarea { resize: vertical; }
+.zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Hinweis-Leiste */
+#toast { position: fixed; left: 16px; right: 16px; bottom: calc(92px + var(--safe-b)); background: var(--text); color: var(--bg); padding: 12px 14px; border-radius: 12px; text-align: center; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; z-index: 20; }
+#toast.show { opacity: 1; transform: none; }
+
+/* ---------- Gestaltung & Bewegung (10. Dezember 2026) ---------- */
+:root { --accent-text: #2a6246; }
+@media (prefers-color-scheme: dark) { :root { --accent-text: #94d3ae; --accent-soft: #213a2d; } }
+.zur, .gkarte.neu, .ghost, .tabbar button.on, .chip.wahl:not(.an) { color: var(--accent-text); }
+.ghost.gefahr { color: var(--danger); }
+@media (prefers-color-scheme: dark) { :root { --danger: #ff8a7a; } }
+
+/* Kopfbild auf der Startseite */
+.kopfbild { aspect-ratio: 340 / 140; max-height: 220px; border-radius: 20px; background: url(kopf.svg) center/cover no-repeat; margin: 0 0 12px; box-shadow: 0 10px 24px -14px rgba(47,107,76,.8); }
+.top.leise h1 { visibility: hidden; height: 0; }
+.top.leise { padding: 0; height: 40px; }
+.top { padding-right: 96px; }
+
+/* Geräte-Karten mit Symbol */
+.gkarte { position: relative; justify-content: flex-start; }
+.gsym { width: 28px; height: 28px; color: var(--accent-text); flex: none; }
+.gkarte .gname { margin-top: 4px; }
+.gkarte .gzahl { margin-top: auto; }
+.gkarte.neu { justify-content: center; }
+
+/* Tabbar: Linien-Symbole mit Pille */
+.tabbar .ti { display: grid; place-items: center; padding: 3px 14px; border-radius: 999px; transition: background-color .25s ease-out, transform .15s ease-out; }
+.tabbar .ti svg { width: 24px; height: 24px; display: block; }
+.tabbar button.on .ti { background: var(--accent-soft); }
+.tabbar button:active .ti { transform: scale(.9); }
+.tabbar { background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+/* Tipp-Flächen und Rückmeldung */
+.klein { min-height: 44px; }
+.chip { min-height: 44px; }
+.x { min-width: 44px; min-height: 44px; font-size: 20px; border-radius: 50%; }
+.x:active { background: var(--accent-soft); }
+.gkarte, .primary, .ghost, .chip, .liste button, .zur, .x { transition: transform .15s ease-out, background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out; }
+.gkarte:active, .primary:active, .ghost:active, .chip:active { transform: scale(.96); }
+.liste button:active { background: var(--accent-soft); }
+.chip.wahl.an { animation: pop .3s cubic-bezier(.2,.9,.3,1.5); }
+
+/* Leere Zustände */
+.leer { text-align: center; color: var(--muted); padding: 28px 12px; }
+.leer .gsym { display: block; width: 56px; height: 56px; padding: 14px; margin: 0 auto 10px; border-radius: 50%; background: var(--accent-soft); box-sizing: content-box; }
+.leer b { color: var(--text); }
+
+/* Übergänge: Reiter gestaffelt, vor/zurück seitlich */
+#view.enter.tab > *, #view.enter .liste > li, #view.enter .raster > * { animation: rise .3s ease-out both; animation-delay: calc(min(var(--i, 0), 10) * 35ms); }
+#view.enter.vor { animation: rein .26s cubic-bezier(.2,.8,.2,1); }
+#view.enter.zurueck { animation: raus .26s cubic-bezier(.2,.8,.2,1); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes rein { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes raus { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+.rkopf.frisch, .notiz.frisch { animation: pop .45s cubic-bezier(.2,.9,.3,1.4); }
+.notiz.frisch { animation: glow 1.2s ease-out; }
+@keyframes glow { from { background: var(--accent-soft); } to { background: transparent; } }
+
+/* Hinweis mit Rückgängig */
+#toast { display: flex; align-items: center; justify-content: center; gap: 14px; transition: opacity .25s ease-out, transform .25s ease-out; }
+#toast.has-action { pointer-events: auto; justify-content: space-between; padding: 6px 6px 6px 16px; }
+#toast .t-act { border: 0; background: color-mix(in srgb, var(--bg) 20%, transparent); color: var(--bg); font-weight: 700; border-radius: 10px; min-height: 44px; padding: 0 14px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+.kopfbild + .raster { margin-top: 0; }
+
+/* ---------- Einkauf, Haushalt, Heute (11. Dezember 2026) ---------- */
+.chip.an { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mahlzeit { margin: 4px 0 0; }
+.mahlzeit .chip { flex: 1 1 0; text-align: center; }
+.abschnitt { font-size: 15px; color: var(--muted); margin: 18px 4px 4px; font-weight: 600; }
+.hinweis-box { background: var(--accent-soft); color: var(--text); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.primary.alt { background: var(--accent-text); }
+.haushalt .code { font: 600 28px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 3px; margin: 2px 0 6px; color: var(--accent-text); user-select: all; }
+.ekliste { margin: 10px 0; }
+.ekliste .topbar { margin: 0; }
+.ekliste h3 { margin: 0; }
+.ekliste .hinweis { margin: 2px 0 0; }
+.ekl { margin: 6px 0; }
+.ekp { display: flex; align-items: center; gap: 4px; padding: 0 4px 0 0; }
+.ekp + .ekp { border-top: 1px solid var(--line); }
+.ekp .ptext { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ekp .x { width: auto; flex: none; padding: 0 10px; }
+.kindform { display: flex; gap: 10px; align-items: flex-end; margin: 10px 0 0; }
+.kindform label { flex: 1; min-width: 0; }
+.ekcheck { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; gap: 12px; background: none; border: 0; text-align: left; padding: 12px 8px 12px 14px; min-height: 52px; font-size: 16px; }
+.ekcheck:active { background: var(--accent-soft); }
+.ekcheck .box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--muted); display: grid; place-items: center; font-size: 15px; color: #fff; transition: background-color .2s ease-out, border-color .2s ease-out; }
+.ekcheck.an .box { background: var(--accent); border-color: var(--accent); animation: pop .3s cubic-bezier(.2,.9,.3,1.5); }
+.ekcheck .ptext.aus { text-decoration: line-through; color: var(--muted); }
+.pmenge { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; padding-left: 8px; }
+.ekp .klein { margin: 0; }
+.ekadd { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.ekadd input { flex: 1 1 160px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font-size: 16px; }
+.ekadd input.menge { flex: 0 0 110px; }
+.ekadd .ghost { margin: 0; }
+.vorschlag { padding: 12px 16px; }
+.vorschlag .rsub { margin-top: 2px; }
+.vknopf { padding: 0 14px 12px; }
+.vknopf .klein { margin: 0; }
+.card.plan { border-color: var(--accent); }
+/* Gruppenliste (Mehr): eigene Klassen, damit keine .liste-Regeln greifen */
+.gr-liste { margin: 10px 0 4px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); }
+.gr-zeile { display: flex; align-items: stretch; }
+.gr-zeile + .gr-zeile { border-top: 1px solid var(--line); }
+.gr-wahl { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; gap: 12px; background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: 12px 8px 12px 14px; min-height: 60px; }
+.gr-wahl:active { background: var(--accent-soft); }
+.gr-box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--muted); display: grid; place-items: center; font-size: 15px; color: #fff; }
+.gr-wahl.an .gr-box { background: var(--accent); border-color: var(--accent); }
+.gr-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gr-name { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.gr-code { font: 13px/1.3 ui-monospace, Menlo, monospace; letter-spacing: 1px; color: var(--muted); }
+.gr-aktion { flex: none; width: 46px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); font-size: 18px; }
+.gr-aktion:active { background: var(--accent-soft); }
+.gr-aktion.gefahr { color: var(--danger); }
+
+/* ---------- Portionen und Wochenplan (17. Dezember 2026) ---------- */
+:root { color-scheme: light dark; --muted: #75665a; --display: "Iowan Old Style", "Palatino", Georgia, serif; }
+@media (prefers-color-scheme: dark) { :root { --muted: #b3a394; } }
+.top h1, .rkopf:not(.hand) { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; }
+.top h1 { font-size: 30px; }
+.card h3 { font: 600 19px/1.3 var(--display); }
+.voll { width: 100%; }
+.link { border: 0; background: none; padding: 4px; color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.portion { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+.portion button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font-size: 26px; line-height: 1; padding: 0; }
+.portion button:disabled { background: var(--line); color: var(--muted); }
+.portion output { text-align: center; font-size: 16px; }
+.portion output b { font: 700 24px/1 var(--display); }
+.zliste { list-style: none; margin: 0; padding: 0; }
+.zliste li { display: grid; grid-template-columns: minmax(74px, auto) 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.zliste li:last-child { border: 0; }
+.zliste b { color: var(--accent-text); font-variant-numeric: tabular-nums; text-align: right; }
+.zliste span { overflow-wrap: anywhere; }
+.zliste li.zkopf { display: block; font-weight: 700; padding-top: 14px; }
+.zliste.neu b { animation: pop .3s cubic-bezier(.2,.9,.3,1.5); }
+.schritte { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.schritte li { counter-increment: s; position: relative; padding: 4px 0 14px 42px; }
+.schritte li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font: 700 15px/1 var(--display); }
+.schritte li:last-child { padding-bottom: 0; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 16px; background: color-mix(in srgb, var(--line) 75%, var(--bg)); }
+.seg button { min-height: 44px; border: 0; border-radius: 12px; background: none; font-weight: 600; color: var(--muted); }
+.seg button.an { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(15,40,28,.14); }
+.wkopf { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center; margin: 0 0 10px; }
+.wkopf button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 24px; line-height: 1; padding: 0; }
+.wkopf b { display: block; font: 600 20px/1.2 var(--display); }
+.wkopf span { color: var(--muted); font-size: 14px; }
+.tagkarte { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px 6px 6px 16px; margin: 10px 0 0; }
+.tagkarte.heute { border-color: var(--accent); box-shadow: inset 5px 0 0 var(--accent); }
+.tagkarte.vorbei { opacity: .7; }
+.tagkopf { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+.tagkopf b { font: 600 18px/1.2 var(--display); }
+.tagkopf span { color: var(--muted); font-size: 14px; flex: 1; }
+.tagkopf button { width: 48px; height: 48px; border: 0; border-radius: 12px; background: none; color: var(--accent-text); font-size: 28px; line-height: 1; padding: 0; }
+.pzeile { display: flex; align-items: center; border-top: 1px solid var(--line); }
+.pwahl { flex: 1; min-width: 0; min-height: 56px; padding: 8px 0; border: 0; background: none; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-content: center; align-items: baseline; }
+.pmahl { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.ptitel { font-weight: 600; font-size: 17px; overflow-wrap: anywhere; }
+.pport { font-size: 14px; color: var(--muted); }
+.card.plan .pzeile:first-of-type { border-top: 0; }
+.wzutat { display: flex; align-items: center; gap: 14px; margin: 0; padding: 10px 16px; min-height: 56px; color: var(--text); }
+.wzutat input { flex: none; width: 26px; height: 26px; accent-color: var(--accent); }
+.wzutat b { display: block; font-size: 16px; overflow-wrap: anywhere; } .wzutat small, .ptext small { display: block; color: var(--muted); font-size: 13px; }
+.ptext small { text-decoration: none; }
+select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; }
+
+/* Listen zum Abhaken: Kästchen neben dem Text (die allgemeine Listen-Regel stapelte sie) */
+.liste .ekcheck { flex-direction: row; align-items: center; gap: 12px; }
+.liste .x { width: 48px; min-height: 48px; padding: 0; display: grid; place-items: center; }
+.liste .ekp > .ptext { padding: 12px 8px 12px 16px; }
+.ekcheck .ptext.aus { text-decoration: none; } .ekcheck .ptext.aus::first-line { text-decoration: line-through; }
+#subtitle:empty { display: none; }
+span.chip { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 14px; }
+.knopfreihe .primary { width: auto; margin-top: 0; }
+.vknopf { padding: 0 16px 14px; } .liste .vknopf button { display: inline-block; width: auto; min-height: 44px; padding: 8px 16px; background: var(--accent-soft); color: var(--accent-text); }
+.notiz.hand small { font: 13px/1.4 -apple-system, system-ui, sans-serif; }
+.seg button:not(.an) { color: color-mix(in srgb, var(--muted) 70%, var(--text)); }
+@media (prefers-color-scheme: light) { :root { --danger: #b23226; } }
+.primary.alt { background: var(--accent-soft); color: var(--accent-text); }
+
+/* Einkaufsliste als handgeschriebener Zettel (Kräutergrün, kariertes Papier) */
+.ekliste.zettel { position: relative; background: #fffdf3 repeating-linear-gradient(to bottom, transparent 0 33px, #d8e4cc 33px 34px); border: 1px solid #c4d3b2; border-radius: 6px 16px 10px 6px; box-shadow: 3px 4px 0 rgba(60,75,45,.14); transform: rotate(-.3deg); padding: 22px 16px 14px; color: #2e3a26; }
+.ekliste.zettel::before { content: ''; position: absolute; top: -9px; left: 50%; width: 78px; height: 18px; margin-left: -39px; background: rgba(255,255,255,.7); border: 1px dashed rgba(120,140,100,.35); transform: rotate(2deg); }
+.ekliste.zettel h3 { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 28px; color: #3f6b34; }
+.ekliste.zettel .hinweis { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 15px; color: #5b6b4d; }
+.ekliste.zettel .ptext, .ekliste.zettel .ekadd input { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 20px; color: #2e3a26; }
+.ekliste.zettel .ptext small { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 14px; color: #6b7a5b; }
+.ekliste.zettel .box { border: 2px dashed #6f8a5c; border-radius: 5px; background: #fffdf3; }
+.ekliste.zettel .ekcheck.an .box { background: #5f8a4a; border-color: #5f8a4a; }
+.ekliste.zettel .ekcheck.an .ptext.aus { color: #8a9a7a; }
+.ekliste.zettel .ekp, .ekliste.zettel .liste li { border-bottom: 0; }
+/* Zettel: Liste liegt direkt auf dem Papier (keine dunkle Kartenfläche mehr), Trennung über die Linien */
+.ekliste.zettel .liste { background: transparent; border: 0; border-radius: 0; overflow: visible; margin: 4px 0 0; }
+.ekliste.zettel .liste li + li, .ekliste.zettel .ekp + .ekp { border-top: 0; }
+.ekliste.zettel .ekp { min-height: 56px; }
+.ekliste.zettel .ekp .x { color: #7a5c3e; }
+.ekliste.zettel .ekcheck { padding: 10px 6px 10px 4px; }
+.ekliste.zettel .ekgruppe { list-style: none; font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 17px; font-weight: 700; color: #3f6b34; padding: 14px 4px 2px; }
+.ekliste.zettel .ekgruppe:first-child { padding-top: 6px; }
+.ekliste.zettel .ekadd input { background: #fffdf3; border-color: #c4d3b2; color: #2e3a26; }
+/* Urlaubsgruppe: Tab-Leiste nur mit Einkauf und Mehr */
+.modus-urlaub .tabbar [data-tab="heute"], .modus-urlaub .tabbar [data-tab="geraete"], .modus-urlaub .tabbar [data-tab="rezepte"], .modus-urlaub .tabbar [data-tab="ideen"] { display: none; }
+.modus-urlaub .tabbar { justify-content: center; gap: 48px; }

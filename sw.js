@@ -1,6 +1,6 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v10';
-const FILES = ['./', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'app.js', 'zoomsperre.js',
+const CACHE = 'jarvis-v11';
+const FILES = ['./', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'hub.js', 'zurueck.js', 'app.js', 'zoomsperre.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

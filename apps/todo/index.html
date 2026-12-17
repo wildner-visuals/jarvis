@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="To-Do-App">
+<meta name="theme-color" content="#0b0d1e">
+<title>To-Do-App</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>html,body{touch-action:pan-x pan-y}</style>
+<script src="zoomsperre.js"></script>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="top">
+  <div>
+    <p id="datum" class="eyebrow"></p>
+    <h1>To-Do-App</h1>
+  </div>
+  <div id="stand" class="stand"></div>
+</header>
+
+<main>
+  <div class="seg" role="tablist" aria-label="Zeitraum">
+    <button data-bereich="tag" class="an" role="tab">Heute</button>
+    <button data-bereich="woche" role="tab">Woche</button>
+    <button data-bereich="monat" role="tab">Monat</button>
+    <button data-bereich="partner" role="tab">Partner</button>
+  </div>
+  <div class="fort" aria-hidden="true"><span id="fort-bar"></span></div>
+
+  <!-- Partner-Bereich (partner.js): gemeinsame Ziele mit einer Gruppe -->
+  <section id="partner-view" class="partner" hidden>
+    <div id="p-ohne">
+      <p class="hint">Gemeinsame Ziele mit deiner Partnerin oder deinem Partner. Lege eine Gruppe an oder tritt mit einem Code bei.</p>
+      <div class="p-karte">
+        <h2 class="sec">Gruppe anlegen</h2>
+        <input id="p-neu-name" class="p-feld" placeholder="Name, z. B. Wir zwei" maxlength="40">
+        <button id="p-erstellen" class="cta">Gruppe anlegen</button>
+      </div>
+      <div class="p-karte">
+        <h2 class="sec">Beitreten</h2>
+        <input id="p-code-in" class="p-feld" placeholder="Code, z. B. ABCD-EFGH" maxlength="12" autocapitalize="characters" autocomplete="off">
+        <button id="p-beitreten" class="cta">Beitreten</button>
+      </div>
+    </div>
+
+    <div id="p-mit" hidden>
+      <div class="p-kopf">
+        <div><p class="eyebrow">Gruppe</p><h2 id="p-name"></h2></div>
+        <p class="p-code">Code <b id="p-code"></b></p>
+      </div>
+      <p id="p-sync" class="hint"></p>
+      <div class="p-eingabe">
+        <input id="p-neu" class="p-feld" placeholder="Gemeinsam ein Ziel eintippen …" maxlength="200">
+        <button id="p-hinzu" class="cta">Hinzufügen</button>
+      </div>
+      <h2 class="sec">Gemeinsam</h2>
+      <p class="hint">Neue Ziele landen im Pool. Tippe auf den Platz am Ziel und wähle Heute, Woche oder Monat.</p>
+      <div id="p-listen"></div>
+      <button id="p-verlassen" class="ghost breit">Gruppe auf diesem Gerät verlassen</button>
+    </div>
+  </section>
+
+  <section class="eingabe">
+    <textarea id="neu" rows="1" placeholder="Ziel eintippen …" aria-label="Neues Ziel"></textarea>
+    <div class="eingabe-knoepfe">
+      <button id="mikro" class="mikro" aria-label="Einsprechen" hidden>🎙️</button>
+      <button id="hinzu" class="cta">Hinzufügen</button>
+    </div>
+  </section>
+  <section class="dauer-wahl" id="dauer-wahl" hidden>
+    <div class="chips" id="chips" role="group" aria-label="Dauer"></div>
+    <p class="dauer-hinweis" id="dauer-hinweis"></p>
+  </section>
+  <p class="hint" id="eingabe-hinweis">Mehrere auf einmal: jede Zeile wird ein Ziel. Mit 🎙️ einsprechen, das Ziel landet direkt in der Liste.</p>
+
+  <section class="plan" id="plan" hidden>
+    <p id="plan-text" class="plan-text"></p>
+    <label class="beginn">Tagesbeginn <input type="time" id="beginn" value="08:00"></label>
+  </section>
+  <div id="liste" class="liste"></div>
+  <button id="alle-morgen" class="ghost breit" hidden>Alle offenen auf morgen</button>
+  <div id="leer" class="leer" hidden>
+    <p class="leer-emo">✨</p>
+    <p id="leer-text">Noch nichts eingetragen.</p>
+  </div>
+
+  <section id="morgen" hidden>
+    <h2 class="sec" id="morgen-titel">Für morgen geplant</h2>
+    <div id="morgen-liste" class="liste"></div>
+  </section>
+
+  <section id="frueher" class="frueher" hidden>
+    <h2 class="sec" id="frueher-titel">Offen aus früher</h2>
+    <div id="frueher-liste" class="liste"></div>
+  </section>
+
+  <section id="routinen" hidden>
+    <h2 class="sec">Wiederholt sich</h2>
+    <div id="routinen-liste" class="liste"></div>
+  </section>
+
+  <h2 class="sec">Einstellung</h2>
+  <label class="schalter">
+    <span><b>Offenes automatisch mitnehmen</b><small>Was du heute nicht schaffst, steht am nächsten Tag von selbst im Plan.</small></span>
+    <input type="checkbox" id="auto-morgen" role="switch">
+  </label>
+
+  <h2 class="sec">Sicherung</h2>
+  <div class="row">
+    <button id="btn-export" class="ghost">⬇︎ Sichern</button>
+    <button id="btn-import" class="ghost">⬆︎ Laden</button>
+    <button id="btn-aufraeumen" class="ghost">✓ Erledigte entfernen</button>
+    <input id="datei-import" type="file" accept="application/json" hidden>
+  </div>
+  <p class="hint">Alles bleibt auf diesem Gerät. Sichern legt eine Kopie als Datei an.</p>
+</main>
+
+<!-- Ziel einstellen: Uhrzeit, Erinnerung, Wiederholung -->
+<div id="einst" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="einst-titel">
+    <div class="grab"></div>
+    <h2 id="einst-titel">Ziel einstellen</h2>
+    <p id="einst-text" class="einst-text"></p>
+    <label class="feld" id="einst-uhr-feld"><span>Uhrzeit</span><input type="time" id="einst-uhr"></label>
+    <label class="feld"><span>Wiederholen</span>
+      <select id="einst-regel"></select></label>
+    <p class="hint" id="einst-hinweis"></p>
+    <button id="einst-ok" class="cta">Speichern</button>
+    <button id="einst-kalender" class="ghost breit">📅 Mit Erinnerung in den Kalender</button>
+    <button id="einst-zu" class="ghost breit">Abbrechen</button>
+  </div>
+</div>
+
+<!-- Neuigkeiten nach einem Update -->
+<div id="news" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="news-titel">
+    <div class="grab"></div>
+    <h2 id="news-titel">✨ Neu in der To-Do-App</h2>
+    <ul id="news-liste" class="news"></ul>
+    <button id="btn-news" class="cta">Verstanden</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="kalender.js"></script>
+<script src="app.js"></script>
+<script src="partner.js"></script>
+<script src="hilfe.js" data-app="To-Do-App" data-accent="#5ef2c2" data-bottom="24" defer></script>
+<script src="ziehen.js"></script>
+</body>
+</html>

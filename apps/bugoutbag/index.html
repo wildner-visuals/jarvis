@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Bug-Out-Bag</title>
+<meta name="description" content="Notfallrucksack und Notvorrat: alles erfassen, Ablaufdaten im Blick behalten.">
+<meta name="theme-color" content="#3b3a2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bug-Out-Bag">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>html,body{touch-action:pan-x pan-y}</style>
+<script src="zoomsperre.js"></script>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<main id="app"></main>
+<nav class="unten" id="unten" aria-label="Ansicht">
+  <button type="button" data-view="uebersicht">Übersicht</button>
+  <button type="button" data-view="produkte">Produkte</button>
+  <button type="button" data-view="rechner">Rechner</button>
+</nav>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="kalender.js"></script>
+<script src="app.js"></script>
+<script src="news.js"></script>
+<script src="hilfe.js" data-app="Bug-Out-Bag" data-accent="#7f9140" defer></script>
+<script src="ziehen.js"></script>
+</body>
+</html>

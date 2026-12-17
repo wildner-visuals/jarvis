@@ -1,5 +1,38 @@
 # Status: Jarvis
 
+## Stand 17.12.2026: Super-App Phase 1 (Service Worker v11)
+Gebaut: Start-Reiter mit 7 Kacheln, „‹ Jarvis“ in jeder App, Apps wählen, Gruppen mit Code, Heute-Karte, Anmeldung per E-Mail oder „Pan“, Konto mit Einladungscode, `supabase-super-app.sql`.
+
+### Prüfung (17.12.2026, Browser 375×812, gegen eine nachgebaute Datenbank auf localhost)
+| Geprüft | Ergebnis (gesehen) |
+|---|---|
+| Anmeldung „Pan“ | Start mit 7 Kacheln (je 102 px hoch), Mac-Reiter da, keine Konsolenfehler |
+| Heute-Karte | „Testeintrag Zahnarzt · To-Do“ mit Knopf „Übergeben“ (Platzhalter) |
+| Apps wählen | Haus und Bug-Out-Bag aus: gespeichert als `["haus","bugoutbag"]`; Finanzrechner und Tagebuch fest aus |
+| Gruppe anlegen | „Haushalt Test“ mit Code; neues Konto sieht keinen Anlegen-Knopf und keinen Code |
+| Konto mit Code | falscher Code: „Der Einladungscode stimmt nicht.“; richtiger (klein, ohne Striche): Konto angelegt, Gruppe automatisch beigetreten |
+| Beitreten | falsch: „Der Code stimmt nicht.“; richtig: „Du bist jetzt in „Haushalt Test“.“ |
+| Neues Konto | keine Mac-Reiter, keine Suche, eigene Auswahl (7 Kacheln) |
+| Apps öffnen | alle 7 laden mit „‹ Jarvis“; Rückweg von To-Do führt zum Start, Anmeldung bleibt |
+| Offline-Speicher | Kopien heißen `hub-…`, getrennt von den Originalen |
+| Ohne ausgeführte SQL-Datei | Pan kommt rein, Kacheln und Mac-Reiter laufen, Hinweis „noch nicht eingerichtet“ |
+
+**Nicht geprüft:** die SQL-Datei selbst (keine Postgres-Datenbank hier, die Zugriffsregeln wurden nie ausgeführt), echte Supabase-Anmeldung, echtes iPhone, Anmelden innerhalb der Apps.
+
+### Julius muss
+1. `supabase-super-app.sql` im Supabase-SQL-Editor (Projekt „Privat“) ausführen.
+2. Danach die 3 Schritte oben in der Datei: Prüfliste leer → Hook `sa_vor_registrierung` → erst dann Registrierung einschalten.
+
+### Offen
+- **iPhone:** eine vom Home-Bildschirm installierte App hat eigenen Speicher. To-Do, Habit-Tracker, Vergissmeinnicht und Bug-Out-Bag wirken im Hub deshalb leer. Einmal in der alten App „Sichern“, im Hub „Laden“ (wo die App das anbietet).
+- Apps auf demselben Gerät teilen ihre Daten unabhängig vom Jarvis-Konto; jede App behält ihre eigene Anmeldung.
+- Keine App schreibt schon in `eintraege`, die Heute-Karte bleibt bis Phase 2 leer. Übergabe nur Platzhalter.
+- Gruppen teilen noch keine App-Daten, nur künftige Einträge.
+- Push nur in den einzeln installierten Apps, nicht in den Kopien.
+- `jarvis_*`-Regeln bleiben bei `pan@haushalt.local` (bewusst: Regeln liegen nicht vollständig im Repo, Ersetzen könnte sie aufweichen).
+- Finanzrechner und weitere Apps (Lager, Rauchfrei, Bucket-Shot, Level-IRL u. a.) sind nicht im Hub.
+- Kopien aktualisieren: nach Änderungen an einer App `python3 tools/apps-holen.py`, `CACHE` in `sw.js` erhöhen, pushen.
+
 ## Stand 17.12.2026 (Service Worker v10)
 - **Idee kopieren:** lang auf eine Idee drücken (ca. 0,6 Sek.), Titel und Text gehen in die Zwischenablage, zum Einfügen in Claude Code. Warum: Die Idee soll dort ohne Nachfrage verständlich sein. Der Mac sendet dafür jetzt den Text der 8 neuesten und der ersten 60 Ideen (gekürzt auf 1.500 Zeichen).
 - Nicht getestet: echtes iPhone (Zwischenablage und Lang-Drücken), echter Mac-Lauf mit neuem Sync.

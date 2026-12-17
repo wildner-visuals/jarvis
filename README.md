@@ -1,12 +1,13 @@
 # Jarvis
 
-Persönliche Oberfläche für Termine, Zahlen, Ideen und Projekte, mit Chat. Als Web-App (PWA) auf dem Handy nutzbar: im Safari „Zum Home-Bildschirm“ hinzufügen.
+Startbildschirm für die eigenen Apps, dazu Termine, Zahlen, Ideen, Projekte und Chat. Als Web-App (PWA) auf dem Handy nutzbar: im Safari „Zum Home-Bildschirm“ hinzufügen.
 
 ## Aufbau
 
 - Reines HTML, CSS und JavaScript, ohne Build und ohne fremde Bibliotheken.
-- Daten und Chat liegen in Supabase. Der Zugriff ist durch Row Level Security auf ein einziges Konto beschränkt. Ohne Anmeldung ist nichts sichtbar.
-- Anmeldung per Code aus der Mail, kein Passwort.
+- Daten und Chat liegen in Supabase. Row Level Security: Die Mac-Daten sieht nur ein Konto, neue Konten (nur mit Einladungscode) sehen nur eigene Daten und die ihrer Gruppen. Einrichtung: `supabase-super-app.sql`.
+- Anmeldung mit E-Mail und Passwort.
+- `apps/` sind erzeugte Kopien der Apps (`python3 tools/apps-holen.py`), nicht von Hand ändern.
 - Auf dem Mac läuft ein Sync-Programm (nicht Teil dieses Repos). Es lädt die Daten hoch und beantwortet Chat-Nachrichten.
 
 ## Lokal ausprobieren

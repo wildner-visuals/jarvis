@@ -1,0 +1,300 @@
+/* Habit-Tracker: dunkel, leuchtend, ruhige Bewegung */
+:root{
+  color-scheme:dark;
+  --bg:#0b0d1e;
+  --surface:#161932;
+  --raised:#1d2143;
+  --text:#f4f5ff;
+  --muted:#9aa0c8;
+  --line:rgba(255,255,255,.12);
+  --accent:#5ef2c2;
+  --accent-2:#8f7bff;
+  --gold:#a9bcff;
+  --font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
+  --display:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+  --safe-b:env(safe-area-inset-bottom);
+  /* Für gemeinsame Bausteine (Hinweis, Support, Pop-ups): heller Text auf dunkler Fläche */
+  --ink:#f4f5ff;--accent-ink:#0b0d1e;--accent-t:#0b0d1e;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:16px/1.45 var(--font);overflow-x:hidden}
+body{min-height:100dvh;padding-bottom:calc(110px + var(--safe-b))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button{transition:transform .15s var(--ease),background-color .2s,box-shadow .2s,opacity .2s}
+button:active{transform:scale(.95)}
+h1,h2,h3{margin:0;font-family:var(--display);letter-spacing:.01em}
+input{font:inherit;color:var(--text)}
+input,select,textarea{font-size:16px}
+
+/* Hintergrund: schwebende Lichtflecken */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#241b4d 0%,var(--bg) 55%)}
+.bg span{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
+.bg span:nth-child(1){background:#5ef2c2;left:-20vmax;top:-18vmax}
+.bg span:nth-child(2){background:#8f7bff;right:-22vmax;top:20vh;animation-duration:28s}
+.bg span:nth-child(3){background:#7aa2ff;left:10vw;bottom:-30vmax;animation-duration:30s}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.08)}}
+
+/* Kopf */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(54px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left))}
+.eyebrow{margin:0 0 2px;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.top h1{font-size:34px;line-height:1.05}
+.serie{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(169,188,255,.12);border:1px solid rgba(169,188,255,.3);color:var(--gold);font-family:var(--display);font-weight:700;white-space:nowrap}
+
+main{padding:0 16px}
+.view{display:none;animation:rein .3s var(--ease) both}
+.view.active{display:block}
+@keyframes rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Woche */
+.woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 16px}
+.tag{min-width:0;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.tag .kreis{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.08) 0);position:relative}
+.tag .kreis::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
+.tag .kreis b{position:relative;z-index:1;font-size:11px;color:var(--text);font-family:var(--display)}
+.tag.heute{color:var(--text);font-weight:700}
+.tag.heute .kreis{box-shadow:0 0 0 2px var(--text)}
+
+/* Fortschritts-Ring */
+.ring-card{position:relative;display:flex;align-items:center;gap:18px;padding:18px;margin-bottom:14px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(12px)}
+.ring{width:112px;height:112px;flex:none;transform:rotate(-90deg);overflow:visible}
+.ring .spur{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.ring .fg{fill:none;color:rgba(94,242,194,.45);stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .4s;filter:drop-shadow(0 0 8px currentColor)}
+.ring-text b{display:block;font-family:var(--display);font-size:34px;line-height:1}
+.ring-text span{color:var(--muted);font-size:14px}
+
+/* Routinen-Karten */
+.liste{display:grid;gap:12px}
+.karte{position:relative;padding:16px;border-radius:22px;background:var(--raised);border:1px solid var(--line);overflow:hidden;transition:transform .2s,box-shadow .4s,border-color .4s}
+.karte.fertig{border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent),0 10px 30px -12px var(--c)}
+.karte-kopf{display:flex;align-items:center;gap:12px}
+.emo{width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.info{flex:1;min-width:0}
+.info h3{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.info p b{color:var(--text);font-family:var(--display)}
+.fertig-btn{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);display:grid;place-items:center;font-size:18px;color:var(--muted);transition:all .25s}
+.karte.fertig .fertig-btn{background:var(--c);border-color:var(--c);color:#0b0d1e}
+.bar{height:10px;margin:14px 0 0;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));box-shadow:0 0 12px var(--c);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar-xp i{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.schritte{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+.schritte button{padding:13px 10px;border-radius:16px;font-family:var(--display);font-weight:700;font-size:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:transform .1s,background .2s}
+.schritte .plus{background:var(--c);color:#0b0d1e;border-color:transparent;box-shadow:0 6px 18px -8px var(--c)}
+.schritte button:disabled{opacity:.35}
+.pop{animation:pop .35s var(--ease)}
+@keyframes pop{40%{transform:scale(1.03)}}
+/* Erfolg: Karte leuchtet kurz auf, Haken springt */
+.karte.geschafft{animation:geschafft .6s var(--ease)}
+@keyframes geschafft{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}40%{transform:scale(1.025)}100%{box-shadow:0 0 0 18px transparent}}
+.karte.geschafft .fertig-btn{animation:haken .5s var(--ease)}
+@keyframes haken{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* Ganzer Tag geschafft */
+.ring-card.komplett{border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 16px 40px -16px var(--accent)}
+.ring-card.feier .ring-text b{animation:haken .6s var(--ease)}
+.ring-card.komplett #ring-pct{background:linear-gradient(135deg,var(--accent),#38d6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.leer{text-align:center;padding:36px 16px;color:var(--muted)}
+.leer-emo{font-size:48px;margin:0 0 8px}
+
+/* Buttons allgemein */
+.cta{width:100%;padding:16px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#38d6ff);color:#0b0d1e;font-family:var(--display);font-weight:800;font-size:17px;box-shadow:0 10px 30px -10px var(--accent)}
+.ghost{flex:1;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-family:var(--display);font-weight:700}
+.danger{width:100%;margin-top:12px;padding:14px;border-radius:16px;color:#ff8a8a;border:1px solid rgba(255,107,107,.4);background:rgba(255,107,107,.08);font-weight:700}
+.row{display:flex;gap:10px;margin-top:14px}
+.row>*{flex:1}
+.sec{margin:26px 4px 10px;font-size:18px;color:var(--muted)}
+.hint{margin:16px 4px;color:var(--muted);font-size:14px}
+.verwalten-zeile{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--raised);border:1px solid var(--line);text-align:left;width:100%}
+.verwalten-zeile .info p{font-size:13px}
+
+/* Tamagotchi */
+.pet-buehne{display:flex;flex-direction:column;align-items:center;padding:8px 0 0}
+.pet-wrap{width:230px;height:230px;position:relative;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));--a:#5ef2c2;--b:#7aa2ff}
+.pet-wrap[data-mood="strahlt"]{--a:#e0b07c;--b:#a87248}
+.pet-wrap[data-mood="zufrieden"]{--a:#c99b6c;--b:#8a5e3b}
+.pet-wrap[data-mood="muede"]{--a:#a38762;--b:#6d5238}
+.pet-wrap[data-mood="traurig"]{--a:#8e8476;--b:#5a5349;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45)) saturate(.5)}
+.pet-wrap svg{width:100%;height:100%;overflow:visible}
+.pet-wrap .koerper{transform-origin:100px 150px;animation:atmen 3.2s ease-in-out infinite}
+.pet-wrap[data-mood="strahlt"] .koerper{animation:huepfen 1.6s ease-in-out infinite}
+.pet-wrap[data-mood="traurig"] .koerper{animation:sinken 4s ease-in-out infinite}
+.pet-wrap .augen{transform-origin:center;animation:blinzeln 5s infinite}
+.pet-wrap .zzz{animation:zzz 2.6s ease-in infinite;opacity:0}
+.pet-wrap[data-mood="muede"] .zzz,.pet-wrap[data-mood="traurig"] .zzz{opacity:1}
+.pet-wrap .funk{animation:funkeln 2s ease-in-out infinite}
+.pet-wrap .funk:nth-of-type(2){animation-delay:.7s}
+@keyframes atmen{50%{transform:scale(1.03,.97)}}
+@keyframes huepfen{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) scale(1.02,.98)}}
+@keyframes sinken{50%{transform:translateY(4px) scale(.99)}}
+@keyframes blinzeln{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes zzz{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(14px,-40px);opacity:0}}
+@keyframes funkeln{50%{opacity:.2;transform:scale(.6)}}
+
+.pet-name{margin-top:10px;font-family:var(--display);font-size:26px;font-weight:800;padding:4px 12px;border-radius:12px}
+.stufe{margin:0 0 6px;color:var(--muted);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.sprech{position:relative;margin:14px 6px 18px;padding:16px 18px;border-radius:20px;background:var(--raised);border:1px solid var(--line);font-size:16px;text-align:center}
+.sprech::before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;transform:translateX(-50%) rotate(45deg);background:var(--raised);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.messer{padding:14px 16px;margin-bottom:12px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.messer-kopf b{white-space:nowrap}
+.messer-kopf{display:flex;gap:12px;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:14px}
+.messer-kopf b{font-family:var(--display);font-size:20px;color:var(--text)}
+.messer-kopf em{font-style:normal;color:var(--text)}
+.messer .bar{margin-top:10px;height:12px}
+.messer .bar i{background:linear-gradient(90deg,var(--accent),#38d6ff)}
+
+/* Formular / Sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,5,14,.6);backdrop-filter:blur(6px);animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.sheet-card{width:100%;max-width:560px;max-height:92dvh;overflow:auto;padding:10px 20px calc(22px + var(--safe-b));border-radius:26px 26px 0 0;background:var(--surface);border-top:1px solid var(--line);animation:hoch .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes hoch{from{transform:translateY(40px);opacity:0}}
+.sheet.zu{animation:fade .18s var(--ease) reverse both}
+.sheet.zu .sheet-card{animation:runter .18s var(--ease) both}
+@keyframes runter{to{transform:translateY(40px);opacity:0}}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet-card h2{font-size:24px;margin-bottom:12px}
+.feld{display:block;margin-bottom:14px;color:var(--muted);font-size:14px}
+.feld input{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);outline:none}
+.feld input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,242,194,.15)}
+.feld select{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--raised);color:var(--text);font:inherit;outline:none}
+.gruppe{margin:18px 4px 2px;font-size:14px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-family:var(--display)}
+.feld-titel{margin:4px 0 8px;color:var(--muted);font-size:14px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.emojis,.farben{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.emojis button{width:46px;height:46px;border-radius:14px;font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.emojis button[aria-pressed="true"]{border-color:var(--accent);background:rgba(94,242,194,.14);box-shadow:0 0 0 2px rgba(94,242,194,.25)}
+.farben button{width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid transparent}
+.farben button[aria-pressed="true"]{border-color:var(--text);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--c)}
+.news{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px}
+.news li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text)}
+
+.toast{display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);position:fixed;left:50%;bottom:calc(110px + var(--safe-b));transform:translateX(-50%);z-index:60;padding:12px 18px;border-radius:999px;background:var(--text);color:#0b0d1e;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:hoch .3s ease;white-space:nowrap}
+.toast button{min-height:32px;padding:4px 12px;border-radius:999px;background:#0b0d1e;color:var(--accent);font-weight:800;font-size:14px}
+
+/* Unten: Dock */
+.dock{position:fixed;left:50%;bottom:calc(12px + var(--safe-b));transform:translateX(-50%);z-index:40;display:flex;gap:6px;padding:6px;width:min(420px,calc(100vw - 24px));border-radius:24px;background:rgba(22,25,50,.82);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:18px;color:var(--muted);font-size:12px;transition:all .25s}
+.nav svg{width:24px;height:24px}
+.nav.active{color:#0b0d1e;background:linear-gradient(135deg,var(--accent),#38d6ff);box-shadow:0 6px 18px -6px var(--accent)}
+.nav.active span{font-weight:700}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Höchstgrenze (Zigaretten) */
+.check{display:flex;gap:10px;align-items:center;margin:6px 0 12px;font-size:16px;color:var(--text,#fff)}
+.check input{flex:none;width:22px;height:22px;accent-color:#5ef2c2}
+.zigs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.zig{width:26px;height:12px;border-radius:3px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);transition:background .2s}
+.zig.an{background:var(--c);border-color:var(--c)}
+.zig.ueber{background:#ff4d5e;border-color:#ff4d5e}
+.karte.limit.ueber{box-shadow:0 0 0 1.5px #ff4d5e inset}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:14px;font-weight:600;color:inherit}
+.chip:active{transform:scale(.96)}
+
+/* Tagesauswahl (Nachtrag) */
+.tagwahl{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+.pfeil{width:46px;height:46px;flex:none;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:26px;line-height:1;font-family:var(--display)}
+.pfeil:disabled{opacity:.3}
+.tagwahl-mitte{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center;cursor:pointer;min-width:0}
+.tagwahl-mitte b{font-family:var(--display);font-size:17px}
+.tagwahl-mitte span{color:var(--muted);font-size:12px}
+.tagwahl-mitte input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0;padding:0}
+.heute-btn{display:block;min-height:44px;margin:0 auto 12px;padding:8px 18px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:rgba(94,242,194,.08);font-size:14px;font-weight:700}
+.woche .tag{background:none}
+.woche .tag.heute .kreis{box-shadow:0 0 0 2px var(--text)}
+
+/* Tagesgrenze, Statistik */
+select{width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--raised);color:var(--text);font:inherit;outline:none}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:6px 0 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.seg button{min-height:44px;padding:9px 4px;border-radius:12px;color:var(--muted);font-size:14px;font-family:var(--display);font-weight:700}
+.seg button.an{background:linear-gradient(135deg,var(--accent),#38d6ff);color:#0b0d1e}
+.kennzahlen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.kenn{padding:14px;border-radius:18px;background:var(--raised);border:1px solid var(--line)}
+.kenn span{display:block;color:var(--muted);font-size:13px}
+.kenn b{display:block;margin:4px 0 2px;font-family:var(--display);font-size:24px;line-height:1.1}
+.kenn small{color:var(--muted);font-size:12px}
+.karte-stat{padding:14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.karte-stat .hint{margin:10px 0 0}
+.verlauf{display:block;width:100%;height:150px}
+.achse{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+.kalender{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;aspect-ratio:12/7}
+.kalender i{border-radius:4px;background:rgba(255,255,255,.07);background-image:none}
+.kalender i[style]{background:color-mix(in srgb,var(--accent) calc(var(--h) * 1%),rgba(255,255,255,.07))}
+.kalender i.leer-feld{background:transparent}
+.wochentage .wz{display:grid;grid-template-columns:28px 1fr 52px;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.wochentage .wz span{color:var(--muted)}
+.wochentage .wz b{text-align:right;font-family:var(--display)}
+.wochentage .bar{margin:0}
+.routinen-stat{display:grid;gap:10px}
+.rs{position:relative;padding:14px;border-radius:18px;background:var(--raised);border:1px solid var(--line);overflow:hidden}
+.rs-kopf{display:flex;align-items:center;gap:10px}
+.rs-kopf .emo{width:40px;height:40px;font-size:20px;border-radius:14px}
+.rs-kopf .info p{font-size:13px}
+.rs-kopf b{font-family:var(--display);font-size:20px}
+.rs .bar{margin-top:10px}
+.rs .bar i{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff))}
+.hint.kl{margin:10px 0 0}
+
+/* Dock mit vier Feldern: etwas kleinere Schrift */
+.dock .nav span{font-size:11px}
+
+/* Feinschliff: sichtbarer Fokus für Tastatur, ruhige Bewegung bei reduzierter Bewegung */
+:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Notiz zu einem Tag */
+.tagesnotiz{margin:14px 4px 0;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line,rgba(255,255,255,.12));padding:10px 14px}
+.tagesnotiz summary{cursor:pointer;min-height:28px;display:flex;align-items:center;font-weight:700;color:var(--muted,#9aa0c8);list-style:none}
+.tagesnotiz summary::-webkit-details-marker{display:none}
+.tagesnotiz textarea{width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:rgba(0,0,0,.15);color:inherit;font:inherit;font-size:16px;resize:vertical}
+
+/* Durchgang 2: Knopf „Erinnerungen aufs Handy“ sitzt im Seiteninhalt statt schwebend (pushplatz.js) */
+.push-platz:empty{display:none}
+.push-platz{display:flex;justify-content:center;margin:20px 0 4px}
+.push-platz [data-push-knopf]{position:static!important;min-height:44px;padding:10px 18px!important;box-shadow:none!important}
+
+/* Durchgang 2: Leerzustand Statistik, ruhige Zahlen */
+.stat-leer{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px;padding:16px;border-radius:20px;background:linear-gradient(160deg,rgba(94,242,194,.12),rgba(122,162,255,.06));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.stat-leer span{font-size:28px;line-height:1}
+.stat-leer b{display:block;font-family:var(--display);font-size:17px}
+.stat-leer p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.ring-text b,.kenn b,.messer-kopf b,.info p b,.serie,.wochentage .wz b,.rs-kopf b{font-variant-numeric:tabular-nums}
+
+/* Ruhetage und Wochenrückblick */
+.ruhe-btn{display:block;min-height:44px;margin:-4px auto 12px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-family:var(--display);font-weight:700;font-size:14px}
+.ruhe-btn[aria-pressed="true"]{color:#c9b8ff;border-color:rgba(196,155,255,.5);background:rgba(196,155,255,.12)}
+.tag.ruhe .kreis{background:rgba(196,155,255,.55)}
+.ring-card.ruhe{border-color:rgba(196,155,255,.45);box-shadow:none}
+.ring-card.ruhe #ring-pct{font-size:30px;color:#c9b8ff;background:none}
+.ring-card.ruhe .ring .fg{stroke:#c49bff}
+.kalender i.ruhe{background:rgba(196,155,255,.4)}
+.wt-wahl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.wt-wahl button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font-family:var(--display);font-weight:700;font-size:14px}
+.wt-wahl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0b0d1e}
+.rueckblick{margin-bottom:16px;background:linear-gradient(160deg,rgba(94,242,194,.12),rgba(122,162,255,.07))}
+.rb-kopf{display:flex;align-items:center;justify-content:space-between;text-align:center}
+.rb-kopf h2{font-size:18px}
+.rb-kopf span{color:var(--muted);font-size:13px}
+.rb-gross{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 6px}
+.rb-gross b{font-family:var(--display);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.rb-diff{font-weight:700;font-size:14px}.rb-diff.hoch{color:var(--accent)}.rb-diff.runter{color:var(--gold)}
+.rb-balken{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:92px;margin:12px 0}
+.rb-balken div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;min-height:0}
+.rb-balken i{width:100%;height:calc(var(--h)*.74);min-height:4px;border-radius:6px;background:linear-gradient(180deg,#38d6ff,var(--accent))}
+.rb-balken i.ruhe{background:rgba(196,155,255,.3)}
+.rb-balken span{font-size:12px;color:var(--muted)}
+.rueckblick p{margin:4px 0;font-size:15px}
+.rueckblick .ghost{width:100%;min-height:48px;margin-top:12px}
+
+.rb-balken i.kommt{background:rgba(255,255,255,.1)}
+.rueckblick{margin-top:10px}
+#datum{white-space:nowrap}
+.toast{white-space:normal!important;width:max-content;max-width:calc(100vw - 32px)!important;text-align:center;border-radius:20px!important}
+
+/* Optik-Runde 2: Wochenleiste und Tageswahl als eine Einheit, Abstand unter dem Hauptknopf */
+#btn-neu{margin-bottom:16px}
+#vorschlaege .feld-titel{margin:18px 0 8px}
+.gruppe:first-child{margin-top:6px}
