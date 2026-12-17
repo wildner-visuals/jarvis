@@ -43,6 +43,21 @@ function vorratAdd(name) {
   if (!S.vorrat.some(v => v.toLowerCase() === n.toLowerCase())) S.vorrat.push(n);
 }
 
+/* Supermarkt-Gänge: grobe Zuordnung über Wörter. Die Reihenfolge der Regeln zählt (erst die Ausnahmen). */
+const EK_GAENGE = [
+  [6, /tomatenmark|passierte|gehackte tomaten|kokosmilch|dose|glas |pulver/i],
+  [7, /zahn|shampoo|seife|windel|feuchttuch|toilettenpapier|klopapier|küchenrolle|spülmittel|waschmittel|müllbeutel|schwamm|folie|backpapier|filter/i],
+  [5, /wasser|saft|sprudel|cola|limo|bier|wein\b|kaffee|\btee\b|schorle/i],
+  [4, /tiefkühl|\btk\b|pizza|(?<!r)eis\b|fischstäbchen|pommes/i],
+  [2, /milch|joghurt|quark|käse|butter|sahne|schmand|frischkäse|mozzarella|parmesan|feta|\beier?\b|hack|fleisch(?!tomat)|hähnchen|wurst|schinken|lachs|fisch|tofu|hefe/i],
+  [3, /brot|brötchen|toast|baguette|croissant|wraps?\b/i],
+  [6, /nudel|pasta|spaghetti|reis|mehl|zucker|salz|pfeffer|gewürz|öl\b|essig|müsli|hafer|linsen|bohnen|kichererbsen|mais|brühe|senf|ketchup|mayo|honig|marmelade|schoko|keks|chips|nüsse|backpulver|vanille|couscous|bulgur|quinoa/i],
+  [1, /apfel|äpfel|banane|birne|beere|trauben|orange|zitrone|limette|mango|kiwi|melone|pfirsich|pflaume|tomate|gurke|salat|paprika|zwiebel|knoblauch|karotte|möhre|kartoffel|zucchini|aubergine|brokkoli|blumenkohl|kohl|spinat|pilz|champignon|lauch|porree|sellerie|kürbis|avocado|ingwer|petersilie|basilikum|schnittlauch|dill|kräuter|rucola|radieschen|erbsen|obst|gemüse/i],
+];
+const EK_GANG_NAMEN = { 1: 'Obst & Gemüse', 2: 'Kühlregal', 3: 'Brot & Backwaren', 4: 'Tiefkühl', 5: 'Getränke', 6: 'Vorrat & Trockenes', 7: 'Haushalt & Drogerie', 8: 'Sonstiges' };
+const ekGang = text => (EK_GAENGE.find(([, re]) => re.test(text)) || [8])[0];
+const ekNachGang = () => localStorage.getItem('kochbuch.gaenge') === '1';
+
 /* ---------- Einkauf-Reiter ---------- */
 function einkaufTab() {
   return { titel: 'Einkauf', html: ekHaushalt() + ekListenHtml() };
@@ -80,9 +95,12 @@ function ekListenHtml() {
     const kopf = urlaub ? `Urlaub · ${l.personen} Personen · ${l.tage} Tage` : `${l.punkte.length} ${l.punkte.length === 1 ? 'Eintrag' : 'Einträge'}`;
     /* Herkunft (p.fuer, z. B. Rezeptname) als Zwischenüberschrift, nur wenn sie wechselt */
     let zuletzt = null;
-    const zeilen = l.punkte.map(p => {
-      const kopf = p.fuer && p.fuer !== zuletzt ? `<li class="ekgruppe">${esc(p.fuer)}</li>` : '';
-      zuletzt = p.fuer || null;
+    const nachGang = ekNachGang();
+    const punkte = nachGang ? [...l.punkte].sort((a, b) => ekGang(a.name || a.text) - ekGang(b.name || b.text)) : l.punkte;
+    const zeilen = punkte.map(p => {
+      const gruppe = nachGang ? EK_GANG_NAMEN[ekGang(p.name || p.text)] : p.fuer || null;
+      const kopf = gruppe && gruppe !== zuletzt ? `<li class="ekgruppe">${esc(gruppe)}</li>` : '';
+      zuletzt = gruppe;
       const gesamt = urlaub && p.menge ? `<span class="pmenge">${zahl(p.menge * l.personen * l.tage)} gesamt</span>` : '';
       return `${kopf}<li class="ekp">
         <button class="ekcheck${p.an ? ' an' : ''}" data-act="ek-check" data-lid="${l.id}" data-pid="${p.id}" aria-pressed="${p.an}">
@@ -96,6 +114,7 @@ function ekListenHtml() {
     return `<section class="card ekliste zettel">
       <div class="topbar"><div><h3>${esc(l.name)}</h3><p class="hinweis">${kopf}</p></div>
         <div class="knopfreihe">
+          ${l.punkte.length > 1 ? `<button class="ghost klein" data-act="ek-gang" aria-pressed="${nachGang}">${nachGang ? '✓ ' : ''}Nach Gängen</button>` : ''}
           ${urlaub ? `<button class="ghost klein" data-act="ek-urlaub" data-lid="${l.id}">Personen &amp; Tage</button>` : ''}
           <button class="ghost klein gefahr" data-act="ek-liste-loeschen" data-lid="${l.id}">Löschen</button>
         </div></div>
@@ -327,6 +346,7 @@ document.addEventListener('click', e => {
       S.einkauf = S.einkauf.filter(x => x.id !== lid); speichern(); render();
       toast('Liste gelöscht', 'Rückgängig', () => { S.einkauf.splice(Math.min(pos, S.einkauf.length), 0, l); speichern(); render(); }); break;
     }
+    case 'ek-gang': { localStorage.setItem('kochbuch.gaenge', ekNachGang() ? '0' : '1'); render(); break; }
     case 'ek-urlaub': {
       if (!l) break;
       const p = parseInt(prompt('Wie viele Personen fahren mit?', l.personen), 10);
