@@ -508,8 +508,7 @@ body.blatt-offen { overflow: hidden; }
 
 /* Schmale Handys (bis 360 px): nichts ragt aus dem Bild */
 @media (max-width: 360px) {
-  .jetzt-knoepfe { flex-wrap: wrap; }
-  .jetzt-knoepfe .knopf { flex: 1 1 100%; }
+  .jetzt-knoepfe { grid-template-columns: 1fr; }
   .tabs { padding-left: 2px; padding-right: 2px; }
   .tabs button { min-width: 0; font-size: 10px; padding-left: 0; padding-right: 0; }
   .gruss { font-size: 18px; }
