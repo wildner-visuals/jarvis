@@ -1347,6 +1347,29 @@
   }
   $('suche-knopf').addEventListener('click', sucheZeigen);
 
+  /* Von ganz oben herunterziehen lädt neu (installierte Apps auf dem iPhone können das nicht von selbst) */
+  (function ziehen() {
+    let y0 = null, x0 = 0, laeuft = false;
+    document.addEventListener('touchstart', (ev) => {
+      const gesperrt = $('app').hidden || window.scrollY > 0 || ev.touches.length > 1 || ev.target.closest('.blatt-hg, .karten-hg, .chat, textarea, .antwort');
+      y0 = gesperrt ? null : ev.touches[0].clientY; x0 = gesperrt ? 0 : ev.touches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchend', async (ev) => {
+      if (y0 === null || laeuft) return;
+      const dy = ev.changedTouches[0].clientY - y0, dx = Math.abs(ev.changedTouches[0].clientX - x0);
+      y0 = null;
+      if (dy < 110 || dx > dy / 2 || window.scrollY > 0) return;
+      laeuft = true;
+      toast('Lade neu …', 'info');
+      try {
+        window.JHub.heuteLaden();
+        if (!admin) toast('Neu geladen.', 'ok');
+        else if (await datenLaden()) toast('Neu geladen.', 'ok');
+        else toast('Neu laden hat nicht geklappt.', 'warn');
+      } finally { laeuft = false; }
+    }, { passive: true });
+  })();
+
   // Start
   (async () => {
     let drin = !!sitzungLesen();
