@@ -143,6 +143,7 @@
   const KEIN_NETZ = 'Keine Verbindung. Du siehst den letzten Stand.';
   function abmelden() {
     sitzungSpeichern(null);
+    symbolZahl(0);
     ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf'].forEach((k) => localStorage.removeItem(k));
     daten = {}; chatZeilen = []; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false;
     window.JHub.abmelden();
@@ -319,6 +320,11 @@
     } catch (e) { toast('Kopieren hat nicht geklappt.', 'warn'); }
   }
 
+  /* Zahl am App-Symbol (iPhone ab iOS 16.4, nur installiert und mit erlaubten Mitteilungen) */
+  function symbolZahl(n) {
+    if (!navigator.setAppBadge) return;
+    (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  }
   /* Zahl am Termine-Reiter: heute plus überfällig; Überfälliges steht dann zuerst */
   function terminZaehler(t) {
     const heute = (t.naechste || []).filter((x) => typeof x !== 'string' && P.terminZeit(x, new Date()).tage === 0).length;
@@ -327,6 +333,7 @@
     let z = knopf.querySelector('.reiter-zahl');
     if (!z) { z = el('span', { class: 'reiter-zahl' }); knopf.append(z); }
     z.hidden = !n;
+    symbolZahl(n);
     z.textContent = n > 9 ? '9+' : String(n);
     knopf.setAttribute('aria-label', n ? 'Termine, ' + n + ' heute oder überfällig' : 'Termine');
     const karte = $('termine-ueberfaellig').parentNode;
