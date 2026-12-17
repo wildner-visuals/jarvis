@@ -434,7 +434,13 @@
   }
 
   /* ---------- Ablauf ---------- */
+  function gruss() {
+    const h = new Date().getHours();
+    const wort = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : h < 22 ? 'Guten Abend' : 'Gute Nacht';
+    $('gruss').textContent = wort + ' · ' + new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
   function tab(name) {
+    if (name === 'heute') gruss();
     document.querySelectorAll('[data-ansicht]').forEach((s) => {
       s.hidden = s.dataset.ansicht !== name;
       if (!s.hidden) {
@@ -466,10 +472,10 @@
     try { ich = window.JHub.anmelden(sitzungLesen().access); }
     catch (e) { abmelden(); ansichtAnmelden(); return; }   // unlesbare Sitzung: neu anmelden
     rolle(ich.admin);
-    tab((ich.admin && sessionStorage.getItem('jarvis.tab')) || 'start');
+    tab(ich.admin ? sessionStorage.getItem('jarvis.tab') || 'heute' : 'start');
     ich = await window.JHub.abgleichen();
     if (!ich) return;    // inzwischen abgemeldet
-    if (ich.admin !== admin) { rolle(ich.admin); tab('start'); }
+    if (ich.admin !== admin) { rolle(ich.admin); tab(ich.admin ? 'heute' : 'start'); }
     if (admin) setTimeout(neuigkeitenZeigen, 600);
   }
   // Mac-Bereiche, Suche und Aktualisieren nur für Julius

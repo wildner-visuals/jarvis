@@ -467,3 +467,6 @@ body.blatt-offen { overflow: hidden; }
 .schalter input { width: 22px; height: 22px; accent-color: var(--akzent2); flex: none; }
 .schalter input:disabled { opacity: .4; }
 .code { font: 600 16px ui-monospace, Menlo, monospace; letter-spacing: 2px; color: var(--gut); user-select: all; -webkit-user-select: all; }
+
+/* Runde 1: Heute zuerst */
+.gruss { font-size: 20px; margin: 10px 2px 0; letter-spacing: .2px; }
