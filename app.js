@@ -4,6 +4,7 @@
   const C = window.JC_CONFIG;
   const SITZUNG = 'jarvis.sitzung.v1';
   const $ = (id) => document.getElementById(id);
+  const P = window.JPlus;
   let daten = {};        // key -> { wert, stand }
   let chatLetzteId = 0;
   let chatZeilen = [];
@@ -68,19 +69,24 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
-    ['Heute:', 'Briefing, Tagesbot, Wächter und Festplatte auf einen Blick. „Vorlesen“ liest das Briefing laut vor.'],
+    ['Jetzt zählt:', 'zeigt den wichtigsten offenen Punkt. „Später“ blendet ihn bis morgen aus.'],
+    ['Ringe:', 'außen der Tag mit deinen Terminen, in der Mitte das 5-Stunden-Limit, innen das Wochenlimit. Antippen erklärt sie.'],
+    ['Ideen:', 'einsprechen oder tippen. Der Mac legt sie im Ideen-Eingang ab, umgesetzt wird nichts von allein.'],
+    ['Suche (Lupe oben):', 'findet Termine, Projekte, Ideen, Sitzungen und Chat.'],
     ['Aktualisieren (Pfeil oben):', 'bittet den Mac, frische Daten zu holen. Das dauert ein paar Minuten, solange der Mac wach ist.'],
     ['Wächter:', '„ausblenden“ versteckt eine Meldung auf diesem Gerät. Direkt danach kannst du es rückgängig machen.'],
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-14-klar';
+  const NEWS_ID = '2026-12-17-jarvis-plus';
   const NEWS = [
-    ['Klarer:', 'Kürzere Überschriften und Leertexte. Bei Krypto steht jetzt überall „Testgeld“.'],
-    ['Weicher:', 'Karten gleiten gestaffelt herein, Tabs haben Symbole, beim Laden schimmern Platzhalter.'],
-    ['Chat:', 'Neue Nachrichten erscheinen mit kurzer Animation, drei Punkte zeigen, dass Jarvis noch antwortet.'],
-    ['Rückgängig:', 'Ausgeblendete Wächter-Meldungen lassen sich direkt wieder holen. Abmelden fragt vorher nach.'],
-    ['Hilfe:', 'Das ? oben erklärt alle Bereiche.']
+    ['Jetzt zählt:', 'Oben steht immer der eine Punkt, der gerade am wichtigsten ist. „Später“ schiebt ihn auf morgen.'],
+    ['Ich habe Zeit:', 'Sag, ob du 5, 15, 30 oder 60 Minuten hast. Jarvis sucht dir genau zwei passende Sachen heraus.'],
+    ['Lebendige Ringe:', 'Die Jarvis-Ringe zeigen jetzt deinen Tag mit Terminen und dein Claude-Kontingent.'],
+    ['Seit deinem letzten Besuch:', 'Jarvis sagt dir, was in der Zwischenzeit passiert ist.'],
+    ['Reicht mein Kontingent?', 'Jarvis rechnet hoch, ob es bis zum Reset reicht oder wann es leer wäre.'],
+    ['Idee einsprechen und Suche:', 'Ideen gehen auch ohne Netz, sie werden später gesendet. Die Lupe oben durchsucht alles.'],
+    ['Behoben:', 'Termine zeigen Uhrzeit und Bereich. Ohne Internet bleibst du angemeldet und siehst den letzten Stand.']
   ];
   function neuigkeitenZeigen() {
     try { if (localStorage.getItem('jarvis.news') === NEWS_ID) return; } catch (e) { return; }
@@ -106,21 +112,28 @@
       body: JSON.stringify(body)
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.msg || d.error_description || d.error || ('Fehler ' + r.status));
+    if (!r.ok) throw Object.assign(new Error(d.msg || d.error_description || d.error || ('Fehler ' + r.status)), { status: r.status });
     return d;
   }
   async function gueltigesToken() {
     const s = sitzungLesen();
     if (!s) return null;
     if (s.ablauf - Date.now() > 60000) return s.access;
+    // Nur eine Erneuerung zur selben Zeit, der Erneuerungs-Schlüssel gilt nur einmal
+    if (!erneuert) erneuert = authRuf('/token?grant_type=refresh_token', { refresh_token: s.refresh }).then((neu) => { sitzungSpeichern(neu); return neu; }).finally(() => { erneuert = null; });
     try {
-      const neu = await authRuf('/token?grant_type=refresh_token', { refresh_token: s.refresh });
-      sitzungSpeichern(neu);
-      return neu.access_token;
+      return (await erneuert).access_token;
     } catch (e) {
-      sitzungSpeichern(null);
-      return null;
+      if (e.status >= 400 && e.status < 500 && e.status !== 429) { abmelden(); return null; }
+      throw new Error(KEIN_NETZ);   // ohne Netz angemeldet bleiben
     }
+  }
+  let erneuert = null;
+  const KEIN_NETZ = 'Keine Verbindung. Du siehst den letzten Stand.';
+  function abmelden() {
+    sitzungSpeichern(null);
+    ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter'].forEach((k) => localStorage.removeItem(k));
+    daten = {}; chatZeilen = []; letzterStand = '';
   }
 
   /* ---------- Daten ---------- */
@@ -128,12 +141,13 @@
     const o = optionen || {};
     const t = await gueltigesToken();
     if (!t) { ansichtAnmelden(); throw new Error('Bitte neu anmelden.'); }
-    const r = await fetch(C.url + '/rest/v1/' + pfad, {
+    let r;
+    try { r = await fetch(C.url + '/rest/v1/' + pfad, {
       method: o.methode || 'GET',
       headers: Object.assign({ apikey: C.key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, o.kopf || {}),
       body: o.body ? JSON.stringify(o.body) : undefined
-    });
-    if (r.status === 401) { sitzungSpeichern(null); ansichtAnmelden(); throw new Error('Sitzung abgelaufen.'); }
+    }); } catch (e) { throw Object.assign(new Error(KEIN_NETZ), { netz: true }); }
+    if (r.status === 401) { abmelden(); ansichtAnmelden(); throw new Error('Sitzung abgelaufen.'); }
     if (!r.ok) throw new Error('Serverfehler ' + r.status);
     return r.status === 204 ? null : r.json();
   }
@@ -142,20 +156,21 @@
   // Gibt { stand, alt, geaendert, leer } zurück, bei Fehler null
   async function datenLaden() {
     try {
-      const zeilen = await api('jarvis_daten?select=key,wert,stand');
-      daten = {};
-      let neuster = '';
-      zeilen.forEach((z) => { daten[z.key] = z; if (z.stand > neuster) neuster = z.stand; });
+      // Nach dem ersten Laden nur holen, was der Mac seitdem neu geschickt hat
+      const zeilen = await api('jarvis_daten?select=key,wert,stand' + (vollGeladen ? '&stand=gt.' + encodeURIComponent(letzterStand) : ''));
+      if (!vollGeladen) daten = {};
+      vollGeladen = zeilen.length > 0 || vollGeladen;
+      zeilen.forEach((z) => { daten[z.key] = z; });
+      const neuster = neusterStand();
+      if (zeilen.length) { try { localStorage.setItem('jarvis.daten', JSON.stringify(daten)); } catch (e) { /* Speicher voll: nur ohne Schnellstart */ } }
       const alt = !neuster || (Date.now() - new Date(neuster).getTime()) > 20 * 60 * 1000;
       const geaendert = !!neuster && neuster !== letzterStand;
       letzterStand = neuster;
-      const stand = neuster ? new Date(neuster).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
-      $('stand').textContent = neuster
-        ? 'Stand ' + stand + (alt ? ' · veraltet (Mac schläft oder Sync läuft nicht)' : '')
-        : 'Noch keine Daten vom Mac';
-      $('stand').classList.toggle('warnung', alt);
+      const stand = standZeigen();
       meldung('');
-      zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots();
+      if (zeilen.length || !gezeichnet) allesZeichnen(); else zeichneJetzt();
+      besuchPruefen();
+      ideenNachsenden();
       return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
     } catch (e) {
       if (e.message) meldung(e.message);
@@ -163,6 +178,26 @@
     }
   }
   const w = (key) => (daten[key] && daten[key].wert) || null;
+  let vollGeladen = false, gezeichnet = false;
+  function neusterStand() { return Object.values(daten).reduce((n, z) => (z.stand > n ? z.stand : n), ''); }
+  function standZeigen() {
+    const n = neusterStand();
+    const alt = !n || Date.now() - new Date(n).getTime() > 20 * 60 * 1000;
+    const stand = n ? new Date(n).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    const heute = n && new Date(n).toDateString() === new Date().toDateString();
+    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : (alt ? 'Mac sendet nicht · ' : 'Stand ') + (heute ? stand.split(', ')[1] + ' Uhr' : stand);
+    $('stand').classList.toggle('warnung', alt);
+    return stand;
+  }
+  function allesZeichnen() {
+    gezeichnet = true;
+    zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
+  }
+  // Letzten Stand sofort zeigen, das Netz liefert danach nach
+  function schnellstart() {
+    try { daten = JSON.parse(localStorage.getItem('jarvis.daten') || '{}') || {}; } catch (e) { daten = {}; }
+    if (Object.keys(daten).length) { standZeigen(); allesZeichnen(); }
+  }
 
   /* ---------- Ansichten ---------- */
   function zeichneHeute() {
@@ -171,11 +206,18 @@
 
     const ko = w('kontingent');
     const kk = $('kontingent-karte');
-    kk.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Claude-Kontingent' }));
+    kk.replaceChildren(el('h2', { text: 'Claude-Kontingent' }));
     if (ko && ko.fenster) {
       ko.fenster.forEach((f) => {
-        const rest = Math.max(0, 100 - f.verbraucht);
-        kk.append(zeile([el('div', { text: f.label }), el('div', { class: 'sub', text: rest + ' % übrig' + (f.reset ? ' · Reset ' + new Date(f.reset).toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '') })], el('div', { class: 'leise', text: f.verbraucht + ' % verbraucht' })));
+        const p = P.prognose(f, ko.stand, new Date());
+        const rest = p && p.art === 'neu' ? 100 : Math.max(0, 100 - f.verbraucht);
+        const fuell = el('i', null);
+        fuell.style.width = rest + '%';
+        kk.append(el('div', { class: 'limit' + (p && (p.art === 'knapp' || p.art === 'leer') ? ' knapp' : '') }, [
+          el('div', { class: 'limit-kopf' }, [el('span', { text: f.label }), el('b', { text: rest + ' % übrig' })]),
+          el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [fuell]),
+          el('div', { class: 'sub', text: prognoseText(p) })
+        ]));
       });
       if (ko.stand) kk.append(el('div', { class: 'leise klein', text: 'Stand ' + new Date(ko.stand * 1000).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }));
     } else {
@@ -186,7 +228,7 @@
     const tk = $('tagesbot-karte');
     tk.replaceChildren();
     if (tb) {
-      tk.append(el('div', { class: 'kleinbuchstaben', text: 'Tagesbot · ' + feld(tb, ['stand']) }));
+      tk.append(el('h2', { text: 'Tagesbot' }), el('p', { class: 'leise klein', text: 'Stand ' + (feld(tb, ['stand']) || '?') }));
       if (tb.zusammenfassung) tk.append(el('p', { text: tb.zusammenfassung }));
       (tb.zahlen || []).forEach((z) => tk.append(zeile([el('div', { text: z.name }), el('div', { class: 'sub', text: z.aenderung || '' })], zahl(z.wert))));
       if ((tb.entscheidungen || []).length) {
@@ -207,6 +249,7 @@
     wk.replaceChildren(el('h2', { text: 'Wächter' }));
     if (!sichtbar.length) wk.append(leer('Alles ruhig, keine Meldungen.'));
     sichtbar.forEach((x) => {
+      if (x.stufe === 'ok') { wk.append(zeile([el('div', null, [el('span', { class: 'stufe ok' }), x.text || ''])])); return; }
       const aus = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'ausblenden' });
       const z = zeile([el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])], aus);
       aus.addEventListener('click', () => {
@@ -226,10 +269,11 @@
     const id = w('ideen') || {};
     const il = $('ideen-liste');
     il.replaceChildren();
-    const neueste = id.neueste || [];
+    const neueste = (allesOffen.ideen && id.alle) || (id.neueste || []).slice(0, 6);
     il.append(el('p', { class: 'leise klein', text: (id.anzahl || 0) + ' Ideen insgesamt' }));
     if (!neueste.length) il.append(leer('Keine Ideen.'));
-    neueste.slice(0, 6).forEach((x) => il.append(zeile([el('div', { text: x.titel || '' }), el('div', { class: 'sub', text: x.datum || '' })])));
+    neueste.forEach((x) => il.append(zeile([el('div', { text: x.titel || '' }), el('div', { class: 'sub', text: datumText((x.datum || '').split('-').reverse().join('.')) })])));
+    if ((id.alle || []).length > 6) il.append(alleKnopf('ideen', id.alle.length, zeichneHeute));
   }
 
   function zeichneTermine() {
@@ -241,7 +285,9 @@
       liste.forEach((x) => {
         const titel = typeof x === 'string' ? x : feld(x, ['titel', 'text', 'name', 'was']);
         const datum = typeof x === 'string' ? '' : feld(x, ['datum', 'zeit', 'frist', 'stand']);
-        box.append(zeile([el('div', { text: titel }), el('div', { class: 'sub', text: datum })]));
+        const tage = typeof x === 'string' ? null : P.terminZeit(x, new Date()).tage;
+        box.append(zeile([el('div', { text: titel }), el('div', { class: 'sub', text: [datumText(datum), x.uhrzeit, x.bereich].filter(Boolean).join(' · ') })],
+          tage === null ? null : el('span', { class: 'wann' + (tage === 0 ? ' heute' : tage < 0 ? ' vorbei' : ''), text: P.tageText(tage) })));
       });
     }
   }
@@ -277,7 +323,7 @@
     kb.replaceChildren();
     if (!k) { kb.append(leer('Noch keine Krypto-Daten.')); return; }
     kb.append(el('div', { class: 'raster' }, [
-      el('div', null, [el('div', { class: 'leise klein', text: 'Depotwert (Testgeld)' }), el('div', { class: 'kennzahl', text: zahl(k.wert_eur) + ' €' })]),
+      el('div', null, [el('div', { class: 'leise klein', text: 'Depotwert (Testgeld)' }), el('div', { class: 'kennzahl', text: (typeof k.wert_eur === 'number' ? k.wert_eur.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '?') + ' €' })]),
       el('div', null, [el('div', { class: 'leise klein', text: 'Rendite' }), el('div', { class: 'kennzahl', text: zahl(k.rendite_prozent) + ' %' })])
     ]));
     kb.append(zeile([el('div', { text: 'Offene Positionen' })], zahl(k.offene_positionen)));
@@ -291,8 +337,9 @@
     $('projekte-titel').textContent = 'Projekte (' + (p.anzahl ?? 0) + ')';
     const pl = $('projekte-liste');
     pl.replaceChildren();
-    (p.zuletzt || []).forEach((x) => pl.append(zeile([el('div', { text: x.name || '' })], el('span', { class: 'sub', text: x.stand || '' }))));
+    ((allesOffen.projekte && p.alle) || p.zuletzt || []).forEach((x) => pl.append(zeile([el('div', { text: x.name || '' })], el('span', { class: 'sub', text: x.stand || '' }))));
     if (!(p.zuletzt || []).length) pl.append(leer('Keine Projekte.'));
+    if ((p.alle || []).length > (p.zuletzt || []).length) pl.append(alleKnopf('projekte', p.alle.length, zeichneProjekte));
 
     const f = w('fortschritt') || {};
     const fb = $('fortschritt');
@@ -301,7 +348,7 @@
     const chips = el('div', null);
     [['alle', 'Alle'], ['laeuft', 'Läuft'], ['wartet', 'Wartet'], ['fertig', 'Fertig']].forEach(([k, t]) => {
       const b = el('button', { class: 'chip' + (filter === k ? ' aktiv' : ''), type: 'button', text: t });
-      b.addEventListener('click', () => { sessionStorage.setItem('jarvis.filter', k); zeichneProjekte(); toast('Filter: ' + t, 'info'); });
+      b.addEventListener('click', () => { sessionStorage.setItem('jarvis.filter', k); zeichneProjekte(); });
       chips.append(b);
     });
     fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ' · ' + f.stand : '') }), chips);
@@ -314,7 +361,7 @@
   }
 
   /* ---------- Chat ---------- */
-  let chatGezeigt = -1;
+  let chatGezeigt = -1, chatKennung = '';
   function chatZeichnen() {
     const v = $('chat-verlauf');
     const nahe = v.scrollHeight - v.scrollTop - v.clientHeight < 80;
@@ -335,6 +382,9 @@
   async function chatLaden() {
     try {
       const zeilen = await api('jarvis_chat?select=id,rolle,text,erledigt,fehler&order=id.desc&limit=60');
+      const kennung = JSON.stringify(zeilen);
+      if (kennung === chatKennung && chatZeilen.length) return;
+      chatKennung = kennung;
       chatZeilen = zeilen.reverse();
       chatLetzteId = chatZeilen.length ? chatZeilen[chatZeilen.length - 1].id : 0;
       chatZeichnen();
@@ -383,6 +433,8 @@
   function ansichtApp() {
     $('login').hidden = true;
     $('app').hidden = false;
+    vollGeladen = false; gezeichnet = false;
+    schnellstart();
     tab(sessionStorage.getItem('jarvis.tab') || 'heute');
     datenLaden();
     timerDatenStart();
@@ -653,7 +705,7 @@
     return alle.filter((s) => !lokalErledigt(s));
   }
   const RANG = { arbeitet: 0, wartet: 1 };
-  function sitzungenListe() { return sitzungenOffen().sort((a, c) => (RANG[a.status] ?? 2) - (RANG[c.status] ?? 2) || (a.alter_min || 0) - (c.alter_min || 0)); }
+  function sitzungenListe() { return sitzungenOffen().sort((a, c) => Number(c.status === 'wartet') - Number(a.status === 'wartet') || (RANG[a.status] ?? 2) - (RANG[c.status] ?? 2) || (a.alter_min || 0) - (c.alter_min || 0)); }   // Wartende zuerst
   function sitzungenDeck() { return sitzungenOffen().sort((a, c) => (RANG[c.status] ?? 2) - (RANG[a.status] ?? 2) || (a.alter_min || 0) - (c.alter_min || 0)); } // Wartende zuerst
   const BADGE = { arbeitet: 'arbeitet', wartet: 'wartet', fertig: 'fertig' };
   function badge(status) { return el('span', { class: 'badge ' + (BADGE[status] ? status : 'fertig'), text: BADGE[status] || status }); }
@@ -666,7 +718,7 @@
     const liste = sitzungenListe();
     if (!liste.length) { k.append(leer('Keine offenen Sitzungen.')); return; }
     const warten = liste.filter((x) => x.status === 'wartet').length;
-    k.append(el('p', { class: 'leise klein', text: warten + (warten === 1 ? ' wartet' : ' warten') + ' auf dich · ' + liste.length + ' offen insgesamt' }));
+    k.append(el('p', { class: 'leise klein', text: (warten ? warten + (warten === 1 ? ' wartet' : ' warten') + ' auf dich · ' : '') + liste.length + ' offen' }));
     const alle = el('button', { class: 'knopf', type: 'button', id: 'alle-lesen', text: 'Alle durchlesen (' + liste.length + ')' });
     alle.addEventListener('click', kartenStart);
     k.append(alle);
@@ -692,7 +744,7 @@
     const k = $('erledigt-karte');
     const erl = heuteErledigtListe(b);
     const fertig = ((b && b.zuletzt_fertig) || []);
-    k.hidden = !b || !(Array.isArray(b.sitzungen) || fertig.length);
+    k.hidden = !b || !(erl.length || fertig.length);
     if (k.hidden) return;
     k.replaceChildren(el('h2', { text: 'Heute erledigt' }),
       el('div', { class: 'erledigt-zahl' }, [el('span', { class: 'kennzahl', text: String(erl.length) }), el('span', { class: 'leise', text: erl.length === 1 ? ' Sitzung abgehakt' : ' Sitzungen abgehakt' })]));
@@ -724,7 +776,7 @@
     const e = erlLesen();
     e[s.id] = { zeit: Date.now(), titel: s.titel || '' };
     erlSpeichern(e);
-    zeichneBots();
+    zeichneBots(); zeichneJetzt();
     toast('Erledigt', 'ok', { text: 'Rückgängig', tun: () => { zurueckSetzen(s); if (nachUndo) nachUndo(); } });
     sendeErledigt('erledigt', s);
   }
@@ -732,7 +784,7 @@
     const e = erlLesen();
     e[s.id] = Object.assign({}, e[s.id] || { zeit: Date.now(), titel: s.titel || '' }, { weg: true, zeit: Date.now() });
     erlSpeichern(e);
-    zeichneBots();
+    zeichneBots(); zeichneJetzt();
     sendeErledigt('rueckgaengig', s);
   }
 
@@ -872,7 +924,7 @@
   }
   $('push-an').addEventListener('click', pushAnmelden);
   $('hilfe-knopf').addEventListener('click', () => blatt('So funktioniert Jarvis', HILFE));
-  $('abmelden').addEventListener('click', () => { if (!confirm('Von Jarvis abmelden?')) return; sitzungSpeichern(null); ansichtAnmelden(); toast('Abgemeldet.', 'info'); });
+  $('abmelden').addEventListener('click', () => { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); });
   $('vorlesen').addEventListener('click', () => {
     const t = $('briefing').textContent;
     if (!t || t === '–') return toast('Noch kein Briefing zum Vorlesen.', 'warn');
@@ -896,11 +948,265 @@
     catch (err) { toast(err.message || 'Senden hat nicht geklappt.', 'fehler'); }
   });
 
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) datenLaden(); });
+  document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) besuchMerken(); else datenLaden(); } });
+  window.addEventListener('online', () => { if (!$('app').hidden) datenLaden(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* ---------- Jarvis Plus (17. Dezember 2026): Jetzt zählt, Ringe, Zeitfenster, Besuch, Idee, Suche ---------- */
+  function lesen(k, ersatz) { try { return JSON.parse(localStorage.getItem(k)) ?? ersatz; } catch (e) { return ersatz; } }
+  function merken(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* Speicher voll */ } }
+  function datumText(d) {
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(d || '');
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' }) : d;
+  }
+  function wannText(ms) {
+    const d = new Date(ms), uhr = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    return (d.toDateString() === new Date().toDateString() ? 'heute' : d.toLocaleDateString('de-DE', { weekday: 'long' })) + ' um ' + uhr + ' Uhr';
+  }
+  function prognoseText(p) {
+    if (!p) return '';
+    if (p.art === 'neu') return 'Wurde inzwischen zurückgesetzt';
+    const reset = 'Reset ' + wannText(p.reset);
+    if (p.art === 'leer') return 'Aufgebraucht · ' + reset;
+    if (p.art === 'knapp') return 'Bei diesem Tempo leer ' + wannText(p.leer) + ' · ' + reset;
+    return (p.art === 'reicht' ? 'Reicht bei diesem Tempo · ' : '') + reset;
+  }
+
+  // Blatt mit freiem Inhalt; der Fokus kehrt beim Schließen zum auslösenden Knopf zurück
+  let plusHerkunft = null, plusAuf = null;
+  function plusZeigen(titel, kinder, nachZu) {
+    if ($('plus-hg').hidden) plusHerkunft = document.activeElement;
+    plusAuf = nachZu || null;
+    $('plus-titel').textContent = titel;
+    $('plus-inhalt').replaceChildren(...kinder);
+    $('plus-hg').hidden = false;
+    document.body.classList.add('blatt-offen');
+  }
+  function plusZu() {
+    if ($('plus-hg').hidden) return;
+    $('plus-hg').hidden = true;
+    document.body.classList.remove('blatt-offen');
+    const f = plusAuf; plusAuf = null; if (f) f();
+    if (plusHerkunft && plusHerkunft.isConnected) plusHerkunft.focus({ preventScroll: true });
+  }
+  $('plus-zu').addEventListener('click', plusZu);
+  $('plus-hg').addEventListener('click', (e) => { if (e.target === $('plus-hg')) plusZu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') plusZu(); });
+
+  // Zum Ziel springen: Reiter oder Karte auf „Heute“
+  // Lange Listen kurz halten, auf Wunsch ganz zeigen
+  const allesOffen = { ideen: false, projekte: false };
+  function alleKnopf(was, anzahl, zeichnen) {
+    const b = el('button', { class: 'link', type: 'button', text: allesOffen[was] ? 'Weniger zeigen' : 'Alle ' + anzahl + ' zeigen' });
+    b.addEventListener('click', () => { allesOffen[was] = !allesOffen[was]; zeichnen(); });
+    return b;
+  }
+  function springen(x) {
+    plusZu();
+    if (x.sitzung) return detailZeigen(x.sitzung);
+    const reiter = document.querySelector('[data-ansicht="' + x.ziel + '"]');
+    if (x.art === 'Projekte') { allesOffen.projekte = true; zeichneProjekte(); }
+    if (x.art === 'Ideen') { allesOffen.ideen = true; zeichneHeute(); }
+    tab(reiter ? x.ziel : 'heute');
+    const eintrag = x.titel && [...(reiter || $(x.ziel) || document).querySelectorAll('.zeile > div:first-child > div:first-child')].find((z) => z.textContent === x.titel);
+    const k = eintrag ? eintrag.closest('.zeile') : reiter ? null : $(x.ziel);
+    if (!k) return;
+    k.scrollIntoView({ block: eintrag ? 'center' : 'start' });
+    k.classList.remove('gezeigt'); void k.offsetWidth; k.classList.add('gezeigt');
+  }
+
+  /* Jetzt zählt */
+  function spaeterLesen() {
+    const heute = P.datum(new Date()), s = lesen('jarvis.spaeter', null);
+    return s && s.tag === heute ? s.ids : [];
+  }
+  function punkteOffen() {
+    const weg = spaeterLesen();
+    return P.offenePunkte(w, sitzungenOffen(), new Date()).filter((x) => !weg.includes(x.id));
+  }
+  function zeichneJetzt() {
+    zeichneRinge();
+    const alle = punkteOffen();
+    const x = alle.find((p) => p.rang >= 45);
+    const box = $('jetzt-inhalt');
+    if (!x) {
+      box.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Jetzt zählt' }), el('h2', { class: 'jetzt-titel', text: Object.keys(daten).length ? 'Nichts Dringendes' : 'Noch keine Daten' }),
+        el('p', { class: 'sub', text: Object.keys(daten).length ? 'Alles Wichtige ist erledigt oder verschoben.' : 'Der Mac hat noch nichts gesendet.' }));
+      return;
+    }
+    const los = el('button', { class: 'link', type: 'button', text: x.sitzung ? 'Lesen' : 'Ansehen' });
+    los.addEventListener('click', () => springen(x));
+    const sp = el('button', { class: 'link ruhig', type: 'button', text: 'Später' });
+    sp.addEventListener('click', () => {
+      const ids = [...spaeterLesen(), x.id];
+      merken('jarvis.spaeter', { tag: P.datum(new Date()), ids });
+      zeichneJetzt();
+      toast('Bis morgen ausgeblendet.', 'info', { text: 'Rückgängig', tun: () => { merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: spaeterLesen().filter((i) => i !== x.id) }); zeichneJetzt(); } });
+    });
+    box.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Jetzt zählt · ' + x.art }), el('h2', { class: 'jetzt-titel', text: x.titel }), el('p', { class: 'sub', text: x.sub }), el('div', { class: 'link-reihe' }, [los, sp]));
+  }
+
+  /* Ringe: außen der Tag (Punkte = Termine heute), Mitte 5-Stunden-Limit, innen Wochenlimit */
+  function limitRest(teil) {
+    const ko = w('kontingent');
+    const f = ko && (ko.fenster || []).find((x) => teil.test(x.label));
+    if (!f) return null;
+    const p = P.prognose(f, ko.stand, new Date());
+    return p && p.art === 'neu' ? 100 : Math.max(0, 100 - f.verbraucht);
+  }
+  function termineHeute() {
+    const j = new Date();
+    return (((w('termine') || {}).naechste) || []).map((x) => ({ x, z: P.terminZeit(x, j) })).filter((t) => t.z.tage === 0);
+  }
+  function zeichneRinge() {
+    const j = new Date(), tag = (j.getHours() * 60 + j.getMinutes()) / 1440;
+    const bogen = (r, anteil, klasse) => {
+      const u = 2 * Math.PI * r;
+      return '<circle class="spur" cx="50" cy="50" r="' + r + '"/>' + (anteil > 0 ? '<circle class="' + klasse + '" cx="50" cy="50" r="' + r + '" stroke-dasharray="' + (u * anteil).toFixed(1) + ' ' + u.toFixed(1) + '"/>' : '');
+    };
+    const punkte = termineHeute().filter((t) => t.z.min !== null).map((t) => {
+      const a = (t.z.min / 1440) * 2 * Math.PI;
+      return '<circle class="termin" cx="' + (50 + 44 * Math.cos(a)).toFixed(1) + '" cy="' + (50 + 44 * Math.sin(a)).toFixed(1) + '" r="4.5"/>';
+    }).join('');
+    const f = limitRest(/stunden/i), wo = limitRest(/woche/i);
+    $('reaktor').innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)">' + bogen(44, tag, 'r-tag') + bogen(33, (f ?? 0) / 100, 'r-fuenf' + (f !== null && f < 15 ? ' knapp' : '')) + bogen(22, (wo ?? 0) / 100, 'r-woche' + (wo !== null && wo < 15 ? ' knapp' : '')) + punkte + '</g><circle class="kern" cx="50" cy="50" r="7"/></svg>';
+  }
+  $('reaktor').addEventListener('click', () => {
+    const f = limitRest(/stunden/i), wo = limitRest(/woche/i), t = termineHeute();
+    const reihe = (klasse, kopf, sub) => el('div', { class: 'ring-zeile' }, [el('span', { class: 'ring-probe ' + klasse }), el('div', null, [el('b', { text: kopf }), el('div', { class: 'sub', text: sub })])]);
+    plusZeigen('Deine Ringe', [
+      reihe('r-tag', 'Außen: dein Tag', t.length ? t.map(({ x }) => (x.uhrzeit ? x.uhrzeit + ' ' : '') + x.text).join(' · ') : 'Mitternacht ist oben. Heute keine Termine.'),
+      reihe('r-fuenf', 'Mitte: 5-Stunden-Limit', f === null ? 'Noch keine Werte' : f + ' % übrig'),
+      reihe('r-woche', 'Innen: Wochenlimit', wo === null ? 'Noch keine Werte' : wo + ' % übrig')
+    ]);
+    $('plus-zu').focus();
+  });
+
+  /* Ich habe Zeit: genau zwei Vorschläge */
+  let zeitRunde = 0;
+  function zeitZeigen(minuten) {
+    const wahl = el('div', { class: 'zeit-wahl', role: 'group', 'aria-label': 'Wie viel Zeit hast du?' }, [5, 15, 30, 60].map((m) => {
+      const b = el('button', { class: 'chip' + (m === minuten ? ' aktiv' : ''), type: 'button', 'aria-pressed': String(m === minuten), text: m + ' Min.' });
+      b.addEventListener('click', () => { zeitRunde = 0; merken('jarvis.zeit', m); zeitZeigen(m); });
+      return b;
+    }));
+    const punkte = punkteOffen();
+    const zwei = P.zeitfenster(punkte, minuten, zeitRunde);
+    const karten = zwei.map((x) => {
+      const b = el('button', { class: 'vorschlag', type: 'button' }, [el('span', { class: 'kleinbuchstaben', text: x.art + ' · ca. ' + x.min + ' Min.' }), el('b', { text: x.titel }), el('span', { class: 'sub', text: x.sub })]);
+      b.addEventListener('click', () => springen(x));
+      return b;
+    });
+    const andere = el('button', { class: 'knopf zweit', type: 'button', text: 'Andere zwei' });
+    andere.addEventListener('click', () => { zeitRunde++; zeitZeigen(minuten); });
+    plusZeigen('Ich habe Zeit', [wahl, ...(karten.length ? karten : [leer('Dafür ist gerade nichts offen. Genieß die Pause.')]), punkte.filter((x) => x.min <= minuten).length > 2 ? andere : el('span')]);
+  }
+  $('zeit-knopf').addEventListener('click', () => { zeitRunde = 0; zeitZeigen(lesen('jarvis.zeit', 15)); $('plus-zu').focus(); });
+
+  /* Seit deinem letzten Besuch: nach 30 Minuten Pause zählt ein neuer Besuch */
+  const PAUSE_MS = 30 * 60000;
+  let besuchBasis = null;
+  function besuchMerken() { if (vollGeladen) merken('jarvis.besuch', { zeit: Date.now(), basisZeit: besuchBasis ? besuchBasis.zeit : null, stand: P.abdruck(w) }); }
+  function besuchPruefen() {
+    if (!vollGeladen) return;
+    const alt = lesen('jarvis.besuch', null);
+    if (alt && alt.stand && Date.now() - alt.zeit > PAUSE_MS) besuchBasis = { zeit: alt.zeit, stand: alt.stand };
+    besuchMerken();
+    const k = $('besuch-karte');
+    const neu = besuchBasis ? P.unterschied(besuchBasis.stand, P.abdruck(w)) : [];
+    k.hidden = !neu.length;
+    if (!neu.length) return;
+    const zu = el('button', { class: 'link ruhig', type: 'button', text: 'Gesehen' });
+    zu.addEventListener('click', () => { besuchBasis = null; k.hidden = true; });
+    k.replaceChildren(el('div', { class: 'besuch-kopf' }, [el('h2', { text: 'Seit deinem letzten Besuch' }), zu]), ...neu.map((x) => {
+      const b = el('button', { class: 'besuch-zeile', type: 'button' }, [el('span', { text: x.text }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]);
+      b.addEventListener('click', () => springen(x));
+      return b;
+    }));
+  }
+
+  /* Idee einsprechen: geht als Chat-Nachricht mit festem Anfang an den Mac, der sie im Ideen-Eingang ablegt */
+  const IDEE_KOPF = '💡 Idee: ';
+  async function ideeSenden(text) { await api('jarvis_chat', { methode: 'POST', kopf: { Prefer: 'return=minimal' }, body: { rolle: 'user', text: IDEE_KOPF + text } }); }
+  let sendetNach = false;
+  async function ideenNachsenden() {
+    if (sendetNach) return;
+    sendetNach = true;
+    try {
+      let liste = lesen('jarvis.ideen', []);
+      const n = liste.length;
+      while (liste.length) { await ideeSenden(liste[0]); liste = lesen('jarvis.ideen', []).slice(1); merken('jarvis.ideen', liste); }
+      if (n) toast(n === 1 ? 'Deine wartende Idee ist gesendet.' : n + ' wartende Ideen sind gesendet.', 'ok');
+    } catch (e) { /* weiter ohne Netz: beim nächsten Laden */ }
+    finally { sendetNach = false; }
+  }
+  function ideeZeigen(sofort) {
+    const feldText = el('textarea', { id: 'idee-text', rows: '5', 'aria-label': 'Deine Idee', placeholder: 'Sprich los oder tippe …' });
+    feldText.value = lesen('jarvis.entwurf', '');
+    feldText.addEventListener('input', () => merken('jarvis.entwurf', feldText.value));
+    const hinweis = el('p', { class: 'leise klein', role: 'status', text: 'Wird nur gesammelt, nichts wird von allein umgesetzt.' });
+    const mikro = el('button', { class: 'mikro', type: 'button', 'aria-label': 'Aufnahme starten' });
+    mikro.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+    let vorher = '', gestoert = false;
+    const d = new window.Diktat({
+      text: (t) => { feldText.value = (vorher ? vorher + ' ' : '') + t; merken('jarvis.entwurf', feldText.value); },
+      ende: () => { mikro.classList.remove('an'); mikro.setAttribute('aria-label', 'Aufnahme starten'); if (!gestoert) hinweis.textContent = 'Wird nur gesammelt, nichts wird von allein umgesetzt.'; },
+      hinweis: (t) => { gestoert = true; hinweis.textContent = t; feldText.focus(); }
+    });
+    const halt = () => d.stopp();
+    const start = () => { gestoert = false; vorher = feldText.value.trim(); if (d.start()) { mikro.classList.add('an'); mikro.setAttribute('aria-label', 'Aufnahme beenden'); hinweis.textContent = 'Ich höre zu. Zum Beenden noch einmal tippen.'; } };
+    mikro.addEventListener('click', () => (d.laeuft ? d.stopp() : start()));
+    const senden = el('button', { class: 'knopf', type: 'button', text: 'Idee ablegen' });
+    senden.addEventListener('click', async () => {
+      d.stopp();
+      const t = feldText.value.trim();
+      if (!t) { hinweis.textContent = 'Noch keine Idee eingetragen.'; feldText.focus(); return; }
+      senden.disabled = true;
+      let wartet = false;
+      try { await ideeSenden(t); }
+      catch (e) {
+        if ($('app').hidden) return;   // abgemeldet: der Entwurf bleibt stehen
+        merken('jarvis.ideen', [...lesen('jarvis.ideen', []), t]); wartet = true;
+      }
+      localStorage.removeItem('jarvis.entwurf');
+      plusZu();
+      toast(wartet ? 'Gemerkt. Wird gesendet, sobald du Netz hast.' : 'Idee abgelegt. Der Mac holt sie beim nächsten Abgleich ab.', wartet ? 'warn' : 'ok');
+    });
+    plusZeigen('Neue Idee', [el('div', { class: 'idee-feld' }, [feldText, mikro]), hinweis, senden], () => { d.stopp(); document.removeEventListener('diktat-stopp', halt); });
+    document.addEventListener('diktat-stopp', halt);
+    if (sofort) start();
+  }
+  $('idee-knopf').addEventListener('click', () => ideeZeigen(true));
+
+  /* Suche über Termine, Projekte, Ideen, Sitzungen und Chat */
+  async function sucheZeigen() {
+    const feldSuche = el('input', { type: 'search', id: 'suche-feld', placeholder: 'Termin, Projekt, Idee …', 'aria-label': 'Suchen', autocomplete: 'off', enterkeyhint: 'search' });
+    const treffer = el('div', { class: 'treffer', 'aria-live': 'polite' });
+    const zeigen = () => {
+      const liste = P.suchen(P.verzeichnis(w, sitzungenOffen(), chatZeilen), feldSuche.value);
+      if (!feldSuche.value.trim()) return treffer.replaceChildren(leer('Durchsucht Termine, Projekte, Ideen, Sitzungen und Chat.'));
+      if (!liste.length) return treffer.replaceChildren(leer('Nichts gefunden. Versuch ein kürzeres Wort.'));
+      treffer.replaceChildren(...['Termine', 'Projekte', 'Ideen', 'Sitzungen', 'Chat'].flatMap((art) => {
+        const t = liste.filter((x) => x.art === art);
+        return t.length ? [el('div', { class: 'kleinbuchstaben', text: art + ' (' + t.length + ')' }), ...t.slice(0, 8).map((x) => {
+          const b = el('button', { class: 'treffer-zeile', type: 'button' }, [el('span', { text: x.titel }), el('span', { class: 'sub', text: x.sub })]);
+          b.addEventListener('click', () => springen(x));
+          return b;
+        })] : [];
+      }));
+    };
+    feldSuche.addEventListener('input', zeigen);
+    plusZeigen('Suchen', [feldSuche, treffer]);
+    zeigen();
+    feldSuche.focus();
+    if (!chatZeilen.length) { await chatLaden(); if (feldSuche.isConnected && feldSuche.value) zeigen(); }
+  }
+  $('suche-knopf').addEventListener('click', sucheZeigen);
 
   // Start
   (async () => {
-    if (await gueltigesToken()) ansichtApp(); else ansichtAnmelden();
+    let drin = !!sitzungLesen();
+    try { drin = !!(await gueltigesToken()); } catch (e) { /* ohne Netz: letzten Stand zeigen */ }
+    if (drin) ansichtApp(); else ansichtAnmelden();
   })();
 })();
