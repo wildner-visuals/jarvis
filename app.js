@@ -55,6 +55,10 @@
     toastTimer = setTimeout(() => { t.hidden = true; }, aktion ? 6000 : ((art === 'warn' || art === 'fehler') ? 5000 : 3000));
   }
 
+  /* Solange ein Blatt offen ist, scrollt der Hintergrund nicht mit */
+  function hintergrundSperren() { document.body.classList.toggle('blatt-offen', [...document.querySelectorAll('.blatt-hg')].some((x) => !x.hidden)); }
+  function fokusZurueck(e) { if (e && e.isConnected && e !== document.body) e.focus({ preventScroll: true }); }
+
   /* Blatt für Hilfe und Neuigkeiten */
   function blatt(titel, punkte, nachZu) {
     $('blatt-titel').textContent = titel;
@@ -62,8 +66,10 @@
     punkte.forEach(([kopf, text]) => ul.append(el('li', null, [el('b', { text: kopf }), ' ' + text])));
     $('blatt-inhalt').replaceChildren(ul);
     const hg = $('blatt-hg');
+    const herkunft = document.activeElement;
     hg.hidden = false;
-    const zu = () => { hg.hidden = true; if (nachZu) nachZu(); };
+    hintergrundSperren();
+    const zu = () => { hg.hidden = true; hintergrundSperren(); fokusZurueck(herkunft); if (nachZu) nachZu(); };
     $('blatt-zu').onclick = zu;
     hg.onclick = (e) => { if (e.target === hg) zu(); };
     $('blatt-zu').focus();
@@ -917,16 +923,19 @@
       gekuerzt ? el('p', { class: 'leise klein', text: 'Gekürzt: die ersten ' + s.antwort.length + ' von ' + s.antwort_laenge + ' Zeichen. Den Rest findest du in der Desktop-App.' }) : null
     ];
   }
-  let detailSitzung = null;
+  let detailSitzung = null, detailHerkunft = null;
   function detailZeigen(s) {
     detailSitzung = s;
     $('detail-inhalt').replaceChildren(...sitzungInhalt(s).filter(Boolean));
     $('detail-erledigt').hidden = s.status === 'fertig';
     const hg = $('detail-hg');
+    if (hg.hidden) detailHerkunft = document.activeElement;
     hg.hidden = false;
-    $('detail-zu').focus();
+    hintergrundSperren();
+    $('detail-inhalt').parentNode.scrollTop = 0;
+    $('detail-zu').focus({ preventScroll: true });
   }
-  function detailZu() { $('detail-hg').hidden = true; sprechenStop(); detailSitzung = null; }
+  function detailZu() { $('detail-hg').hidden = true; hintergrundSperren(); sprechenStop(); detailSitzung = null; fokusZurueck(detailHerkunft); }
   $('detail-zu').addEventListener('click', detailZu);
   $('detail-hg').addEventListener('click', (e) => { if (e.target === $('detail-hg')) detailZu(); });
   $('detail-vorlesen').addEventListener('click', () => detailSitzung && sprich((detailSitzung.titel || '') + '. ' + (detailSitzung.antwort || '')));
@@ -1102,7 +1111,7 @@
   function plusZu() {
     if ($('plus-hg').hidden) return;
     $('plus-hg').hidden = true;
-    document.body.classList.remove('blatt-offen');
+    hintergrundSperren();
     const f = plusAuf; plusAuf = null; if (f) f();
     if (plusHerkunft && plusHerkunft.isConnected) plusHerkunft.focus({ preventScroll: true });
   }
