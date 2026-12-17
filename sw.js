@@ -1,7 +1,9 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v24';
+const CACHE = 'jarvis-v25';
 const FILES = ['update-sofort.js', './', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'hub.js', 'zurueck.js', 'app.js', 'zoomsperre.js',
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  // Symbole der Kacheln, damit das Dashboard auch ohne Netz vollständig ist
+  ...['todo', 'habit', 'anouk', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag'].map(a => 'apps/' + a + '/icons/icon-192.png')];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

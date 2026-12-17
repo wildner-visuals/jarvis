@@ -1,5 +1,15 @@
 # Status: Jarvis
 
+## Stand 18.12.2026: 7 Optimierungsrunden (Service Worker v25)
+1. Chat: nicht gesendete oder angefangene Nachricht bleibt erhalten. Warum: Bei einem Fehler war der Text weg.
+2. Häkchen auf der Festplatten-Karte und aufgeklappte Hinweise überleben das Nachladen. Warum: Der Abgleich alle 60 s zeichnet neu.
+3. Zahl am Termine-Reiter (heute plus überfällig), Überfällig steht oben und ist leer ausgeblendet. Warum: ohne Öffnen sichtbar.
+4. Bei offenem Blatt scrollt der Hintergrund nicht, der Fokus kehrt zurück.
+5. Ohne Netz sofort ein Hinweis.
+6. Bis 360 px Breite passt alles ins Bild. Warum: bei 320 px ragte „Ich habe Zeit“ 28 px heraus.
+7. Kachel-Symbole liegen im Offline-Speicher.
+- Geprüft am Mac im Browser mit erfundenen Daten: Runden 1, 2, 3, 4, 5, 6 und 7. Nicht geprüft: iPhone, echte Daten.
+
 ## Stand 18.12.2026: 5 Verbesserungsrunden (Service Worker v16)
 1. Jarvis öffnet mit „Heute“, Start heißt „Dashboard“ und zeigt „Heute“ über den Kacheln. Warum: Julius will zuerst heute sehen, dann das Dashboard. Gruß mit Datum oben.
 2. Dashboard-Kacheln mit App-Farbe und Leuchten. Warum: schneller wiedererkennen.

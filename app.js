@@ -85,8 +85,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-runden';
+  const NEWS_ID = '2026-12-18-sieben';
   const NEWS = [
+    ['Sieben Verbesserungen:', 'Eine nicht gesendete Chat-Nachricht bleibt stehen. Häkchen verschwinden beim Nachladen nicht mehr. Am Termine-Reiter steht, wie viel heute oder überfällig ist. Ohne Netz siehst du sofort einen Hinweis, und die App passt auch auf schmale Handys.'],
     ['Neu:', 'Jarvis öffnet mit „Heute“, das Dashboard liegt daneben. Kacheln, Diagramme und Karten sehen frischer aus und bei schwachem Netz lädt die App schneller.'],
     ['Start:', 'Jarvis ist jetzt dein Startbildschirm. Kachel antippen öffnet die App, „‹ Jarvis“ führt zurück.'],
     ['Apps wählen und Gruppen:', 'unten auf der Startseite bei „Einstellungen“.'],
