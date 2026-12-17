@@ -470,3 +470,15 @@ body.blatt-offen { overflow: hidden; }
 
 /* Runde 1: Heute zuerst */
 .gruss { font-size: 20px; margin: 10px 2px 0; letter-spacing: .2px; }
+
+/* Runde 2: Dashboard-Kacheln mit Farbe */
+.kacheln { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.kachel { position: relative; overflow: hidden; align-items: center; justify-content: flex-start; text-align: center; gap: 9px; min-height: 118px; padding: 16px 8px 12px; border: 1px solid color-mix(in srgb, var(--c) 32%, var(--linie)); border-left-width: 1px; border-radius: 22px; font-size: 13px; line-height: 1.25;
+  background: radial-gradient(120px 90px at 50% 0, color-mix(in srgb, var(--c) 28%, transparent), transparent 75%), linear-gradient(180deg, var(--flaeche2), var(--flaeche)); box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 10%, transparent); }
+.kachel img { border-radius: 14px; box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 38%, transparent); }
+.kachel span { overflow-wrap: anywhere; hyphens: auto; }
+.auftritt > .kacheln > .kachel { animation: einblenden .3s ease-out both; }
+.auftritt > .kacheln > .kachel:nth-child(2) { animation-delay: 40ms; } .auftritt > .kacheln > .kachel:nth-child(3) { animation-delay: 80ms; }
+.auftritt > .kacheln > .kachel:nth-child(4) { animation-delay: 120ms; } .auftritt > .kacheln > .kachel:nth-child(5) { animation-delay: 160ms; }
+.auftritt > .kacheln > .kachel:nth-child(6) { animation-delay: 200ms; } .auftritt > .kacheln > .kachel:nth-child(n+7) { animation-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) { .auftritt > .kacheln > .kachel { animation: none; } }

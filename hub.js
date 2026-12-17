@@ -40,7 +40,7 @@
     const sichtbar = APPS.filter((a) => !versteckt.includes(a.id));
     $('kacheln').replaceChildren(...sichtbar.map((a) => {
       const k = H.el('a', { class: 'kachel', href: 'apps/' + a.ordner + '/' }, [
-        H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '40', height: '40' }),
+        H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '52', height: '52', decoding: 'async' }),
         H.el('span', { text: a.name })
       ]);
       k.style.setProperty('--c', a.farbe);
