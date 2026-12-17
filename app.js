@@ -233,6 +233,7 @@
 
     const tb = w('tagesbot');
     const tk = $('tagesbot-karte');
+    const hinweiseOffen = !!(tk.querySelector('details') || {}).open;   // aufgeklappt bleibt aufgeklappt
     tk.replaceChildren();
     if (tb) {
       tk.append(el('h2', { text: 'Tagesbot' }), el('p', { class: 'leise klein', text: 'Stand ' + (feld(tb, ['stand']) || '?') }));
@@ -243,7 +244,9 @@
         tb.entscheidungen.forEach((e) => tk.append(zeile([el('div', { text: feld(e, ['was']) }), el('div', { class: 'sub', text: feld(e, ['vorschlag']) })])));
       }
       if ((tb.hinweise || []).length) {
-        tk.append(el('details', null, [el('summary', { class: 'leise', text: 'Hinweise (' + tb.hinweise.length + ')' }), ...tb.hinweise.map((h) => el('p', { class: 'leise klein', text: h }))]));
+        const det = el('details', null, [el('summary', { class: 'leise', text: 'Hinweise (' + tb.hinweise.length + ')' }), ...tb.hinweise.map((h) => el('p', { class: 'leise klein', text: h }))]);
+        det.open = hinweiseOffen;
+        tk.append(det);
       }
     } else {
       tk.append(el('h2', { text: 'Tagesbot' }), leer('Noch kein Lauf. Erscheint nach dem nächsten Mac-Lauf.'));
@@ -641,6 +644,7 @@
     toast((r.geaendert ? 'Neue Daten geladen' : 'Schon aktuell') + ' · Stand ' + r.stand, 'ok');
   }
 
+  const ordnerGewaehlt = new Set();   // Häkchen überleben das Nachladen
   /* Festplatte: leere Ordner mit Häkchen auswählen, Mac verschiebt sie in den Prüfordner */
   function zeichnePlatte() {
     const p = w('platte');
@@ -656,6 +660,8 @@
     const boxen = [];
     leere.forEach((pfad) => {
       const box = el('input', { class: 'haken', type: 'checkbox' });
+      box.checked = ordnerGewaehlt.has(pfad);
+      box.addEventListener('change', () => { if (box.checked) ordnerGewaehlt.add(pfad); else ordnerGewaehlt.delete(pfad); });
       boxen.push({ box: box, pfad: pfad });
       k.append(el('div', { class: 'zeile' }, [el('label', null, [box, pfad])]));
     });
@@ -672,6 +678,7 @@
         if (e.status === 'fehler') return toast('Verschieben hat nicht geklappt.', 'fehler');
         const v = ((e.ergebnis || {}).verschoben || []).length;
         const u = ((e.ergebnis || {}).uebersprungen || []).length;
+        ordnerGewaehlt.clear();
         toast(v + ' verschoben' + (u ? ' · ' + u + ' übersprungen' : ''), u ? 'warn' : 'ok');
         datenLaden();
       } catch (err) { toast(err.message || 'Verschieben hat nicht geklappt.', 'fehler'); }
