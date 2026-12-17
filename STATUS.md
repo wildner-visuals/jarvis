@@ -28,7 +28,7 @@ Gebaut: Start-Reiter mit 7 Kacheln, „‹ Jarvis“ in jeder App, Apps wählen,
 - Apps auf demselben Gerät teilen ihre Daten unabhängig vom Jarvis-Konto; jede App behält ihre eigene Anmeldung.
 - Keine App schreibt schon in `eintraege`, die Heute-Karte bleibt bis Phase 2 leer. Übergabe nur Platzhalter.
 - Gruppen teilen noch keine App-Daten, nur künftige Einträge.
-- Push nur in den einzeln installierten Apps, nicht in den Kopien.
+- **Push in den Kopien (17.12.2026):** To-Do, Habit-Tracker, Vergissmeinnicht, Haus-Cockpit, Bug-Out-Bag. Jede Kopie nutzt ihren eigenen Service Worker (sonst würde Jarvis' Anmeldung ersetzt), Tipp auf die Nachricht öffnet die Kopie. Geprüft in allen 5 mit nachgestellter Anmeldung; **kein echter Push, nicht auf dem iPhone getestet**. Wer Einzel-App und Jarvis angemeldet hat, bekommt Nachrichten doppelt.
 - `jarvis_*`-Regeln bleiben bei `pan@haushalt.local` (bewusst: Regeln liegen nicht vollständig im Repo, Ersetzen könnte sie aufweichen).
 - Finanzrechner und weitere Apps (Lager, Rauchfrei, Bucket-Shot, Level-IRL u. a.) sind nicht im Hub.
 - **Gleichstand (Julius, 17.12.2026):** nach jeder App-Änderung `python3 tools/apps-holen.py`, committen, pushen; Kontrolle mit `python3 tools/apps-holen.py --pruefen`. Warum: Einzel-App (für andere) und Jarvis-Kopie (für Julius) sollen denselben Stand haben.

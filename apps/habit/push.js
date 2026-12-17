@@ -13,6 +13,12 @@
   const NEIN = 'push.nein.' + APP;   // speichert die Anfrage-Runde, in der „Nein“ gesagt wurde
   const GERAET = 'push.geraet';      // zufällige Kennung dieses Geräts, nur zum Zählen
 
+  async function eigenerWorker() {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    const w = reg.installing || reg.waiting;
+    if (!reg.active && w) await new Promise(fertig => w.addEventListener('statechange', () => { if (w.state === 'activated' || w.state === 'redundant') fertig(); }));
+    return reg;
+  }
   function unterstuetzt() {
     return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   }
@@ -77,7 +83,7 @@
     if (erlaubnis !== 'granted') { merkeNein(); return 'nein'; }
     const key = await holeSchluessel();
     if (!key) return 'fehler';
-    const reg = await navigator.serviceWorker.ready;
+    const reg = await eigenerWorker();
     // Alte Anmeldung (evtl. mit altem Schlüssel) verwerfen und neu anmelden
     const alt = await reg.pushManager.getSubscription();
     if (alt) await alt.unsubscribe();
@@ -92,7 +98,7 @@
   window.pushStatusMelden = async function (erledigt, datum) {
     try {
       if (!unterstuetzt() || Notification.permission !== 'granted') return false;
-      const reg = await navigator.serviceWorker.ready;
+      const reg = await eigenerWorker();
       const sub = await reg.pushManager.getSubscription();
       if (!sub) return false;
       const r = await fetch(URL_ABO, {
@@ -110,7 +116,7 @@
   async function pruefen() {
     if (!unterstuetzt()) return false;
     if (Notification.permission !== 'granted') return false;
-    const reg = await navigator.serviceWorker.ready;
+    const reg = await eigenerWorker();
     const sub = await reg.pushManager.getSubscription();
     if (!sub) return false;
     const key = await holeSchluessel();
@@ -127,7 +133,7 @@
     try {
       if (localStorage.getItem(RESET) === '1') return;
       if ('serviceWorker' in navigator) {
-        const reg = await navigator.serviceWorker.ready;
+        const reg = await eigenerWorker();
         const sub = await reg.pushManager.getSubscription();
         if (sub) await sub.unsubscribe();
       }

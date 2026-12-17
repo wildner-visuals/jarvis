@@ -23,6 +23,13 @@ LISTE = {
     "haus": ("Haus-Cockpit", "haus-cockpit-"),
     "bugoutbag": ("Bug-Out-Bag", "bugoutbag-"),
 }
+EIGENER = """  async function eigenerWorker() {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    const w = reg.installing || reg.waiting;
+    if (!reg.active && w) await new Promise(fertig => w.addEventListener('statechange', () => { if (w.state === 'activated' || w.state === 'redundant') fertig(); }));
+    return reg;
+  }
+"""
 ENDUNGEN = {".html", ".js", ".css", ".svg", ".png", ".webmanifest"}
 
 
@@ -55,15 +62,24 @@ for name, (ordner, vorsatz) in LISTE.items():
 
     seite = ziel / "index.html"
     html = seite.read_text()
-    # Installiert wird nur Jarvis; Push bleibt bei den einzeln installierten Apps (Phase 1 ohne Push-Änderungen)
+    # Installiert wird nur Jarvis
     html = ersetzen(html, r'<link rel="manifest"[^>]*>\n?', "", seite)
-    html = re.sub(r'<script src="(push|pushplatz)\.js"[^>]*></script>\n?', "", html)
     html = ersetzen(html, r"</head>", '<script src="../../zurueck.js" defer></script>\n</head>', seite)
     seite.write_text(html)
 
     # Eigener Offline-Speicher, damit Kopie und Original sich nicht gegenseitig löschen (gleiche Adresse)
     sw = ziel / "sw.js"
     sw.write_text(ersetzen(sw.read_text(), "'" + re.escape(vorsatz), "'hub-" + vorsatz, sw))
+    # Push: jede Kopie meldet sich mit ihrem eigenen Service Worker an. ".ready" könnte beim ersten Laden
+    # den von Jarvis liefern und dessen Anmeldung ersetzen.
+    push = ziel / "push.js"
+    if push.exists():
+        js = ersetzen(push.read_text(), r"await navigator\.serviceWorker\.ready", "await eigenerWorker()", push, 4)
+        js = ersetzen(js, r"  function unterstuetzt\(\) \{", EIGENER + "  function unterstuetzt() {", push)
+        push.write_text(js)
+        # Tipp auf die Nachricht öffnet die App im Hub ("/" gäbe es hier nicht)
+        sw.write_text(ersetzen(sw.read_text(), r"clients\.openWindow\(\(event\.notification\.data && event\.notification\.data\.url\) \|\| '/'\)",
+                               "clients.openWindow('./')", sw))
     if not PRUEFEN:
         print(f"{name}: aus {ordner}")
     elif not gleich(ziel, HUB / "apps" / name):
