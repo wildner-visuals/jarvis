@@ -484,7 +484,13 @@
     const wort = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : h < 22 ? 'Guten Abend' : 'Gute Nacht';
     $('gruss').textContent = wort + ' · ' + new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   }
+  const reiterStelle = {};   // wo man in jedem Reiter war
   function tab(name) {
+    const vorher = sessionStorage.getItem('jarvis.tab');
+    const sichtbar = document.querySelector('[data-ansicht="' + name + '"]');
+    const derselbe = vorher === name && sichtbar && !sichtbar.hidden;
+    if (derselbe) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }   // zweiter Tipp: nach oben
+    if (vorher) reiterStelle[vorher] = window.scrollY;
     if (name === 'heute') gruss();
     document.querySelectorAll('[data-ansicht]').forEach((s) => {
       s.hidden = s.dataset.ansicht !== name;
@@ -500,7 +506,7 @@
     });
     sessionStorage.setItem('jarvis.tab', name);
     if (name === 'chat') { chatLaden(); timerChatStart(); } else { timerChatStop(); }
-    window.scrollTo(0, 0);
+    window.scrollTo(0, reiterStelle[name] || 0);
   }
   function timerChatStart() { timerChatStop(); timerChat = setInterval(() => { if (!document.hidden) chatLaden(); }, 5000); }
   function timerChatStop() { if (timerChat) clearInterval(timerChat); timerChat = null; }
