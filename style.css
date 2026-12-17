@@ -482,3 +482,13 @@ body.blatt-offen { overflow: hidden; }
 .auftritt > .kacheln > .kachel:nth-child(4) { animation-delay: 120ms; } .auftritt > .kacheln > .kachel:nth-child(5) { animation-delay: 160ms; }
 .auftritt > .kacheln > .kachel:nth-child(6) { animation-delay: 200ms; } .auftritt > .kacheln > .kachel:nth-child(n+7) { animation-delay: 240ms; }
 @media (prefers-reduced-motion: reduce) { .auftritt > .kacheln > .kachel { animation: none; } }
+
+/* Runde 3: Grafiken */
+.balken { height: 150px; gap: 5px; padding: 0 2px; background: repeating-linear-gradient(to top, color-mix(in srgb, var(--linie) 65%, transparent) 0 1px, transparent 1px 25%); }
+.balken > div { border-radius: 7px 7px 2px 2px; transform-origin: bottom; animation: wachsen .5s cubic-bezier(.2,.8,.3,1) both; box-shadow: 0 0 10px color-mix(in srgb, var(--akzent) 25%, transparent); }
+.balken > div:nth-child(even) { animation-delay: 60ms; }
+.balken > div.best { background: linear-gradient(180deg, var(--gut), var(--akzent2)); box-shadow: 0 0 14px color-mix(in srgb, var(--gut) 45%, transparent); }
+@keyframes wachsen { from { transform: scaleY(0); } }
+.kennzahl { font-variant-numeric: tabular-nums; }
+.kennzahl.plus { color: var(--gut); } .kennzahl.minus { color: var(--schlecht); }
+@media (prefers-reduced-motion: reduce) { .balken > div { animation: none; } }

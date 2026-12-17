@@ -337,9 +337,12 @@
       const balken = el('div', { class: 'balken', role: 'img', 'aria-label': 'Aufrufe der letzten Videos' });
       v.slice(-14).forEach((x) => {
         const h = Math.max(2, Math.round(((x.aufrufe || 0) / max) * 100));
-        balken.append(el('div', { style: 'height:' + h + '%', 'data-wert': (x.aufrufe || 0) + ' · ' + (x.datum || '') }));
+        const best = (x.aufrufe || 0) === max && max > 1;
+        balken.append(el('div', { class: best ? 'best' : '', style: 'height:' + h + '%', 'data-wert': (x.aufrufe || 0) + ' · ' + (x.datum || '') }));
       });
       bx.append(balken);
+      const bester = v.slice(-14).reduce((a, x) => ((x.aufrufe || 0) > (a.aufrufe || 0) ? x : a));
+      if (bester.aufrufe) bx.append(el('p', { class: 'leise klein', text: 'Stärkstes Video: ' + zahl(bester.aufrufe) + ' Aufrufe' + (bester.datum ? ' (' + bester.datum + ')' : '') }));
       const letztes = v.slice(-14);
       bx.append(el('div', { class: 'balken-beschriftung' }, [el('span', { text: letztes[0].datum || '' }), el('span', { text: letztes[letztes.length - 1].datum || '' })]));
     } else {
@@ -352,7 +355,7 @@
     if (!k) { kb.append(leer('Noch keine Krypto-Daten.')); return; }
     kb.append(el('div', { class: 'raster' }, [
       el('div', null, [el('div', { class: 'leise klein', text: 'Depotwert (Testgeld)' }), el('div', { class: 'kennzahl', text: (typeof k.wert_eur === 'number' ? k.wert_eur.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '?') + ' €' })]),
-      el('div', null, [el('div', { class: 'leise klein', text: 'Rendite' }), el('div', { class: 'kennzahl', text: zahl(k.rendite_prozent) + ' %' })])
+      el('div', null, [el('div', { class: 'leise klein', text: 'Rendite' }), el('div', { class: 'kennzahl ' + (Number(k.rendite_prozent) > 0 ? 'plus' : Number(k.rendite_prozent) < 0 ? 'minus' : ''), text: (Number(k.rendite_prozent) > 0 ? '+' : '') + zahl(k.rendite_prozent) + ' %' })])
     ]));
     kb.append(zeile([el('div', { text: 'Offene Positionen' })], zahl(k.offene_positionen)));
     kb.append(zeile([el('div', { text: 'Letzter Lauf' })], k.letzter_lauf || '–'));
