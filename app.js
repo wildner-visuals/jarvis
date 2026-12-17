@@ -941,6 +941,20 @@
       else { await navigator.clipboard.writeText(text); toast('Kopiert.', 'ok'); }
     } catch (err) { if (err.name !== 'AbortError') toast('Teilen hat nicht geklappt.', 'warn'); }
   }
+  /* Bildschirm bleibt an, solange gelesen oder vorgelesen wird (iPhone ab iOS 18.4) */
+  let wachSperre = null, wachWunsch = false;
+  async function wachBleiben(an) {
+    wachWunsch = an;
+    try {
+      if (an && !wachSperre && navigator.wakeLock) {
+        const s = await navigator.wakeLock.request('screen');
+        if (!wachWunsch || wachSperre) return void s.release();
+        wachSperre = s;
+        s.addEventListener('release', () => { if (wachSperre === s) wachSperre = null; });
+      } else if (!an && wachSperre) { const s = wachSperre; wachSperre = null; await s.release(); }
+    } catch (e) { /* nicht möglich: Bildschirm geht wie gewohnt aus */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && wachWunsch) wachBleiben(true); });
   /* Vorlesen mit der Sprachausgabe des Handys (wie beim Briefing); erneutes Tippen stoppt */
   function sprich(text) {
     if (!text) return toast('Nichts zum Vorlesen.', 'warn');
@@ -948,11 +962,12 @@
     if (speechSynthesis.speaking) { speechSynthesis.cancel(); return toast('Vorlesen gestoppt.', 'info'); }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'de-DE';
-    u.onend = () => toast('Vorlesen beendet.', 'info');
+    u.onend = () => { toast('Vorlesen beendet.', 'info'); if ($('karten-hg').hidden) wachBleiben(false); };
+    wachBleiben(true);
     speechSynthesis.speak(u);
     toast('Liest vor …', 'info');
   }
-  function sprechenStop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  function sprechenStop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); if ($('karten-hg').hidden) wachBleiben(false); }
 
   function standText(s) { return s.stand ? 'Stand ' + s.stand.replace(' ', ', ') + ' Uhr' : ''; }
   function sitzungInhalt(s) {
@@ -989,6 +1004,7 @@
     if (!deck.length) return toast('Keine offenen Sitzungen.', 'info');
     pos = 0;
     $('karten-hg').hidden = false;
+    wachBleiben(true);
     document.body.classList.add('karten-offen');
     kartenZeichnen();
     $('karten-erledigt').focus();
