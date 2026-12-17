@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-17-oliv';
+  const NEWS_ID = '2026-12-18-stichprobe';
   const TITLE = 'Neu: Bug-Out-Bag';
   const NEWS = [
+    ['Kurzer Check:', 'Ein Tipp zieht drei Dinge aus deinem Rucksack, die du kurz prüfst.'],
     ['Neue Farbe:', 'Oliv statt Orange, auch beim Symbol. Gelb und Rot bedeuten jetzt nur noch: bald oder schon abgelaufen.'],
   ];
   const KEY = 'bugoutbag.news';

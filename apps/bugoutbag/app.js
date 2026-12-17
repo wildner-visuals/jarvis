@@ -154,6 +154,15 @@
     </li>`;
   }
 
+  // Stichprobe: drei vorhandene Dinge ziehen, die man kurz in die Hand nimmt
+  let stichprobe = [];
+  function stichprobeZiehen() {
+    const da = daten.items.filter((i) => menge(i) > 0).sort(() => Math.random() - 0.5);
+    stichprobe = da.slice(0, 3).map((i) => i.id);
+    render();
+    if (!da.length) toast('Noch nichts im Rucksack');
+  }
+
   function uebersichtHtml() {
     const alle = daten.items;
     const kritisch = alle.map((i) => ({ i, s: status(i) }))
@@ -190,6 +199,9 @@
         <ul class="liste">${sortiert(offen).map((i) => `<li class="eintrag" data-edit="${i.id}"><div class="kopf"><div class="name">${esc(i.name)}</div><div class="ist mangel"><strong>+${zahl(i.soll - menge(i))}</strong></div></div>${i.ort ? `<div class="meta"><span class="muted">${esc(i.ort)}</span></div>` : ''}</li>`).join('')}</ul>
         <div class="knoepfe"><button class="btn" data-act="einkauf">Einkaufsliste kopieren</button></div>`;
     }
+    const zieh = stichprobe.map((id) => daten.items.find((i) => i.id === id)).filter(Boolean);
+    h += `<div class="knoepfe"><button class="btn" data-act="stichprobe">🎲 3 Dinge kurz prüfen</button></div>`;
+    if (zieh.length) h += `<p class="tip">Funktioniert es noch, ist es voll, liegt es am Platz?</p><ul class="liste">${zieh.map(zeileUebersicht).join('')}</ul>`;
     h += gruppenReiter('uebersicht');
     h += `<p class="tip">${esc(gruppe.tip)}</p>`;
     h += liste.length
@@ -436,6 +448,7 @@
       if (a === 'vorschlag') return vorschlaegeUebernehmen();
       if (a === 'export') return exportieren();
       if (a === 'einkauf') return einkaufKopieren();
+      if (a === 'stichprobe') return stichprobeZiehen();
       if (a === 'kalender') return inKalender();
       if (a === 'ziele') return zieleUebernehmen();
     }
