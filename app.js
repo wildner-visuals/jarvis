@@ -196,12 +196,17 @@
   const w = (key) => (daten[key] && daten[key].wert) || null;
   let vollGeladen = false, gezeichnet = false;
   function neusterStand() { return Object.values(daten).reduce((n, z) => (z.stand > n ? z.stand : n), ''); }
+  // „· vor 5 Min.“, solange der Stand jünger als eine Stunde ist
+  function vorText(n) {
+    const min = Math.floor((Date.now() - new Date(n).getTime()) / 60000);
+    return min >= 1 && min < 60 ? ' · vor ' + min + ' Min.' : '';
+  }
   function standZeigen() {
     const n = neusterStand();
     const alt = !n || Date.now() - new Date(n).getTime() > 20 * 60 * 1000;
     const stand = n ? new Date(n).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
     const heute = n && new Date(n).toDateString() === new Date().toDateString();
-    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : (alt ? 'Mac sendet nicht · ' : 'Stand ') + (heute ? stand.split(', ')[1] + ' Uhr' : stand);
+    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : (alt ? 'Mac sendet nicht · ' : 'Stand ') + (heute ? stand.split(', ')[1] + ' Uhr' : stand) + vorText(n);
     $('stand').classList.toggle('warnung', alt);
     return stand;
   }
