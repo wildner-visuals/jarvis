@@ -505,3 +505,14 @@ body.blatt-offen { overflow: hidden; }
 /* Zahl am Reiter */
 .tabs .reiter-zahl { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: var(--akzent); color: var(--auf-akzent); font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; }
 .tabs .reiter-zahl[hidden] { display: none; }
+
+/* Schmale Handys (bis 360 px): nichts ragt aus dem Bild */
+@media (max-width: 360px) {
+  .jetzt-knoepfe { flex-wrap: wrap; }
+  .jetzt-knoepfe .knopf { flex: 1 1 100%; }
+  .tabs { padding-left: 2px; padding-right: 2px; }
+  .tabs button { min-width: 0; font-size: 10px; padding-left: 0; padding-right: 0; }
+  .gruss { font-size: 18px; }
+  #stand { font-size: 12px; }
+  .kopf .icon { width: 40px; height: 40px; }
+}

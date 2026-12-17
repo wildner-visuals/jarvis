@@ -477,7 +477,10 @@
         void s.offsetWidth; s.classList.add('auftritt');
       }
     });
-    document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('aktiv', b.dataset.tab === name));
+    document.querySelectorAll('.tabs button').forEach((b) => {
+      b.classList.toggle('aktiv', b.dataset.tab === name);
+      if (b.dataset.tab === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
     sessionStorage.setItem('jarvis.tab', name);
     if (name === 'chat') { chatLaden(); timerChatStart(); } else { timerChatStop(); }
     window.scrollTo(0, 0);
