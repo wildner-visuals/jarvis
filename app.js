@@ -136,7 +136,7 @@
   const KEIN_NETZ = 'Keine Verbindung. Du siehst den letzten Stand.';
   function abmelden() {
     sitzungSpeichern(null);
-    ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter'].forEach((k) => localStorage.removeItem(k));
+    ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf'].forEach((k) => localStorage.removeItem(k));
     daten = {}; chatZeilen = []; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false;
     window.JHub.abmelden();
   }
@@ -1016,7 +1016,11 @@
   });
 
   const text = $('chat-text');
-  text.addEventListener('input', () => { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight, 140) + 'px'; });
+  // Angefangene Nachricht bleibt erhalten, auch wenn die App neu lädt (Update) oder das Senden scheitert
+  function chatHoehe() { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight, 140) + 'px'; }
+  text.value = lesen('jarvis.chat-entwurf', '');
+  text.addEventListener('input', () => { chatHoehe(); merken('jarvis.chat-entwurf', text.value); });
+  text.addEventListener('focus', chatHoehe);
   text.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
@@ -1026,10 +1030,14 @@
   $('chat-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const t = text.value.trim();
-    if (!t) return;
+    if (!t || sendet) return;
     text.value = ''; text.style.height = 'auto';
-    try { await chatSenden(t); }
-    catch (err) { toast(err.message || 'Senden hat nicht geklappt.', 'fehler'); }
+    try { await chatSenden(t); merken('jarvis.chat-entwurf', text.value); }
+    catch (err) {
+      text.value = text.value ? t + '\n' + text.value : t;
+      chatHoehe(); merken('jarvis.chat-entwurf', text.value);
+      toast('Nicht gesendet, dein Text steht noch da. ' + (err.message || ''), 'fehler');
+    }
   });
 
   function zurueckImBild() { window.JHub.heuteLaden(); if (admin) datenLaden(); }
