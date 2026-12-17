@@ -1,5 +1,5 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v14';
+const CACHE = 'jarvis-v15';
 const FILES = ['./', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'hub.js', 'zurueck.js', 'app.js', 'zoomsperre.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -30,10 +30,14 @@ self.addEventListener('notificationclick', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(fetch(e.request, { cache: 'no-cache' })
+  // Netz zuerst. Antwortet es nach 2,5 s noch nicht (schwaches Netz), kommt der Stand aus dem Speicher.
+  const netz = fetch(e.request, { cache: 'no-cache' })
     .then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
       return res;
-    })
-    .catch(() => caches.match(e.request, { ignoreSearch: true })));
+    });
+  const gespeichert = () => caches.match(e.request, { ignoreSearch: true });
+  const zuLangsam = new Promise(fertig => setTimeout(fertig, 2500)).then(gespeichert).then(t => t || netz);
+  e.respondWith(Promise.race([netz, zuLangsam]).catch(gespeichert));
+  e.waitUntil(netz.catch(() => {}));
 });
