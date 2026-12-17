@@ -1,5 +1,18 @@
 # Status: Jarvis
 
+## Stand 18.12.2026: 10 weitere Optimierungsrunden mit Recherche (Service Worker v35)
+1. Neuer Tag rechnet Termine und Gruß neu (vorher blieb „heute“ von gestern stehen).
+2. Zahl am App-Symbol (iOS ab 16.4, installiert, Mitteilungen erlaubt).
+3. Herunterziehen lädt neu (installierte Apps können das sonst nicht).
+4. Stand zeigt „vor N Min.“.
+5. Jeder Reiter merkt sich die Scrollstelle, zweiter Tipp springt nach oben.
+6. Termine nach Heute, Nächste 7 Tage, Später.
+7. Briefing und Sitzungen teilen.
+8. Bildschirm bleibt beim Lesen und Vorlesen an (iOS ab 18.4).
+9. Content-Security-Policy: nur eigene Skripte, Verbindungen nur zu Supabase. Warum: Die Anmeldung liegt im Gerätespeicher.
+10. Chat-Nachrichten lang drücken kopiert; Hilfe und Neuigkeiten erneuert.
+- Geprüft am Mac mit erfundenen Daten: Runden 3, 5, 6, 7 (Teilen-Aufruf nachgestellt), 9 (keine Verstöße), helle Ansicht. Nicht geprüft: Runden 2 und 8 (braucht iPhone), alles am iPhone und mit echten Daten.
+
 ## Stand 18.12.2026: 7 Optimierungsrunden (Service Worker v25)
 1. Chat: nicht gesendete oder angefangene Nachricht bleibt erhalten. Warum: Bei einem Fehler war der Text weg.
 2. Häkchen auf der Festplatten-Karte und aufgeklappte Hinweise überleben das Nachladen. Warum: Der Abgleich alle 60 s zeichnet neu.

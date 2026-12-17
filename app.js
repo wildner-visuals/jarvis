@@ -76,6 +76,9 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
+    ['Herunterziehen:', 'ganz oben nach unten ziehen lädt den neuesten Stand. Ein zweiter Tipp auf den aktiven Reiter springt nach oben.'],
+    ['Kopieren:', 'lange auf eine Idee oder Chat-Nachricht drücken.'],
+    ['Zahl am App-Symbol:', 'heute und überfällig. Braucht erlaubte Benachrichtigungen.'],
     ['Jetzt zählt:', 'zeigt den wichtigsten offenen Punkt. „Später“ blendet ihn bis morgen aus.'],
     ['Ringe:', 'außen der Tag mit deinen Terminen, in der Mitte das 5-Stunden-Limit, innen das Wochenlimit. Antippen erklärt sie.'],
     ['Ideen:', 'einsprechen oder tippen. Der Mac legt sie im Ideen-Eingang ab, umgesetzt wird nichts von allein.'],
@@ -85,8 +88,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-sieben';
+  const NEWS_ID = '2026-12-18-zehn';
   const NEWS = [
+    ['Zehn neue Kleinigkeiten:', 'Herunterziehen lädt neu. Termine sind nach Heute, Woche und Später geordnet. Briefing und Sitzungen lassen sich teilen, Chat-Nachrichten durch langes Drücken kopieren. Am App-Symbol steht, wie viel ansteht, und beim Lesen bleibt der Bildschirm an.'],
     ['Sieben Verbesserungen:', 'Eine nicht gesendete Chat-Nachricht bleibt stehen. Häkchen verschwinden beim Nachladen nicht mehr. Am Termine-Reiter steht, wie viel heute oder überfällig ist. Ohne Netz siehst du sofort einen Hinweis, und die App passt auch auf schmale Handys.'],
     ['Neu:', 'Jarvis öffnet mit „Heute“, das Dashboard liegt daneben. Kacheln, Diagramme und Karten sehen frischer aus und bei schwachem Netz lädt die App schneller.'],
     ['Start:', 'Jarvis ist jetzt dein Startbildschirm. Kachel antippen öffnet die App, „‹ Jarvis“ führt zurück.'],
@@ -308,11 +312,12 @@
   }
 
   /* Lang drücken (etwa 0,6 Sekunden) kopiert Titel und Text der Idee, zum Einfügen in Claude Code */
-  function ideeKopierbar(z, x) {
+  function ideeKopierbar(z, x) { langDruck(z, () => ideeKopieren(x)); }
+  function langDruck(z, tun) {
     let timer = null;
     const abbrechen = () => { clearTimeout(timer); timer = null; };
     z.classList.add('kopierbar');
-    z.addEventListener('pointerdown', () => { abbrechen(); timer = setTimeout(() => { timer = null; ideeKopieren(x); }, 600); });
+    z.addEventListener('pointerdown', () => { abbrechen(); timer = setTimeout(() => { timer = null; tun(); }, 600); });
     ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach((n) => z.addEventListener(n, abbrechen));
     z.addEventListener('contextmenu', (e) => e.preventDefault());
   }
@@ -451,7 +456,12 @@
       if (z.rolle === 'user' && !z.erledigt) klasse += ' wartet';
       if (z.rolle === 'assistant' && z.fehler) klasse += ' fehler';
       if (chatGezeigt >= 0 && z.id > chatGezeigt) klasse += ' neu';
-      v.append(el('div', { class: klasse, text: z.text }));
+      const blase = el('div', { class: klasse, text: z.text });
+      langDruck(blase, async () => {
+        try { await navigator.clipboard.writeText(z.text); toast('Nachricht kopiert.', 'ok'); }
+        catch (err) { toast('Kopieren hat nicht geklappt.', 'warn'); }
+      });
+      v.append(blase);
     });
     const letzte = chatZeilen[chatZeilen.length - 1];
     if (letzte && letzte.rolle === 'user' && !letzte.erledigt) v.append(el('div', { class: 'tippt', 'aria-label': 'Jarvis antwortet gleich' }, [el('i'), el('i'), el('i')]));
@@ -495,7 +505,7 @@
     const vorher = sessionStorage.getItem('jarvis.tab');
     const sichtbar = document.querySelector('[data-ansicht="' + name + '"]');
     const derselbe = vorher === name && sichtbar && !sichtbar.hidden;
-    if (derselbe) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }   // zweiter Tipp: nach oben
+    if (derselbe) { window.scrollTo(0, 0); return; }   // zweiter Tipp: nach oben
     if (vorher) reiterStelle[vorher] = window.scrollY;
     if (name === 'heute') gruss();
     document.querySelectorAll('[data-ansicht]').forEach((s) => {

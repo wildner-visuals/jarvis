@@ -518,3 +518,5 @@ body.blatt-offen { overflow: hidden; }
 
 .kleinbuchstaben.gruppe { margin: 14px 0 0; }
 .kleinbuchstaben.gruppe:first-child { margin-top: 0; }
+
+.blase { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
