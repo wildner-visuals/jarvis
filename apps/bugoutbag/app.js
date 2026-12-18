@@ -202,6 +202,11 @@
     const zieh = stichprobe.map((id) => daten.items.find((i) => i.id === id)).filter(Boolean);
     h += `<div class="knoepfe"><button class="btn" data-act="stichprobe">🎲 3 Dinge kurz prüfen</button></div>`;
     if (zieh.length) h += `<p class="tip">Funktioniert es noch, ist es voll, liegt es am Platz?</p><ul class="liste">${zieh.map(zeileUebersicht).join('')}</ul>`;
+    // Bei Alarm mitnehmen: feste Liste zum Abhaken, nur auf diesem Gerät
+    const alarm = JSON.parse(localStorage.getItem('bugoutbag.alarm') || '{}');
+    h += `<h2>Bei Alarm mitnehmen</h2><ul class="liste">${ALARM.map(([id, t]) => `<li class="eintrag"><button type="button" class="haken" data-alarm="${id}" aria-pressed="${!!alarm[id]}"><span>${alarm[id] ? '✓' : '○'}</span> ${esc(t)}</button></li>`).join('')}</ul>`;
+    // Notrufnummern in Deutschland, zum Antippen
+    h += `<h2>Notrufnummern</h2><ul class="liste">${NOTRUF.map(([n, t]) => `<li class="eintrag"><a class="notruf" href="tel:${n.replace(/\s/g, '')}"><strong>${esc(n)}</strong> ${esc(t)}</a></li>`).join('')}</ul>`;
     h += gruppenReiter('uebersicht');
     h += `<p class="tip">${esc(gruppe.tip)}</p>`;
     h += liste.length
@@ -277,6 +282,13 @@
   }
 
   let letzteAnsicht = '';
+  const ALARM = [
+    ['ausweis', 'Ausweis und Kopien der Dokumente'], ['handy', 'Handy mit Ladekabel und Powerbank'],
+    ['medizin', 'Medikamente für 3 Tage'], ['bargeld', 'Bargeld in kleinen Scheinen'],
+    ['schluessel', 'Schlüssel'], ['wasser', 'Trinkflasche'], ['licht', 'Taschenlampe'],
+    ['notiz', 'Zettel mit wichtigen Nummern und Adressen'],
+  ];
+  const NOTRUF = [['112', 'Feuer, Rettungsdienst, Notarzt'], ['110', 'Polizei'], ['116 117', 'Ärztlicher Bereitschaftsdienst'], ['0800 111 0 111', 'Telefonseelsorge']];
   function render() {
     const schluessel = ansicht + '|' + aktiveGruppe;
     const inhalt = ansicht === 'uebersicht' ? uebersichtHtml() : ansicht === 'rechner' ? rechnerHtml() : produkteHtml();
@@ -454,6 +466,13 @@
     }
     const ed = e.target.closest('.eintrag[data-edit]');
     if (ed) { const it = daten.items.find((i) => i.id === ed.dataset.edit); if (it) formular(it); return; }
+    const al = e.target.closest('[data-alarm]');
+    if (al) {
+      const alarm = JSON.parse(localStorage.getItem('bugoutbag.alarm') || '{}');
+      alarm[al.dataset.alarm] = !alarm[al.dataset.alarm];
+      localStorage.setItem('bugoutbag.alarm', JSON.stringify(alarm));
+      return render();
+    }
     const li = e.target.closest('.eintrag[data-id]');
     if (li && ansicht === 'produkte') formular(daten.items.find((i) => i.id === li.dataset.id));
   });

@@ -136,3 +136,8 @@ body:has(> [data-push-knopf]) main { padding-bottom: 16px; }
 .bereit-balken.klein { height: 6px; margin-top: 8px; }
 .btn.breit { width: 100%; min-height: 50px; }
 .unten button { padding: 0 6px; }
+
+/* Optimierungs-Runde: Alarm-Liste und Notrufnummern */
+.haken { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 44px; background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: 6px 0; }
+.haken span { font-size: 18px; width: 22px; text-align: center; }
+.notruf { display: block; padding: 8px 0; color: inherit; text-decoration: none; }

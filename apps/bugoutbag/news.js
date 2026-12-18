@@ -1,9 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-stichprobe';
+  const NEWS_ID = '2026-12-18-alarm-notruf';
   const TITLE = 'Neu: Bug-Out-Bag';
   const NEWS = [
+    ['Bei Alarm mitnehmen:', 'Eine kurze Liste zum Abhaken auf der Übersicht, was du beim Gehen schnappst.'],
+    ['Notrufnummern:', 'Die wichtigsten Nummern stehen unten auf der Übersicht, zum Antippen.'],
     ['Kurzer Check:', 'Ein Tipp zieht drei Dinge aus deinem Rucksack, die du kurz prüfst.'],
     ['Neue Farbe:', 'Oliv statt Orange, auch beim Symbol. Gelb und Rot bedeuten jetzt nur noch: bald oder schon abgelaufen.'],
   ];
