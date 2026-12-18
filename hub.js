@@ -22,7 +22,7 @@
     { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#f2a65a', ordner: 'lougenuss', nur: true },
     { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4fd1b8', ordner: 'finanzrechner', nur: true },
     { id: 'tagebuch', name: 'Tagebuch', farbe: '#d6b4fc', ordner: 'tagebuch', nur: true },
-    { id: 'w-arbeitsbuch', name: 'Arbeitsbuch', farbe: '#d8b26e', repo: 'arbeitsbuch', nur: true }
+    { id: 'arbeitsbuch', name: 'Arbeitsbuch', farbe: '#d8b26e', ordner: 'arbeitsbuch', nur: true }
   ];
   // Webseiten werden nicht kopiert, die Kachel führt direkt zur Seite
   const SEITEN = [
@@ -35,7 +35,7 @@
     { id: 'w-partner-cockpit', name: 'Partner-Cockpit', farbe: '#b0c4de', repo: 'partner-cockpit' }
   ];
   // Adresse der Einzel-App zum Weitergeben
-  const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
+  const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
   const adresse = (a) => 'https://wildner-visuals.github.io/' + (a.repo || WEB[a.id]) + '/';
   // Sichtbarkeit aus der Datenbank (Tabelle app_sichtbarkeit, nur Julius ändert sie). Ohne Eintrag gilt die alte Regel mit „nur“.
   let SICHT = {};

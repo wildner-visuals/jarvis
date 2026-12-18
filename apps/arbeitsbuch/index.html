@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Arbeitsbuch">
+<meta name="theme-color" content="#1f2937">
+<title>Arbeitsbuch</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --text:#1f2937; --muted:#6b7280; --akzent:#1f2937; --hell:#e5e7eb; --gefahr:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif; background:var(--bg); color:var(--text); font-size:16px; -webkit-text-size-adjust:100%; }
+  header { padding:calc(env(safe-area-inset-top) + 14px) 16px 4px; }
+  h1 { margin:0; font-size:22px; }
+  .heute { font-size:15px; color:var(--muted); margin-top:2px; }
+  main { padding:8px 12px calc(env(safe-area-inset-bottom) + 40px); }
+  .karte { background:var(--card); border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .karte h2 { font-size:17px; margin:0 0 10px; }
+  .typen { display:flex; gap:6px; margin-bottom:12px; }
+  .typen button { flex:1 1 0; min-width:0; padding:11px 4px; border:none; border-radius:10px; background:var(--hell); color:var(--text); font-size:15px; line-height:1.2; }
+  .typen button.aktiv { background:var(--akzent); color:#fff; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input, textarea { width:100%; min-width:0; max-width:100%; display:block; font:inherit; font-size:16px; padding:10px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:var(--text); -webkit-appearance:none; appearance:none; }
+  input[type=time], input[type=date] { height:44px; }
+  textarea { min-height:100px; resize:vertical; }
+  .zeile { display:flex; gap:8px; }
+  .zeile > * { flex:1 1 0; min-width:0; }
+  .feldgruppe[hidden] { display:none; }
+  .aktionen { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button.knopf { padding:10px 14px; border:none; border-radius:10px; background:var(--akzent); color:#fff; font-size:15px; }
+  button.knopf.zweit { background:var(--hell); color:var(--text); }
+  button.knopf.gefahr { background:#fff; color:var(--gefahr); border:1px solid #fecaca; }
+  button.knopf.aktiv { background:#fca5a5; color:var(--text); }
+  .eintrag { border-top:1px solid var(--hell); padding:12px 0; }
+  .eintrag:first-child { border-top:none; padding-top:0; }
+  .kopf { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  .badge { font-size:12px; padding:2px 8px; border-radius:999px; background:var(--hell); color:var(--text); }
+  .text { white-space:pre-wrap; line-height:1.4; }
+  .klein { font-size:13px; color:var(--muted); }
+  .leer { color:var(--muted); text-align:center; padding:16px 0; }
+  .summe { display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--hell); }
+  .summe:first-of-type { border-top:none; }
+  #sichern-panel[hidden] { display:none; }
+  .fotos { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .fotos:empty { display:none; }
+  .fotos .bild { position:relative; width:84px; height:84px; }
+  .fotos .bild img, .fotos img.mini { width:84px; height:84px; object-fit:cover; border-radius:8px; display:block; }
+  .fotos img.mini { cursor:zoom-in; }
+  .fotos .x { position:absolute; top:3px; right:3px; background:rgba(0,0,0,.65); color:#fff; border:none; border-radius:50%; width:24px; height:24px; font-size:14px; line-height:24px; padding:0; }
+  #vollbild { position:fixed; inset:0; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; z-index:50; padding:12px; }
+  #vollbild[hidden] { display:none; }
+  #vollbild img { max-width:100%; max-height:100%; border-radius:6px; }
+  .fuss { text-align:center; margin-top:8px; }
+  .fuss button { background:none; border:none; color:var(--muted); font-size:14px; text-decoration:underline; padding:8px; }
+  .tagnav { display:flex; gap:6px; align-items:center; margin-bottom:10px; }
+  .tagnav button { height:42px; padding:0 12px; border:none; border-radius:10px; background:var(--hell); color:var(--text); font-size:15px; }
+  #speichern-knopf { width:100%; padding:13px; font-size:16px; font-weight:600; }
+  .klein + .klein { margin-top:2px; }
+  #buch-alle .aktionen button { width:100%; padding:12px; }
+  .eintrag .aktionen { margin-top:8px; }
+  .eintrag .aktionen button.knopf { padding:7px 12px; font-size:14px; }
+  .tagnav input[type=date] { flex:1 1 0; min-width:0; height:42px; font:inherit; font-size:15px; padding:6px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:var(--text); }
+  .tagliste button { display:flex; justify-content:space-between; width:100%; padding:11px 12px; margin-bottom:6px; border:none; border-radius:10px; background:var(--hell); color:var(--text); font-size:15px; }
+  .tagliste button.aktiv { background:var(--akzent); color:#fff; }
+</style>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Arbeitsbuch</h1>
+  <div class="heute" id="heute"></div>
+</header>
+
+<div id="vollbild" hidden><img id="vollbild-bild" alt=""></div>
+
+<main>
+  <div class="karte">
+    <div class="typen">
+      <button type="button" data-typ="aktivitaet" class="aktiv">Aktivität</button>
+      <button type="button" data-typ="verbrauch">Verbrauch</button>
+      <button type="button" data-typ="buch">Schwarzes Buch</button>
+    </div>
+
+    <form id="f-eintrag" autocomplete="off">
+      <!-- Aktivität -->
+      <div class="feldgruppe" data-gruppe="aktivitaet">
+        <div class="zeile">
+          <div><label for="a-von">Von</label><input type="time" id="a-von"></div>
+          <div><label for="a-bis">Bis</label><input type="time" id="a-bis"></div>
+        </div>
+        <label for="a-text">Was habe ich gemacht?</label>
+        <textarea id="a-text" placeholder="z. B. Bratwürste fürs Sommerfest gemacht, 75 °C geprüft, Ausgabe 12:15 Uhr"></textarea>
+        <div class="aktionen"><button type="button" class="knopf zweit" data-diktat="a-text">🎤 Diktieren</button></div>
+      </div>
+
+      <!-- Verbrauch -->
+      <div class="feldgruppe" data-gruppe="verbrauch" hidden>
+        <label for="v-produkt">Produkt</label>
+        <input type="text" id="v-produkt" placeholder="z. B. Bratwurst, Papierhandtücher">
+        <div class="zeile">
+          <div><label for="v-menge">Menge</label><input type="number" id="v-menge" step="any" min="0" inputmode="decimal"></div>
+          <div><label for="v-einheit">Einheit</label><input type="text" id="v-einheit" placeholder="Stück, Pack, kg"></div>
+        </div>
+        <label for="v-notiz">Notiz (optional)</label>
+        <input type="text" id="v-notiz" placeholder="z. B. für Gruppe Sonnenblume">
+      </div>
+
+      <!-- Schwarzes Buch -->
+      <div class="feldgruppe" data-gruppe="buch" hidden>
+        <div class="klein" style="margin-bottom:4px">Nur Fakten: was passiert ist, wann, wer dabei war. Keine Bewertungen.</div>
+        <div class="zeile">
+          <div><label for="b-datum">Datum</label><input type="date" id="b-datum"></div>
+          <div><label for="b-uhrzeit">Uhrzeit</label><input type="time" id="b-uhrzeit"></div>
+        </div>
+        <label for="b-fakten">Was ist passiert?</label>
+        <textarea id="b-fakten" placeholder="Sachlich beschreiben: Ort, Ablauf, Wortlaut, wenn bekannt"></textarea>
+        <label for="b-person">Person, um die es geht (optional)</label>
+        <input type="text" id="b-person" placeholder="z. B. Vorname Nachname" autocomplete="off">
+        <label for="b-zeugen">Zeugen (optional)</label>
+        <input type="text" id="b-zeugen">
+        <label for="b-bezug">Bezug (optional)</label>
+        <input type="text" id="b-bezug" placeholder="z. B. Dienstanweisung, Dienstplan">
+        <label for="b-fotos">Fotos (optional)</label>
+        <input type="file" id="b-fotos" accept="image/*" multiple>
+        <div class="fotos" id="b-fotovorschau"></div>
+        <div class="aktionen"><button type="button" class="knopf zweit" data-diktat="b-fakten">🎤 Diktieren</button><button type="button" class="knopf zweit" id="buch-alle-knopf">Alle Einträge lesen</button></div>
+      </div>
+
+      <div class="aktionen">
+        <button type="submit" class="knopf" id="speichern-knopf">Speichern</button>
+        <button type="button" class="knopf zweit" id="abbrechen-knopf" hidden>Abbrechen</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="karte">
+    <div class="tagnav">
+      <button type="button" id="tag-zurueck" aria-label="Vorheriger Tag">‹</button>
+      <input type="date" id="tag-wahl" aria-label="Tag wählen">
+      <button type="button" id="tag-vor" aria-label="Nächster Tag">›</button>
+      <button type="button" id="tag-heute">Heute</button>
+    </div>
+    <h2 id="tag-titel">Heute</h2>
+    <div id="liste-heute"></div>
+  </div>
+
+  <div class="karte" id="verlauf-karte">
+    <h2>Frühere Tage</h2>
+    <div class="tagliste" id="verlauf"></div>
+  </div>
+
+  <div class="karte" id="buch-alle" hidden>
+    <h2>Schwarzes Buch: alle Einträge</h2>
+    <div class="klein" style="margin-bottom:8px">Chronologisch, nur zum Lesen. Ändern und Löschen geht hier nicht.</div>
+    <input type="search" id="buch-suche" placeholder="Person suchen" aria-label="Person suchen" style="margin-bottom:8px">
+    <div id="buch-alle-liste"></div>
+    <div class="aktionen"><button type="button" class="knopf zweit" id="buch-alle-zu">Schließen</button></div>
+  </div>
+
+  <div class="karte" id="verbrauch-karte">
+    <h2>Verbrauch insgesamt (alle Tage)</h2>
+    <div id="summen"></div>
+  </div>
+
+  <div class="fuss"><button type="button" id="sichern-umschalten">Sichern und Wiederherstellen</button></div>
+
+  <div class="karte" id="sichern-panel" hidden>
+    <h2>Sichern und Wiederherstellen</h2>
+    <div class="text">Deine Einträge liegen nur in diesem Browser auf diesem iPhone. Verlass dich nicht darauf, dass ein Gerätebackup sie sicher enthält. Exportiere deshalb regelmäßig eine Datei und speichere sie in Dateien → iCloud Drive.</div>
+    <div class="aktionen">
+      <button class="knopf" id="exp-json">Gesamte Sicherung (.json)</button>
+      <button class="knopf zweit" id="exp-txt">Berichtsheft als Text (.txt)</button>
+    </div>
+    <div class="aktionen"><button class="knopf" id="cloud-abgleich">Mit Cloud abgleichen (nur Pan)</button></div>
+    <div class="klein" id="cloud-status"></div>
+    <label for="imp-datei">Sicherung wiederherstellen (.json)</label>
+    <input type="file" id="imp-datei" accept=".json,application/json">
+    <div class="klein" style="margin-top:12px">Tipp: In Safari auf „Teilen → Zum Home-Bildschirm“ tippen, dann startet die App wie eine normale App.</div>
+  </div>
+</main>
+
+<script src="cloud.js"></script>
+<script>
+const KEY = 'arbeitsbuch-v2';
+const ALT_KEY = 'arbeitsbuch-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heute = () => new Date().toLocaleDateString('sv-SE');
+const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const datumDe = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; };
+const TYPEN = { aktivitaet: 'Aktivität', verbrauch: 'Verbrauch', buch: 'Schwarzes Buch' };
+const FELDER = {
+  aktivitaet: { von: 'a-von', bis: 'a-bis', text: 'a-text' },
+  verbrauch:  { produkt: 'v-produkt', menge: 'v-menge', einheit: 'v-einheit', notiz: 'v-notiz' },
+  buch:       { uhrzeit: 'b-uhrzeit', fakten: 'b-fakten', person: 'b-person', zeugen: 'b-zeugen', bezug: 'b-bezug' }
+};
+
+// --- Daten ---
+function normalisieren(d) {
+  if (Array.isArray(d.eintraege)) return d.eintraege;
+  const out = [];
+  (d.berichte || []).forEach(e => out.push({ ...e, typ: 'aktivitaet' }));
+  (d.material || []).forEach(e => out.push({ ...e, typ: 'verbrauch' }));
+  (d.vorfaelle || []).forEach(e => out.push({ ...e, typ: 'buch' }));
+  return out;
+}
+function laden() {
+  try {
+    const neu = JSON.parse(localStorage.getItem(KEY));
+    if (neu) return normalisieren(neu);
+    const alt = JSON.parse(localStorage.getItem(ALT_KEY));
+    if (alt) return normalisieren(alt);
+  } catch (e) {}
+  return [];
+}
+let eintraege = laden();
+let ansichtTag = heute(); // der Tag, dessen Einträge gerade angezeigt werden
+function speichern() { localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); if (window.ArbeitsCloud) ArbeitsCloud.spaeter(); }
+// Schnittstelle für cloud.js (ohne Hochladen, damit kein Schleifen entsteht)
+window.arbeitsbuchStand = () => eintraege;
+window.arbeitsbuchSetzen = liste => { eintraege = liste; localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); alleZeichnen(); };
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+// --- Typ-Auswahl und Formular ---
+let typ = 'aktivitaet';
+let bearbeitetId = null;
+
+function typWaehlen(neuerTyp) {
+  typ = neuerTyp;
+  document.querySelectorAll('.typen button').forEach(b => b.classList.toggle('aktiv', b.dataset.typ === typ));
+  document.querySelectorAll('.feldgruppe').forEach(g => g.hidden = g.dataset.gruppe !== typ);
+  $('verbrauch-karte').hidden = false;
+  if (typ === 'buch' && !bearbeitetId) $('b-datum').value = ansichtTag;
+}
+document.querySelectorAll('.typen button').forEach(b => b.onclick = () => {
+  if (bearbeitetId) return; // beim Ändern bleibt der Typ des Eintrags
+  typWaehlen(b.dataset.typ);
+});
+
+// --- Fotos (Schwarzes Buch) ---
+let fotosAktuell = [];
+function fotoVorschau() {
+  $('b-fotovorschau').innerHTML = fotosAktuell.map((src, i) =>
+    `<div class="bild"><img src="${src}" alt=""><button type="button" class="x" data-foto-weg="${i}" aria-label="Foto entfernen">×</button></div>`).join('');
+}
+$('b-fotovorschau').onclick = ev => {
+  const knopf = ev.target.closest('[data-foto-weg]');
+  if (!knopf) return;
+  fotosAktuell.splice(Number(knopf.dataset.fotoWeg), 1);
+  fotoVorschau();
+};
+// Bild verkleinern (max. 1280 px, JPEG), damit der Speicher reicht
+function bildVerkleinern(datei) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(datei);
+    const img = new Image();
+    img.onload = () => {
+      const f = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * f);
+      c.height = Math.round(img.naturalHeight * f);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Bild nicht lesbar')); };
+    img.src = url;
+  });
+}
+$('b-fotos').onchange = async ev => {
+  for (const datei of ev.target.files) {
+    try { fotosAktuell.push(await bildVerkleinern(datei)); }
+    catch (e) { alert(`„${datei.name}“ konnte nicht geladen werden.`); }
+  }
+  ev.target.value = '';
+  fotoVorschau();
+};
+
+function formularLeeren() {
+  bearbeitetId = null;
+  Object.values(FELDER).forEach(f => Object.values(f).forEach(id => $(id).value = ''));
+  fotosAktuell = [];
+  $('b-datum').value = ansichtTag;
+  fotoVorschau();
+  $('speichern-knopf').textContent = 'Speichern';
+  $('abbrechen-knopf').hidden = true;
+}
+function formularFuellen(e) {
+  bearbeitetId = e.id;
+  Object.values(FELDER).forEach(f => Object.values(f).forEach(id => $(id).value = ''));
+  for (const [feld, id] of Object.entries(FELDER[e.typ])) $(id).value = e[feld] ?? '';
+  $('b-datum').value = e.datum || ansichtTag;
+  fotosAktuell = [...(e.fotos || [])];
+  fotoVorschau();
+  typWaehlen(e.typ);
+  $('speichern-knopf').textContent = 'Änderung speichern';
+  $('abbrechen-knopf').hidden = false;
+  $('f-eintrag').scrollIntoView({ behavior: 'smooth' });
+}
+$('abbrechen-knopf').onclick = formularLeeren;
+
+function formularLesen() {
+  const e = { typ };
+  for (const [feld, id] of Object.entries(FELDER[typ])) e[feld] = $(id).value.trim();
+  if (typ === 'verbrauch') e.menge = e.menge === '' ? '' : Number(e.menge);
+  return e;
+}
+function gueltig(e) {
+  if (e.typ === 'aktivitaet') return !!e.text;
+  if (e.typ === 'verbrauch') return !!e.produkt && e.menge !== '' && !!e.einheit;
+  if (e.typ === 'buch') return !!e.fakten;
+  return false;
+}
+
+$('f-eintrag').onsubmit = ev => {
+  ev.preventDefault();
+  const e = formularLesen();
+  if (!gueltig(e)) { alert('Bitte die Pflichtfelder ausfüllen.'); return; }
+  const vorhandener = bearbeitetId && eintraege.find(x => x.id === bearbeitetId);
+  e.id = bearbeitetId || neueId();
+  e.geaendert = new Date().toISOString();
+  if (typ === 'buch' && fotosAktuell.length) e.fotos = fotosAktuell.slice();
+  if (typ === 'buch') e.datum = $('b-datum').value || ansichtTag; // Schwarzes Buch: frei wählbares Datum, auch rückwirkend
+  else e.datum = vorhandener ? vorhandener.datum : ansichtTag; // neue Einträge landen am angezeigten Tag
+  const neu = eintraege.slice();
+  const i = neu.findIndex(x => x.id === e.id);
+  if (i >= 0) neu[i] = e; else neu.push(e);
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege: neu }));
+  } catch (err) {
+    alert('Der Speicher des Geräts ist voll. Bitte weniger oder kleinere Fotos verwenden, oder vorher eine Sicherung exportieren.');
+    return;
+  }
+  eintraege = neu;
+  if (typ === 'buch') ansichtTag = e.datum; // zeigt den Tag, an den der Eintrag gehört
+  formularLeeren();
+  alleZeichnen();
+};
+
+// --- Spracheingabe (Deutsch) ---
+document.querySelectorAll('[data-diktat]').forEach(btn => btn.onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Spracheingabe ist hier nicht verfügbar. Nutze stattdessen das Mikrofon auf der iPhone-Tastatur.'); return; }
+  const r = new SR();
+  r.lang = 'de-DE'; r.interimResults = false; r.continuous = false;
+  const ziel = $(btn.dataset.diktat);
+  btn.classList.add('aktiv');
+  r.onresult = e => {
+    const t = e.results[0][0].transcript;
+    ziel.value = ziel.value ? ziel.value.trimEnd() + ' ' + t : t;
+  };
+  r.onend = r.onerror = () => btn.classList.remove('aktiv');
+  r.start();
+});
+
+// --- Anzeige ---
+const SORT = (a, b) => (a.von || a.uhrzeit || '').localeCompare(b.von || b.uhrzeit || '');
+
+function eintragHtml(e) {
+  let inhalt = '';
+  if (e.typ === 'aktivitaet') {
+    inhalt = `<div class="kopf"><span>${e.von ? esc(e.von) + (e.bis ? '–' + esc(e.bis) : '') : ''}</span></div><div class="text">${esc(e.text)}</div>`;
+  } else if (e.typ === 'verbrauch') {
+    inhalt = `<div><strong>${esc(e.produkt)}</strong>: ${esc(e.menge)} ${esc(e.einheit)}</div>${e.notiz ? `<div class="klein">${esc(e.notiz)}</div>` : ''}`;
+  } else {
+    const fotos = e.fotos?.length ? `<div class="fotos">${e.fotos.map(src => `<img class="mini" src="${src}" alt="Foto">`).join('')}</div>` : '';
+    inhalt = `<div class="kopf"><span>${e.uhrzeit ? esc(e.uhrzeit) + ' Uhr' : ''}</span></div><div class="text">${esc(e.fakten)}</div>${e.zeugen ? `<div class="klein">Zeugen: ${esc(e.zeugen)}</div>` : ''}${e.bezug ? `<div class="klein">Bezug: ${esc(e.bezug)}</div>` : ''}${fotos}`;
+  }
+  return `<div class="eintrag" data-id="${esc(e.id)}">
+    <div class="kopf"><span class="badge">${TYPEN[e.typ]}</span></div>
+    ${inhalt}
+    <div class="aktionen"><button class="knopf zweit" data-aktion="edit">Ändern</button><button class="knopf gefahr" data-aktion="del">Löschen</button></div>
+  </div>`;
+}
+
+function heuteZeichnen() {
+  $('heute').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const istHeute = ansichtTag === heute();
+  $('tag-titel').textContent = istHeute ? 'Heute' : 'Einträge vom ' + datumDe(ansichtTag);
+  $('tag-wahl').value = ansichtTag;
+  const liste = eintraege.filter(e => e.datum === ansichtTag).sort(SORT);
+  $('liste-heute').innerHTML = liste.length
+    ? liste.map(eintragHtml).join('')
+    : `<div class="leer">${istHeute ? 'Heute' : 'An diesem Tag'} noch nichts eingetragen.</div>`;
+}
+function tagVerschieben(tage) {
+  const d = new Date(ansichtTag + 'T12:00:00');
+  d.setDate(d.getDate() + tage);
+  ansichtTag = d.toLocaleDateString('sv-SE');
+  heuteZeichnen();
+}
+function tagWaehlen(iso) {
+  if (!iso) return;
+  ansichtTag = iso;
+  heuteZeichnen();
+  verlaufZeichnen();
+}
+$('tag-zurueck').onclick = () => tagVerschieben(-1);
+$('tag-vor').onclick = () => tagVerschieben(1);
+$('tag-heute').onclick = () => tagWaehlen(heute());
+$('tag-wahl').onchange = ev => tagWaehlen(ev.target.value);
+function verlaufZeichnen() {
+  const tage = {};
+  eintraege.forEach(e => { if (e.datum) tage[e.datum] = (tage[e.datum] || 0) + 1; });
+  const liste = Object.keys(tage).sort().reverse();
+  $('verlauf').innerHTML = liste.length
+    ? liste.map(t => `<button type="button" class="${t === ansichtTag ? 'aktiv' : ''}" data-tag="${t}"><span>${datumDe(t)}</span><span>${tage[t]} ${tage[t] === 1 ? 'Eintrag' : 'Einträge'}</span></button>`).join('')
+    : '<div class="leer">Noch keine Einträge.</div>';
+}
+$('verlauf').onclick = ev => {
+  const knopf = ev.target.closest('[data-tag]');
+  if (knopf) tagWaehlen(knopf.dataset.tag);
+};
+function summenZeichnen() {
+  const summen = {};
+  eintraege.filter(e => e.typ === 'verbrauch').forEach(e => {
+    const k = e.produkt.toLowerCase() + '|' + e.einheit.toLowerCase();
+    if (!summen[k]) summen[k] = { produkt: e.produkt, einheit: e.einheit, menge: 0 };
+    summen[k].menge += Number(e.menge) || 0;
+  });
+  const werte = Object.values(summen).sort((a, b) => a.produkt.localeCompare(b.produkt, 'de'));
+  $('summen').innerHTML = werte.length
+    ? werte.map(s => `<div class="summe"><span>${esc(s.produkt)}</span><span>${s.menge.toLocaleString('de-DE')} ${esc(s.einheit)}</span></div>`).join('')
+    : '<div class="leer">Noch kein Verbrauch eingetragen.</div>';
+}
+function alleZeichnen() { heuteZeichnen(); summenZeichnen(); verlaufZeichnen(); }
+
+// Foto groß anzeigen
+$('liste-heute').onclick = ev => {
+  if (ev.target.matches('img.mini')) { $('vollbild-bild').src = ev.target.src; $('vollbild').hidden = false; return; }
+  const knopf = ev.target.closest('[data-aktion]');
+  if (!knopf) return;
+  const id = knopf.closest('.eintrag').dataset.id;
+  const e = eintraege.find(x => x.id === id);
+  if (!e) return;
+  if (knopf.dataset.aktion === 'edit') {
+    formularFuellen(e);
+  } else if (knopf.dataset.aktion === 'del') {
+    if (!confirm('Diesen Eintrag wirklich löschen? Das lässt sich nicht rückgängig machen.')) return;
+    eintraege.splice(eintraege.indexOf(e), 1);
+    speichern();
+    if (bearbeitetId === id) formularLeeren();
+    alleZeichnen();
+  }
+};
+
+$('vollbild').onclick = () => { $('vollbild').hidden = true; $('vollbild-bild').src = ''; };
+
+// --- Schwarzes Buch: alle Einträge, nur lesen ---
+function buchAlleZeichnen() {
+  const q = $('buch-suche').value.trim().toLowerCase();
+  const liste = eintraege
+    .filter(e => e.typ === 'buch')
+    .filter(e => !q || [e.person, e.zeugen].some(x => (x || '').toLowerCase().includes(q)))
+    .sort((a, b) => (a.datum || '').localeCompare(b.datum || '') || (a.uhrzeit || '').localeCompare(b.uhrzeit || ''));
+  $('buch-alle-liste').innerHTML = liste.length
+    ? liste.map(e => {
+        const fotos = e.fotos?.length ? `<div class="fotos">${e.fotos.map(src => `<img class="mini" src="${src}" alt="Foto">`).join('')}</div>` : '';
+        return `<div class="eintrag">
+          <div class="kopf"><strong>${datumDe(e.datum)}${e.uhrzeit ? ', ' + esc(e.uhrzeit) + ' Uhr' : ''}</strong></div>
+          ${e.person ? `<div class="klein">Person: ${esc(e.person)}</div>` : ''}
+          <div class="text">${esc(e.fakten)}</div>
+          ${e.zeugen ? `<div class="klein">Zeugen: ${esc(e.zeugen)}</div>` : ''}
+          ${e.bezug ? `<div class="klein">Bezug: ${esc(e.bezug)}</div>` : ''}
+          ${fotos}
+        </div>`;
+      }).join('')
+    : `<div class="leer">${q ? `Keine Einträge zu „${esc(q)}“.` : 'Noch keine Einträge im Schwarzen Buch.'}</div>`;
+}
+$('buch-suche').oninput = buchAlleZeichnen;
+$('buch-alle-knopf').onclick = () => {
+  buchAlleZeichnen();
+  $('buch-alle').hidden = false;
+  $('buch-alle').scrollIntoView({ behavior: 'smooth' });
+};
+$('buch-alle-zu').onclick = () => { $('buch-alle').hidden = true; };
+$('buch-alle-liste').onclick = ev => {
+  if (ev.target.matches('img.mini')) { $('vollbild-bild').src = ev.target.src; $('vollbild').hidden = false; }
+};
+
+// --- Sichern ---
+$('sichern-umschalten').onclick = () => { $('sichern-panel').hidden = !$('sichern-panel').hidden; };
+function herunterladen(dateiname, inhalt, typ) {
+  const url = URL.createObjectURL(new Blob([inhalt], { type: typ }));
+  const a = document.createElement('a');
+  a.href = url; a.download = dateiname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('exp-json').onclick = () => herunterladen(`arbeitsbuch-${heute()}.json`, JSON.stringify({ version: 2, eintraege }, null, 2), 'application/json');
+$('exp-txt').onclick = () => {
+  const zeilen = eintraege.filter(e => e.typ === 'aktivitaet')
+    .sort((a, b) => a.datum.localeCompare(b.datum) || (a.von || '').localeCompare(b.von || ''))
+    .map(e => `${datumDe(e.datum)}${e.von ? ' ' + e.von + (e.bis ? '–' + e.bis : '') : ''}\n${e.text}\n`);
+  herunterladen(`berichtsheft-${heute()}.txt`, zeilen.join('\n') || 'Noch keine Einträge.', 'text/plain');
+};
+$('cloud-abgleich').onclick = async () => {
+  $('cloud-status').textContent = 'Gleiche ab …';
+  try { $('cloud-status').textContent = await ArbeitsCloud.abgleichen(); }
+  catch (e) { $('cloud-status').textContent = e.message; }
+};
+$('imp-datei').onchange = ev => {
+  const datei = ev.target.files[0];
+  if (!datei) return;
+  const leser = new FileReader();
+  leser.onload = () => {
+    try {
+      const neu = normalisieren(JSON.parse(leser.result));
+      let hinzu = 0;
+      neu.forEach(e => { if (!eintraege.some(x => x.id === e.id)) { eintraege.push(e); hinzu++; } });
+      speichern(); alleZeichnen();
+      alert(`Wiederhergestellt: ${hinzu} neue Einträge. Vorhandene blieben unverändert.`);
+    } catch (e) {
+      alert('Diese Datei konnte nicht gelesen werden.');
+    }
+    ev.target.value = '';
+  };
+  leser.readAsText(datei);
+};
+
+// Tag wechselt, wenn die App wieder geöffnet wird
+let letzterHeute = heute();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  // Stand die Ansicht auf dem alten „heute“ und ist der Tag inzwischen gewechselt, auf den neuen Tag springen
+  if (ansichtTag === letzterHeute) ansichtTag = heute();
+  letzterHeute = heute();
+  alleZeichnen();
+});
+
+// Start
+typWaehlen('aktivitaet');
+alleZeichnen();
+</script>
+</body>
+</html>

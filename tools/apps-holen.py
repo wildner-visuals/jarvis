@@ -32,6 +32,7 @@ LISTE = {
     "rauchfrei": ("Rauchfrei", "rauchfrei-"),
     "lager": ("Lager", "lager-"),
     "lougenuss": ("Lougenuss-Cockpit", "lougenuss-cockpit-"),
+    "arbeitsbuch": ("../Arbeitsbuch", "arbeitsbuch-"),
 }
 EIGENER = """  async function eigenerWorker() {
     const reg = await navigator.serviceWorker.register('sw.js');
@@ -74,13 +75,14 @@ for name, (ordner, vorsatz) in LISTE.items():
     seite = ziel / "index.html"
     html = seite.read_text()
     # Installiert wird nur Jarvis
-    html = ersetzen(html, r'<link rel="manifest"[^>]*>\n?', "", seite)
+    html = re.sub(r'<link rel="manifest"[^>]*>\n?', "", html)   # nicht jede App hat ein Manifest
     html = ersetzen(html, r"</head>", '<script src="../../zurueck.js" defer></script>\n</head>', seite)
     seite.write_text(html)
 
     # Eigener Offline-Speicher, damit Kopie und Original sich nicht gegenseitig löschen (gleiche Adresse)
     sw = ziel / "sw.js"
-    sw.write_text(ersetzen(sw.read_text(), "'" + re.escape(vorsatz), "'hub-" + vorsatz, sw))
+    if sw.exists():   # nicht jede App hat einen Service Worker
+        sw.write_text(ersetzen(sw.read_text(), "'" + re.escape(vorsatz), "'hub-" + vorsatz, sw))
     # Push: jede Kopie meldet sich mit ihrem eigenen Service Worker an. ".ready" könnte beim ersten Laden
     # den von Jarvis liefern und dessen Anmeldung ersetzen.
     push = ziel / "push.js"
