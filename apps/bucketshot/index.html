@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Bucket Shot</title>
+<meta name="description" content="Shotlist für deine Videos: Shots planen, abhaken, B-Roll ergänzen.">
+<meta name="theme-color" content="#0b0d1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bucket Shot">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>html,body{touch-action:pan-x pan-y}</style>
+<script src="update-sofort.js"></script>
+<script src="zoomsperre.js"></script>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="sprache.js"></script>
+<script src="fotos.js"></script>
+<script src="bilder.js"></script>
+<script src="app.js"></script>
+<script src="news.js"></script>
+<script src="hilfe.js" data-app="Bucket Shot" data-accent="#5ef2c2" defer></script>
+<script src="push.js" data-app="Bucket Shot" defer></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<script src="ziehen.js"></script>
+</body>
+</html>

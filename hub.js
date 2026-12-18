@@ -10,8 +10,21 @@
     { id: 'kochbuch', name: 'Kochbuch', farbe: '#ff9f6e', ordner: 'kochbuch' },
     { id: 'vergissmeinnicht', name: 'Vergissmeinnicht', farbe: '#c792ea', ordner: 'vergissmeinnicht' },
     { id: 'haus', name: 'Haus-Cockpit', farbe: '#ff7a7a', ordner: 'haus' },
-    { id: 'bugoutbag', name: 'Bug-Out-Bag', farbe: '#8fa6c4', ordner: 'bugoutbag' }
+    { id: 'bugoutbag', name: 'Bug-Out-Bag', farbe: '#8fa6c4', ordner: 'bugoutbag' },
+    // nur: sieht nur Julius
+    { id: 'fuerdich', name: 'Für dich', farbe: '#ff8fb1', ordner: 'fuerdich', nur: true },
+    { id: 'unterstuetzung', name: 'Unterstützung', farbe: '#7fd8c8', ordner: 'unterstuetzung', nur: true },
+    { id: 'bucketshot', name: 'Bucket-Shot', farbe: '#ffb454', ordner: 'bucketshot', nur: true },
+    { id: 'wochenbild', name: 'Wochenbild', farbe: '#9db4ff', ordner: 'wochenbild', nur: true },
+    { id: 'levelirl', name: 'Level-IRL', farbe: '#b4f06a', ordner: 'levelirl', nur: true },
+    { id: 'rauchfrei', name: 'Rauchfrei', farbe: '#6fd0ff', ordner: 'rauchfrei', nur: true },
+    { id: 'lager', name: 'Lager', farbe: '#d9b98a', ordner: 'lager', nur: true },
+    { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#f2a65a', ordner: 'lougenuss', nur: true }
   ];
+  // Adresse der Einzel-App zum Weitergeben
+  const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit' };
+  const adresse = (a) => 'https://wildner-visuals.github.io/' + WEB[a.id] + '/';
+  const meine = () => APPS.filter((a) => !a.nur || ich.admin);
   // Stehen in der Auswahl, lassen sich aber nicht einschalten
   const FEST_AUS = [['Finanzrechner', 'kommt später'], ['Tagebuch', 'bleibt lokal']];
   const HERKUNFT = Object.assign({ jarvis: 'Jarvis' }, ...APPS.map((a) => ({ [a.id]: a.name })));
@@ -37,7 +50,7 @@
   const aus = () => lesen(schluessel('aus'), { liste: [], offen: false });
   function kacheln() {
     const versteckt = aus().liste;
-    const sichtbar = APPS.filter((a) => !versteckt.includes(a.id));
+    const sichtbar = meine().filter((a) => !versteckt.includes(a.id));
     $('kacheln').replaceChildren(...sichtbar.map((a) => {
       const k = H.el('a', { class: 'kachel', href: 'apps/' + a.ordner + '/' }, [
         H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '52', height: '52', decoding: 'async' }),
@@ -73,7 +86,7 @@
       return [H.el('label', { class: 'schalter' }, [H.el('span', null, [name, hinweis ? H.el('small', { text: ' (' + hinweis + ')' }) : null]), box]), box];
     };
     $('auswahl').replaceChildren(
-      ...APPS.map((a) => {
+      ...meine().map((a) => {
         const [z, box] = zeile(a.name, !versteckt.includes(a.id), false);
         box.addEventListener('change', () => {
           const liste = aus().liste.filter((x) => x !== a.id);
@@ -82,7 +95,15 @@
           kacheln();
           auswahlSpeichern();
         });
-        return z;
+        const teilen = H.el('button', { type: 'button', class: 'knopf zweit klein-knopf', text: 'Teilen' });
+        teilen.addEventListener('click', async () => {
+          const url = adresse(a);
+          try {
+            if (navigator.share) return await navigator.share({ title: a.name, url });
+            await navigator.clipboard.writeText(url); H.toast('Adresse kopiert.', 'ok');
+          } catch (e) { /* abgebrochen */ }
+        });
+        return H.el('div', { class: 'app-zeile' }, [z, H.el('div', { class: 'adresse' }, [H.el('a', { href: adresse(a), target: '_blank', rel: 'noopener', text: adresse(a).slice(8) }), teilen])]);
       }),
       ...FEST_AUS.map(([name, hinweis]) => zeile(name, false, true, hinweis)[0])
     );
@@ -185,6 +206,7 @@
       try {
         ich.admin = !!(await rpc('sa_ist_admin'));
         merken(schluessel('admin'), ich.admin);
+        kacheln();
       } catch (e) { dbFehlt = /404/.test(e.message); }
       await heuteLaden();
       if (!dbFehlt) {

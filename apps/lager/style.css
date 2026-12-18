@@ -1,0 +1,304 @@
+/* Lager – Design: ruhig, klar, hell und dunkel (folgt dem Gerät) */
+:root{
+  --accent:#2f9e72;
+  --accent-ink:#ffffff;
+  --accent-soft:rgba(47,158,114,.14);
+  --warn:#d99a00;
+  --warn-soft:rgba(217,154,0,.16);
+  --warn-ink:#8a5f00;
+  --alarm:#d64545;
+  --alarm-soft:rgba(214,69,69,.14);
+  --bg:#f3f6f4;
+  --surface:#ffffff;
+  --surface-2:#e9efec;
+  --ink:#16201c;
+  --muted:#6a7a72;
+  --border:#dbe3df;
+  --shadow:0 1px 2px rgba(20,40,30,.06),0 4px 14px rgba(20,40,30,.05);
+  --radius:18px;
+  --radius-s:12px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --accent:#3fbf8a;
+    --accent-ink:#06130d;
+    --accent-soft:rgba(63,191,138,.16);
+    --warn:#f5c242;
+    --warn-soft:rgba(245,194,66,.16);
+    --warn-ink:#f8d86b;
+    --alarm:#ff6b6b;
+    --alarm-soft:rgba(255,107,107,.16);
+    --bg:#0c1210;
+    --surface:#161e1b;
+    --surface-2:#202a26;
+    --ink:#e7efeb;
+    --muted:#91a199;
+    --border:#263330;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) 0 calc(88px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+button{font-family:inherit}
+
+/* Kopfzeile */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--border)}
+.top h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.top{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.scan-btn{font-size:16px;font-weight:600;padding:10px 14px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+
+main{padding:16px 16px 8px;max-width:720px;margin:0 auto}
+.view{display:none}
+.view.active{display:block}
+h2{font-size:17px;font-weight:700;margin:28px 4px 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hint{color:var(--muted);text-align:center;font-size:15px;margin:14px 8px}
+.error{color:var(--alarm);min-height:1em}
+
+/* Eingabefelder */
+.search{width:100%;font-size:17px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);margin:6px 0 12px;appearance:none;-webkit-appearance:none}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+label{display:block;font-size:14px;font-weight:600;margin:14px 2px 2px;color:var(--muted)}
+label .search{margin:6px 0 0;font-weight:400}
+
+/* Ausgabe: Kacheln */
+#view-start .search{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:520px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.group{margin-bottom:6px}
+.group-title{font-size:15px;font-weight:700;margin:18px 2px 8px;color:var(--muted);letter-spacing:.02em}
+.tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:520px){.tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;min-height:138px;padding:16px 10px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);color:inherit;text-align:center;cursor:pointer;transition:transform .08s ease}
+.tile:active{transform:scale(.97)}
+.tile .ico{filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+.tile .ico{font-size:38px;line-height:1}
+.tile .name{font-size:14px;font-weight:600;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile .num{display:inline-block;min-width:44px;font-size:17px;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.tile.ok .num{background:var(--accent-soft);color:var(--accent)}
+.tile.low .num{background:var(--warn-soft);color:var(--warn-ink)}
+.tile.alarm .num{background:var(--alarm);color:#fff}
+@media (prefers-color-scheme: dark){.tile.alarm .num{color:#2b0b0b}}
+.tile.alarm{border-color:var(--alarm);box-shadow:0 0 0 1px var(--alarm),var(--shadow)}
+
+/* Buttons */
+.big-btn{display:block;width:100%;font-size:17px;font-weight:600;padding:15px 16px;margin:8px 0;border:0;border-radius:var(--radius-s);background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:opacity .15s}
+.big-btn:active{opacity:.8}
+.big-btn.secondary{background:var(--surface-2);color:var(--ink)}
+.big-btn.danger{background:var(--alarm);color:#fff}
+.big-btn.out{background:var(--warn);color:#1d1600}
+.big-btn.in{background:var(--accent);color:var(--accent-ink)}
+.row{display:flex;gap:10px}
+.row>.big-btn{flex:1}
+
+/* Karten und Listen */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card p{margin:0 0 6px}
+.list-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:12px 12px 12px 14px;margin:8px 0;box-shadow:var(--shadow)}
+.list-item .ico{font-size:28px;line-height:1}
+.list-item .grow{flex:1;min-width:0}
+.list-item .grow b{display:block;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-item .sub{color:var(--muted);font-size:14px;margin-top:2px}
+.list-item .num{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+.list-item.alarm{background:var(--alarm-soft);border-color:transparent}
+.list-item.alarm .num{color:var(--alarm)}
+.list-item button{font-size:16px;padding:8px 12px;border:0;border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer}
+.history-line{font-size:15px;padding:10px 4px;border-bottom:1px solid var(--border);color:var(--ink)}
+.history-line:last-child{border-bottom:0}
+
+/* Untere Leiste */
+.bottom{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:6px 12px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.nav{flex:1;max-width:200px;border:0;background:none;padding:6px 0;font-size:22px;color:var(--muted);cursor:pointer;border-radius:14px}
+.nav span{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.nav.active{color:var(--accent)}
+.nav.active span{color:var(--accent)}
+
+/* Scanner */
+#video{width:100%;border-radius:var(--radius);background:#000;max-height:58vh;object-fit:cover}
+
+/* Blatt (Produkt, Auswahl, Bearbeiten) */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet-card{background:var(--surface);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.sheet-card::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--border);margin:4px auto 14px}
+.sheet-head{text-align:center;font-size:18px;font-weight:700;margin:6px 0 12px}
+.product-head{text-align:center;margin:4px 0 6px}
+.product-head .ico{font-size:64px;display:block;line-height:1.1}
+.product-head .name{font-size:20px;font-weight:700;margin-top:6px}
+.product-head .num{font-size:15px;color:var(--muted);margin-top:2px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+.step{width:60px;height:60px;border-radius:50%;border:0;background:var(--surface-2);font-size:30px;font-weight:600;color:var(--accent);cursor:pointer}
+output{font-size:38px;font-weight:800;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#pick-list{display:grid;gap:4px}
+#pick-list .big-btn{text-align:left;margin:4px 0}
+
+/* Hinweis unten */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:15px;font-weight:600;z-index:30;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#admin-list .grow b{white-space:normal}
+#admin-list .sub{overflow-wrap:anywhere}
+
+.news{padding-left:22px;margin:8px 0 18px}
+.news li{margin-bottom:12px}
+
+/* ---------- Gestaltung 27.11.2026: Lagerraum – Regalwand, Karton, Etiketten ---------- */
+:root{--accent:#1f7a5c;--bg:#f4efe6;--surface:#fffdf9;--surface-2:#ede5d6;--border:#e0d5c1;--ink:#22271f;--muted:#716b5c;--karton:#cf9d64;
+  --display:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--accent:#4cc79a;--bg:#121512;--surface:#1b201b;--surface-2:#262d26;--border:#313a31;--ink:#ecefe8;--muted:#9aa295;--karton:#a97c4a}}
+body{padding-top:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2280%22%20height%3D%2280%22%3E%3Cpath%20d%3D%22M0%2079.5H80M40%200V6M40%2074V80%22%20stroke%3D%22%231f5c49%22%20stroke-opacity%3D%22.07%22%20fill%3D%22none%22/%3E%3C/svg%3E");background-attachment:fixed}
+
+.top{position:relative;display:block;margin:0 auto;max-width:720px;padding:calc(env(safe-area-inset-top) + 150px) 18px 6px;border:0;
+  background:url(kopf.svg) center top/100% calc(env(safe-area-inset-top) + 138px) no-repeat;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(min-width:440px){.top{background-size:cover;background-size:100% calc(env(safe-area-inset-top) + 138px)}}
+.top h1{font-family:var(--display);font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+.top h1::after{content:"Alles da? Ein Blick genügt.";display:block;font:500 14px/1.4 -apple-system,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:2px}
+.scan-btn{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 152px);box-shadow:0 6px 16px rgba(31,92,73,.3)}
+main{padding-top:10px}
+h2{font-family:var(--display);font-size:19px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:5px;border-radius:3px;background:var(--karton);opacity:.55}
+.search{box-shadow:var(--shadow)}
+
+/* Kacheln wie Regalfächer: Brett unten in Ampelfarbe, Nummer als Etikett */
+.tile{overflow:hidden;border-radius:16px;padding-bottom:20px;border-color:var(--border)}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:62px;background:linear-gradient(var(--surface-2),transparent)}
+.tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--accent)}
+.tile>*{position:relative;z-index:1}
+.tile.low::after{background:var(--warn)}
+.tile.alarm{border-color:color-mix(in srgb,var(--alarm) 55%,var(--border));box-shadow:var(--shadow);background:color-mix(in srgb,var(--alarm) 7%,var(--surface))}
+.tile.alarm::after{background:var(--alarm)}
+.tile .num{border-radius:8px;font-family:var(--display);font-size:20px}
+.list-item{border-left:5px solid var(--karton)}
+.list-item.alarm{border-left-color:var(--alarm)}
+.nav svg{width:25px;height:25px;display:block;margin:0 auto}
+.nav.active{background:var(--accent-soft)}
+.product-head .ico{width:104px;height:104px;margin:0 auto;display:grid;place-items:center;border-radius:28px;background:var(--surface-2)}
+
+/* Auswahl Flaschen / Kästen im Produkt-Blatt */
+.unit-pick{display:flex;gap:6px;padding:5px;margin:12px 0 0;background:var(--surface-2);border-radius:var(--radius-s)}
+.unit-pick button{flex:1;border:0;border-radius:9px;padding:12px;font:inherit;font-size:17px;font-weight:700;background:transparent;color:var(--muted);cursor:pointer}
+.unit-pick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#stock-crates .grow{flex:1;min-width:0}
+#stock-crates input{width:100%;box-sizing:border-box}
+
+/* Feinschliff: sichtbarer Fokus für Tastatur, ruhige Bewegung bei reduzierter Bewegung */
+:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- Bewegung und Bedienung 09.12.2026 ---------- */
+/* Fenster: Hintergrund blendet ein, Karte gleitet von unten herein */
+.sheet:not([hidden]){animation:lg-fade .2s ease-out}
+.sheet:not([hidden]) .sheet-card{animation:lg-up .26s cubic-bezier(.2,.8,.25,1)}
+@keyframes lg-fade{from{background:rgba(0,0,0,0)}}
+@keyframes lg-up{from{transform:translateY(40px);opacity:.4}}
+/* Kacheln beim Start nacheinander */
+#tiles.intro .tile{animation:lg-in .32s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i,0) * 30ms)}
+@keyframes lg-in{from{opacity:0;transform:translateY(10px) scale(.98)}}
+/* Rückmeldung beim Tippen */
+.tile{transition:transform .12s ease-out,box-shadow .2s ease-out}
+.tile:active{transform:scale(.96)}
+.big-btn{transition:transform .12s ease-out,opacity .15s,filter .15s}
+.big-btn:active{transform:scale(.98);opacity:1;filter:brightness(.94)}
+.step,.scan-btn,.nav,.list-item button,.unit-pick button{transition:transform .12s ease-out,background-color .18s ease-out,color .18s ease-out}
+.step:active,.scan-btn:active,.list-item button:active{transform:scale(.92)}
+.nav:active{transform:scale(.95)}
+/* Erfolg: Kachel leuchtet kurz auf, Zahl hüpft */
+.tile.flash{animation:lg-flash .7s ease-out}
+.tile.flash .num{animation:lg-bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lg-flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent),var(--shadow)}100%{box-shadow:0 0 0 14px transparent,var(--shadow)}}
+@keyframes lg-bump{40%{transform:scale(1.25)}}
+/* Menge gut lesbar, Knöpfe in Listen groß genug zum Tippen */
+.stepper output{color:var(--ink)}
+.list-item button{min-width:44px;min-height:44px}
+/* Hinweis unten mit „Rückgängig“ */
+.toast{display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);bottom:calc(96px + env(safe-area-inset-bottom));border-radius:16px;text-align:left}
+.toast.pop{animation:lg-toast .24s cubic-bezier(.2,.8,.25,1)}
+@keyframes lg-toast{from{opacity:0;transform:translate(-50%,12px)}}
+.toast-undo{flex:none;border:0;background:none;color:#8fe6bf;font:700 15px/1 inherit;font-family:inherit;padding:12px 4px;margin:-8px -4px -8px 0;min-height:44px;cursor:pointer;white-space:nowrap}
+@media (prefers-color-scheme: dark){.toast-undo{color:#1f7a5c}}
+/* Leere Suche */
+.empty{text-align:center;padding:24px 16px;color:var(--muted)}
+.empty-ico{font-size:40px;display:block;margin-bottom:6px;opacity:.8}
+.empty p{margin:0 0 12px}
+.empty .big-btn{max-width:260px;margin:0 auto}
+/* Ansichtswechsel weich */
+.view.active{animation:lg-view .22s ease-out}
+@keyframes lg-view{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion: reduce){#tiles.intro .tile,.tile.flash,.tile.flash .num,.toast.pop,.view.active,.sheet:not([hidden]),.sheet:not([hidden]) .sheet-card{animation:none!important}}
+
+/* ---------- Durchgang 2, 10.12.2026: gemeinsame Bausteine und Feinschliff ---------- */
+/* Support-Knopf über der Titelgrafik: deckend, gut lesbar in Hell und Dunkel */
+.hh-btn{opacity:1!important;color:var(--ink)!important;background:color-mix(in srgb,var(--surface) 88%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:color-mix(in srgb,var(--ink) 14%,transparent)!important;box-shadow:0 2px 10px rgba(0,0,0,.18)!important}
+/* Senden-Knopf im Support-Fenster: Schrift passend zur Akzentfarbe (Dunkel: dunkle Schrift auf hellem Grün) */
+.hh-send,.hh-stars button[aria-pressed="true"]{color:var(--accent-ink)!important}
+/* Push-Knopf ruhig unter der Liste statt schwebend */
+body>[data-push-knopf]{display:none!important}
+.push-slot{display:flex;justify-content:center;margin:4px 0 8px}
+.push-slot [data-push-knopf]{position:static!important;min-height:44px;padding:10px 18px!important;font:600 15px/1.2 -apple-system,system-ui,sans-serif!important;box-shadow:var(--shadow)!important;background:var(--surface)!important;color:var(--accent)!important;border:1px solid var(--border)!important}
+/* Gruppen-Überschriften: Etikett mit Anzahl, ohne dass das Hintergrundraster durch die Schrift läuft */
+.group-title{display:flex;align-items:center;gap:8px}
+.group-title span:first-child{background:var(--bg);padding:2px 6px 2px 2px;border-radius:6px}
+.group-title .cnt{font:700 12px/1 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:4px 8px}
+
+/* ---------- Reichweite und Bestellliste 17.12.2026 ---------- */
+.reicht{font-size:12.5px;font-weight:700;color:var(--ink);margin-top:-2px}
+.reicht-zeile{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);font-size:15px;font-weight:600}
+.reicht-zeile.knapp{background:var(--warn-soft)}
+.bald{font-size:15px;font-weight:700;margin:18px 4px 6px;color:var(--muted)}
+.list-item.low{border-left-color:var(--warn)}
+.list-item .sub{line-height:1.3}
+#alarm-list .grow b,#stock-list .grow b{white-space:normal}
+
+/* Einzelne Kachel füllt die Reihe, statt eine Lücke zu lassen */
+.tile-grid .tile:only-child{grid-column:1/-1;min-height:124px}
+.tile-grid .tile:only-child .name{min-height:0}
+
+/* ---------- Optik-Runde 2, 17.12.2026 ---------- */
+:root{--muted:#645e50}
+@media (prefers-color-scheme: dark){:root{--muted:#9aa295}}
+.i{width:1.2em;height:1.2em;vertical-align:-.24em;margin-right:8px;flex:none}
+.list-item button .i{margin:0}
+/* Grün = Hauptweg, Gelb nur als Warnung */
+.big-btn.out{background:var(--accent);color:var(--accent-ink)}
+.big-btn.in{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.big-btn.danger{background:transparent;color:var(--alarm);box-shadow:inset 0 0 0 1.5px var(--alarm)}
+#sheet .row .big-btn{padding:17px 6px;font-size:16px;white-space:nowrap}
+#sheet #btn-close,#edit #btn-edit-close{background:transparent;color:var(--muted)}
+.big-btn{border-radius:14px}
+/* Überschriften: ruhige Linie statt braunem Balken */
+h2{color:var(--ink)}
+h2::after{height:1px;background:var(--border);opacity:1}
+/* Kacheln: Bild, Name und Zahl stehen überall auf gleicher Höhe */
+.tile{justify-content:flex-start;gap:8px}
+.tile .name{-webkit-line-clamp:2;min-height:2.5em}
+.tile .reicht{margin-top:0}
+.tile-grid .tile:only-child{min-height:0}
+/* Randfarbe der Listen = Ampel wie bei den Kacheln */
+.list-item,.list-item.ok{border-left-color:var(--accent)}
+.list-item.low{border-left-color:var(--warn)}
+.list-item.alarm{border-left-color:var(--alarm)}
+#admin-list .list-item{border-left:1px solid var(--border)}
+.list-item .num{max-width:88px;line-height:1.2}
+.list-item.alarm .sub{color:var(--ink)}
+.list-item button{display:grid;place-items:center;color:var(--muted)}
+/* Suche mit Lupe im gleichen Strich wie die übrigen Symbole */
+#search{padding-left:46px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858b7e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.500 4.500'/%3E%3C/svg%3E") 15px 50%/21px no-repeat}
+/* Fenster */
+#edit .sheet-card>h2,#news .sheet-head{font-family:var(--display);font-size:26px;text-align:left;text-transform:none;letter-spacing:0;margin:4px 0 12px;color:var(--ink)}
+#edit h2::after,#news h2::after,#sheet-head h2::after{content:none}
+#news .news{list-style:none;padding:0}
+.scan-btn{min-height:44px}
+:root{--alarm-t:#b93232}
+@media (prefers-color-scheme: dark){:root{--alarm-t:var(--alarm)}}
+.big-btn.danger{color:var(--alarm-t)}
+
+.knapp-filter{margin:0 0 12px;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#444);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.knapp-filter[aria-pressed=true]{border-color:currentColor;font-weight:700}
+.knapp-filter[hidden]{display:none}
+
+/* Optimierungs-Runde: Nachzählung */
+.zaehl-zeile { margin-top: 6px; font-size: 14px; }
+.zaehl-zeile .muted { color: var(--muted, #8a8a8a); }
+.zaehl-zeile .alt { color: #b45309; font-weight: 600; }

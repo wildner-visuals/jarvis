@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Unterstützung</title>
+<meta name="description" content="Was Eltern gegeben und was zurückgezahlt wurde – gemeinsam, synchron, mit Übersicht.">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111815" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Unterstützung">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>html,body{touch-action:pan-x pan-y}</style>
+<script src="update-sofort.js"></script>
+<script src="zoomsperre.js"></script>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <header class="top"><h1 id="title"></h1><p id="subtitle"></p></header>
+  <main id="view" tabindex="-1"></main>
+  <button id="fab" aria-label="Neuer Eintrag">+</button>
+  <nav class="tabbar" aria-label="Hauptnavigation">
+    <button data-tab="home"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1116 0"/><path d="M12 15l4-5"/><path d="M3 19h18"/></svg></span><span>Übersicht</span></button>
+    <button data-tab="eintraege"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><span>Einträge</span></button>
+    <button data-tab="mehr"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span>Mehr</span></button>
+  </nav>
+</div>
+<div id="sheet"><div class="backdrop"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="kalender.js"></script>
+<script src="pdf.js"></script>
+<script src="cloud.js" data-app="unterstuetzung" data-key="unterstuetzung-v1" data-then="app.js"></script>
+<script src="hilfe.js" data-app="Unterstützung" data-accent="#2f5d4e" data-bottom="96" defer></script>
+<script src="news.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b0820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Level IRL">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Dein echtes Leben ist das beste Game. Spielzeit tracken, Quests lösen, aufleveln.">
+  <title>Level IRL</title>
+    <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+<style>html,body{touch-action:pan-x pan-y}</style>
+<script src="zoomsperre.js"></script>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main id="view"></main>
+  <nav id="nav" hidden>
+    <button data-tab="home"><b>🕹️</b><span>Basis</span></button>
+    <button data-tab="quests"><b>⚔️</b><span>Quests</span></button>
+    <button data-tab="stats"><b>📊</b><span>Stats</span></button>
+    <button data-tab="profile"><b>👤</b><span>Profil</span></button>
+  </nav>
+  <div id="sheet" class="overlay" hidden><div class="panel" id="sheet-body" role="dialog" aria-modal="true"></div></div>
+  <div id="levelup" class="overlay center" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+<script src="hilfe.js" data-app="Level IRL" data-accent="#ff3da6" data-bottom="84" defer></script>
+<script src="push.js" data-app="Level-IRL" defer></script>
+<script src="pushplatz.js"></script>
+<script src="ziehen.js"></script>
+</body>
+</html>

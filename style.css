@@ -520,3 +520,8 @@ body.blatt-offen { overflow: hidden; }
 .kleinbuchstaben.gruppe:first-child { margin-top: 0; }
 
 .blase { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+.app-zeile { border-bottom: 1px solid var(--linie); padding-bottom: 8px; }
+.app-zeile .schalter { border-bottom: 0; }
+.adresse { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.adresse a { color: var(--leise); font-size: 13px; overflow-wrap: anywhere; user-select: all; }

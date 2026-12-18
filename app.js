@@ -88,8 +88,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-stille';
+  const NEWS_ID = '2026-12-18-alle-apps';
   const NEWS = [
+    ['Alle Apps im Dashboard:', 'Acht weitere sind dabei. Unter „Einstellungen“ steht bei jeder App ihre Adresse mit „Teilen“.'],
     ['Stille Zeit:', 'Zwischen 22 und 7 Uhr bleibt die Zahl am Symbol aus. Ab 20 Uhr zeigt der Gruß, was noch offen ist.'],
     ['Zehn neue Kleinigkeiten:', 'Herunterziehen lädt neu. Termine sind nach Heute, Woche und Später geordnet. Briefing und Sitzungen lassen sich teilen, Chat-Nachrichten durch langes Drücken kopieren. Am App-Symbol steht, wie viel ansteht, und beim Lesen bleibt der Bildschirm an.'],
     ['Sieben Verbesserungen:', 'Eine nicht gesendete Chat-Nachricht bleibt stehen. Häkchen verschwinden beim Nachladen nicht mehr. Am Termine-Reiter steht, wie viel heute oder überfällig ist. Ohne Netz siehst du sofort einen Hinweis, und die App passt auch auf schmale Handys.'],

@@ -22,6 +22,14 @@ LISTE = {
     "vergissmeinnicht": ("Vergissmeinnicht", "vergissmeinnicht-"),
     "haus": ("Haus-Cockpit", "haus-cockpit-"),
     "bugoutbag": ("Bug-Out-Bag", "bugoutbag-"),
+    "fuerdich": ("Beziehungs-App", "fuer-dich-"),
+    "unterstuetzung": ("Unterstuetzungs-App", "unterstuetzung-"),
+    "bucketshot": ("Bucket-Shot", "bucketshot-"),
+    "wochenbild": ("Foto-Challenge", "wochenbild-"),
+    "levelirl": ("Level-IRL", "levelirl-"),
+    "rauchfrei": ("Rauchfrei", "rauchfrei-"),
+    "lager": ("Lager", "lager-"),
+    "lougenuss": ("Lougenuss-Cockpit", "lougenuss-cockpit-"),
 }
 EIGENER = """  async function eigenerWorker() {
     const reg = await navigator.serviceWorker.register('sw.js');
