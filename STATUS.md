@@ -1,5 +1,12 @@
 # Status: Jarvis
 
+## Stand 18.12.2026: „Meine Apps“ auf Heute (Service Worker v55)
+- Neue Datei `heute-apps.js`: Karten aus den Apps direkt auf „Heute“, ganz unten „Heute anpassen“ (Apps, Teile/Listen, Reihenfolge; über das Konto auf allen Geräten gleich). Warum: Julius will dort abhaken und eintragen, ohne die App zu öffnen, und selbst bestimmen, was vorne liegt.
+- Abhaken/Eintragen: To-Do (Heute, Woche, Monat, Paar), Habits, Einkaufsliste, Haus-Aufgaben, Packlisten, Anouk-Fotos, Rauchfrei. Lager, Finanzrechner, Unterstützung, Lougenuss, Bug-Out-Bag, Tagebuch, Für dich, Bucket-Shot, Level-IRL nur zum Ansehen; Wochenbild nur Link.
+- Warum so: Die Kopien teilen sich den Gerätespeicher mit Jarvis, Cloud-Apps gleichen wie in ihrer `cloud.js` ab. Folge: Ändert eine App ihr Datenformat, muss `heute-apps.js` mitziehen.
+- Überblick-Zeilen mit farbigen Symbolen, größerer Gruß.
+- Offen: nicht am iPhone und nicht mit echten Daten/echter Datenbank getestet. Eine einzeln zum Home-Bildschirm hinzugefügte App hat auf dem iPhone eigenen Speicher und bekommt die Haken von To-Do, Habits, Packlisten, Rauchfrei nicht (diese sichern nur lokal).
+
 ## Stand 18.12.2026: „Heute“ kompakt (Service Worker v53)
 - Jeder Bereich ist eine Zeile mit Kurzstand zum Aufklappen, der Zustand bleibt gemerkt. Sitzungen zeigen erst 5, dann alle. Warum: Julius fand die Seite zu voll und unübersichtlich.
 - Kasten „Sitzungen warten“ entfernt, die Zahl steht an der Zeile „Sitzungen“. Warum: stand doppelt da.

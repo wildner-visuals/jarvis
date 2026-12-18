@@ -127,6 +127,8 @@
         </div>
       </div>
       <div class="karte besuch" id="besuch-karte" hidden></div>
+      <div id="vorne"></div>
+      <h2 class="abschnitt">Überblick</h2>
       <div class="faecher">
         <details class="fach" id="sitzungen-karte" data-fach="sitzungen">
           <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="fach-text"><b>Sitzungen</b><small id="sitzungen-kurz"></small></span><em id="sitzungen-zahl" class="fach-zahl" hidden></em></summary>
@@ -194,6 +196,7 @@
           </div>
         </details>
       </div>
+      <button type="button" class="knopf zweit anpassen" id="anpassen-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.5" cy="8" r="2.3"/><circle cx="8.5" cy="16" r="2.3"/></svg>Heute anpassen</button>
     </section>
 
     <section class="ansicht" data-ansicht="termine" hidden>
@@ -303,6 +306,8 @@
   <script src="sprache.js"></script>
   <script src="plus.js"></script>
   <script src="hub.js"></script>
+  <script src="apps/kochbuch/mengen.js"></script>
+  <script src="heute-apps.js"></script>
   <script src="app.js"></script>
 
 </body>

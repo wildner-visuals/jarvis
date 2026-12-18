@@ -71,7 +71,8 @@
   // Eigene Gruppen (auf allen Geräten gleich, liegen beim Konto): { eigene: [{ id, name }], zu: { kachelId: gruppenId } }
   const gruppen = () => lesen(schluessel('gruppen'), { eigene: [], zu: {} });
   const gruppenMerken = (g) => { merken(schluessel('gruppen'), g); kacheln(); dashSpeichern(); };
-  const dashLokal = () => ({ gruppen: gruppen(), reihe: lesen(schluessel('reihe'), []) });
+  const vorne = () => lesen(schluessel('vorne'), []);   // Karten auf „Heute“
+  const dashLokal = () => ({ gruppen: gruppen(), reihe: lesen(schluessel('reihe'), []), vorne: vorne() });
   async function dashSpeichern() {
     merken(schluessel('dash-offen'), true);
     const stand = JSON.stringify(dashLokal());
@@ -88,8 +89,10 @@
       if (d) {
         if (JSON.stringify(d) === JSON.stringify(dashLokal())) return;
         merken(schluessel('gruppen'), d.gruppen); merken(schluessel('reihe'), d.reihe);
+        if (d.vorne) merken(schluessel('vorne'), d.vorne);   // ältere Version kennt das Feld nicht
         kacheln();
-      } else if (gruppen().eigene.length || Object.keys(gruppen().zu).length) dashSpeichern();   // erstes Gerät mit Gruppen
+        window.JVorne.laden();
+      } else if (gruppen().eigene.length || Object.keys(gruppen().zu).length || vorne().length) dashSpeichern();   // erstes Gerät mit Gruppen
     } catch (e) { /* ohne Netz: Stand vom Gerät */ }
   }
   function gruppeAnlegen(alt) {
@@ -339,6 +342,11 @@
 
   /* ---------- Start ---------- */
   window.JHub = {
+    apps: () => (ich ? meine() : []),
+    ich: () => ich,
+    adresse,
+    vorne,
+    vorneMerken(l) { if (!ich) return; merken(schluessel('vorne'), l); dashSpeichern(); },
     init(hilfen) {
       H = hilfen;
       sortierbar($('dash-gruppen'));
@@ -377,6 +385,6 @@
     },
     heuteLaden() { if (ich) { heuteLaden(); dashLaden(); } },
     einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); gruppenLaden(); },
-    abmelden() { ich = null; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
+    abmelden() { ich = null; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('vorne').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
   };
 })();

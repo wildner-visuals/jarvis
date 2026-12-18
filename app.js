@@ -76,6 +76,7 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
+    ['Meine Apps:', 'Karten aus deinen Apps. „⋯“ an der Karte oder „Heute anpassen“ ganz unten stellt ein, was du siehst. Antippen des Namens klappt zu.'],
     ['Heute:', 'jede Zeile ist ein Bereich. Antippen klappt ihn auf oder zu.'],
     ['Herunterziehen:', 'ganz oben nach unten ziehen lädt den neuesten Stand. Ein zweiter Tipp auf den aktiven Reiter springt nach oben.'],
     ['Kopieren:', 'lange auf eine Idee oder Chat-Nachricht drücken.'],
@@ -89,8 +90,10 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-heute-kompakt';
+  const NEWS_ID = '2026-12-18-meine-apps';
   const NEWS = [
+    ['Meine Apps auf Heute:', 'Habits abhaken, To-Dos (Heute, Woche, Monat, Paar) und Einkaufsliste direkt auf der Heute-Seite. Alles landet sofort in der App.'],
+    ['Du bestimmst:', 'ganz unten „Heute anpassen“. Apps ein- und ausschalten, Teile und Listen wählen, Reihenfolge ändern.'],
     ['Heute ist kompakter:', 'Jeder Bereich ist eine Zeile mit Kurzstand. Antippen klappt ihn auf, und er bleibt so.'],
     ['Eigene Gruppen:', 'Im Dashboard unten „+ Neue Gruppe“, dann Kacheln lange drücken und hineinziehen.'],
     ['Wächter:', 'Sind die YouTube-Zahlen veraltet, steht daneben „Aktualisieren“.'],
@@ -638,6 +641,7 @@
   // Mac-Bereiche, Suche und Aktualisieren nur für Julius
   function rolle(istAdmin) {
     admin = istAdmin;
+    if (admin) window.JVorne.laden();
     document.querySelector('.tabs').hidden = !admin;
     document.querySelector('.kopf-knoepfe').hidden = !admin;
     if (admin) { schnellstart(); datenLaden(); timerDatenStart(); return; }
@@ -1245,7 +1249,7 @@
     }
   });
 
-  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) datenLaden(); }
+  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) { window.JVorne.laden(); datenLaden(); } }
   document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) { if (admin) besuchMerken(); } else zurueckImBild(); } });
   window.addEventListener('online', () => { if (!$('app').hidden) { meldung(''); zurueckImBild(); } });
   // Netz weg: sofort sagen, nicht erst beim nächsten Abgleich
@@ -1523,12 +1527,15 @@
       toast('Lade neu …', 'info');
       try {
         window.JHub.heuteLaden();
+        if (admin) window.JVorne.laden();
         if (!admin) toast('Neu geladen.', 'ok');
         else if (await datenLaden()) toast('Neu geladen.', 'ok');
         else toast('Neu laden hat nicht geklappt.', 'warn');
       } finally { laeuft = false; }
     }, { passive: true });
   })();
+
+  window.JVorne.init({ el, toast, blatt: plusZeigen });
 
   // Start
   (async () => {
