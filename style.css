@@ -725,3 +725,9 @@ body.blatt-offen { overflow: hidden; }
 .vk-neu button { border-radius: 14px; }
 .abschnitt { display: flex; align-items: center; gap: 10px; }
 .abschnitt::after { content: ""; flex: 1; height: 1px; background: var(--linie); }
+
+/* ---------- Heute, Feinschliff 2 (18. Dezember 2026) ---------- */
+#anpassen-knopf { margin-top: 18px; color: var(--akzent); border-color: color-mix(in srgb, var(--akzent) 40%, var(--linie)); background: color-mix(in srgb, var(--akzent) 10%, transparent); font-weight: 600; }
+#anpassen-knopf:active { background: color-mix(in srgb, var(--akzent) 20%, transparent); }
+.vk-kopf:active { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.vk-rund.plus:active { background: color-mix(in srgb, var(--c) 40%, var(--flaeche2)); }
