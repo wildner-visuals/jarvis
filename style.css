@@ -530,3 +530,8 @@ body.blatt-offen { overflow: hidden; }
 .aktual-stand .aktual-kopf h3 { margin: 0; }
 .aktual-mini { display: block; margin-top: 2px; padding: 4px 10px; min-height: 28px; border-radius: 999px; border: 1px solid var(--akzent); background: var(--flaeche2); color: var(--akzent); font: inherit; font-size: 13px; cursor: pointer; }
 .aktual-mini[hidden] { display: none; }
+
+.kachel { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.kachel img { pointer-events: none; }
+.kacheln.sortiert .kachel { animation: none; }
+.kacheln .kachel.zieht { transform: scale(1.08); box-shadow: 0 12px 28px var(--schatten); border-color: var(--c); z-index: 2; }

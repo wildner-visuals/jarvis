@@ -48,18 +48,70 @@
 
   /* ---------- Kacheln ---------- */
   const aus = () => lesen(schluessel('aus'), { liste: [], offen: false });
+  // Eigene Reihenfolge (pro Gerät); neue Apps hängen hinten an
+  const platz = (id) => { const i = lesen(schluessel('reihe'), []).indexOf(id); return i < 0 ? 999 : i; };
   function kacheln() {
     const versteckt = aus().liste;
-    const sichtbar = meine().filter((a) => !versteckt.includes(a.id));
+    const sichtbar = meine().filter((a) => !versteckt.includes(a.id)).sort((a, b) => platz(a.id) - platz(b.id));
     $('kacheln').replaceChildren(...sichtbar.map((a) => {
       const k = H.el('a', { class: 'kachel', href: 'apps/' + a.ordner + '/' }, [
         H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '52', height: '52', decoding: 'async' }),
         H.el('span', { text: a.name })
       ]);
       k.style.setProperty('--c', a.farbe);
+      k.dataset.id = a.id; k.draggable = false;
       return k;
     }));
     if (!sichtbar.length) $('kacheln').append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
+  }
+
+  /* ---------- Kacheln verschieben: lange drücken, dann ziehen ---------- */
+  function sortierbar(box) {
+    let druck = null, zieht = null, x = 0, y = 0, rollen = null, fertigUm = 0;
+    // Die übrigen Kacheln wandern, die gezogene bleibt im Dokument (sonst verliert iOS die Berührung)
+    function einordnen() {
+      const unten = document.elementFromPoint(x, y);
+      const ziel = unten && unten.closest('.kachel');
+      if (!ziel || ziel === zieht || ziel.parentNode !== box) return;
+      const alle = [...box.children], von = alle.indexOf(zieht), nach = alle.indexOf(ziel);
+      if (nach > von) alle.slice(von + 1, nach + 1).forEach((k) => box.insertBefore(k, zieht));
+      else { const davor = zieht.nextSibling; alle.slice(nach, von).forEach((k) => box.insertBefore(k, davor)); }
+    }
+    function ende() {
+      clearTimeout(druck); clearInterval(rollen); druck = null;
+      if (!zieht) return;
+      zieht.classList.remove('zieht'); box.classList.remove('sortiert'); zieht = null; fertigUm = Date.now();
+      // ausgeblendete behalten ihren Platz hinten
+      const da = [...box.children].map((k) => k.dataset.id).filter(Boolean);
+      merken(schluessel('reihe'), da.concat(lesen(schluessel('reihe'), []).filter((id) => !da.includes(id))));
+    }
+    box.addEventListener('pointerdown', (e) => {
+      const k = e.target.closest('.kachel');
+      if (!k || e.button > 0) return;
+      x = e.clientX; y = e.clientY;
+      clearTimeout(druck);
+      druck = setTimeout(() => {
+        zieht = k; k.classList.add('zieht'); box.classList.add('sortiert');
+        if (navigator.vibrate) navigator.vibrate(15);
+        rollen = setInterval(() => {
+          const d = y > innerHeight - 130 ? 12 : y < 130 ? -12 : 0;
+          if (d) { scrollBy(0, d); einordnen(); }
+        }, 30);
+      }, 350);
+    });
+    addEventListener('pointermove', (e) => {
+      if (!zieht && Math.hypot(e.clientX - x, e.clientY - y) > 10) { clearTimeout(druck); return; }   // normales Scrollen
+      if (!zieht) return;
+      x = e.clientX; y = e.clientY;
+      einordnen();
+    });
+    addEventListener('pointerup', ende);
+    addEventListener('pointercancel', ende);
+    // Während des Ziehens nicht scrollen und nicht "zum Aktualisieren ziehen"
+    box.addEventListener('touchmove', (e) => { if (zieht) { e.preventDefault(); e.stopPropagation(); } }, { passive: false });
+    box.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Loslassen nach dem Ziehen soll die App nicht öffnen
+    box.addEventListener('click', (e) => { if (Date.now() - fertigUm < 400) e.preventDefault(); }, true);
   }
 
   /* ---------- App-Auswahl (pro Person) ---------- */
@@ -188,6 +240,7 @@
   window.JHub = {
     init(hilfen) {
       H = hilfen;
+      sortierbar($('kacheln'));
       formular('gruppe-beitreten', beitreten);
       formular('gruppe-neu', async (name) => { await rpc('sa_gruppe_anlegen', { p_name: name }); H.toast('Gruppe angelegt.', 'ok'); });
     },
