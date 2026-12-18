@@ -23,10 +23,19 @@
     { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4fd1b8', ordner: 'finanzrechner', nur: true },
     { id: 'tagebuch', name: 'Tagebuch', farbe: '#d6b4fc', ordner: 'tagebuch', nur: true }
   ];
+  // Webseiten werden nicht kopiert, die Kachel führt direkt zur Seite
+  const SEITEN = [
+    { id: 'w-lougenuss', name: 'Lougenuss', farbe: '#e98a9c', repo: 'lougenuss', bild: true },
+    { id: 'w-wildner', name: 'Wildner Visuals', farbe: '#9fb4c8', repo: 'wildner-visuals', bild: true },
+    { id: 'w-fabrik', name: 'Agenten-Fabrik', farbe: '#7fd0a8', repo: 'agenten-fabrik' },
+    { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' },
+    { id: 'w-arbeitsbuch', name: 'Arbeitsbuch', farbe: '#d8b26e', repo: 'arbeitsbuch' }
+  ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
-  const adresse = (a) => 'https://wildner-visuals.github.io/' + WEB[a.id] + '/';
+  const adresse = (a) => 'https://wildner-visuals.github.io/' + (a.repo || WEB[a.id]) + '/';
   const meine = () => APPS.filter((a) => !a.nur || ich.admin);
+  const meineSeiten = () => (ich.admin ? SEITEN : []);
   const HERKUNFT = Object.assign({ jarvis: 'Jarvis' }, ...APPS.map((a) => ({ [a.id]: a.name })));
 
   const $ = (id) => document.getElementById(id);
@@ -50,20 +59,63 @@
   const aus = () => lesen(schluessel('aus'), { liste: [], offen: false });
   // Eigene Reihenfolge (pro Gerät); neue Apps hängen hinten an
   const platz = (id) => { const i = lesen(schluessel('reihe'), []).indexOf(id); return i < 0 ? 999 : i; };
+  function kachel(a) {
+    const bild = a.repo
+      ? (a.bild ? H.el('img', { src: adresse(a) + 'icons/icon-192.png', alt: '', width: '52', height: '52' }) : H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] }))
+      : H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '52', height: '52', decoding: 'async' });
+    const k = H.el('a', { class: 'kachel', href: a.repo ? adresse(a) : 'apps/' + a.ordner + '/' }, [bild, H.el('span', { text: a.name })]);
+    k.style.setProperty('--c', a.farbe);
+    k.dataset.id = a.id; k.dataset.name = a.name.toLowerCase(); k.draggable = false;
+    k.addEventListener('click', (e) => { if (!e.defaultPrevented) merkeBenutzt(a.id); });
+    return k;
+  }
+  const merkeBenutzt = (id) => merken(schluessel('zuletzt'), [id, ...lesen(schluessel('zuletzt'), []).filter((x) => x !== id)].slice(0, 4));
   function kacheln() {
     const versteckt = aus().liste;
-    const sichtbar = meine().filter((a) => !versteckt.includes(a.id)).sort((a, b) => platz(a.id) - platz(b.id));
-    $('kacheln').replaceChildren(...sichtbar.map((a) => {
-      const k = H.el('a', { class: 'kachel', href: 'apps/' + a.ordner + '/' }, [
-        H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '52', height: '52', decoding: 'async' }),
-        H.el('span', { text: a.name })
-      ]);
-      k.style.setProperty('--c', a.farbe);
-      k.dataset.id = a.id; k.draggable = false;
-      return k;
-    }));
+    const zeigbar = (liste) => liste.filter((a) => !versteckt.includes(a.id)).sort((a, b) => platz(a.id) - platz(b.id));
+    const sichtbar = zeigbar(meine()), seiten = zeigbar(meineSeiten());
+    $('kacheln').replaceChildren(...sichtbar.map(kachel));
+    $('webseiten').replaceChildren(...seiten.map(kachel));
+    $('webseiten-kopf').hidden = !seiten.length;
     $('apps-zahl').textContent = sichtbar.length + ' · lange drücken zum Verschieben';
     if (!sichtbar.length) $('kacheln').append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
+    // Zuletzt benutzt: höchstens vier, als kleine Reihe
+    const alle = [...sichtbar, ...seiten];
+    const zuletzt = lesen(schluessel('zuletzt'), []).map((id) => alle.find((a) => a.id === id)).filter(Boolean);
+    $('zuletzt').replaceChildren(...zuletzt.map((a) => {
+      const k = kachel(a); k.className = 'mini'; return k;
+    }));
+    $('zuletzt').hidden = !zuletzt.length;
+    filtern();
+  }
+  function filtern() {
+    const q = $('app-suche').value.trim().toLowerCase();
+    document.querySelectorAll('#kacheln .kachel, #webseiten .kachel').forEach((k) => { k.hidden = !!q && !k.dataset.name.includes(q); });
+    $('zuletzt').hidden = !!q || !$('zuletzt').children.length;
+  }
+
+  /* ---------- Teilen: Link senden oder QR-Code zeigen ---------- */
+  function teilenBlatt(a) {
+    const url = adresse(a);
+    const zu = () => hg.remove();
+    const knopf = (text, tun, zweit) => { const k = H.el('button', { type: 'button', class: 'knopf' + (zweit ? ' zweit' : ''), text }); k.addEventListener('click', tun); return k; };
+    const qr = H.el('img', { class: 'qr', src: 'qr/' + a.id + '.png', alt: 'QR-Code für ' + a.name, hidden: '' });
+    const karte = H.el('div', { class: 'teilen-karte', role: 'dialog', 'aria-label': a.name + ' teilen' }, [
+      H.el('h2', { text: a.name + ' teilen' }), qr,
+      knopf('Link senden', async () => {
+        try {
+          if (navigator.share) await navigator.share({ title: a.name, url });
+          else { await navigator.clipboard.writeText(url); H.toast('Adresse kopiert.', 'ok'); }
+          zu();
+        } catch (e) { /* abgebrochen */ }
+      }),
+      knopf('QR-Code anzeigen', (e) => { qr.hidden = false; e.currentTarget.hidden = true; }, true),
+      knopf('Schließen', zu, true)
+    ]);
+    qr.hidden = true;
+    const hg = H.el('div', { class: 'teilen-hg' }, [karte]);
+    hg.addEventListener('click', (e) => { if (e.target === hg) zu(); });
+    document.body.append(hg);
   }
 
   /* ---------- Kacheln verschieben: lange drücken, dann ziehen ---------- */
@@ -139,7 +191,7 @@
       return [H.el('label', { class: 'schalter' }, [H.el('span', null, [name, hinweis ? H.el('small', { text: ' (' + hinweis + ')' }) : null]), box]), box];
     };
     $('auswahl').replaceChildren(
-      ...meine().map((a) => {
+      ...[...meine(), ...meineSeiten()].map((a) => {
         const [z, box] = zeile(a.name, !versteckt.includes(a.id), false);
         box.addEventListener('change', () => {
           const liste = aus().liste.filter((x) => x !== a.id);
@@ -149,13 +201,7 @@
           auswahlSpeichern();
         });
         const teilen = H.el('button', { type: 'button', class: 'knopf zweit klein-knopf', text: 'Teilen' });
-        teilen.addEventListener('click', async () => {
-          const url = adresse(a);
-          try {
-            if (navigator.share) return await navigator.share({ title: a.name, url });
-            await navigator.clipboard.writeText(url); H.toast('Adresse kopiert.', 'ok');
-          } catch (e) { /* abgebrochen */ }
-        });
+        teilen.addEventListener('click', () => teilenBlatt(a));
         return H.el('div', { class: 'app-zeile' }, [z, H.el('div', { class: 'adresse' }, [H.el('a', { href: adresse(a), target: '_blank', rel: 'noopener', text: adresse(a).slice(8) }), teilen])]);
       })
     );
@@ -242,6 +288,9 @@
     init(hilfen) {
       H = hilfen;
       sortierbar($('kacheln'));
+      sortierbar($('webseiten'));
+      $('app-suche').addEventListener('input', filtern);
+      $('zuletzt').addEventListener('contextmenu', (e) => e.preventDefault());
       formular('gruppe-beitreten', beitreten);
       formular('gruppe-neu', async (name) => { await rpc('sa_gruppe_anlegen', { p_name: name }); H.toast('Gruppe angelegt.', 'ok'); });
     },

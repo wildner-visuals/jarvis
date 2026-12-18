@@ -88,8 +88,11 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-sortieren';
+  const NEWS_ID = '2026-12-18-seiten';
   const NEWS = [
+    ['Webseiten dabei:', 'eigene Gruppe im Dashboard.'],
+    ['Teilen mit QR-Code:', 'in den Einstellungen bei jeder App „Teilen“, dann Link senden oder QR-Code zeigen.'],
+    ['Drei Neue:', 'Suche über den Apps, „Zuletzt benutzt“ und der nächste Termin im Dashboard.'],
     ['Apps verschieben:', 'Im Dashboard eine Kachel lange drücken und an ihren Platz ziehen.'],
     ['Finanzrechner und Tagebuch:', 'liegen jetzt auch im Dashboard.'],
     ['Aktualisieren im Hintergrund:', 'Tippe im Fenster auf „Minimieren“. Der Fortschritt läuft oben weiter, ein Tipp darauf öffnet es wieder.'],
@@ -362,9 +365,16 @@
     karte.hidden = !(t.ueberfaellig || []).length;
     if (!karte.hidden && karte.parentNode.firstElementChild !== karte) karte.parentNode.prepend(karte);
   }
+  function naechsterTermin(t) {
+    const box = $('naechster-termin');
+    const x = (t.naechste || []).filter((n) => typeof n !== 'string').map((n) => [n, P.terminZeit(n, new Date()).tage]).filter(([, tage]) => tage !== null && tage >= 0).sort((a, b) => a[1] - b[1])[0];
+    box.hidden = !x;
+    if (x) box.replaceChildren(el('span', { class: 'leise klein', text: 'Nächster Termin' }), el('span', { text: feld(x[0], ['titel', 'text', 'name', 'was']) + ' · ' + P.tageText(x[1]) }));
+  }
   function zeichneTermine() {
     const t = w('termine') || {};
     terminZaehler(t);
+    naechsterTermin(t);
     for (const [id, liste] of [['termine-naechste', t.naechste], ['termine-ueberfaellig', t.ueberfaellig]]) {
       const box = $(id);
       box.replaceChildren();

@@ -71,9 +71,14 @@
       <div class="karte">
         <h2>Heute <span class="leise klein" id="heute-datum"></span></h2>
         <div id="heute-eintraege"></div>
+        <div id="naechster-termin" class="naechster" hidden></div>
       </div>
+      <input type="search" id="app-suche" placeholder="App oder Seite suchen" aria-label="App oder Seite suchen" autocomplete="off">
+      <div id="zuletzt" class="zuletzt" aria-label="Zuletzt benutzt" hidden></div>
       <div class="apps-kopf"><h2 id="apps-titel">Deine Apps</h2><span class="leise klein" id="apps-zahl"></span></div>
       <div id="kacheln" aria-labelledby="apps-titel" class="kacheln"></div>
+      <div class="apps-kopf" id="webseiten-kopf" hidden><h2>Webseiten</h2></div>
+      <div id="webseiten" class="kacheln"></div>
       <button type="button" class="knopf zweit breit" id="einstellungen-knopf">Einstellungen</button>
     </section>
 
