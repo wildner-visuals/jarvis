@@ -554,3 +554,9 @@ body.blatt-offen { overflow: hidden; }
 .limit-bar i { display: block; height: 100%; border-radius: inherit; }
 .limit:not(.knapp) .limit-bar i { background: linear-gradient(90deg, var(--akzent2), var(--akzent)); }
 .limit + .limit { margin-top: 14px; }
+
+/* Termine: Farbstreifen und Kapsel zeigen die Dringlichkeit auf einen Blick */
+.zeile:has(> .wann) { padding-left: 12px; box-shadow: inset 3px 0 0 var(--linie); }
+.zeile:has(> .wann.heute) { box-shadow: inset 3px 0 0 var(--akzent); }
+.zeile:has(> .wann.vorbei) { box-shadow: inset 3px 0 0 var(--schlecht); }
+.wann { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); white-space: nowrap; }
