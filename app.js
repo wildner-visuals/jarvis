@@ -76,6 +76,7 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
+    ['Heute:', 'jede Zeile ist ein Bereich. Antippen klappt ihn auf oder zu.'],
     ['Herunterziehen:', 'ganz oben nach unten ziehen lädt den neuesten Stand. Ein zweiter Tipp auf den aktiven Reiter springt nach oben.'],
     ['Kopieren:', 'lange auf eine Idee oder Chat-Nachricht drücken.'],
     ['Zahl am App-Symbol:', 'heute und überfällig. Braucht erlaubte Benachrichtigungen.'],
@@ -88,8 +89,10 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-waechter';
+  const NEWS_ID = '2026-12-18-heute-kompakt';
   const NEWS = [
+    ['Heute ist kompakter:', 'Jeder Bereich ist eine Zeile mit Kurzstand. Antippen klappt ihn auf, und er bleibt so.'],
+    ['Eigene Gruppen:', 'Im Dashboard unten „+ Neue Gruppe“, dann Kacheln lange drücken und hineinziehen.'],
     ['Wächter:', 'Sind die YouTube-Zahlen veraltet, steht daneben „Aktualisieren“.'],
     ['Webseiten dabei:', 'eigene Gruppe im Dashboard.'],
     ['Teilen mit QR-Code:', 'in den Einstellungen bei jeder App „Teilen“, dann Link senden oder QR-Code zeigen.'],
@@ -237,19 +240,44 @@
   }
 
   /* ---------- Ansichten ---------- */
+  /* Kopfzeile eines Fachs auf „Heute“: eine Zeile Kurzstand und optional eine Zahl; art = gut | warn | schlecht */
+  function kurz(name, text, zahlText, art) {
+    $(name + '-kurz').textContent = text;
+    $(name + '-kurz').className = art === 'schlecht' || art === 'warn' ? art : '';
+    const z = $(name + '-zahl');
+    z.hidden = !zahlText;
+    z.textContent = zahlText || '';
+    z.className = 'fach-zahl ' + (art || '');
+  }
+  /* Aufgeklappte Fächer bleiben aufgeklappt, auch nach dem Schließen der App */
+  document.querySelectorAll('.fach').forEach((d) => {
+    let offen = [];
+    try { offen = JSON.parse(localStorage.getItem('jarvis.offen') || '[]'); } catch (e) { offen = []; }
+    d.open = offen.includes(d.dataset.fach);
+    d.addEventListener('toggle', () => {
+      try { localStorage.setItem('jarvis.offen', JSON.stringify([...document.querySelectorAll('.fach[open]')].map((x) => x.dataset.fach))); } catch (e) { /* voll: nur nicht gemerkt */ }
+    });
+  });
+
   function zeichneHeute() {
     const b = w('briefing');
     $('briefing').textContent = typeof b === 'string' ? b : '–';
+    kurz('briefing', typeof b === 'string' ? b : 'Noch kein Briefing');
 
     const ko = w('kontingent');
-    const kk = $('kontingent-karte');
-    kk.replaceChildren(el('h2', { text: 'Claude-Kontingent' }));
+    const kk = $('kontingent-inhalt');
+    kk.replaceChildren();
+    const stände = [];
+    let knapp = null;
     if (ko && ko.fenster) {
       ko.fenster.forEach((f) => {
         const p = P.prognose(f, ko.stand, new Date());
         const rest = p && p.art === 'neu' ? 100 : Math.max(0, 100 - f.verbraucht);
         const fuell = el('i', null);
         fuell.style.width = rest + '%';
+        const eng = !!p && (p.art === 'knapp' || p.art === 'leer');
+        stände.push((/woche/i.test(f.label) ? 'Woche ' : /stunden/i.test(f.label) ? '5 Std. ' : f.label + ' ') + rest + ' %');
+        if (eng && !knapp) knapp = p.art === 'leer' ? 'Aufgebraucht' : 'leer ' + wannText(p.leer).replace(' Uhr', '');
         kk.append(el('div', { class: 'limit' + (p && (p.art === 'knapp' || p.art === 'leer') ? ' knapp' : '') }, [
           el('div', { class: 'limit-kopf' }, [el('span', { text: f.label }), el('b', { text: rest + ' % übrig' })]),
           el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [fuell]),
@@ -260,13 +288,14 @@
     } else {
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
     }
+    kurz('kontingent', stände.join(' · ') + (knapp ? ' · ' + knapp : '') || 'Noch keine Werte', knapp ? 'knapp' : '', knapp ? 'schlecht' : '');
 
     const tb = w('tagesbot');
-    const tk = $('tagesbot-karte');
+    const tk = $('tagesbot-inhalt');
     const hinweiseOffen = !!(tk.querySelector('details') || {}).open;   // aufgeklappt bleibt aufgeklappt
     tk.replaceChildren();
     if (tb) {
-      tk.append(el('h2', { text: 'Tagesbot' }), el('p', { class: 'leise klein', text: 'Stand ' + (feld(tb, ['stand']) || '?') }));
+      tk.append(el('p', { class: 'leise klein', text: 'Stand ' + (feld(tb, ['stand']) || '?') }));
       if (tb.zusammenfassung) tk.append(el('p', { text: tb.zusammenfassung }));
       (tb.zahlen || []).forEach((z) => tk.append(zeile([el('div', { text: z.name }), el('div', { class: 'sub', text: z.aenderung || '' })], zahl(z.wert))));
       if ((tb.entscheidungen || []).length) {
@@ -279,14 +308,19 @@
         tk.append(det);
       }
     } else {
-      tk.append(el('h2', { text: 'Tagesbot' }), leer('Noch kein Lauf. Erscheint nach dem nächsten Mac-Lauf.'));
+      tk.append(leer('Noch kein Lauf. Erscheint nach dem nächsten Mac-Lauf.'));
     }
+    const fragen = ((tb || {}).entscheidungen || []).length;
+    kurz('tagesbot', !tb ? 'Noch kein Lauf' : tb.zusammenfassung || 'Stand ' + (feld(tb, ['stand']) || '?'), fragen ? fragen + ' offen' : '', fragen ? 'warn' : '');
 
     const wa = w('waechter') || [];
-    const wk = $('waechter-karte');
+    const wk = $('waechter-inhalt');
     const verborgen = verborgeneLesen();
     const sichtbar = wa.filter((x) => !verborgen.includes(x.text));
-    wk.replaceChildren(el('h2', { text: 'Wächter' }));
+    wk.replaceChildren();
+    const meldungen = sichtbar.filter((x) => x.stufe !== 'ok');
+    const rot = meldungen.some((x) => x.stufe === 'bad' || x.stufe === 'fehler');
+    kurz('waechter', meldungen.length ? meldungen[0].text || '' : 'Alles ruhig', meldungen.length ? String(meldungen.length) : '', meldungen.length ? (rot ? 'schlecht' : 'warn') : '');
     if (!sichtbar.length) wk.append(leer('Alles ruhig, keine Meldungen.'));
     sichtbar.forEach((x) => {
       if (x.stufe === 'ok') { wk.append(zeile([el('div', null, [el('span', { class: 'stufe ok' }), x.text || ''])])); return; }
@@ -316,7 +350,7 @@
     const il = $('ideen-liste');
     il.replaceChildren();
     const neueste = (allesOffen.ideen && id.alle) || (id.neueste || []).slice(0, 6);
-    il.append(el('p', { class: 'leise klein', text: (id.anzahl || 0) + ' Ideen insgesamt' }));
+    kurz('ideen', neueste.length ? neueste[0].titel || '' : 'Keine Ideen', id.anzahl ? String(id.anzahl) : '');
     if (!neueste.length) il.append(leer('Keine Ideen.'));
     neueste.forEach((x) => {
       const z = zeile([el('div', { text: x.titel || '' }), el('div', { class: 'sub', text: datumText((x.datum || '').split('-').reverse().join('.')) })]);
@@ -543,7 +577,7 @@
   function tab(name) {
     const vorher = sessionStorage.getItem('jarvis.tab');
     const sichtbar = document.querySelector('[data-ansicht="' + name + '"]');
-    const derselbe = vorher === name && sichtbar && !sichtbar.hidden;
+    const derselbe = vorher === name && sichtbar && !sichtbar.hidden && !!document.querySelector('.tabs button.aktiv[data-tab="' + name + '"]');
     if (derselbe) { window.scrollTo(0, 0); return; }   // zweiter Tipp: nach oben
     if (vorher) reiterStelle[vorher] = window.scrollY;
     if (name === 'heute') gruss();
@@ -870,19 +904,12 @@
     const liste = b && Array.isArray(b.bots) ? b.bots : null;
     const hatSitzungen = !!(b && Array.isArray(b.sitzungen));
     const offen = sitzungenOffen();
-    const warten = hatSitzungen ? offen.filter((x) => x.status === 'wartet').length : (b && typeof b.warten === 'number' ? b.warten : 0);
-    const arbeiten = offen.filter((x) => x.status === 'arbeitet').length;
     const laufend = (liste || []).filter((x) => x.status === 'arbeitet');
-    const live = $('bots-live');
-    live.replaceChildren();
-    if (warten || arbeiten) {
-      const teile = [];
-      if (warten) teile.push(warten + (warten === 1 ? ' Sitzung wartet' : ' Sitzungen warten') + ' auf deine Antwort');
-      if (arbeiten) teile.push(arbeiten + (arbeiten === 1 ? ' arbeitet' : ' arbeiten'));
-      live.append(el('p', { class: 'bots-zaehler', text: teile.join(' · ') }));
-    }
-    live.hidden = !laufend.length && !warten && !arbeiten;
-    if (laufend.length) live.append(el('div', { class: 'kleinbuchstaben', text: 'Gerade im Einsatz' }), el('div', { class: 'bots-grid' }, laufend.map(botKarte)));
+    $('bots-karte').closest('.faecher').querySelector('[data-fach="bots"]').hidden = !laufend.length;
+    $('bots-live').replaceChildren(...laufend.map(botKarte));
+    kurz('bots', laufend.map((x) => x.name || 'Bot').join(', '), laufend.length ? String(laufend.length) : '', 'gut');
+    const wartend = hatSitzungen ? 0 : (b && typeof b.warten === 'number' ? b.warten : 0);
+    kurz('sitzungen', hatSitzungen ? '' : 'Liste kommt mit dem nächsten Mac-Lauf', wartend ? wartend + ' warten' : '', 'warn');
     zeichneSitzungen(b, hatSitzungen, offen);
     zeichneErledigt(b);
     const voll = $('bots-liste');
@@ -928,24 +955,26 @@
   function badge(status) { return el('span', { class: 'badge ' + (BADGE[status] ? status : 'fertig'), text: BADGE[status] || status }); }
 
   function zeichneSitzungen(b, hatSitzungen, offen) {
-    const k = $('sitzungen-karte');
-    k.replaceChildren(el('h2', { text: 'Sitzungen' }));
+    const k = $('sitzungen-inhalt');
+    k.replaceChildren();
     if (!b) { k.append(leer('Noch kein Stand vom Mac.')); return; }
     if (!hatSitzungen) { k.append(leer('Die Sitzungsliste kommt mit dem nächsten Mac-Lauf (Sync neu starten, dann „Bots-Stand aktualisieren“).')); return; }
     const liste = sitzungenListe();
-    if (!liste.length) { k.append(leer('Keine offenen Sitzungen.')); return; }
+    if (!liste.length) { kurz('sitzungen', 'Keine offenen Sitzungen'); k.append(leer('Keine offenen Sitzungen.')); return; }
     const warten = liste.filter((x) => x.status === 'wartet').length;
-    k.append(el('p', { class: 'leise klein', text: (warten ? warten + (warten === 1 ? ' wartet' : ' warten') + ' auf dich · ' : '') + liste.length + ' offen' }));
+    const arbeiten = liste.filter((x) => x.status === 'arbeitet').length;
+    kurz('sitzungen', liste.length + ' offen' + (arbeiten ? ' · ' + arbeiten + ' arbeiten' : ''), warten ? warten + (warten === 1 ? ' wartet' : ' warten') : '', 'warn');
     const alle = el('button', { class: 'knopf', type: 'button', id: 'alle-lesen', text: 'Alle durchlesen (' + liste.length + ')' });
     alle.addEventListener('click', kartenStart);
     k.append(alle);
     const ul = el('div', { class: 'sitzungen' });
-    liste.forEach((s) => {
+    liste.slice(0, allesOffen.sitzungen ? liste.length : 5).forEach((s) => {
       const z = el('button', { class: 'sitzung', type: 'button' }, [el('span', { class: 'sitzung-titel', text: s.titel }), badge(s.status)]);
       z.addEventListener('click', () => detailZeigen(s));
       ul.append(z);
     });
     k.append(ul);
+    if (liste.length > 5) k.append(alleKnopf('sitzungen', liste.length, zeichneBots));
   }
 
   /* Heute erledigt: heute abgehakte Sitzungen (Mac plus dieses Handy) und fertige der letzten 24 Stunden */
@@ -963,19 +992,21 @@
     const fertig = ((b && b.zuletzt_fertig) || []);
     k.hidden = !b || !(erl.length || fertig.length);
     if (k.hidden) return;
-    k.replaceChildren(el('h2', { text: 'Heute erledigt' }),
+    kurz('erledigt', erl.length === 1 ? '1 Sitzung abgehakt' : erl.length + ' Sitzungen abgehakt');
+    const inhalt = $('erledigt-inhalt');
+    inhalt.replaceChildren(
       el('div', { class: 'erledigt-zahl' }, [el('span', { class: 'kennzahl', text: String(erl.length) }), el('span', { class: 'leise', text: erl.length === 1 ? ' Sitzung abgehakt' : ' Sitzungen abgehakt' })]));
     erl.slice(0, 8).forEach((x) => {
       const zurueck = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'Rückgängig' });
       zurueck.addEventListener('click', () => { zurueckSetzen(x); toast('Wieder offen.', 'info'); });
-      k.append(zeile([el('div', { text: x.titel || x.id })], zurueck));
+      inhalt.append(zeile([el('div', { text: x.titel || x.id })], zurueck));
     });
     if (fertig.length) {
-      k.append(el('h2', { text: 'Fertig in den letzten 24 Std.' }));
+      inhalt.append(el('h2', { text: 'Fertig in den letzten 24 Std.' }));
       fertig.forEach((x) => {
         const z = el('button', { class: 'sitzung', type: 'button' }, [el('span', { class: 'sitzung-titel', text: x.titel || '' }), el('span', { class: 'sub', text: x.stand || '' })]);
         z.addEventListener('click', () => detailZeigen({ id: x.id, titel: x.titel, status: 'fertig', stand: x.stand, antwort: x.antwort || '', antwort_laenge: x.antwort_laenge || 0 }));
-        k.append(z);
+        inhalt.append(z);
       });
     }
   }
@@ -1254,7 +1285,7 @@
 
   // Zum Ziel springen: Reiter oder Karte auf „Heute“
   // Lange Listen kurz halten, auf Wunsch ganz zeigen
-  const allesOffen = { ideen: false, projekte: false };
+  const allesOffen = { ideen: false, projekte: false, sitzungen: false };
   function alleKnopf(was, anzahl, zeichnen) {
     const b = el('button', { class: 'link', type: 'button', text: allesOffen[was] ? 'Weniger zeigen' : 'Alle ' + anzahl + ' zeigen' });
     b.addEventListener('click', () => { allesOffen[was] = !allesOffen[was]; zeichnen(); });
@@ -1270,6 +1301,8 @@
     const eintrag = x.titel && [...(reiter || $(x.ziel) || document).querySelectorAll('.zeile > div:first-child > div:first-child')].find((z) => z.textContent === x.titel);
     const k = eintrag ? eintrag.closest('.zeile') : reiter ? null : $(x.ziel);
     if (!k) return;
+    const fachDazu = k.closest('.fach');
+    if (fachDazu) fachDazu.open = true;
     k.scrollIntoView({ block: eintrag ? 'center' : 'start' });
     k.classList.remove('gezeigt'); void k.offsetWidth; k.classList.add('gezeigt');
   }

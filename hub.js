@@ -68,20 +68,49 @@
     k.dataset.id = a.id; k.dataset.name = a.name.toLowerCase(); k.draggable = false;
     return k;
   }
+  // Eigene Gruppen (pro Gerät): { eigene: [{ id, name }], zu: { kachelId: gruppenId } }
+  const gruppen = () => lesen(schluessel('gruppen'), { eigene: [], zu: {} });
+  const gruppenMerken = (g) => { merken(schluessel('gruppen'), g); kacheln(); };
+  function gruppeAnlegen(alt) {
+    const name = (prompt(alt ? 'Neuer Name der Gruppe' : 'Wie soll die Gruppe heißen?', alt ? alt.name : '') || '').trim().slice(0, 30);
+    if (!name || !ich) return;
+    const g = gruppen();
+    if (alt) g.eigene.find((x) => x.id === alt.id).name = name;
+    else g.eigene.push({ id: 'g' + Date.now(), name });
+    gruppenMerken(g);
+  }
+  function gruppeLoeschen(weg) {
+    if (!confirm('Gruppe „' + weg.name + '“ löschen? Die Kacheln wandern zurück zu Apps und Webseiten.')) return;
+    const g = gruppen();
+    g.eigene = g.eigene.filter((x) => x.id !== weg.id);
+    Object.keys(g.zu).forEach((id) => { if (g.zu[id] === weg.id) delete g.zu[id]; });
+    gruppenMerken(g);
+  }
+  function eigeneGruppe(x) {
+    const knopf = (text, tun) => { const k = H.el('button', { type: 'button', class: 'knopf zweit klein-knopf', text }); k.addEventListener('click', tun); return k; };
+    return H.el('section', { class: 'gruppe', 'data-gruppe': x.id }, [
+      H.el('div', { class: 'apps-kopf' }, [H.el('h2', { text: x.name }), H.el('span', { class: 'gruppe-knoepfe' }, [knopf('Umbenennen', () => gruppeAnlegen(x)), knopf('Löschen', () => gruppeLoeschen(x))])]),
+      H.el('div', { class: 'kacheln' })
+    ]);
+  }
   function kacheln() {
-    const versteckt = aus().liste;
-    const zeigbar = (liste) => liste.filter((a) => !versteckt.includes(a.id)).sort((a, b) => platz(a.id) - platz(b.id));
-    const sichtbar = zeigbar(meine()), seiten = zeigbar(meineSeiten());
-    $('kacheln').replaceChildren(...sichtbar.map(kachel));
-    $('webseiten').replaceChildren(...seiten.map(kachel));
-    $('webseiten-kopf').hidden = !seiten.length;
-    $('apps-zahl').textContent = sichtbar.length + ' · lange drücken zum Verschieben';
-    if (!sichtbar.length) $('kacheln').append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
+    const versteckt = aus().liste, g = gruppen();
+    const zeigbar = (liste) => liste.filter((a) => !versteckt.includes(a.id));
+    const alle = zeigbar(meine().concat(meineSeiten())).sort((a, b) => platz(a.id) - platz(b.id));
+    $('eigene-gruppen').replaceChildren(...g.eigene.map(eigeneGruppe));
+    const boxen = {};
+    document.querySelectorAll('#dash-gruppen .gruppe').forEach((s) => { boxen[s.dataset.gruppe] = s.querySelector('.kacheln'); });
+    boxen.apps.replaceChildren(); boxen.web.replaceChildren();
+    alle.forEach((a) => (boxen[g.zu[a.id]] || boxen[SEITEN.includes(a) ? 'web' : 'apps']).append(kachel(a)));
+    $('gruppe-web').hidden = !meineSeiten().length && !boxen.web.children.length;
+    $('apps-zahl').textContent = boxen.apps.children.length + ' · lange drücken zum Verschieben';
+    if (!alle.length) boxen.apps.append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
     filtern();
   }
   function filtern() {
     const q = $('app-suche').value.trim().toLowerCase();
-    document.querySelectorAll('#kacheln .kachel, #webseiten .kachel').forEach((k) => { k.hidden = !!q && !k.dataset.name.includes(q); });
+    document.querySelectorAll('#dash-gruppen .kachel').forEach((k) => { k.hidden = !!q && !k.dataset.name.includes(q); });
+    document.querySelectorAll('#dash-gruppen .gruppe').forEach((s) => { s.classList.toggle('ohne-treffer', !!q && !s.querySelector('.kachel:not([hidden])')); });
   }
 
   /* ---------- Teilen: Link senden oder QR-Code zeigen ---------- */
@@ -109,32 +138,45 @@
   }
 
   /* ---------- Kacheln verschieben: lange drücken, dann ziehen ---------- */
-  function sortierbar(box) {
-    let druck = null, zieht = null, x = 0, y = 0, rollen = null, fertigUm = 0;
-    // Die übrigen Kacheln wandern, die gezogene bleibt im Dokument (sonst verliert iOS die Berührung)
+  function sortierbar(wurzel) {
+    let box = null, hin = null, vor = null, druck = null, zieht = null, x = 0, y = 0, rollen = null, fertigUm = 0;
+    // In der eigenen Gruppe rücken die Kacheln sofort; in eine andere wandert die Kachel erst beim
+    // Loslassen (bleibt bis dahin an ihrem Platz, sonst verliert iOS die Berührung)
+    function markieren(neu) {
+      if (hin) hin.classList.remove('ziel');
+      hin = neu;
+      if (hin) hin.classList.add('ziel');
+    }
     function einordnen() {
       const unten = document.elementFromPoint(x, y);
-      const ziel = unten && unten.closest('.kachel');
-      if (!ziel || ziel === zieht || ziel.parentNode !== box) return;
+      const gruppe = unten && unten.closest('.gruppe');
+      if (!gruppe || !wurzel.contains(gruppe)) return markieren(null);
+      const dort = gruppe.querySelector('.kacheln'), ziel = unten.closest('.kachel');
+      if (dort !== box) { markieren(dort); vor = ziel; return; }
+      markieren(null);
+      if (!ziel || ziel === zieht) return;
       const alle = [...box.children], von = alle.indexOf(zieht), nach = alle.indexOf(ziel);
       if (nach > von) alle.slice(von + 1, nach + 1).forEach((k) => box.insertBefore(k, zieht));
       else { const davor = zieht.nextSibling; alle.slice(nach, von).forEach((k) => box.insertBefore(k, davor)); }
     }
-    function ende() {
+    function ende(e) {
       clearTimeout(druck); clearInterval(rollen); druck = null;
       if (!zieht) return;
-      zieht.classList.remove('zieht'); box.classList.remove('sortiert'); zieht = null; fertigUm = Date.now();
+      const k = zieht, neu = e && e.type === 'pointercancel' ? null : hin;
+      k.classList.remove('zieht'); box.classList.remove('sortiert'); markieren(null); zieht = null; fertigUm = Date.now();
+      if (neu) neu.insertBefore(k, vor && vor.parentNode === neu ? vor : null);
       // ausgeblendete behalten ihren Platz hinten
-      const da = [...box.children].map((k) => k.dataset.id).filter(Boolean);
+      const da = [...wurzel.querySelectorAll('.kachel')].map((c) => c.dataset.id);
       merken(schluessel('reihe'), da.concat(lesen(schluessel('reihe'), []).filter((id) => !da.includes(id))));
+      if (neu) { const g = gruppen(); g.zu[k.dataset.id] = neu.closest('.gruppe').dataset.gruppe; gruppenMerken(g); }
     }
-    box.addEventListener('pointerdown', (e) => {
+    wurzel.addEventListener('pointerdown', (e) => {
       const k = e.target.closest('.kachel');
       if (!k || e.button > 0) return;
       x = e.clientX; y = e.clientY;
       clearTimeout(druck);
       druck = setTimeout(() => {
-        zieht = k; k.classList.add('zieht'); box.classList.add('sortiert');
+        zieht = k; box = k.parentNode; k.classList.add('zieht'); box.classList.add('sortiert');
         if (navigator.vibrate) navigator.vibrate(15);
         rollen = setInterval(() => {
           const d = y > innerHeight - 130 ? 12 : y < 130 ? -12 : 0;
@@ -151,10 +193,10 @@
     addEventListener('pointerup', ende);
     addEventListener('pointercancel', ende);
     // Während des Ziehens nicht scrollen und nicht "zum Aktualisieren ziehen"
-    box.addEventListener('touchmove', (e) => { if (zieht) { e.preventDefault(); e.stopPropagation(); } }, { passive: false });
-    box.addEventListener('contextmenu', (e) => e.preventDefault());
+    wurzel.addEventListener('touchmove', (e) => { if (zieht) { e.preventDefault(); e.stopPropagation(); } }, { passive: false });
+    wurzel.addEventListener('contextmenu', (e) => e.preventDefault());
     // Loslassen nach dem Ziehen soll die App nicht öffnen
-    box.addEventListener('click', (e) => { if (Date.now() - fertigUm < 400) e.preventDefault(); }, true);
+    wurzel.addEventListener('click', (e) => { if (Date.now() - fertigUm < 400) e.preventDefault(); }, true);
   }
 
   /* ---------- App-Auswahl (pro Person) ---------- */
@@ -277,8 +319,8 @@
   window.JHub = {
     init(hilfen) {
       H = hilfen;
-      sortierbar($('kacheln'));
-      sortierbar($('webseiten'));
+      sortierbar($('dash-gruppen'));
+      $('gruppe-dazu').addEventListener('click', () => gruppeAnlegen());
       $('app-suche').addEventListener('input', filtern);
       formular('gruppe-beitreten', beitreten);
       formular('gruppe-neu', async (name) => { await rpc('sa_gruppe_anlegen', { p_name: name }); H.toast('Gruppe angelegt.', 'ok'); });
@@ -312,6 +354,6 @@
     },
     heuteLaden() { if (ich) heuteLaden(); },
     einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); gruppenLaden(); },
-    abmelden() { ich = null; $('kacheln').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
+    abmelden() { ich = null; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
   };
 })();

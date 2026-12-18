@@ -18,13 +18,18 @@
   --fehler-bg: #3a1414; --fehler-rand: #6a2a2a; --fehler-text: #ffd0d0; --schatten: #0009;
   color-scheme: dark;
   --schrift-klein: 13px;
+  --oben: env(safe-area-inset-top);
+}
+/* Installiert auf dem iPhone meldet iOS den oberen Abstand nicht immer: dann liegt der Kopf unter der Uhr */
+@media (display-mode: standalone) and (orientation: portrait) and (min-height: 780px) and (hover: none) {
+  :root { --oben: max(env(safe-area-inset-top), 52px); }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); touch-action: pan-x pan-y; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   font-size: 16px; line-height: 1.45; min-height: 100vh;
-  padding: env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom));
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
   background: radial-gradient(900px 500px at 50% -10%, var(--glow), transparent 70%), var(--bg);
 }
@@ -69,7 +74,7 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .knopf:disabled { opacity: .5; }
 
 /* Kopf */
-.kopf { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; position: sticky; top: 0; background: var(--kopf-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 2; }
+.kopf { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--oben) + 8px) 16px 8px; position: sticky; top: 0; background: var(--kopf-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 2; }
 .marke { display: flex; align-items: center; gap: 12px; }
 .titel { font-size: 18px; font-weight: 700; letter-spacing: .5px; }
 .kopf-knoepfe { display: flex; gap: 6px; }
@@ -439,7 +444,7 @@ body.blatt-offen { overflow: hidden; }
 .treffer-zeile .sub { max-width: 40%; }
 .zeile.gezeigt { animation: zeile-gezeigt 1.6s ease-out; border-radius: 10px; }
 @keyframes zeile-gezeigt { 0%, 60% { background: var(--glow); box-shadow: 0 0 0 6px var(--glow); } }
-.chat { height: calc(100dvh - 164px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); }
+.chat { height: calc(100dvh - 164px - env(safe-area-inset-bottom) - var(--oben)); }
 @media (prefers-color-scheme: light) {
   .bot { background: var(--flaeche); color: var(--text); }
   .bot h3 { color: var(--text); }
@@ -575,3 +580,44 @@ body.blatt-offen { overflow: hidden; }
 .balken > .schnitt { position: absolute; left: 0; right: 0; flex: none; min-height: 0; height: 0; background: none; border-top: 2px dashed var(--warn); opacity: .8; pointer-events: none; }
 
 .waechter-knoepfe { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
+
+/* Gruppen im Dashboard */
+.gruppe.ohne-treffer { display: none; }
+.kacheln:empty { min-height: 96px; border: 2px dashed var(--linie); border-radius: 14px; align-items: center; justify-items: center; }
+.kacheln:empty::after { content: 'Kachel hierher ziehen'; grid-column: 1 / -1; font-size: 13px; opacity: .6; }
+.kacheln.ziel { outline: 2px dashed var(--akzent); outline-offset: 6px; border-radius: 14px; }
+.gruppe-knoepfe { display: flex; gap: 6px; }
+#gruppe-dazu { width: 100%; margin: 6px 0 14px; }
+
+/* ---------- Heute kompakt (18. Dezember 2026): Fächer zum Aufklappen ---------- */
+.gruss { font-size: 17px; margin: 4px 2px 0; color: var(--leise); font-weight: 600; }
+.jetzt { grid-template-columns: 72px 1fr; gap: 10px 14px; padding: 14px; margin: 10px 0; }
+.reaktor { width: 72px; height: 72px; }
+.jetzt h2.jetzt-titel { font-size: 17px; -webkit-line-clamp: 2; margin-bottom: 2px; }
+.jetzt p.sub { font-size: 13px; }
+.jetzt .link-reihe .link { min-height: 36px; }
+.jetzt-knoepfe .knopf { min-height: 44px; padding: 8px; }
+.besuch { padding: 14px; margin: 10px 0; }
+.faecher { margin: 10px 0; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); overflow: hidden; }
+.fach + .fach { border-top: 1px solid var(--linie); }
+.fach summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.fach summary::-webkit-details-marker { display: none; }
+.fach summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--leise); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease-out; }
+.fach[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.fach summary:active { background: var(--flaeche2); }
+.fach summary > svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--akzent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fach-text { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.fach-text b { font-weight: 600; font-size: 15px; }
+.fach-text small { font-size: 13px; color: var(--leise); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fach-text small:empty { display: none; }
+.fach-text small.warn { color: var(--warn); } .fach-text small.schlecht { color: var(--schlecht); }
+.fach-zahl { flex: none; font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--linie); font-variant-numeric: tabular-nums; }
+.fach-zahl.gut { background: var(--b-arbeitet-bg); color: var(--b-arbeitet-text); }
+.fach-zahl.warn { background: var(--b-wartet-bg); color: var(--b-wartet-text); }
+.fach-zahl.schlecht { background: var(--b-fehler-bg); color: var(--b-fehler-text); }
+.fach-inhalt { padding: 4px 14px 14px; border-top: 1px solid var(--linie); background: var(--bg); overflow-wrap: anywhere; }
+.fach-inhalt p { white-space: pre-line; }
+.fach[open] > .fach-inhalt { animation: einblenden .2s ease-out; }
+.fach-inhalt .bots-grid { margin: 8px 0 0; }
+.block-teil { margin-bottom: 14px; }
+.auftritt > .faecher { animation: einblenden .28s ease-out both; animation-delay: calc(var(--i, 0) * 45ms); }
