@@ -88,8 +88,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-seiten';
+  const NEWS_ID = '2026-12-18-waechter';
   const NEWS = [
+    ['Wächter:', 'Sind die YouTube-Zahlen veraltet, steht daneben „Aktualisieren“.'],
     ['Webseiten dabei:', 'eigene Gruppe im Dashboard.'],
     ['Teilen mit QR-Code:', 'in den Einstellungen bei jeder App „Teilen“, dann Link senden oder QR-Code zeigen.'],
     ['Drei Neue:', 'Suche über den Apps, „Zuletzt benutzt“ und der nächste Termin im Dashboard.'],
@@ -290,7 +291,13 @@
     sichtbar.forEach((x) => {
       if (x.stufe === 'ok') { wk.append(zeile([el('div', null, [el('span', { class: 'stufe ok' }), x.text || ''])])); return; }
       const aus = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'ausblenden' });
-      const z = zeile([el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])], aus);
+      let knoepfe = aus;
+      if (/YouTube-Zahlen/.test(x.text || '')) {
+        const neu = el('button', { class: 'knopf klein-knopf', type: 'button', text: 'Aktualisieren' });
+        neu.addEventListener('click', () => { if (!$('neu-laden').disabled) aktualisieren('youtube'); else toast('Es wird schon aktualisiert.', 'info'); });
+        knoepfe = el('div', { class: 'waechter-knoepfe' }, [neu, aus]);
+      }
+      const z = zeile([el('div', null, [el('span', { class: 'stufe ' + (x.stufe || '') }), x.text || ''])], knoepfe);
       aus.addEventListener('click', () => {
         verborgeneSpeichern([...verborgeneLesen(), x.text]);
         z.classList.add('weg');
@@ -746,7 +753,7 @@
       // Erst den Mac bitten, frisch zu holen. Klappt das nicht, nur neu laden.
       try {
         const id = await auftragSenden('aktualisieren', { umfang: umfang });
-        toast(umfang === 'bots' ? 'Der Mac liest nur die Bots ein …' : 'Der Mac holt alle Daten. Das dauert ein paar Minuten …', 'info');
+        toast(umfang === 'youtube' ? 'Der Mac holt die YouTube-Zahlen …' : umfang === 'bots' ? 'Der Mac liest nur die Bots ein …' : 'Der Mac holt alle Daten. Das dauert ein paar Minuten …', 'info');
         ergebnis = await auftragAbwarten(id, 300, zeigeAktualisieren);
       } catch (e) { grund = e.message; }
       r = await datenLaden();

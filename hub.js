@@ -21,15 +21,15 @@
     { id: 'lager', name: 'Lager', farbe: '#d9b98a', ordner: 'lager', nur: true },
     { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#f2a65a', ordner: 'lougenuss', nur: true },
     { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4fd1b8', ordner: 'finanzrechner', nur: true },
-    { id: 'tagebuch', name: 'Tagebuch', farbe: '#d6b4fc', ordner: 'tagebuch', nur: true }
+    { id: 'tagebuch', name: 'Tagebuch', farbe: '#d6b4fc', ordner: 'tagebuch', nur: true },
+    { id: 'w-arbeitsbuch', name: 'Arbeitsbuch', farbe: '#d8b26e', repo: 'arbeitsbuch', nur: true }
   ];
   // Webseiten werden nicht kopiert, die Kachel führt direkt zur Seite
   const SEITEN = [
     { id: 'w-lougenuss', name: 'Lougenuss', farbe: '#e98a9c', repo: 'lougenuss', bild: true },
     { id: 'w-wildner', name: 'Wildner Visuals', farbe: '#9fb4c8', repo: 'wildner-visuals', bild: true },
     { id: 'w-fabrik', name: 'Agenten-Fabrik', farbe: '#7fd0a8', repo: 'agenten-fabrik' },
-    { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' },
-    { id: 'w-arbeitsbuch', name: 'Arbeitsbuch', farbe: '#d8b26e', repo: 'arbeitsbuch' }
+    { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' }
   ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };

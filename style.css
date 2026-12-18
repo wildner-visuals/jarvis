@@ -583,3 +583,5 @@ body.blatt-offen { overflow: hidden; }
 .zuletzt::before { content: 'Zuletzt benutzt'; flex: 0 0 100%; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--akzent); }
 .zuletzt .mini { flex: 0 0 72px; }
 .zuletzt .mini img, .zuletzt .mini .buchstabe { border-radius: 12px; }
+
+.waechter-knoepfe { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
