@@ -276,8 +276,8 @@
         const fuell = el('i', null);
         fuell.style.width = rest + '%';
         const eng = !!p && (p.art === 'knapp' || p.art === 'leer');
-        stände.push((/woche/i.test(f.label) ? 'Woche ' : /stunden/i.test(f.label) ? '5 Std. ' : f.label + ' ') + rest + ' %');
-        if (eng && !knapp) knapp = p.art === 'leer' ? 'Aufgebraucht' : 'leer ' + wannText(p.leer).replace(' Uhr', '');
+        stände.push((/woche/i.test(f.label) ? 'Wo. ' : /stunden/i.test(f.label) ? '5 Std. ' : f.label + ' ') + rest + ' %');
+        if (eng && !knapp) knapp = p.art === 'leer' ? 'Aufgebraucht' : 'Leer ' + wannText(p.leer).replace('heute ', '').replace(' Uhr', '');
         kk.append(el('div', { class: 'limit' + (p && (p.art === 'knapp' || p.art === 'leer') ? ' knapp' : '') }, [
           el('div', { class: 'limit-kopf' }, [el('span', { text: f.label }), el('b', { text: rest + ' % übrig' })]),
           el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [fuell]),
@@ -288,7 +288,7 @@
     } else {
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
     }
-    kurz('kontingent', stände.join(' · ') + (knapp ? ' · ' + knapp : '') || 'Noch keine Werte', knapp ? 'knapp' : '', knapp ? 'schlecht' : '');
+    kurz('kontingent', (knapp ? [knapp, ...stände] : stände).join(' · ') || 'Noch keine Werte', '', knapp ? 'schlecht' : '');
 
     const tb = w('tagesbot');
     const tk = $('tagesbot-inhalt');
@@ -994,8 +994,7 @@
     if (k.hidden) return;
     kurz('erledigt', erl.length === 1 ? '1 Sitzung abgehakt' : erl.length + ' Sitzungen abgehakt');
     const inhalt = $('erledigt-inhalt');
-    inhalt.replaceChildren(
-      el('div', { class: 'erledigt-zahl' }, [el('span', { class: 'kennzahl', text: String(erl.length) }), el('span', { class: 'leise', text: erl.length === 1 ? ' Sitzung abgehakt' : ' Sitzungen abgehakt' })]));
+    inhalt.replaceChildren();
     erl.slice(0, 8).forEach((x) => {
       const zurueck = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'Rückgängig' });
       zurueck.addEventListener('click', () => { zurueckSetzen(x); toast('Wieder offen.', 'info'); });

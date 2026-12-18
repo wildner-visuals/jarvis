@@ -591,26 +591,28 @@ body.blatt-offen { overflow: hidden; }
 
 /* ---------- Heute kompakt (18. Dezember 2026): Fächer zum Aufklappen ---------- */
 .gruss { font-size: 17px; margin: 4px 2px 0; color: var(--leise); font-weight: 600; }
-.jetzt { grid-template-columns: 72px 1fr; gap: 10px 14px; padding: 14px; margin: 10px 0; }
-.reaktor { width: 72px; height: 72px; }
+.jetzt { grid-template-columns: 64px 1fr; gap: 8px 14px; padding: 12px; margin: 8px 0; }
+.reaktor { width: 64px; height: 64px; }
 .jetzt h2.jetzt-titel { font-size: 17px; -webkit-line-clamp: 2; margin-bottom: 2px; }
 .jetzt p.sub { font-size: 13px; }
-.jetzt .link-reihe .link { min-height: 36px; }
+.jetzt .kleinbuchstaben { margin-bottom: 2px; }
+.jetzt .link-reihe { margin-top: 0; }
+.jetzt .link-reihe .link { min-height: 34px; }
 .jetzt-knoepfe .knopf { min-height: 44px; padding: 8px; }
 .besuch { padding: 14px; margin: 10px 0; }
-.faecher { margin: 10px 0; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); overflow: hidden; }
+.faecher { margin: 8px 0; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); overflow: hidden; }
 .fach + .fach { border-top: 1px solid var(--linie); }
-.fach summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.fach summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 5px 14px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .fach summary::-webkit-details-marker { display: none; }
 .fach summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--leise); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease-out; }
 .fach[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .fach summary:active { background: var(--flaeche2); }
 .fach summary > svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--akzent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.fach-text { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.fach-text { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); line-height: 1.25; }
 .fach-text b { font-weight: 600; font-size: 15px; }
 .fach-text small { font-size: 13px; color: var(--leise); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fach-text small:empty { display: none; }
-.fach-text small.warn { color: var(--warn); } .fach-text small.schlecht { color: var(--schlecht); }
+.fach-text small.schlecht { color: var(--schlecht); }
 .fach-zahl { flex: none; font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--linie); font-variant-numeric: tabular-nums; }
 .fach-zahl.gut { background: var(--b-arbeitet-bg); color: var(--b-arbeitet-text); }
 .fach-zahl.warn { background: var(--b-wartet-bg); color: var(--b-wartet-text); }
@@ -621,3 +623,7 @@ body.blatt-offen { overflow: hidden; }
 .fach-inhalt .bots-grid { margin: 8px 0 0; }
 .block-teil { margin-bottom: 14px; }
 .auftritt > .faecher { animation: einblenden .28s ease-out both; animation-delay: calc(var(--i, 0) * 45ms); }
+#alle-lesen { min-height: 44px; padding: 8px 16px; margin: 6px 0 2px; }
+.fach-inhalt .waechter-knoepfe .knopf, .fach-inhalt .zeile > .klein-knopf { padding: 6px 12px; }
+.fach-inhalt > :first-child > h2:first-child { margin-top: 8px; }
+.fach[open] > summary { background: var(--flaeche2); }

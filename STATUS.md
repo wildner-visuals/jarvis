@@ -1,5 +1,11 @@
 # Status: Jarvis
 
+## Stand 18.12.2026: „Heute“ kompakt (Service Worker v53)
+- Jeder Bereich ist eine Zeile mit Kurzstand zum Aufklappen, der Zustand bleibt gemerkt. Sitzungen zeigen erst 5, dann alle. Warum: Julius fand die Seite zu voll und unübersichtlich.
+- Kasten „Sitzungen warten“ entfernt, die Zahl steht an der Zeile „Sitzungen“. Warum: stand doppelt da.
+- Kopfzeile trägt den oberen Abstand selbst, installiert auf dem iPhone mindestens 52 px. Warum: Lupe, Hilfe und Aktualisieren lagen unter Uhr und Dynamic Island. Ursache am iPhone nicht nachgemessen.
+- Drei Sichtprüfungen (zugeklappt, aufgeklappt, hell und 320 px) mit erfundenen Daten. Offen: am iPhone prüfen, ob der Kopf jetzt frei liegt.
+
 ## Stand 18.12.2026: 10 weitere Optimierungsrunden mit Recherche (Service Worker v35)
 1. Neuer Tag rechnet Termine und Gruß neu (vorher blieb „heute“ von gestern stehen).
 2. Zahl am App-Symbol (iOS ab 16.4, installiert, Mitteilungen erlaubt).
