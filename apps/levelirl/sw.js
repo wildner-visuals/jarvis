@@ -1,6 +1,6 @@
 // Version erhöhen, wenn sich Dateien ändern
-const VERSION = 'hub-levelirl-v48';
-const FILES = ['gruppe.js', './', 'hilfe.js', 'pushplatz.js', 'ziehen.js', 'index.html', 'style.css', 'logic.js', 'app.js', 'zoomsperre.js', 'push.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'hub-levelirl-v49';
+const FILES = ['passwort-auge.js', 'gruppe.js', './', 'hilfe.js', 'pushplatz.js', 'ziehen.js', 'index.html', 'style.css', 'logic.js', 'app.js', 'zoomsperre.js', 'push.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });

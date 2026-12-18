@@ -30,9 +30,8 @@
     { id: 'w-wildner', name: 'Wildner Visuals', farbe: '#9fb4c8', repo: 'wildner-visuals', bild: true },
     { id: 'w-fabrik', name: 'Agenten-Fabrik', farbe: '#7fd0a8', repo: 'agenten-fabrik' },
     { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' },
-    { id: 'w-cockpit-tinkerbell', name: 'Cockpit Tinkerbell', farbe: '#e6b8ff', repo: 'cockpit-tinkerbell' },
-    { id: 'w-cockpit-gast', name: 'Cockpit Gast', farbe: '#9ee6d6', repo: 'cockpit-gast' },
-    { id: 'w-partner-cockpit', name: 'Partner-Cockpit', farbe: '#b0c4de', repo: 'partner-cockpit' }
+    { id: 'w-cockpit-tinkerbell', name: 'Lou\'s Cockpit', farbe: '#e6b8ff', repo: 'cockpit-tinkerbell' },
+    { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' }
   ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
@@ -239,12 +238,26 @@
     } catch (e) { /* ohne Tabelle: alte Regel */ }
   }
   const sichtStandard = (a) => ({ app_id: a.id, jarvis: !a.nur, lu_cockpit: true, user_cockpit: true });
-  async function sichtbarkeitSpeichern(neu) {
-    SICHT[neu.app_id] = neu;
-    kacheln();
+  // Änderungen sammeln und erst mit „Speichern“ in die Datenbank schreiben (gilt dann für alle Cockpits)
+  let ENTWURF = {};
+  const entwurfZahl = () => Object.keys(ENTWURF).length;
+  function sichtKnopf() {
+    const k = $('sicht-speichern');
+    k.disabled = !entwurfZahl();
+    k.textContent = entwurfZahl() ? 'Speichern (' + entwurfZahl() + (entwurfZahl() === 1 ? ' Änderung)' : ' Änderungen)') : 'Gespeichert';
+  }
+  async function sichtbarkeitSpeichern() {
+    const zeilen = Object.values(ENTWURF);
+    if (!zeilen.length) return;
+    const k = $('sicht-speichern'); k.disabled = true; k.textContent = 'Speichere …';
     try {
-      await H.api('app_sichtbarkeit?on_conflict=app_id', { methode: 'POST', kopf: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: neu });
-    } catch (e) { H.toast('Sichtbarkeit nicht gespeichert. Bitte später erneut.', 'warn'); }
+      await H.api('app_sichtbarkeit?on_conflict=app_id', { methode: 'POST', kopf: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: zeilen });
+      zeilen.forEach((z) => { SICHT[z.app_id] = z; });
+      ENTWURF = {};
+      kacheln(); kontenZeichnen();
+      H.toast('Sichtbarkeit gespeichert. Gilt jetzt in allen Cockpits.', 'ok');
+    } catch (e) { H.toast('Sichtbarkeit nicht gespeichert. Bitte erneut auf Speichern tippen.', 'warn'); }
+    sichtKnopf();
   }
   function sichtbarkeitZeichnen() {
     if (!ich || !ich.admin) { $('sicht-karte').hidden = true; return; }
@@ -254,11 +267,15 @@
       H.el('b', { text: a.name }),
       ...felder.map(([feld, name]) => {
         const box = H.el('input', { type: 'checkbox', role: 'switch' });
-        box.checked = !!(SICHT[a.id] || sichtStandard(a))[feld];
-        box.addEventListener('change', () => sichtbarkeitSpeichern({ ...(SICHT[a.id] || sichtStandard(a)), app_id: a.id, [feld]: box.checked }));
+        box.checked = !!(ENTWURF[a.id] || SICHT[a.id] || sichtStandard(a))[feld];
+        box.addEventListener('change', () => {
+          ENTWURF[a.id] = { ...(ENTWURF[a.id] || SICHT[a.id] || sichtStandard(a)), app_id: a.id, [feld]: box.checked };
+          sichtKnopf();
+        });
         return H.el('label', { class: 'schalter' }, [H.el('span', null, [name]), box]);
       })
     ])));
+    sichtKnopf();
   }
 
   /* ---------- Kontoverwaltung (nur Julius) ---------- */
@@ -454,6 +471,7 @@
       sortierbar($('dash-gruppen'));
       $('gruppe-dazu').addEventListener('click', () => gruppeAnlegen());
       $('app-suche').addEventListener('input', filtern);
+      $('sicht-speichern').addEventListener('click', sichtbarkeitSpeichern);
       formular('gruppe-beitreten', beitreten);
       formular('gruppe-neu', async (name) => { await rpc('sa_gruppe_anlegen', { p_name: name }); H.toast('Gruppe angelegt.', 'ok'); });
     },

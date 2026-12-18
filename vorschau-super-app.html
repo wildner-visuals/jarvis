@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vorschau Super-App (Jarvis)</title>
+<style>
+:root{--bg:#060b16;--flaeche:#0d1628;--linie:#1f3050;--text:#e6f3ff;--leise:#8fa6c4;--akzent:#5fd4ff;--gut:#6ee7a8;--warn:#ffc857;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:#02050b;color:var(--text);font-family:-apple-system,system-ui,sans-serif;padding:24px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--leise);font-size:13px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.cap{font-size:13px;color:var(--leise);margin-top:8px}
+.cap b{color:var(--text)}
+.phone{width:300px;height:600px;background:var(--bg);border:2px solid #1f3050;border-radius:32px;overflow:hidden;position:relative;padding:44px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.kopf{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
+.kopf small{color:var(--leise);font-weight:400;font-size:12px}
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kachel{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:12px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;border-left:4px solid var(--c)}
+.kachel .n{font-size:13px;font-weight:600}
+.kachel .s{font-size:11px;color:var(--leise)}
+.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:12px;font-size:13px}
+.karte h3{margin:0 0 8px;font-size:13px;color:var(--akzent)}
+.zeile{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--linie);font-size:12px}
+.zeile:first-of-type{border-top:0}
+.tag{font-size:10px;padding:2px 6px;border-radius:8px;background:#12305a;color:var(--akzent)}
+.btn{background:var(--akzent);color:#04101f;border:0;border-radius:12px;padding:12px;font-weight:600;font-size:14px;text-align:center}
+.ghost{background:transparent;color:var(--akzent);border:1px solid var(--linie);border-radius:12px;padding:10px;font-size:13px;text-align:center}
+.schalter{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--linie);font-size:13px}
+.schalter i{width:36px;height:20px;border-radius:10px;background:var(--gut);display:inline-block;position:relative}
+.schalter i.aus{background:#1f3050}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--akzent)}
+.app-kopf{background:var(--c);color:#0b0b0b;border-radius:var(--radius);padding:14px;font-weight:700;font-size:16px}
+.chip{display:inline-block;font-size:11px;padding:4px 8px;border-radius:10px;background:#1f3050;margin:2px 4px 2px 0}
+.pfeil{text-align:center;color:var(--warn);font-size:12px}
+.dialog{background:var(--flaeche);border:1px solid var(--warn);border-radius:var(--radius);padding:12px;font-size:12px}
+.gruppe{background:var(--flaeche);border:1px dashed var(--akzent);border-radius:var(--radius);padding:10px;font-size:12px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:2px;color:var(--gut);text-align:center;padding:8px;background:#0a1322;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>Vorschau Super-App (Jarvis)</h1>
+<div class="sub">Entwurf zur Freigabe vor dem Bau. Dunkler Hub, jede App mit eigener Farbe. Stand 17.12.2026.</div>
+
+<div class="grid">
+
+  <!-- 1 Hub -->
+  <div>
+    <div class="phone">
+      <div class="kopf">Jarvis <small>Di, 17. Dezember</small></div>
+      <div class="kacheln">
+        <div class="kachel" style="--c:#5fd4ff"><span class="n">To-Do</span><span class="s">4 offen, 1 heute</span></div>
+        <div class="kachel" style="--c:#6ee7a8"><span class="n">Habit-Tracker</span><span class="s">3 von 5 heute</span></div>
+        <div class="kachel" style="--c:#ffc857"><span class="n">Anouk-App</span><span class="s">Termin 18:00</span></div>
+        <div class="kachel" style="--c:#ff9f6e"><span class="n">Kochbuch</span><span class="s">Plan für morgen</span></div>
+        <div class="kachel" style="--c:#c792ea"><span class="n">Vergissmeinnicht</span><span class="s">2 fällig</span></div>
+        <div class="kachel" style="--c:#7aa2ff"><span class="n">Finanzrechner</span><span class="s">—</span></div>
+        <div class="kachel" style="--c:#ff7a7a"><span class="n">Haus-Cockpit</span><span class="s">—</span></div>
+        <div class="kachel" style="--c:#8fa6c4"><span class="n">Bug-Out-Bag</span><span class="s">—</span></div>
+      </div>
+      <div class="karte"><h3>Heute</h3>
+        <div class="zeile"><span>Zahnarzt-Erinnerung</span><span class="tag">To-Do</span></div>
+        <div class="zeile"><span>Anouk: Kita-Abholung 16:30</span><span class="tag">Anouk-App</span></div>
+      </div>
+      <div class="ghost" style="margin-top:auto">Einstellungen ⚙</div>
+    </div>
+    <div class="cap"><b>1 · Hub.</b> Kacheln, Heute-Karte aus der gemeinsamen Tabelle. Warum: eine Übersicht statt App-Suche.</div>
+  </div>
+
+  <!-- 2 Einstellungen Auswahl -->
+  <div>
+    <div class="phone">
+      <div class="topbar"><span>‹ Jarvis</span><span>Apps wählen</span></div>
+      <div class="karte"><h3>Im Hub zeigen</h3>
+        <div class="schalter"><span>To-Do</span><i></i></div>
+        <div class="schalter"><span>Habit-Tracker</span><i></i></div>
+        <div class="schalter"><span>Anouk-App</span><i></i></div>
+        <div class="schalter"><span>Kochbuch</span><i></i></div>
+        <div class="schalter"><span>Vergissmeinnicht</span><i></i></div>
+        <div class="schalter"><span>Finanzrechner</span><i class="aus"></i></div>
+        <div class="schalter"><span>Haus-Cockpit</span><i class="aus"></i></div>
+        <div class="schalter"><span>Bug-Out-Bag</span><i class="aus"></i></div>
+        <div class="schalter"><span>Tagebuch (bleibt lokal)</span><i class="aus"></i></div>
+      </div>
+      <div class="karte"><h3>Gruppen</h3>
+        <div class="zeile"><span>Privat (nur ich)</span><span class="tag">Standard</span></div>
+        <div class="zeile"><span>Haushalt Wildner</span><span class="tag">Code</span></div>
+      </div>
+      <div class="btn" style="margin-top:auto">Gruppe beitreten</div>
+    </div>
+    <div class="cap"><b>2 · Auswahl.</b> Jede App ein/aus, Tagebuch fest aus. Warum: Julius wählt, was er sieht.</div>
+  </div>
+
+  <!-- 3 Gruppe beitreten -->
+  <div>
+    <div class="phone">
+      <div class="topbar"><span>‹ Gruppen</span><span>Beitreten</span></div>
+      <div class="gruppe">
+        <b>Einladungscode eingeben</b><br>
+        Der Code kommt von der Person, die die Gruppe angelegt hat. Du brauchst kein eigenes Passwort von ihr.
+      </div>
+      <div class="code">K7P-4XQ-2MN</div>
+      <div class="karte"><h3>Was du danach siehst</h3>
+        <div class="zeile"><span>Gruppe</span><span>Haushalt Wildner</span></div>
+        <div class="zeile"><span>Freigegebene Apps</span><span>To-Do, Kochbuch</span></div>
+        <div class="zeile"><span>Deine Daten</span><span>bleiben deine</span></div>
+      </div>
+      <div class="btn" style="margin-top:auto">Beitreten</div>
+      <div class="ghost">Gruppe anlegen (nur Julius)</div>
+    </div>
+    <div class="cap"><b>3 · Beitreten.</b> Code statt Einzeleinladung. Warum: Julius will niemanden einzeln eintragen.</div>
+  </div>
+
+  <!-- 4 Heute-Karte + Übergabe -->
+  <div>
+    <div class="phone">
+      <div class="topbar"><span>Heute</span><span>17. Dez.</span></div>
+      <div class="karte"><h3>Alle Einträge des Tages</h3>
+        <div class="zeile"><span>16:30 Kita-Abholung</span><span class="tag">Anouk</span></div>
+        <div class="zeile"><span>18:00 Termin Elternabend</span><span class="tag">Anouk</span></div>
+        <div class="zeile"><span>Zahnarzt anrufen</span><span class="tag">To-Do</span></div>
+        <div class="zeile"><span>Kochen: Linsensuppe</span><span class="tag">Kochbuch</span></div>
+      </div>
+      <div class="pfeil">↓ Aus einer App an eine andere übergeben</div>
+      <div class="dialog"><b>Eintrag übergeben</b><br>
+        „Kita-Abholung 16:30“ → To-Do-App<br>
+        Datum: 17.12.2026 · Kein Kopieren, nur ein Verweis
+      </div>
+      <div class="btn" style="margin-top:auto">Übergeben</div>
+    </div>
+    <div class="cap"><b>4 · Heute und Übergabe.</b> Eine Tabelle, mit Herkunft und Ziel. Warum: Ein Eintrag, zwei Apps.</div>
+  </div>
+
+  <!-- 5 App im Hub -->
+  <div>
+    <div class="phone" style="--c:#6ee7a8">
+      <div class="topbar"><span>‹ Jarvis</span><span>Habit-Tracker</span></div>
+      <div class="app-kopf" style="--c:#6ee7a8;background:#6ee7a8">Habit-Tracker</div>
+      <div class="karte" style="border-color:#1d4a36"><h3 style="color:#6ee7a8">Heute</h3>
+        <div class="zeile"><span>Wasser trinken</span><span>✓</span></div>
+        <div class="zeile"><span>10 Minuten lesen</span><span>✓</span></div>
+        <div class="zeile"><span>Spazieren</span><span>○</span></div>
+      </div>
+      <div class="karte" style="border-color:#1d4a36"><h3 style="color:#6ee7a8">Woche</h3>
+        <span class="chip">Mo ✓</span><span class="chip">Di ✓</span><span class="chip">Mi ○</span>
+      </div>
+      <div class="ghost" style="margin-top:auto;color:#6ee7a8;border-color:#1d4a36">Eigene Farbe und Aufbau der App bleiben</div>
+    </div>
+    <div class="cap"><b>5 · Eine App im Hub.</b> Eigener Look, Rückweg oben links. Warum: Farbschema bleibt je App.</div>
+  </div>
+
+  <!-- 6 Mehrere Nutzer Datenschutz -->
+  <div>
+    <div class="phone">
+      <div class="topbar"><span>‹ Einstellungen</span><span>Sichtbar für</span></div>
+      <div class="karte"><h3>Wer sieht was</h3>
+        <div class="zeile"><span>To-Do (privat)</span><span class="tag">nur ich</span></div>
+        <div class="zeile"><span>Kochbuch (Gruppe)</span><span class="tag">Haushalt</span></div>
+        <div class="zeile"><span>Tagebuch</span><span class="tag">lokal, nicht hier</span></div>
+        <div class="zeile"><span>Finanzrechner</span><span class="tag">nur ich</span></div>
+      </div>
+      <div class="karte" style="font-size:12px;color:var(--leise)">
+        Jede Person hat ein eigenes Konto. Gruppen teilen nur, was du freigibst.
+      </div>
+      <div class="ghost" style="margin-top:auto">Abmelden</div>
+    </div>
+    <div class="cap"><b>6 · Sichtbarkeit.</b> Pro App und Gruppe. Warum: Jede Person sieht nur das, was freigegeben ist.</div>
+  </div>
+
+</div>
+</body>
+</html>
