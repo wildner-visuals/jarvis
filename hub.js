@@ -62,6 +62,7 @@
       k.dataset.id = a.id; k.draggable = false;
       return k;
     }));
+    $('apps-zahl').textContent = sichtbar.length + ' · lange drücken zum Verschieben';
     if (!sichtbar.length) $('kacheln').append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
   }
 

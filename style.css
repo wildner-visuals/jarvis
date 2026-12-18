@@ -541,3 +541,8 @@ body.blatt-offen { overflow: hidden; }
 .zeile > div:first-child { flex: 1; }
 .zeile > .klein-knopf, .zeile > .wann { flex: 0 0 auto; }
 .karte { box-shadow: 0 10px 26px -18px var(--schatten); }
+
+.apps-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 20px 2px 0; }
+.apps-kopf h2 { margin: 0; }
+.apps-kopf + .kacheln { margin-top: 12px; }
+.kachel:focus-visible, .sitzung:focus-visible, .chip:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
