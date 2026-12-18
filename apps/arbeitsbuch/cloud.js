@@ -100,5 +100,8 @@
     }, 1500);
   }
 
-  window.ArbeitsCloud = { abgleichen, spaeter };
+  /* Entfernt nur die Anmeldung auf diesem Gerät. Die Einträge bleiben erhalten. */
+  function abmelden() { lsDel(SK); return 'Abgemeldet. Die Einträge bleiben auf diesem Gerät.'; }
+
+  window.ArbeitsCloud = { abgleichen, spaeter, abmelden };
 })();
