@@ -317,6 +317,19 @@ function renderHome() {
   const vs = naechsteVorsorge();
   if (vs) h += '<div class="sec">Nächste Vorsorge</div>' + vorsorgeKarte(vs);
 
+  /* Jahres-Zähler der Wochenfotos */
+  const jahr = String(t.getFullYear());
+  const fotosJahr = Object.keys(state.wochen).filter(k => k.startsWith(jahr + '-KW')).length;
+  h += '<p class="hint" style="margin:4px 0 12px">Wochenfotos in ' + jahr + ': <b>' + fotosJahr + '</b></p>';
+
+  /* Vor einem Jahr: Erinnerungen am selben Tag in früheren Jahren */
+  const mmtt = iso(t).slice(5);
+  const vorJahr = state.erinnerungen.filter(e => e.datum.slice(5) === mmtt && e.datum.slice(0, 4) < jahr);
+  if (vorJahr.length) {
+    h += '<div class="sec">Vor ' + (Number(jahr) - Number(vorJahr[0].datum.slice(0, 4))) + ' Jahr' + (jahr - vorJahr[0].datum.slice(0, 4) === 1 ? '' : 'en') + '</div>';
+    h += '<div class="card" data-tag="' + vorJahr[0].datum + '"><div class="cbody"><div class="ct">' + esc(vorJahr[0].text) + '</div><div class="cm">' + esc(deDate(vorJahr[0].datum)) + '</div></div></div>';
+  }
+
   /* Erinnerungen */
   h += '<div class="sec">Erinnerungen <em>' + state.erinnerungen.length + '</em></div>';
   const letzte = [...state.erinnerungen].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 3);
