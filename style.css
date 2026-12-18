@@ -546,3 +546,11 @@ body.blatt-offen { overflow: hidden; }
 .apps-kopf h2 { margin: 0; }
 .apps-kopf + .kacheln { margin-top: 12px; }
 .kachel:focus-visible, .sitzung:focus-visible, .chip:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+
+/* Heute: ruhigere Nebenknöpfe und klarere Abschnitte */
+.karte > h2 { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+.karte .klein-knopf.zweit { border-radius: 999px; padding: 6px 16px; background: color-mix(in srgb, var(--akzent) 8%, transparent); }
+.limit-bar { height: 10px; border-radius: 999px; overflow: hidden; }
+.limit-bar i { display: block; height: 100%; border-radius: inherit; }
+.limit:not(.knapp) .limit-bar i { background: linear-gradient(90deg, var(--akzent2), var(--akzent)); }
+.limit + .limit { margin-top: 14px; }
