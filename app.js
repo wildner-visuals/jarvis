@@ -88,8 +88,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-zehn';
+  const NEWS_ID = '2026-12-18-stille';
   const NEWS = [
+    ['Stille Zeit:', 'Zwischen 22 und 7 Uhr bleibt die Zahl am Symbol aus. Ab 20 Uhr zeigt der Gruß, was noch offen ist.'],
     ['Zehn neue Kleinigkeiten:', 'Herunterziehen lädt neu. Termine sind nach Heute, Woche und Später geordnet. Briefing und Sitzungen lassen sich teilen, Chat-Nachrichten durch langes Drücken kopieren. Am App-Symbol steht, wie viel ansteht, und beim Lesen bleibt der Bildschirm an.'],
     ['Sieben Verbesserungen:', 'Eine nicht gesendete Chat-Nachricht bleibt stehen. Häkchen verschwinden beim Nachladen nicht mehr. Am Termine-Reiter steht, wie viel heute oder überfällig ist. Ohne Netz siehst du sofort einen Hinweis, und die App passt auch auf schmale Handys.'],
     ['Neu:', 'Jarvis öffnet mit „Heute“, das Dashboard liegt daneben. Kacheln, Diagramme und Karten sehen frischer aus und bei schwachem Netz lädt die App schneller.'],
@@ -333,6 +334,9 @@
   /* Zahl am App-Symbol (iPhone ab iOS 16.4, nur installiert und mit erlaubten Mitteilungen) */
   function symbolZahl(n) {
     if (!navigator.setAppBadge) return;
+    // Stille Zeit: zwischen 22 und 7 Uhr bleibt das Symbol ohne Zahl
+    const h = new Date().getHours();
+    if (h >= 22 || h < 7) n = 0;
     (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
   }
   /* Zahl am Termine-Reiter: heute plus überfällig; Überfälliges steht dann zuerst */
@@ -498,7 +502,11 @@
   function gruss() {
     const h = new Date().getHours();
     const wort = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : h < 22 ? 'Guten Abend' : 'Gute Nacht';
-    $('gruss').textContent = wort + ' · ' + new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    let offen = 0;
+    // Ab 20 Uhr: wie viel vom Tag noch offen ist, ohne Druck
+    if (h >= 20) { try { offen = punkteOffen().length; } catch (e) { offen = 0; } }
+    $('gruss').textContent = wort + ' · ' + new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
+      + (offen ? ` · noch ${offen} offen` : '');
   }
   const reiterStelle = {};   // wo man in jedem Reiter war
   function tab(name) {
