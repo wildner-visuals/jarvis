@@ -49,7 +49,7 @@
     } catch (e) { if (e.status === 400 || e.status === 401) { localStorage.removeItem(sk); return null; } throw e; }
   }
 
-  // Konto-Apps (Tabelle app_state): Haus, Anouk, Finanzrechner, Unterstützung, Lougenuss
+  // Konto-Apps (Tabelle app_state): Anouk, Unterstützung, Lougenuss
   function kontoApp(app, key) {
     const bereit = () => !!(L('sb-session-' + app) && L(key) && meta(key).at);
     async function senden(s) {
@@ -69,6 +69,28 @@
       if (z && !leer(z.data) && z.updated_at !== m.at) { S(key, z.data); S(key + '.sync', { at: z.updated_at, dirty: false }); }
     }
     const merken = () => S(key + '.sync', Object.assign(meta(key), { dirty: true }));
+    return { bereit, holen, merken };
+  }
+
+  // Gruppen-Apps (Haus-Cockpit, Finanzrechner): Gruppe mit Code, wie gruppe.js in den Apps. Der Gerätespeicher gehört
+  // Jarvis und der App-Kopie gemeinsam; die aktive Gruppe steht unter gruppe.<App>.aktiv.
+  function gruppenApp(app, key) {
+    const AKTIV = 'gruppe.' + app + '.aktiv', OFFEN = 'gruppe.' + app + '.offen';
+    const code = () => localStorage.getItem(AKTIV);
+    const bereit = () => !!(code() && localStorage.getItem(key) != null);
+    async function senden(c) {
+      const raw = localStorage.getItem(key);
+      await rpc('grp_speichern', { p_code: c, p_app: app, p_data: { roh: raw } });
+      if (localStorage.getItem(key) === raw) localStorage.setItem(OFFEN, '0');
+    }
+    async function holen() {
+      const c = code(); if (!c || localStorage.getItem(key) == null) return;
+      if (localStorage.getItem(OFFEN) === '1') return senden(c);
+      const z = await rpc('grp_lesen', { p_code: c, p_app: app });
+      const roh = z && z[0] && z[0].data && typeof z[0].data.roh === 'string' ? z[0].data.roh : null;
+      if (roh != null && localStorage.getItem(OFFEN) !== '1' && localStorage.getItem(key) !== roh) localStorage.setItem(key, roh);
+    }
+    const merken = () => localStorage.setItem(OFFEN, '1');
     return { bereit, holen, merken };
   }
 
@@ -116,9 +138,9 @@
     return { bereit: () => !!L(key), holen, merken };
   })();
 
-  const haus = kontoApp('haus', 'haus-cockpit-v1');
+  const haus = gruppenApp('haus-cockpit', 'haus-cockpit-v1');
   const anouk = kontoApp('anouk', 'anouk-v1');
-  const finanz = kontoApp('finanzrechner', 'finanzrechner.v1');
+  const finanz = gruppenApp('finanzrechner', 'finanzrechner.v1');
   const unter = kontoApp('unterstuetzung', 'unterstuetzung-v1');
   const lougenuss = kontoApp('lougenuss', 'lougenuss-cockpit-v1');
 
@@ -522,7 +544,7 @@
       vorher = { due: t.due, tag: t.tag, ticked: t.ticked, lastDone: t.lastDone };
       eintrag = { id: uid(), taskId: t.id, title: t.title, area: t.area, date: tagKey(), due: t.due };
       if (t.kosten) eintrag.kosten = t.kosten;
-      const wer = ((L('sb-session-haus') || {}).email || '').split('@')[0];
+      const wer = (localStorage.getItem('ich.haus-cockpit') || '').toLowerCase();
       if (wer === 'pan' || wer === 'tinkerbell') eintrag.von = wer;
       let tag = t.tag || vomKey(t.due).getDate(), next = plus(t.due, t.n, t.u, tag);
       if (tageBis(next) <= 0) { tag = new Date().getDate(); next = plus(tagKey(), t.n, t.u); }
