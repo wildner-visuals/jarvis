@@ -20,6 +20,7 @@ function norm(s) {
     themen: Array.isArray(s.themen) && s.themen.length ? s.themen : THEMEN_STD.slice(),
     vorwarnTage: [3, 5, 7].includes(s.vorwarnTage) ? s.vorwarnTage : 5,
     vorsorge: s.vorsorge && typeof s.vorsorge === 'object' && !Array.isArray(s.vorsorge) ? s.vorsorge : {},   // 'u6' -> { datum, termin, zeit, notiz, dosen }, siehe wachsen.js
+    essen: (Array.isArray(s.essen) ? s.essen : []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.datum || '') && Array.isArray(e.posten)),   // { id, datum, zeit, mahlzeit, posten: [{ name, g }] }, siehe essen.js
     meilensteine: (Array.isArray(s.meilensteine) ? s.meilensteine : []).filter(m => m && m.titel && /^\d{4}-\d{2}-\d{2}$/.test(m.datum || '')),   // { id, titel, datum, notiz }
     geburt: /^\d{4}-\d{2}-\d{2}$/.test(s.geburt || '') ? s.geburt : ''   // 'JJJJ-MM-TT', bleibt leer bis eingetragen
   };
@@ -231,17 +232,18 @@ const TITEL = {
   home: ['Anouk', 'Was diese Woche und diesen Monat ansteht'],
   kalender: ['Kalender', 'Alles rund um Anouk'],
   wachsen: ['Wachsen', 'Vorsorge, Impfungen und erste Male'],
+  essen: ['Essen', 'Was gegessen wurde, mit Schätzungen'],
   ideen: ['Ideen', 'Für Feste, Fotos und Videos'],
   mehr: ['Mehr', 'Themen, Backup, Konto']
 };
-const VIEWS = { home: renderHome, kalender: renderKalender, wachsen: renderWachsen, ideen: renderIdeen, mehr: renderMehr };
+const VIEWS = { home: renderHome, kalender: renderKalender, wachsen: renderWachsen, essen: renderEssen, ideen: renderIdeen, mehr: renderMehr };
 
 function go(t, bleib) {
   tab = t;
   document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $('#title').textContent = TITEL[t][0];
   $('#subtitle').textContent = TITEL[t][1];
-  $('#fab').hidden = !['ideen', 'kalender'].includes(t);
+  $('#fab').hidden = !['ideen', 'kalender', 'essen'].includes(t);
   VIEWS[t]();
   if (bleib) return;   // nach dem Speichern an derselben Stelle bleiben
   window.scrollTo(0, 0);
@@ -252,6 +254,7 @@ $('#fab').addEventListener('click', () => {
   if (tab === 'ideen') ideeSheet(null);
   if (tab === 'kalender') erinnerungSheet(iso(heute()));
   if (tab === 'wachsen') meilenSheet(null);
+  if (tab === 'essen') essenSheet(null);
 });
 
 /* Startseite: die zwei Abhak-Karten, Erinnerungen */
