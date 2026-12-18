@@ -36,7 +36,7 @@ const addTage = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d
 function leer() {
   return {
     einstellungen: { firma: 'Lougenuss', inhaber: '', adresse: '', kontakt: '', steuernummer: '', stundensatz: 35, aufschlag: 30, zahlungsziel: 14, mahnfrist: 7, kleinunternehmer: true, zahlungshinweis: '',
-      heuteFrueher: true, heuteLieferungen: true, heuteUeberfaellig: true, heuteAnfragen: true },
+      heuteTermine: true, heuteFrueher: true, heuteUeberfaellig: true, heuteAnfragen: true },
     projekte: [], dokumente: [], stunden: [], rezepte: [], planer: [], lager: [], anfragen: [], galerie: []
   };
 }
@@ -337,10 +337,10 @@ function heuteSeite() {
   ${z.heuteUeberfaellig && ueber.length ? ueberfaelligKarte(ueber) : ''}
   ${z.heuteFrueher && frueher.length ? `<section class="card warnung"><h3>Noch offen von früher</h3>
     ${frueher.map(t => planerZeile(t)).join('')}</section>` : ''}
-  <section class="card"><h3>Heute</h3>
+  ${z.heuteTermine ? `<section class="card"><h3>Heute</h3>
     ${heuteListe.length ? heuteListe.map(t => planerZeile(t)).join('') : '<p class="hinweis">Heute ist nichts eingeplant.</p>'}
-  </section>
-  ${!heuteListe.length && !frueher.length && !ueber.length ? '<p class="hinweis">Heute ist alles erledigt. Zeit für Angebote, Rezepte oder den Lager-Check.</p>' : ''}
+  </section>` : ''}
+  ${!(z.heuteTermine && heuteListe.length) && !frueher.length && !ueber.length ? '<p class="hinweis">Heute ist alles erledigt. Zeit für Angebote, Rezepte oder den Lager-Check.</p>' : ''}
   ${z.heuteAnfragen && neueAnfragen.length ? `<section class="card"><h3>Neue Anfragen</h3>
     <button class="ghost klein" data-act="seite" data-n="anfragen">${neueAnfragen.length} ansehen</button></section>` : ''}`;
 }
@@ -660,6 +660,7 @@ function einstellungenSeite() {
       { k: 'zahlungsziel', l: 'Zahlungsziel in Tagen', t: 'num' }, { k: 'mahnfrist', l: 'Mahnfrist: Erinnerung vorschlagen nach Tagen Verzug', t: 'num' },
       { k: 'kleinunternehmer', l: 'Kleinunternehmer (keine USt auf der Rechnung)', t: 'check' },
       { k: 'zahlungshinweis', l: 'Zahlungshinweis auf der Rechnung (Bankverbindung)', t: 'area', rows: 3 },
+      { k: 'heuteTermine', l: 'Heute zeigen: Termine und Lieferungen von heute', t: 'check' },
       { k: 'heuteFrueher', l: 'Heute zeigen: Noch offen von früher', t: 'check' },
       { k: 'heuteUeberfaellig', l: 'Heute zeigen: Überfällige Zahlungen', t: 'check' },
       { k: 'heuteAnfragen', l: 'Heute zeigen: Neue Anfragen', t: 'check' }
