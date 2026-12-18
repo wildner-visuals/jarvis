@@ -100,8 +100,30 @@
     }, 1500);
   }
 
-  /* Entfernt nur die Anmeldung auf diesem Gerät. Die Einträge bleiben erhalten. */
-  function abmelden() { lsDel(SK); return 'Abgemeldet. Die Einträge bleiben auf diesem Gerät.'; }
+  /* Entfernt nur die Anmeldung auf diesem Gerät. Die Einträge bleiben erhalten. Danach fragt die App wieder nach dem Passwort. */
+  function abmelden() { lsDel(SK); location.reload(); return 'Abgemeldet.'; }
+
+  /* Passwortabfrage bei jedem Öffnen. Die App bleibt bis zur Anmeldung verdeckt. Braucht Internet für die Anmeldung. */
+  function sperre() {
+    const box = document.createElement('div');
+    box.id = 'anmeldung';
+    box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#14181c;color:#eaeff3;display:flex;align-items:center;justify-content:center;padding:24px;font:16px system-ui,-apple-system,sans-serif';
+    box.innerHTML = '<form style="width:100%;max-width:320px">' +
+      '<h1 style="font-size:22px;margin:0 0 12px">Arbeitsbuch</h1>' +
+      '<label style="font-size:13px;color:#9aa6b2">Passwort (Pan)</label>' +
+      '<input id="anm-pw" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #2b333b;background:#1d2329;color:#eaeff3;font:inherit">' +
+      '<div id="anm-fehler" role="alert" style="color:#ff7a7a;min-height:1.2em;font-size:14px"></div>' +
+      '<button type="submit" style="width:100%;padding:13px;border:0;border-radius:10px;background:#d8b26e;color:#14181c;font:inherit;font-weight:600">Anmelden</button></form>';
+    document.body.appendChild(box);
+    const pw = box.querySelector('#anm-pw'), fehler = box.querySelector('#anm-fehler'), knopf = box.querySelector('button');
+    box.querySelector('form').addEventListener('submit', async (ev) => {
+      ev.preventDefault(); fehler.textContent = ''; knopf.disabled = true;
+      try { await anmelden(pw.value); box.remove(); }
+      catch (e) { fehler.textContent = e.message === 'Failed to fetch' ? 'Keine Verbindung. Zum Anmelden braucht die App Internet.' : e.message; knopf.disabled = false; pw.select(); }
+    });
+    pw.focus();
+  }
+  sperre();
 
   window.ArbeitsCloud = { abgleichen, spaeter, abmelden };
 })();
