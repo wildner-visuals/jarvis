@@ -336,13 +336,17 @@
   }
 
   /* Zahl am App-Symbol (iPhone ab iOS 16.4, nur installiert und mit erlaubten Mitteilungen) */
+  let letzteSymbolZahl = 0;   // die echte Zahl, damit der Minuten-Takt die stille Zeit selbst umsetzen kann
   function symbolZahl(n) {
+    letzteSymbolZahl = n;
     if (!navigator.setAppBadge) return;
     // Stille Zeit: zwischen 22 und 7 Uhr bleibt das Symbol ohne Zahl
     const h = new Date().getHours();
     if (h >= 22 || h < 7) n = 0;
     (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
   }
+  // Jede Minute prüfen, damit die Zahl um 22 Uhr verschwindet und um 7 Uhr wieder erscheint
+  setInterval(() => symbolZahl(letzteSymbolZahl), 60 * 1000);
   /* Zahl am Termine-Reiter: heute plus überfällig; Überfälliges steht dann zuerst */
   function terminZaehler(t) {
     const heute = (t.naechste || []).filter((x) => typeof x !== 'string' && P.terminZeit(x, new Date()).tage === 0).length;
