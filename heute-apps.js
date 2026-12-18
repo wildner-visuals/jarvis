@@ -94,28 +94,8 @@
     return { bereit, holen, merken };
   }
 
-  // Kochbuch: Gruppe mit Code statt Konto
-  const kochbuch = (() => {
-    const key = 'kochbuch-v1';
-    const gruppe = () => (L2('kochbuch.gruppen') || []).find((g) => g.id === localStorage.getItem('kochbuch.aktiv'));
-    const L2 = L;
-    const bereit = () => !!(gruppe() && L(key));
-    async function senden(g) {
-      const raw = localStorage.getItem(key);
-      const r = await rpc('kb_push', { p_id: g.id, p_code: g.code, p_data: JSON.parse(raw) });
-      if (r.error) throw new Error(r.error);
-      S(key + '.sync', { at: r.updated_at, dirty: localStorage.getItem(key) !== raw });
-    }
-    async function holen() {
-      const g = gruppe(); if (!g || !L(key)) return;
-      if (meta(key).dirty) return senden(g);
-      const r = await rpc('kb_pull', { p_id: g.id, p_code: g.code });
-      if (r.error || leer(r.data) || meta(key).dirty || r.updated_at === meta(key).at) return;
-      S(key, r.data); S(key + '.sync', { at: r.updated_at, dirty: false });
-    }
-    const merken = () => S(key + '.sync', Object.assign(meta(key), { dirty: true }));
-    return { bereit, holen, merken };
-  })();
+  // Kochbuch: allgemeiner Gruppenschutz wie Haus-Cockpit und Finanzrechner
+  const kochbuch = gruppenApp('kochbuch', 'kochbuch-v1');
 
   // To-Do „Partner“: gemeinsame Liste, Daten und Stand in einem Eintrag
   const paar = (() => {

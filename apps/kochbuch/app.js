@@ -1,5 +1,5 @@
 'use strict';
-/* Kochbuch: Rezepte nach Gerät, Screenshot-Import, Notizen, Fotos. Daten lokal (localStorage) und per cloud.js in der Cloud. */
+/* Kochbuch: Rezepte nach Gerät, Screenshot-Import, Notizen, Fotos. Daten lokal (localStorage) und per gruppe.js in der Gruppe. */
 
 const KEY = 'kochbuch-v1';
 const STANDARD_GERAETE = [['airfryer', 'Airfryer'], ['pfanne', 'Pfanne'], ['topf', 'Topf'], ['backofen', 'Backofen'],
@@ -11,7 +11,7 @@ const jetzt = () => new Date().toISOString();
 const datum = iso => iso ? new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) : '';
 const multi = (n, ein, mehr) => n + ' ' + (n === 1 ? ein : mehr);
 function autorName() {
-  const n = (window.Cloud && Cloud.user()) || '';
+  const n = localStorage.getItem('kochbuch.name') || '';
   return n || 'Unbekannt';
 }
 
@@ -37,7 +37,6 @@ let S = laden();
 function speichern() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) { toast('Speicher ist voll. Bitte Fotos oder Screenshots entfernen.'); return; }
-  if (window.Cloud) Cloud.queuePush();
 }
 
 let toastT;
