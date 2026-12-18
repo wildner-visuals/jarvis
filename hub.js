@@ -261,6 +261,71 @@
     ])));
   }
 
+  /* ---------- Kontoverwaltung (nur Julius) ---------- */
+  // Konten aus dem User-Cockpit (E-Mail, Benutzername). Pro Konto schaltest du Apps einzeln frei; die Person bekommt einen Hinweis.
+  // Die Datenbank prüft selbst, dass nur Julius freischalten darf (konto_freischalten) und dass das Konto nur freigeschaltete Apps nutzen kann.
+  let KONTEN = [], FREIGABEN = {}, kontenFehler = false;
+  const KONTO_OFFEN = new Set();
+  const datum = (iso) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
+  async function kontenLaden() {
+    const karte = $('konten-karte'), knopf = $('konten-knopf');
+    if (!ich || !ich.admin) { karte.hidden = true; knopf.hidden = true; return; }
+    karte.hidden = false; knopf.hidden = false;
+    try {
+      const [p, a] = await Promise.all([
+        H.api('profile?select=id,benutzername,email,rolle,angelegt&order=angelegt.desc'),
+        H.api('konto_apps?select=konto_id,app_id')
+      ]);
+      KONTEN = p; FREIGABEN = {};
+      a.forEach((z) => { (FREIGABEN[z.konto_id] = FREIGABEN[z.konto_id] || new Set()).add(z.app_id); });
+      kontenFehler = false;
+    } catch (e) { kontenFehler = true; }
+    kontenZeichnen();
+  }
+  async function freischalten(konto, app, an) {
+    const set = FREIGABEN[konto.id] = FREIGABEN[konto.id] || new Set();
+    an ? set.add(app.id) : set.delete(app.id);
+    kontenZeichnen();
+    try {
+      await rpc('konto_freischalten', { p_konto: konto.id, p_app: app.id, p_an: an, p_text: 'Neue App freigeschaltet: ' + app.name });
+      H.toast(an ? app.name + ' für ' + konto.benutzername + ' freigeschaltet. Hinweis ist raus.' : app.name + ' für ' + konto.benutzername + ' gesperrt.', 'ok');
+    } catch (e) {
+      an ? set.delete(app.id) : set.add(app.id);
+      kontenZeichnen();
+      H.toast('Freischaltung nicht gespeichert. Bitte später erneut.', 'warn');
+    }
+  }
+  function kontenZeichnen() {
+    const box = $('konten-liste');
+    const neu = KONTEN.filter((k) => k.rolle === 'user');
+    const fest = KONTEN.filter((k) => k.rolle !== 'user');
+    $('konten-knopf').textContent = 'Kontoverwaltung' + (neu.length ? ' (' + neu.length + ')' : '');
+    if (kontenFehler) return box.replaceChildren(H.el('p', { class: 'leise', text: 'Konten gerade nicht erreichbar.' }));
+    // Nur Apps, die im User-Cockpit überhaupt erscheinen dürfen (Schalter oben in der Sichtbarkeit)
+    const frei = APPS.filter((a) => !SICHT[a.id] || SICHT[a.id].user_cockpit);
+    const zeilen = neu.map((k) => {
+      const set = FREIGABEN[k.id] || new Set();
+      const apps = frei.map((a) => {
+        const box = H.el('input', { type: 'checkbox', role: 'switch' });
+        box.checked = set.has(a.id);
+        box.addEventListener('change', () => freischalten(k, a, box.checked));
+        return H.el('label', { class: 'schalter' }, [H.el('span', { text: a.name }), box]);
+      });
+      const d = H.el('details', { class: 'konto-zeile' }, [
+        H.el('summary', null, [H.el('b', { text: k.benutzername }), H.el('span', { class: 'leise klein', text: set.size ? set.size + (set.size === 1 ? ' App' : ' Apps') : 'noch keine App' })]),
+        H.el('div', { class: 'leise klein', text: k.email + ' · seit ' + datum(k.angelegt) }),
+        ...apps
+      ]);
+      d.open = KONTO_OFFEN.has(k.id);   // beim Schalten nicht zuklappen
+      d.addEventListener('toggle', () => { d.open ? KONTO_OFFEN.add(k.id) : KONTO_OFFEN.delete(k.id); });
+      return d;
+    });
+    box.replaceChildren(
+      ...(zeilen.length ? zeilen : [H.el('p', { class: 'leise', text: 'Noch niemand hat sich im User-Cockpit angemeldet.' })]),
+      ...(fest.length ? [H.el('p', { class: 'leise klein', text: 'Feste Konten (volle Freigabe): ' + fest.map((k) => k.benutzername).join(', ') })] : [])
+    );
+  }
+
   /* ---------- App-Auswahl (pro Person) ---------- */
   async function auswahlSpeichern() {
     const s = aus();
@@ -410,9 +475,11 @@
       } catch (e) { dbFehlt = /404/.test(e.message); }
       await heuteLaden();
       await dashLaden();
+      // Sichtbarkeit und Konten haben eigene Tabellen und hängen nicht an supabase-super-app.sql
+      await sichtbarkeitLaden();
+      kontenLaden();
       if (!dbFehlt) {
         await auswahlLaden();
-        await sichtbarkeitLaden();
         // Code aus der Registrierung einlösen, sobald das Konto zum ersten Mal angemeldet ist
         const code = ich.meta.einladungscode;
         if (code && !lesen(schluessel('eingeloest'), false)) {
@@ -422,7 +489,7 @@
       return ich;
     },
     heuteLaden() { if (ich) { heuteLaden(); dashLaden(); } },
-    einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); sichtbarkeitZeichnen(); gruppenLaden(); },
-    abmelden() { ich = null; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('vorne').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
+    einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); sichtbarkeitZeichnen(); kontenLaden(); gruppenLaden(); },
+    abmelden() { ich = null; KONTEN = []; FREIGABEN = {}; $('konten-liste').replaceChildren(); $('konten-karte').hidden = true; $('konten-knopf').hidden = true; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('vorne').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
   };
 })();

@@ -731,3 +731,8 @@ body.blatt-offen { overflow: hidden; }
 #anpassen-knopf:active { background: color-mix(in srgb, var(--akzent) 20%, transparent); }
 .vk-kopf:active { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .vk-rund.plus:active { background: color-mix(in srgb, var(--c) 40%, var(--flaeche2)); }
+
+/* Kontoverwaltung */
+.konto-zeile { border-bottom: 1px solid var(--linie); padding: 6px 0; }
+.konto-zeile summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }
+.konto-zeile > .leise { margin-bottom: 4px; overflow-wrap: anywhere; }

@@ -696,6 +696,7 @@
   function abmeldenFragen() { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); }
   $('hub-abmelden').addEventListener('click', abmeldenFragen);
   $('einstellungen-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); });
+  $('konten-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); $('konten-karte').scrollIntoView(); });
   $('einstellungen-zu').addEventListener('click', () => tab('start'));
   window.JHub.init({ api, konto, el, toast, blatt });
 
