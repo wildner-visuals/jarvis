@@ -15,6 +15,8 @@ HUB = Path(__file__).resolve().parent.parent
 APPS = HUB.parent
 # Name im Hub -> (Ordner der App, Vorsatz ihres Offline-Speichers)
 LISTE = {
+    "finanzrechner": ("Finanzrechner/app", "finanzrechner-"),
+    "tagebuch": ("Tagebuch", "tagebuch-"),
     "todo": ("To-Do-App", "todo-"),
     "habit": ("Habit-Tracker", "habit-"),
     "anouk": ("Anouk-App", "anouk-"),
@@ -38,7 +40,8 @@ EIGENER = """  async function eigenerWorker() {
     return reg;
   }
 """
-ENDUNGEN = {".html", ".js", ".css", ".svg", ".png", ".webmanifest"}
+# Ohne ".json": so kommen Startdaten wie seed.json nie in die öffentliche Kopie. ".gz" und "" = Texterkennung samt Lizenzen
+ENDUNGEN = {".html", ".js", ".css", ".svg", ".png", ".webmanifest", ".gz", ".txt", ""}
 
 
 def ersetzen(text, muster, neu, datei, anzahl=1):
@@ -63,7 +66,7 @@ for name, (ordner, vorsatz) in LISTE.items():
     dateien = subprocess.run(["git", "-C", str(quelle), "ls-files", "-z"], capture_output=True, check=True).stdout.decode().split("\0")
     shutil.rmtree(ziel, ignore_errors=True)   # ziel ist vollständig erzeugt, nie von Hand ändern
     for d in filter(None, dateien):
-        if Path(d).suffix not in ENDUNGEN or d.startswith("tools/"):
+        if Path(d).suffix not in ENDUNGEN or Path(d).name.startswith(".") or d.startswith("tools/"):
             continue
         (ziel / d).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(quelle / d, ziel / d)

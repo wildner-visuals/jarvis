@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b3f3d">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finanzen">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob: https://xgutbeabqmyvmvlgqlwu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<title>Finanzrechner</title>
+<style>html,body{touch-action:pan-x pan-y}</style>
+<script src="zoomsperre.js"></script>
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Finanzrechner</h1>
+  <div class="monthnav" id="monthnav">
+    <button type="button" data-act="prev" aria-label="Voriger Monat">‹</button>
+    <button type="button" data-act="today" id="monthlabel" aria-label="Zum aktuellen Monat">–</button>
+    <button type="button" data-act="next" aria-label="Nächster Monat">›</button>
+  </div>
+</header>
+<main id="view" tabindex="-1"><div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Lädt …</div></main>
+<nav class="tabs" id="tabs" aria-label="Hauptnavigation">
+  <button type="button" data-tab="overview"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 109 9h-9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/></svg></span>Übersicht</button>
+  <button type="button" data-tab="tx"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6a7 7 0 100 12"/><path d="M4 10h9M4 14h9"/></svg></span>Buchungen</button>
+  <button type="button" data-tab="entries"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Plan</button>
+  <button type="button" data-tab="year"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>Jahr</button>
+  <button type="button" data-tab="goals"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/></svg></span>Abos &amp; Ziele</button>
+  <button type="button" data-tab="settings"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>Mehr</button>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="cloud.js" data-app="finanzrechner" data-key="finanzrechner.v1" data-then="app.js,receipt.js"></script>
+<script src="news.js"></script>
+<script src="hilfe.js" data-app="Finanzrechner" data-accent="#0f766e" data-bottom="150" defer></script>
+<script src="push.js" data-app="Finanzrechner" defer></script>
+<script src="ziehen.js"></script>
+</body>
+</html>

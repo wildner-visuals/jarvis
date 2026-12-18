@@ -19,14 +19,14 @@
     { id: 'levelirl', name: 'Level-IRL', farbe: '#b4f06a', ordner: 'levelirl', nur: true },
     { id: 'rauchfrei', name: 'Rauchfrei', farbe: '#6fd0ff', ordner: 'rauchfrei', nur: true },
     { id: 'lager', name: 'Lager', farbe: '#d9b98a', ordner: 'lager', nur: true },
-    { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#f2a65a', ordner: 'lougenuss', nur: true }
+    { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#f2a65a', ordner: 'lougenuss', nur: true },
+    { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4fd1b8', ordner: 'finanzrechner', nur: true },
+    { id: 'tagebuch', name: 'Tagebuch', farbe: '#d6b4fc', ordner: 'tagebuch', nur: true }
   ];
   // Adresse der Einzel-App zum Weitergeben
-  const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit' };
+  const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
   const adresse = (a) => 'https://wildner-visuals.github.io/' + WEB[a.id] + '/';
   const meine = () => APPS.filter((a) => !a.nur || ich.admin);
-  // Stehen in der Auswahl, lassen sich aber nicht einschalten
-  const FEST_AUS = [['Finanzrechner', 'kommt später'], ['Tagebuch', 'bleibt lokal']];
   const HERKUNFT = Object.assign({ jarvis: 'Jarvis' }, ...APPS.map((a) => ({ [a.id]: a.name })));
 
   const $ = (id) => document.getElementById(id);
@@ -104,8 +104,7 @@
           } catch (e) { /* abgebrochen */ }
         });
         return H.el('div', { class: 'app-zeile' }, [z, H.el('div', { class: 'adresse' }, [H.el('a', { href: adresse(a), target: '_blank', rel: 'noopener', text: adresse(a).slice(8) }), teilen])]);
-      }),
-      ...FEST_AUS.map(([name, hinweis]) => zeile(name, false, true, hinweis)[0])
+      })
     );
   }
 

@@ -88,8 +88,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-minimieren';
+  const NEWS_ID = '2026-12-18-finanzen';
   const NEWS = [
+    ['Finanzrechner und Tagebuch:', 'liegen jetzt auch im Dashboard.'],
     ['Aktualisieren im Hintergrund:', 'Tippe im Fenster auf „Minimieren“. Der Fortschritt läuft oben weiter, ein Tipp darauf öffnet es wieder.'],
     ['Alle Apps im Dashboard:', 'Acht weitere sind dabei. Unter „Einstellungen“ steht bei jeder App ihre Adresse mit „Teilen“.'],
     ['Stille Zeit:', 'Zwischen 22 und 7 Uhr bleibt die Zahl am Symbol aus. Ab 20 Uhr zeigt der Gruß, was noch offen ist.'],
