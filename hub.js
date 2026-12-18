@@ -61,7 +61,7 @@
   const platz = (id) => { const i = lesen(schluessel('reihe'), []).indexOf(id); return i < 0 ? 999 : i; };
   function kachel(a) {
     const bild = a.repo
-      ? (a.bild ? H.el('img', { src: adresse(a) + 'icons/icon-192.png', alt: '', width: '52', height: '52' }) : H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] }))
+      ? (a.bild ? H.el('img', { src: '/' + a.repo + '/icons/icon-192.png', alt: '', width: '52', height: '52' }) : H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] }))
       : H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '52', height: '52', decoding: 'async' });
     const k = H.el('a', { class: 'kachel', href: a.repo ? adresse(a) : 'apps/' + a.ordner + '/' }, [bild, H.el('span', { text: a.name })]);
     k.style.setProperty('--c', a.farbe);

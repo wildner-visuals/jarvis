@@ -113,7 +113,7 @@
   ];
   function neuigkeitenZeigen() {
     try { if (localStorage.getItem('jarvis.news') === NEWS_ID) return; } catch (e) { return; }
-    blatt('Neu in Jarvis', NEWS, () => localStorage.setItem('jarvis.news', NEWS_ID));
+    blatt('Neu in Jarvis', NEWS.slice(0, 6), () => localStorage.setItem('jarvis.news', NEWS_ID));
   }
   function verborgeneLesen() { try { return JSON.parse(localStorage.getItem('jarvis.verborgen') || '[]'); } catch (e) { return []; } }
   function verborgeneSpeichern(liste) { localStorage.setItem('jarvis.verborgen', JSON.stringify(liste)); }
@@ -415,7 +415,13 @@
         const best = (x.aufrufe || 0) === max && max > 1;
         balken.append(el('div', { class: best ? 'best' : '', style: 'height:' + h + '%', 'data-wert': (x.aufrufe || 0) + ' · ' + (x.datum || '') }));
       });
+      const teil = v.slice(-14);
+      const schnitt = teil.reduce((s, x) => s + (x.aufrufe || 0), 0) / teil.length;
+      const linie = el('span', { class: 'schnitt', 'aria-hidden': 'true' });
+      linie.style.bottom = Math.round((schnitt / max) * 100) + '%';
+      balken.append(linie);
       bx.append(balken);
+      bx.append(el('p', { class: 'leise klein', text: 'Gestrichelt: Schnitt ' + zahl(Math.round(schnitt)) + ' Aufrufe' }));
       const bester = v.slice(-14).reduce((a, x) => ((x.aufrufe || 0) > (a.aufrufe || 0) ? x : a));
       if (bester.aufrufe) bx.append(el('p', { class: 'leise klein', text: 'Stärkstes Video: ' + zahl(bester.aufrufe) + ' Aufrufe' + (bester.datum ? ' (' + bester.datum + ')' : '') }));
       const letztes = v.slice(-14);
