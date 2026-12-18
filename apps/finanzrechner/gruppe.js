@@ -37,10 +37,23 @@
     }
     return x.responseText ? JSON.parse(x.responseText) : null;
   };
+  // Heute-Einträge für die Gruppe (Cockpit „Heute“): Fixkosten je Monat und Ausgaben diesen Monat
+  const feedVon = (roh) => {
+    try {
+      const d = JSON.parse(roh), m = new Date().toISOString().slice(0, 7), teiler = { monthly: 1, quarterly: 3, yearly: 12 };
+      const fix = (d.entries || []).filter(e => ['fix', 'abo', 'rate'].includes(e.type) && (!e.from || e.from <= m) && (!e.to || e.to >= m)).reduce((s, e) => s + e.amount / (teiler[e.interval] || 1), 0);
+      const aus = (d.txs || []).filter(t => t.kind !== 'income' && t.date && t.date.startsWith(m)).reduce((s, t) => s + t.amount, 0);
+      const eur = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+      const jetzt = new Date().toISOString();
+      return { funktionen: ['Fixkosten', 'Ausgaben im Monat'], heute: [
+        { funktion: 'Fixkosten', titel: 'Fixkosten je Monat', zeit: jetzt, details: eur(fix) },
+        { funktion: 'Ausgaben im Monat', titel: 'Erfasste Ausgaben diesen Monat', zeit: jetzt, details: eur(aus) }] };
+    } catch (e) { return {}; }
+  };
   const hochladen = (code) => {
     const roh = localStorage.getItem(KEY);
     if (roh == null || !code) return;
-    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: { roh: roh } });
+    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: Object.assign({ roh: roh }, feedVon(roh)) });
     eingang.call(localStorage, OFFEN_K, '0');
   };
   const offeneUebertragen = () => { if (aktivCode() && localStorage.getItem(OFFEN_K) === '1') hochladen(aktivCode()); };
