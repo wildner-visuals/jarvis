@@ -54,7 +54,6 @@ let S = laden();
 function speichern() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) { toast('Speicher voll. Bitte Fotos aus der Galerie entfernen.'); return; }
-  if (window.Cloud) Cloud.queuePush();
 }
 
 const E = () => S.einstellungen;
@@ -525,18 +524,18 @@ function planerSeite() {
 
 /* ---------- Mehr & Unterseiten ---------- */
 function mehrSeite() {
-  const user = (window.Cloud && Cloud.user()) || '';
-  const konto = user ? 'Angemeldet als ' + esc(user.split('@')[0].replace(/^./, c => c.toUpperCase())) + ' · Sync in der Cloud' : 'Nur auf diesem Gerät gespeichert';
+  let ga = null;
+  try { const code = localStorage.getItem('gruppe.lougenusscockpit.aktiv'); ga = JSON.parse(localStorage.getItem('gruppe.lougenusscockpit.liste') || '[]').find(g => g.code === code) || null; } catch (e) { ga = null; }
+  const konto = ga ? 'Gruppe ' + esc(ga.name) + ' · Code ' + esc(ga.code) + ' · Gruppen mit dem Knopf „🔑 Code“' : 'Nur auf diesem Gerät gespeichert';
   const gruppe = (titel, items) => `<h3 class="gruppe">${titel}</h3><ul class="liste">${items.map(([n, t, s]) =>
     `<li><button data-act="seite" data-n="${n}"><span class="ic">${sym(n)}</span><span class="txt"><span class="rtitel">${t}</span><span class="rsub">${s}</span></span></button></li>`).join('')}</ul>`;
   return `
-    <section class="card konto"><div><h3>Konto</h3><p class="hinweis">${konto}</p></div>
-      ${user ? '<button class="ghost klein" data-act="abmelden">Abmelden</button>' : ''}</section>
+    <section class="card konto"><div><h3>Gruppe</h3><p class="hinweis">${konto}</p></div></section>
     ${gruppe('Verwaltung', [['rezepte', 'Rezepte', 'Auf jede Form umrechnen'], ['lager', 'Material', 'Bestand und Mindestmengen'],
       ['anfragen', 'Anfragen', 'Neue Wünsche von Kunden'], ['galerie', 'Galerie', 'Fotos der fertigen Arbeiten']])}
     ${gruppe('Auswertung', [['stunden', 'Stunden', 'Alle Arbeitszeiten'], ['auswertung', 'Auswertung', 'Umsatz, Kosten und CSV-Export']])}
     ${gruppe('Einrichtung', [['einstellungen', 'Einstellungen', 'Firmendaten, Stundensatz, Aufschlag']])}
-    <section class="card"><h3>Sichern</h3><p class="hinweis">Zusätzlich zur Cloud kannst du eine Datei als Sicherung speichern.</p>
+    <section class="card"><h3>Sichern</h3><p class="hinweis">Zusätzlich zur Gruppe kannst du eine Datei als Sicherung speichern.</p>
       <div class="knopfreihe"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="import-json">Backup laden</button></div>
       <button class="ghost gefahr" data-act="alles-loeschen">Alle Daten löschen</button></section>
     <input type="file" id="json-datei" accept="application/json,.json" hidden>`;
@@ -811,9 +810,8 @@ document.addEventListener('click', e => {
       S.stunden.filter(s => jahrVon(s.datum) === jahr).forEach(s => zeilen.push([s.datum, fmtN(s.stunden), P(s.projektId) ? P(s.projektId).name : '', s.text || '']));
       return csv('stunden-' + jahr, zeilen);
     }
-    case 'abmelden': if (window.Cloud) Cloud.logout(); return;
     case 'alles-loeschen': {
-      if (!confirm('Wirklich ALLE Daten löschen? Das gilt auch für die Cloud und damit für alle Geräte. Vorher lieber ein Backup speichern.')) return;
+      if (!confirm('Wirklich ALLE Daten löschen? Das gilt auch für die Gruppe und damit für alle Geräte. Vorher lieber ein Backup speichern.')) return;
       if (!confirm('Bist du sicher? Das lässt sich nicht rückgängig machen.')) return;
       S = leer(); speichern(); view = null; stapel = []; toast('Alles gelöscht.'); return render();
     }
@@ -828,7 +826,7 @@ document.addEventListener('change', e => {
     f.text().then(txt => {
       const d = JSON.parse(txt);
       if (!d || !d.einstellungen || !Array.isArray(d.dokumente)) throw new Error('falsch');
-      if (!confirm('Die aktuellen Daten durch das Backup ersetzen? Das gilt auch für die Cloud.')) return;
+      if (!confirm('Die aktuellen Daten durch das Backup ersetzen? Das gilt auch für die Gruppe.')) return;
       const b = leer(); S = Object.assign(b, d, { einstellungen: Object.assign(b.einstellungen, d.einstellungen) });
       speichern(); view = null; stapel = []; render(); toast('Backup eingespielt.');
     }).catch(() => toast('Diese Datei ist kein Cockpit-Backup.'));
