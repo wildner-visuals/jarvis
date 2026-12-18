@@ -88,8 +88,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-alle-apps';
+  const NEWS_ID = '2026-12-18-minimieren';
   const NEWS = [
+    ['Aktualisieren im Hintergrund:', 'Tippe im Fenster auf „Minimieren“. Der Fortschritt läuft oben weiter, ein Tipp darauf öffnet es wieder.'],
     ['Alle Apps im Dashboard:', 'Acht weitere sind dabei. Unter „Einstellungen“ steht bei jeder App ihre Adresse mit „Teilen“.'],
     ['Stille Zeit:', 'Zwischen 22 und 7 Uhr bleibt die Zahl am Symbol aus. Ab 20 Uhr zeigt der Gruß, was noch offen ist.'],
     ['Zehn neue Kleinigkeiten:', 'Herunterziehen lädt neu. Termine sind nach Heute, Woche und Später geordnet. Briefing und Sitzungen lassen sich teilen, Chat-Nachrichten durch langes Drücken kopieren. Am App-Symbol steht, wie viel ansteht, und beim Lesen bleibt der Bildschirm an.'],
@@ -644,15 +645,22 @@
     const box = $('aktual-stand');
     const schritte = erg && erg.schritte;
     if (!box || !Array.isArray(schritte)) return;
-    box.hidden = false;
+    box.hidden = klein;
+    $('aktual-mini').hidden = !klein;
     const p = typeof erg.prozent === 'number' ? Math.max(0, Math.min(100, erg.prozent)) : null;
     const fuellung = el('i', null);
     if (p !== null) fuellung.style.width = p + '%';
     const sek = typeof erg.verstrichen_s === 'number' ? erg.verstrichen_s : null;
     // Restzeit: der Mac meldet sie, die Anzeige zählt selbst herunter (sek. Schritt, nicht bei jeder Meldung neu)
     restAnker = typeof erg.restzeit_s === 'number' ? { rest: erg.restzeit_s, zeit: Date.now() } : null;
+    const kleinKnopf = el('button', { type: 'button', class: 'knopf zweit klein-knopf', text: 'Minimieren' });
+    kleinKnopf.addEventListener('click', () => klappen(true));
+    miniKopf = 'Aktualisiert' + (p !== null ? ' ' + p + ' %' : '');
+    miniZeigen();
     box.replaceChildren(
-      el('h3', { text: 'Aktualisieren' + (p !== null ? ' · ca. ' + p + ' %' : '') }),
+      el('div', { class: 'aktual-kopf' }, [
+        el('h3', { text: 'Aktualisieren' + (p !== null ? ' · ca. ' + p + ' %' : '') }),
+        kleinKnopf]),
       el('div', { class: 'bot-bar', 'aria-label': 'Fortschritt ' + (p ?? 0) + ' Prozent' }, [fuellung]),
       el('p', { class: 'leise klein', id: 'aktual-zeit', text: zeitText(sek) }),
       ...schritte.map((s) => el('div', { class: 'schritt ' + s.status }, [
@@ -661,11 +669,24 @@
       ])));
     if (!restTimer) restTimer = setInterval(() => {
       const z = $('aktual-zeit');
-      if (!z || box.hidden) { clearInterval(restTimer); restTimer = null; return; }
+      if (!z || (box.hidden && $('aktual-mini').hidden)) { clearInterval(restTimer); restTimer = null; return; }
       z.textContent = zeitText(bisherSek);
+      miniZeigen();
     }, 1000);
   }
   let restAnker = null, restTimer = null, bisherSek = null;
+  /* Minimiert läuft das Aktualisieren oben in der Kopfzeile weiter */
+  let klein = false, miniKopf = 'Aktualisiert';
+  function miniZeigen() {
+    const rest = restAnker ? restAnker.rest - Math.round((Date.now() - restAnker.zeit) / 1000) : 0;
+    $('aktual-mini').textContent = miniKopf + (rest > 0 ? ' · noch ' + (rest >= 60 ? Math.ceil(rest / 60) + ' Min' : rest + ' s') : ' …');
+  }
+  function klappen(zu) {
+    klein = zu;
+    $('aktual-stand').hidden = zu;
+    $('aktual-mini').hidden = !zu;
+  }
+  $('aktual-mini').addEventListener('click', () => klappen(false));
   /* „Bisher 1 Min 05 s · noch ca. 3 Min 10 s“, die Restzeit zählt jede Sekunde herunter */
   function zeitText(sek) {
     bisherSek = sek;
@@ -681,6 +702,8 @@
   function verbergeAktualisieren() {
     const box = $('aktual-stand');
     if (box) box.hidden = true;
+    $('aktual-mini').hidden = true;
+    klein = false;
     restAnker = null;
     if (restTimer) { clearInterval(restTimer); restTimer = null; }
   }
@@ -695,6 +718,7 @@
   async function aktualisieren(umfang) {
     const k = $('neu-laden');
     k.classList.add('busy'); k.disabled = true;
+    klein = false;
     let r = null, ergebnis = null, grund = '';
     try {
       // Erst den Mac bitten, frisch zu holen. Klappt das nicht, nur neu laden.
@@ -705,7 +729,7 @@
       } catch (e) { grund = e.message; }
       r = await datenLaden();
       if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
-    } finally { k.classList.remove('busy'); k.disabled = false; }
+    } finally { k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
     if (ergebnis && ergebnis.status === 'fertig') setTimeout(verbergeAktualisieren, 6000);
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
     if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig · Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');

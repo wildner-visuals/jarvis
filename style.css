@@ -525,3 +525,8 @@ body.blatt-offen { overflow: hidden; }
 .app-zeile .schalter { border-bottom: 0; }
 .adresse { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .adresse a { color: var(--leise); font-size: 13px; overflow-wrap: anywhere; user-select: all; }
+
+.aktual-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.aktual-stand .aktual-kopf h3 { margin: 0; }
+.aktual-mini { display: block; margin-top: 2px; padding: 4px 10px; min-height: 28px; border-radius: 999px; border: 1px solid var(--akzent); background: var(--flaeche2); color: var(--akzent); font: inherit; font-size: 13px; cursor: pointer; }
+.aktual-mini[hidden] { display: none; }
