@@ -1,5 +1,11 @@
 # Status: Jarvis
 
+## Stand 19.12.2026: Dashboard übersichtlicher (Service Worker v66)
+- Unten im Dashboard: „+ Neue Gruppe“ und „Einstellungen“ nebeneinander, „Kontoverwaltung“ volle Breite darunter (vorher drei gestapelte Knöpfe).
+- Zähler bei „Deine Apps“ nur noch „N Apps“. Der Zusatz „lange drücken zum Verschieben“ ist weg. Warum: Der Satz wiederholte sich und machte die Zeile unruhig.
+- Geprüft: Layout mit erfundenen Kacheln auf einer Testseite mit echter `style.css` (Breite 375 px ähnlich). Nicht geprüft: echte Anmeldung und echte Kacheln, iPhone.
+- Fehleranalyse 19.12.2026: `grp_speichern` und fünf weitere `grp_`-Funktionen existieren in der Datenbank (Projekt „Privat“), ihr SQL liegt aber nicht im Repo. Offen: SQL nachsichern (Notfall-Regel). Doppelte Regeln in `style.css` (`.kachel`, `.karte` mehrfach) bewusst nicht angefasst, weil die Reihenfolge das Aussehen bestimmt.
+
 ## Stand 18.12.2026: „Meine Apps“ auf Heute (Service Worker v55)
 - Neue Datei `heute-apps.js`: Karten aus den Apps direkt auf „Heute“, ganz unten „Heute anpassen“ (Apps, Teile/Listen, Reihenfolge; über das Konto auf allen Geräten gleich). Warum: Julius will dort abhaken und eintragen, ohne die App zu öffnen, und selbst bestimmen, was vorne liegt.
 - Abhaken/Eintragen: To-Do (Heute, Woche, Monat, Paar), Habits, Einkaufsliste, Haus-Aufgaben, Packlisten, Anouk-Fotos, Rauchfrei. Lager, Finanzrechner, Unterstützung, Lougenuss, Bug-Out-Bag, Tagebuch, Für dich, Bucket-Shot, Level-IRL nur zum Ansehen; Wochenbild nur Link.

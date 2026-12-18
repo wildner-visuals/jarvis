@@ -587,7 +587,10 @@ body.blatt-offen { overflow: hidden; }
 .kacheln:empty::after { content: 'Kachel hierher ziehen'; grid-column: 1 / -1; font-size: 13px; opacity: .6; }
 .kacheln.ziel { outline: 2px dashed var(--akzent); outline-offset: 6px; border-radius: 14px; }
 .gruppe-knoepfe { display: flex; gap: 6px; }
-#gruppe-dazu { width: 100%; margin: 6px 0 14px; }
+/* Dashboard-Aktionen: zwei gleich breite Knöpfe, Kontoverwaltung volle Breite darunter */
+.dash-aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+.dash-aktionen .breit { grid-column: 1 / -1; }
+.dash-aktionen .knopf { width: 100%; }
 
 /* ---------- Heute kompakt (18. Dezember 2026): Fächer zum Aufklappen ---------- */
 .gruss { font-size: 17px; margin: 4px 2px 0; color: var(--leise); font-weight: 600; }

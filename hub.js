@@ -132,7 +132,8 @@
     boxen.apps.replaceChildren(); boxen.web.replaceChildren();
     alle.forEach((a) => (boxen[g.zu[a.id]] || boxen[SEITEN.includes(a) ? 'web' : 'apps']).append(kachel(a)));
     $('gruppe-web').hidden = !meineSeiten().length && !boxen.web.children.length;
-    $('apps-zahl').textContent = boxen.apps.children.length + ' · lange drücken zum Verschieben';
+    const anzahl = boxen.apps.children.length;
+    $('apps-zahl').textContent = anzahl + (anzahl === 1 ? ' App' : ' Apps');
     if (!alle.length) boxen.apps.append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
     filtern();
   }
