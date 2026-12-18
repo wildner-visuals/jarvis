@@ -37,10 +37,22 @@
     }
     return x.responseText ? JSON.parse(x.responseText) : null;
   };
+  // Heute-Einträge für die Gruppe (Cockpit „Heute“): heute geraucht gegen die Tagesgrenze
+  const feedVon = (roh) => {
+    try {
+      const db = JSON.parse(roh), pad = n => String(n).padStart(2, '0'), F = 'Heute geraucht';
+      if (!db.eingerichtet) return { funktionen: [F], heute: [] };
+      const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), tag = key(new Date());
+      const c = (db.log || []).filter(e => key(new Date(e.t)) === tag).length;
+      const seit = db.planStart || db.start, tage = seit ? Math.max(0, Math.round((new Date(tag + 'T12:00:00') - new Date(seit + 'T12:00:00')) / 86400000)) : 0;
+      const stufen = Math.floor(tage / Math.max(1, db.tage || 1)), grenze = db.auto ? Math.max(0, db.limit - stufen * (db.schritt || 0)) : db.limit;
+      return { funktionen: [F], heute: [{ funktion: F, titel: 'Heute geraucht', zeit: tag + 'T08:00:00', details: c + ' von höchstens ' + grenze + (c > grenze ? ' (drüber)' : '') }] };
+    } catch (e) { return {}; }
+  };
   const hochladen = (code) => {
     const roh = localStorage.getItem(KEY);
     if (roh == null || !code) return;
-    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: { roh: roh } });
+    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: Object.assign({ roh: roh }, feedVon(roh)) });
     eingang.call(localStorage, OFFEN_K, '0');
   };
   const offeneUebertragen = () => { if (aktivCode() && localStorage.getItem(OFFEN_K) === '1') hochladen(aktivCode()); };
