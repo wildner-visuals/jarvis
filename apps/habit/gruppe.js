@@ -37,10 +37,26 @@
     }
     return x.responseText ? JSON.parse(x.responseText) : null;
   };
+  // Heute-Einträge für die Gruppe (Cockpit „Heute“): Routinen, die heute dran sind, mit Stand
+  const feedVon = (roh) => {
+    try {
+      const db = JSON.parse(roh), F = 'Gewohnheiten heute', pad = n => String(n).padStart(2, '0');
+      const dt = new Date(Date.now() - (db.grenze || 0) * 3600e3), k = dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+      const zeit = k + 'T08:00:00';
+      if (db.ruhe && db.ruhe[k]) return { funktionen: [F], heute: [{ funktion: F, titel: 'Ruhetag', zeit, details: 'Heute ist Ruhetag.' }] };
+      const wtag = (new Date(k + 'T12:00:00').getDay() + 6) % 7, wert = id => (db.log && db.log[k] && db.log[k][id]) || 0;
+      const rs = (db.routines || []).filter(r => !Array.isArray(r.tage) || r.tage.includes(wtag));
+      return { funktionen: [F], heute: rs.map(r => {
+        const c = wert(r.id), fertig = r.limit ? c <= r.ziel : c >= r.ziel;
+        return { funktion: F, titel: (r.emoji ? r.emoji + ' ' : '') + r.name, zeit,
+          details: !r.limit && r.ziel <= 1 ? (fertig ? 'erledigt' : 'offen') : c + ' / ' + r.ziel + (r.einheit ? ' ' + r.einheit : '') + (r.limit ? ' höchstens' : '') };
+      }) };
+    } catch (e) { return {}; }
+  };
   const hochladen = (code) => {
     const roh = localStorage.getItem(KEY);
     if (roh == null || !code) return;
-    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: { roh: roh } });
+    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: Object.assign({ roh: roh }, feedVon(roh)) });
     eingang.call(localStorage, OFFEN_K, '0');
   };
   const offeneUebertragen = () => { if (aktivCode() && localStorage.getItem(OFFEN_K) === '1') hochladen(aktivCode()); };
