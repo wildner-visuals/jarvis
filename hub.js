@@ -29,7 +29,10 @@
     { id: 'w-lougenuss', name: 'Lougenuss', farbe: '#e98a9c', repo: 'lougenuss', bild: true },
     { id: 'w-wildner', name: 'Wildner Visuals', farbe: '#9fb4c8', repo: 'wildner-visuals', bild: true },
     { id: 'w-fabrik', name: 'Agenten-Fabrik', farbe: '#7fd0a8', repo: 'agenten-fabrik' },
-    { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' }
+    { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' },
+    { id: 'w-cockpit-tinkerbell', name: 'Cockpit Tinkerbell', farbe: '#e6b8ff', repo: 'cockpit-tinkerbell' },
+    { id: 'w-cockpit-gast', name: 'Cockpit Gast', farbe: '#9ee6d6', repo: 'cockpit-gast' },
+    { id: 'w-partner-cockpit', name: 'Partner-Cockpit', farbe: '#b0c4de', repo: 'partner-cockpit' }
   ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
