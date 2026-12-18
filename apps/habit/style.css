@@ -298,3 +298,8 @@ select{width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px
 #btn-neu{margin-bottom:16px}
 #vorschlaege .feld-titel{margin:18px 0 8px}
 .gruppe:first-child{margin-top:6px}
+
+/* Optimierungs-Runde: Abend-Hinweis und Wochenziel */
+.hinweis-abend{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-size:14px}
+.hinweis-abend[hidden]{display:none}
+.wochenziel{margin:8px 0 0;font-size:14px;color:var(--muted)}

@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = 'habit-v17';
+  const NEWS_ID = 'habit-v20-abend';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
+    'Neu: Ab 20 Uhr zeigt Heute, welche Routinen noch offen sind. Und der Rückblick zeigt dein Wochenziel: 5 ganze Tage.',
     'Neu: Der Wochenrückblick lässt sich als Bild teilen, mit deinen Tagesbalken und deiner Serie.',
     'Ruhigere Farben: Violett, Türkis und helles Grün statt Rosa, Gelb und Orange. Deine Routinen behalten ihren Platz und Verlauf.',
     'Häkchen-Routinen sind jetzt eine Zeile: rechts auf den Kreis tippen, fertig. Dazu ein neues Symbol mit deinem Capybara.',
@@ -305,6 +306,10 @@
   function renderHeute() {
     const k = tag();
     const istHeute = k === heuteKey();
+    // Ab 20 Uhr: offene Routinen des heutigen Tages als sanfter Hinweis
+    const offenAbend = istHeute && new Date().getHours() >= 20 ? db.routines.filter((r) => zaehlt(k, r) && !erfuellt(k, r)).length : 0;
+    $('abend-habit').hidden = !offenAbend;
+    $('abend-habit').textContent = `Es wird spät: noch ${offenAbend} ${offenAbend === 1 ? 'Routine' : 'Routinen'} offen. Ein Haken reicht.`;
     if (!istHeute && k > heuteKey()) ansicht = null;
     const T = tag();
     const datum = keyZuDatum(T);
@@ -574,6 +579,12 @@
     const schwach = w.proRoutine.length > 1 ? w.proRoutine[w.proRoutine.length - 1] : null;
     return { w, diff, beste, schwach: schwach && schwach.q < 1 ? schwach : null };
   }
+  // Wochenziel: 5 ganze Tage. Zeigt, wie viele noch fehlen (nur für die laufende Woche)
+  const WOCHENZIEL = 5;
+  function zielZeile(w) {
+    const fehlen = Math.max(0, WOCHENZIEL - w.voll);
+    return `<p class="wochenziel">${fehlen ? `Wochenziel ${WOCHENZIEL} ganze Tage: noch <b>${fehlen}</b> ${fehlen === 1 ? 'Tag' : 'Tage'} fehlen.` : `Wochenziel ${WOCHENZIEL} ganze Tage geschafft.`}</p>`;
+  }
   function renderRueckblick() {
     const { w, diff, beste, schwach } = rueckblickDaten();
     $('rb-titel').textContent = wocheZurueck === 0 ? 'Diese Woche' : wocheZurueck === 1 ? 'Letzte Woche' : `Vor ${wocheZurueck} Wochen`;
@@ -583,6 +594,7 @@
     $('rb-inhalt').innerHTML = w.leer ? '<p class="hint kl">In dieser Woche ist nichts eingetragen.</p>' : `
       <div class="rb-gross"><b>${Math.round(w.schnitt * 100)} %</b>${diff === null ? '' : `<span class="rb-diff ${diff >= 0 ? 'hoch' : 'runter'}">${diff > 0 ? '▲ +' : diff < 0 ? '▼ ' : '= '}${diff} zur Vorwoche</span>`}</div>
       <div class="rb-balken" aria-hidden="true">${w.tage.map((k, i) => `<div><i class="${frei(k) ? 'ruhe' : ''}" style="--h:${frei(k) ? 100 : Math.max(4, Math.round(anteil(k) * 100))}%"></i><span>${WOCHENTAGE[i]}</span></div>`).join('')}${WOCHENTAGE.slice(w.tage.length).map((t) => `<div><i class="kommt" style="--h:4%"></i><span>${t}</span></div>`).join('')}</div>
+      ${wocheZurueck === 0 ? zielZeile(w) : ''}
       <p><b>${w.voll}</b> von ${w.gezaehlt} Tagen ganz geschafft${w.ruhe ? `, dazu ${w.ruhe} ${w.ruhe === 1 ? 'Ruhetag' : 'Ruhetage'}` : ''}.</p>
       ${beste && beste.q > 0 ? `<p>Am besten lief: <b>${esc(beste.r.emoji)} ${esc(beste.r.name)}</b> (${Math.round(beste.q * 100)} %)</p>` : ''}
       ${schwach ? `<p>Da geht noch was: <b>${esc(schwach.r.emoji)} ${esc(schwach.r.name)}</b> (${Math.round(schwach.q * 100)} %)</p>` : ''}`;
