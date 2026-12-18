@@ -709,3 +709,19 @@ body.blatt-offen { overflow: hidden; }
 .anp-reihe .chip { margin: 0; }
 .anp .chip:disabled { opacity: .35; }
 #plus-inhalt > .knopf.zweit { width: 100%; }
+
+/* ---------- Heute, Feinschliff 1 (18. Dezember 2026) ---------- */
+.vk { margin-bottom: 12px; box-shadow: 0 8px 22px -14px color-mix(in srgb, var(--c) 55%, transparent); }
+.vk-kopf { padding: 12px 6px 12px 14px; gap: 13px; }
+.vk-kopf img, .vk-kopf .buchstabe { width: 40px; height: 40px; border-radius: 12px; }
+.vk-titel b { font-size: 17px; letter-spacing: -.1px; }
+.vk-titel small { margin-top: 1px; }
+.vk-zwischen { display: flex; align-items: center; gap: 8px; margin: 14px 0 3px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .8px; }
+.vk-zwischen::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--akzent)); }
+.vk-haken { min-height: 48px; border-radius: 12px; }
+.vk-haken + .vk-haken, .vk-zeile + .vk-zeile { border-top: 1px solid color-mix(in srgb, var(--linie) 60%, transparent); }
+.vk-haken i { width: 26px; height: 26px; }
+.vk-neu input { border-radius: 14px; }
+.vk-neu button { border-radius: 14px; }
+.abschnitt { display: flex; align-items: center; gap: 10px; }
+.abschnitt::after { content: ""; flex: 1; height: 1px; background: var(--linie); }
