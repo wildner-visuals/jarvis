@@ -577,3 +577,9 @@ body.blatt-offen { overflow: hidden; }
 /* Zahlen: Schnittlinie */
 .balken { position: relative; }
 .balken > .schnitt { position: absolute; left: 0; right: 0; flex: none; min-height: 0; height: 0; background: none; border-top: 2px dashed var(--warn); opacity: .8; pointer-events: none; }
+
+/* Zuletzt benutzt: links beginnend, mit Überschrift und runden Symbolen */
+.zuletzt { flex-wrap: wrap; align-items: flex-start; }
+.zuletzt::before { content: 'Zuletzt benutzt'; flex: 0 0 100%; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--akzent); }
+.zuletzt .mini { flex: 0 0 72px; }
+.zuletzt .mini img, .zuletzt .mini .buchstabe { border-radius: 12px; }
