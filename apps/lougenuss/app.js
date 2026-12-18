@@ -35,7 +35,8 @@ const addTage = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d
 /* ---------- Daten ---------- */
 function leer() {
   return {
-    einstellungen: { firma: 'Lougenuss', inhaber: '', adresse: '', kontakt: '', steuernummer: '', stundensatz: 35, aufschlag: 30, zahlungsziel: 14, mahnfrist: 7, kleinunternehmer: true, zahlungshinweis: '' },
+    einstellungen: { firma: 'Lougenuss', inhaber: '', adresse: '', kontakt: '', steuernummer: '', stundensatz: 35, aufschlag: 30, zahlungsziel: 14, mahnfrist: 7, kleinunternehmer: true, zahlungshinweis: '',
+      heuteFrueher: true, heuteLieferungen: true, heuteUeberfaellig: true, heuteAnfragen: true },
     projekte: [], dokumente: [], stunden: [], rezepte: [], planer: [], lager: [], anfragen: [], galerie: []
   };
 }
@@ -325,19 +326,21 @@ function heuteSeite() {
   const frueher = offenPlan.filter(t => t.datum < h).sort(nachTermin);
   const ueber = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'offen' && ueberfaellig(d)).sort((a, b) => tageUeber(b) - tageUeber(a));
   const neueAnfragen = S.anfragen.filter(a => a.status === 'neu');
+  const z = E();
   return `
   <div class="schnell">
     <button class="primary" data-act="form" data-n="planerForm">+ Planer-Eintrag</button>
     <button class="ghost" data-act="form" data-n="stundeForm">+ Stunden</button>
     <button class="ghost" data-act="seite" data-n="dashboard">Dashboard</button>
+    <button class="ghost" data-act="seite" data-n="einstellungen">Heute einstellen</button>
   </div>
-  ${frueher.length ? `<section class="card warnung"><h3>Noch offen von früher</h3>
+  ${z.heuteFrueher && frueher.length ? `<section class="card warnung"><h3>Noch offen von früher</h3>
     ${frueher.map(t => planerZeile(t)).join('')}</section>` : ''}
   <section class="card"><h3>Heute</h3>
     ${heuteListe.length ? heuteListe.map(t => planerZeile(t)).join('') : '<p class="hinweis">Heute ist nichts eingeplant.</p>'}
   </section>
-  ${ueber.length ? ueberfaelligKarte(ueber) : ''}
-  ${neueAnfragen.length ? `<section class="card"><h3>Neue Anfragen</h3>
+  ${z.heuteUeberfaellig && ueber.length ? ueberfaelligKarte(ueber) : ''}
+  ${z.heuteAnfragen && neueAnfragen.length ? `<section class="card"><h3>Neue Anfragen</h3>
     <button class="ghost klein" data-act="seite" data-n="anfragen">${neueAnfragen.length} ansehen</button></section>` : ''}`;
 }
 
@@ -655,7 +658,10 @@ function einstellungenSeite() {
       { k: 'stundensatz', l: 'Stundensatz in €', t: 'num' }, { k: 'aufschlag', l: 'Standard-Aufschlag in %', t: 'num' },
       { k: 'zahlungsziel', l: 'Zahlungsziel in Tagen', t: 'num' }, { k: 'mahnfrist', l: 'Mahnfrist: Erinnerung vorschlagen nach Tagen Verzug', t: 'num' },
       { k: 'kleinunternehmer', l: 'Kleinunternehmer (keine USt auf der Rechnung)', t: 'check' },
-      { k: 'zahlungshinweis', l: 'Zahlungshinweis auf der Rechnung (Bankverbindung)', t: 'area', rows: 3 }
+      { k: 'zahlungshinweis', l: 'Zahlungshinweis auf der Rechnung (Bankverbindung)', t: 'area', rows: 3 },
+      { k: 'heuteFrueher', l: 'Heute zeigen: Noch offen von früher', t: 'check' },
+      { k: 'heuteUeberfaellig', l: 'Heute zeigen: Überfällige Zahlungen', t: 'check' },
+      { k: 'heuteAnfragen', l: 'Heute zeigen: Neue Anfragen', t: 'check' }
     ] }) };
 }
 
