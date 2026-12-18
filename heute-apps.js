@@ -122,7 +122,7 @@
   const anouk = kontoApp('anouk', 'anouk-v1');
   const finanz = gruppenApp('finanzrechner', 'finanzrechner.v1');
   const unter = kontoApp('unterstuetzung', 'unterstuetzung-v1');
-  const lougenuss = gruppenApp('lougenusscockpit', 'lougenuss-cockpit-v1');
+  const lougenuss = kontoApp('lougenuss', 'lougenuss-cockpit-v1');
 
   // Höchstens alle 20 Sekunden neu holen; Fehler (kein Netz) lassen den Stand vom Gerät stehen
   const geholt = new Map();
