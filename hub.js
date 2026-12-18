@@ -7,6 +7,7 @@
     { id: 'todo', name: 'To-Do', farbe: '#5fd4ff', ordner: 'todo' },
     { id: 'habit', name: 'Habit-Tracker', farbe: '#6ee7a8', ordner: 'habit' },
     { id: 'anouk', name: 'Anouk-App', farbe: '#ffc857', ordner: 'anouk' },
+    { id: 'meinbaby', name: 'Mein Baby', farbe: '#ffd9a0', ordner: 'meinbaby' },
     { id: 'kochbuch', name: 'Kochbuch', farbe: '#ff9f6e', ordner: 'kochbuch' },
     { id: 'vergissmeinnicht', name: 'Vergissmeinnicht', farbe: '#c792ea', ordner: 'vergissmeinnicht' },
     { id: 'haus', name: 'Haus-Cockpit', farbe: '#ff7a7a', ordner: 'haus' },
@@ -34,7 +35,7 @@
     { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' }
   ];
   // Adresse der Einzel-App zum Weitergeben
-  const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
+  const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
   const adresse = (a) => 'https://wildner-visuals.github.io/' + (a.repo || WEB[a.id]) + '/';
   // Sichtbarkeit aus der Datenbank (Tabelle app_sichtbarkeit, nur Julius ändert sie). Ohne Eintrag gilt die alte Regel mit „nur“.
   let SICHT = {};

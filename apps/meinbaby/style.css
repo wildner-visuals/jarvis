@@ -1,0 +1,242 @@
+:root{
+  --bg:#f5f3ef;--card:#fff;--text:#1d2a35;--muted:#5c6873;--line:#e4e0d8;
+  --accent:#2b3a4a;--accent-t:#fff;--gold:#4a76b8;--gold-bg:#e4ecf7;
+  --red:#c2453d;--green:#2f8a5b;--green-bg:#e4f3ea;
+  --shadow:0 1px 2px rgba(40,30,20,.06),0 4px 14px rgba(40,30,20,.06);
+  --tab:64px;--safe:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#15171a;--card:#1f2327;--text:#eceae5;--muted:#9aa3ab;--line:#2d3339;
+  --accent:#c9d6e3;--accent-t:#14191f;--gold:#a3c2ee;--gold-bg:#22324a;
+  --red:#ff7a70;--green:#5fcf92;--green-bg:#183424;--shadow:0 1px 2px rgba(0,0,0,.3)}}
+html{color-scheme:light dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+body.noscroll{overflow:hidden}
+#app{max-width:560px;margin:0 auto;padding:0 16px calc(var(--tab) + var(--safe) + 96px)}
+.top{padding:calc(env(safe-area-inset-top,0px) + 18px) 4px 10px}
+.top h1{margin:0;font-size:30px;letter-spacing:-.02em;font-family:Georgia,"Iowan Old Style",serif;font-weight:500}
+.top p{margin:2px 0 0;color:var(--muted);font-size:15px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--text);width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;min-height:90px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+
+/* Startkarte */
+.hero{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
+.hero .big{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.hero .small{color:var(--muted);font-size:14px;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.tile{border-radius:18px;padding:12px 8px;text-align:center;background:var(--card);box-shadow:var(--shadow)}
+.tile b{display:block;font-size:24px;line-height:1.1}.tile span{font-size:13px;color:var(--muted)}
+
+/* Hinweise */
+.notice{border-radius:18px;padding:14px 16px;margin-bottom:10px;background:var(--card);box-shadow:var(--shadow);border-left:5px solid var(--muted)}
+.notice.gold{background:var(--gold-bg);border-left-color:var(--gold)}
+.notice.ok{border-left-color:var(--green)}
+.notice b{display:block;font-size:16px;margin-bottom:2px}
+.notice p{margin:0;font-size:14px;color:var(--muted)}
+
+/* Abschnitte & Karten */
+.sec{margin:22px 4px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);cursor:pointer;min-height:56px}
+.card .cbody{flex:1;min-width:0}
+.card .ct{font-weight:600;overflow-wrap:anywhere}
+.card .cm{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.card.future{opacity:.5}
+.pill{flex:none;border-radius:12px;padding:4px 10px;font-size:13px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--green-bg);color:var(--green);font-weight:600}
+.pill.today{background:var(--gold);color:#fff;font-weight:600}
+.tag{display:inline-block;border-radius:10px;padding:2px 8px;font-size:12.5px;background:var(--bg);color:var(--muted);margin-right:4px}
+.card a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.card.done .ct{text-decoration:line-through;color:var(--muted)}
+
+/* Jahr-Gruppen */
+details.jahr{margin-bottom:6px}
+details.jahr summary{list-style:none;cursor:pointer;padding:10px 4px;font-size:15px;font-weight:600;display:flex;justify-content:space-between}
+details.jahr summary::-webkit-details-marker{display:none}
+
+/* Fotos */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.grid button{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--line);padding:0}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid span{position:absolute;left:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.5);color:#fff;border-radius:8px;padding:2px 6px}
+
+/* Chips-Filter */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.fchip{flex:none;padding:9px 14px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);font-size:15px;white-space:nowrap}
+.fchip.on{background:var(--accent);color:var(--accent-t);font-weight:600}
+
+.empty{text-align:center;padding:36px 12px}.empty .big{font-size:48px}
+.empty p{color:var(--muted)}
+.hint{color:var(--muted);font-size:14px;margin:6px 4px 10px}
+
+/* Buttons */
+.btn{display:block;width:100%;min-height:50px;padding:12px 16px;margin:8px 0;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;text-align:center}
+.btn.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.5}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:18px}
+.panel p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.themen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.themen span{background:var(--bg);border-radius:14px;padding:6px 8px 6px 12px;font-size:14px}
+.themen button{color:var(--muted);margin-left:6px;font-size:16px}
+
+/* Sheet */
+#sheet{position:fixed;inset:0;z-index:50;display:none}
+#sheet.open{display:block}
+#sheet .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#sheet .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px calc(18px + var(--safe));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+#sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+#sheet h2{margin:0 0 6px;font-size:20px}
+#sheet img.big{width:100%;border-radius:14px;margin-bottom:8px}
+
+/* Tabbar & FAB */
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe);z-index:20}
+.tabbar button{flex:1;max-width:120px;min-height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11px}
+.tabbar button .ti svg{width:24px;height:24px;display:block}
+.tabbar button.on{color:var(--accent)}
+.tabbar button.on .ti svg{stroke-width:2.2}
+#fab{position:fixed;right:20px;bottom:calc(var(--tab) + var(--safe) + 16px);width:58px;height:58px;border-radius:50%;background:var(--accent);color:var(--accent-t);font-size:32px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:21}
+#fab[hidden]{display:none}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--safe) + 24px);transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+/* Abhak-Karten */
+.card.s-soon{border-left:5px solid var(--gold)}
+.card.s-over{border-left:5px solid var(--red)}
+.pill.warn{background:#f6dedb;color:var(--red);font-weight:600}
+.rund{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);color:var(--green);font-size:20px;font-weight:700;display:grid;place-items:center}
+.rund.ok{background:var(--green-bg);border-color:var(--green)}
+.card.done .ct{text-decoration:none}
+.zeile{display:flex;gap:8px;align-items:center}
+.zeile input{flex:1}
+.zeile .btn{margin:0;width:auto;min-height:46px}
+.hint{font-size:14px}
+
+/* Kalender */
+.kopf{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:4px 0 10px;text-align:center}
+.kopf .btn{margin:0;width:44px;min-height:44px;padding:0;font-size:22px}
+.kopf b{font-size:18px}
+.kopf .sub{display:block;font-size:13px;color:var(--muted)}
+.raster{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wt{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.tag-zelle{aspect-ratio:1/1.05;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 2px;font-size:15px}
+.tag-zelle.heute{outline:2px solid var(--gold);outline-offset:-2px}
+.marks{display:flex;gap:3px;justify-content:center;margin-top:auto;min-height:10px}
+.mk{display:inline-block;width:8px;height:8px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}
+.mk.mv.ok,.mk.wo.ok{background:var(--green);border-color:var(--green)}
+.mk.mv.over,.mk.wo.over{border-color:var(--red);background:var(--red)}
+.mk.mv,.mk.wo{border-color:var(--gold)}
+.mk.erin{background:var(--gold);border-color:var(--gold)}
+.legende{font-size:12px;color:var(--muted);margin:10px 4px;line-height:2}
+.legende .mk{margin:0 3px 0 6px;vertical-align:middle}
+
+/* Feinschliff: sichtbarer Fokus für Tastatur, ruhige Bewegung bei reduzierter Bewegung */
+:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Schalter „Erledigte ausblenden“ bei den Ideen */
+.ausblend{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;color:var(--muted)}
+.ausblend input{width:auto;margin:0}
+
+/* Hinweis bei Frist morgen/heute */
+.banner{background:#e4ecf7;color:#23405f;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.4}
+
+/* ---------- Gestaltung & Bewegung (9. Dezember 2026) ---------- */
+/* Alterskarte als Blickfang im Stil des Titelbilds */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2b3a4a,#4a5f74);color:#fff;padding:20px 20px 18px;box-shadow:0 10px 24px -14px rgba(43,58,74,.8)}
+.hero .small{color:rgba(255,255,255,.78)}
+.hero::after{content:"";position:absolute;right:-26px;top:50%;width:120px;height:120px;margin-top:-60px;border-radius:50%;border:3px solid #a3c2ee;opacity:.85;box-shadow:inset 0 0 0 34px rgba(163,194,238,.08)}
+.hero::before{content:"";position:absolute;right:25px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#a3c2ee}
+.hero .big,.hero .small{position:relative;z-index:1;max-width:calc(100% - 110px)}
+.sec em{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--line);color:var(--text);font-size:12px;letter-spacing:0;vertical-align:1px}
+
+/* fehlende Bausteine: kleine Knöpfe, Auswahl, Löschen */
+.btn.small{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:44px;padding:8px 14px;margin:0;font-size:15px;flex:none}
+#vorlagenBtn{margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;padding:4px;border-radius:14px;background:var(--bg)}
+.seg button{min-height:44px;border-radius:11px;font-weight:600;color:var(--muted);transition:background-color .2s ease-out,color .2s ease-out,transform .15s ease-out}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.x{flex:none;width:44px;height:44px;border-radius:50%;color:var(--muted);font-size:22px;line-height:1}
+.x:active{background:var(--bg)}
+.themen button{min-width:32px;min-height:32px}
+@media(prefers-color-scheme:dark){.pill.warn{background:color-mix(in srgb,var(--red) 18%,transparent)}.banner{background:var(--gold-bg);color:#d3e2f8}}
+
+/* Tabbar: aktiver Reiter mit Hintergrund-Pille */
+.tabbar .ti{display:grid;place-items:center;padding:4px 16px;border-radius:999px;transition:background-color .25s ease-out,transform .15s ease-out}
+.tabbar button.on .ti{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tabbar button:active .ti{transform:scale(.9)}
+
+/* Rückmeldung beim Tippen */
+.btn,.fchip,.card,.tag-zelle,#fab,.rund{transition:transform .15s ease-out,background-color .2s ease-out,border-color .2s ease-out,box-shadow .2s ease-out,color .2s ease-out}
+.btn:active:not(:disabled),.fchip:active,.tag-zelle:active,.seg button:active{transform:scale(.96)}
+.card[data-idee]:active,.card[data-tag]:active{transform:scale(.985)}
+#fab:active{transform:scale(.92)}
+.rund:active{transform:scale(.88)}
+
+/* Gestaffeltes Einblenden beim Reiterwechsel */
+#view.enter>*{animation:rise .3s ease-out both;animation-delay:calc(min(var(--i,0),10)*35ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Erfolg beim Abhaken */
+.rund.ok{color:#fff;background:var(--green);border-color:var(--green)}
+.rund.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.5)}
+.card.flash{animation:flash .8s ease-out}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:none}}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+
+/* Sheet weich ein- und ausblenden */
+#sheet.open .backdrop{animation:fade .2s ease-out}
+#sheet.open .sheet{animation:up .26s cubic-bezier(.2,.8,.2,1)}
+#sheet.closing .backdrop{animation:fade .18s ease-in reverse forwards}
+#sheet.closing .sheet{animation:up .18s ease-in reverse forwards}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* Hinweis mit Rückgängig */
+#toast{display:flex;align-items:center;gap:14px;width:max-content;max-width:min(90vw,420px);transition:opacity .25s ease-out,transform .25s ease-out}
+#toast.has-action{pointer-events:auto;padding:6px 6px 6px 16px}
+#toast .t-act{background:color-mix(in srgb,var(--bg) 20%,transparent);color:var(--bg);font-weight:700;border-radius:10px;min-height:44px;padding:0 14px}
+
+/* ---------- Wachsen: Vorsorge und Meilensteine (17. Dezember 2026) ---------- */
+.seg.zwei{grid-template-columns:1fr 1fr;margin:0 0 14px;background:color-mix(in srgb,var(--line) 70%,var(--bg))}
+button.card{width:100%;text-align:left}.card .cbody>span{display:block}
+.vico{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font:500 17px/1 Georgia,"Iowan Old Style",serif;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--text)}
+.vico.i{background:var(--gold-bg);color:var(--gold)}
+.vico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vk.jetzt{box-shadow:var(--shadow),inset 0 0 0 2px var(--gold)}
+.vk.ok .vico{background:var(--green-bg);color:var(--green)}
+.vk .fest{color:var(--text);font-weight:600}
+.pill.today{background:var(--gold-bg);color:var(--text)}
+.fort{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;padding:4px 4px 0}
+.fort b{font:500 26px/1.2 Georgia,"Iowan Old Style",serif}.fort span{color:var(--muted);font-size:15px}
+.fort i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.fort u{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.quelle{font-size:13px;line-height:1.5;color:var(--muted);margin:22px 4px 0}.quelle b{color:var(--text)}
+.vhinweis{background:var(--gold-bg);border-radius:14px;padding:12px 14px;margin:0 0 4px;font-size:15px}
+.dosen label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dosen label:last-child{border:0}.dosen small{display:block;color:var(--muted);font-size:13px}
+.dosen input{flex:none;width:28px;height:28px;min-height:0;padding:0;margin:0;border-radius:9px;border:2px solid var(--muted);display:grid;place-items:center}
+.dosen input:checked{background:var(--green);border-color:var(--green)}
+.dosen input:checked::after{content:"";width:7px;height:13px;margin-top:-3px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.btnrow>*{min-width:0}
+.mk.idee{background:var(--accent);border-color:var(--accent);opacity:.55}
+.mk.arzt{background:var(--accent);border-color:var(--accent);border-radius:2px}
+/* Meilensteine als Zeitstrahl, der neueste oben */
+.strahl{list-style:none;margin:4px 0 0;padding:0 0 0 26px;position:relative}
+.strahl::before{content:"";position:absolute;left:8px;top:18px;bottom:18px;width:2px;background:var(--line)}
+.strahl li{position:relative;margin-bottom:10px}
+.strahl li::before{content:"";position:absolute;left:-24px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg)}
+.strahl button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:13px 15px}
+.strahl b{font:500 19px/1.3 Georgia,"Iowan Old Style",serif;grid-column:1/-1}
+.strahl .cm{font-size:14px;color:var(--muted)}.strahl .alter{font-size:14px;font-weight:600}.strahl .mn{grid-column:1/-1;font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.vorschlaege{display:flex;flex-wrap:wrap;gap:8px}
+.vorschlaege button{min-height:44px;padding:8px 14px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);font-size:15px}
+.hero .big{font-family:Georgia,"Iowan Old Style",serif;font-weight:500;line-height:1.15}

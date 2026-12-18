@@ -391,7 +391,7 @@ function viewSettings() {
   <label for="pct">Anteil ${esc(s.names[0])} in % (nur „Individuell“)</label><input id="pct" inputmode="numeric" value="${s.p1pct}"></div>
   <div class="card"><h2>Zusammenarbeit</h2><p class="small mute">Nachrichten an den anderen Namen und gemeinsame Notizen.</p><div class="actions"><button class="btn primary" data-tab="msgs">Nachrichten${unreadCount() ? ` (${unreadCount()} neu)` : ''}</button><button class="btn" data-tab="notes">Notizen &amp; Rechnen</button></div></div>
   <div class="card push-card"><h2>Erinnerungen</h2><p class="small mute">Hinweise aufs Handy, wenn es etwas Neues gibt.</p><div id="push-slot"></div></div>
-  <div class="card"><h2>Konto</h2><p class="small mute">Angemeldet als ${esc(window.Cloud ? Cloud.user() : '')}. Die Daten werden automatisch zwischen euren Geräten abgeglichen.</p><div class="actions"><button class="btn" data-act="logout">Abmelden</button></div></div>
+  <div class="card"><h2>Wer bist du?</h2><p class="small mute">Die Daten gehören eurer Gruppe und werden zwischen den Geräten der Gruppe abgeglichen. Wähle, wer auf diesem Gerät tippt.</p><select id="ich-wahl"><option value="pan" ${me() === 'p1' ? 'selected' : ''}>${esc(s.names[0])}</option><option value="tinkerbell" ${me() === 'p2' ? 'selected' : ''}>${esc(s.names[1])}</option></select></div>
   <div class="card"><h2>Backup</h2><p class="small mute">Daten liegen in eurer privaten Cloud und in diesem Browser. Letztes Backup: ${esc(last)}. Sichere regelmäßig – z. B. in iCloud Drive oder per AirDrop auf dem anderen Handy.</p>
   <div class="actions"><button class="btn primary" data-act="export">Exportieren</button><button class="btn" data-act="import">Importieren</button><button class="btn" data-act="csv">Buchungen als Tabelle</button></div></div>
   <div class="card"><h2>Hinweise</h2><p class="small mute">iPhone: In Safari „Teilen“ → „Zum Home-Bildschirm“. Die installierte App hat einen eigenen Speicher – Daten dort per Backup-Import übernehmen. Safari kann Daten nach längerer Nichtnutzung löschen; Backups schützen davor.</p></div>
@@ -693,7 +693,6 @@ document.addEventListener('click', ev => {
     case 'note': noteForm(id || null); break;
     case 'notedel': confirmDialog('Notiz wirklich löschen?', 'Löschen', () => { state.notes = state.notes.filter(x => x.id !== id); save(); closeDialog(); render(); }); break;
     case 'notefromquick': noteForm(null, $('#quick').value); break;
-    case 'logout': confirmDialog('Abmelden?', 'Abmelden', () => Cloud.logout()); break;
     case 'export': exportData(); break;
     case 'csv': exportCsv(); break;
     case 'import': importData(); break;

@@ -20,6 +20,7 @@ LISTE = {
     "todo": ("To-Do-App", "todo-"),
     "habit": ("Habit-Tracker", "habit-"),
     "anouk": ("Anouk-App", "anouk-"),
+    "meinbaby": ("Mein-Baby", "meinbaby-"),
     "kochbuch": ("Kochbuch-App", "kochbuch-"),
     "vergissmeinnicht": ("Vergissmeinnicht", "vergissmeinnicht-"),
     "haus": ("Haus-Cockpit", "haus-cockpit-"),
