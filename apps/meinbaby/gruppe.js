@@ -37,10 +37,28 @@
     }
     return x.responseText ? JSON.parse(x.responseText) : null;
   };
+  // Heute-Einträge für die Gruppe (Cockpit „Heute“): Foto der Woche, Monatsvideo (ab Geburtsdatum) und Erinnerungen
+  const feedVon = (roh) => {
+    try {
+      const d = JSON.parse(roh), pad = n => String(n).padStart(2, '0'), n = new Date(), FV = 'Foto und Video', FE = 'Erinnerungen';
+      const key = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()), tag = key(n);
+      const t = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+      const j = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)), wk = t.getUTCFullYear() + '-KW' + pad(Math.ceil(((t - j) / 86400000 + 1) / 7));
+      const heute = [], zeit = tag + 'T08:00:00';
+      if (!(d.wochen || {})[wk]) heute.push({ funktion: FV, titel: 'Foto der Woche', zeit, details: 'bis Sonntag' });
+      if (d.geburt) {
+        const ziel = new Date(n.getFullYear(), n.getMonth() + (n.getDate() > 19 ? 1 : 0), 19), mk = ziel.getFullYear() + '-' + pad(ziel.getMonth() + 1);
+        if (!(d.monate || {})[mk]) heute.push({ funktion: FV, titel: 'Monatsvideo', zeit, details: 'bis ' + key(ziel) });
+      }
+      (d.erinnerungen || []).filter(x => x.datum >= tag).sort((a, b) => a.datum.localeCompare(b.datum)).slice(0, 4)
+        .forEach(x => heute.push({ funktion: FE, titel: x.text, zeit: x.datum + 'T08:00:00', details: x.datum === tag ? 'heute' : x.datum }));
+      return { funktionen: [FV, FE], heute };
+    } catch (e) { return {}; }
+  };
   const hochladen = (code) => {
     const roh = localStorage.getItem(KEY);
     if (roh == null || !code) return;
-    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: { roh: roh } });
+    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: Object.assign({ roh: roh }, feedVon(roh)) });
     eingang.call(localStorage, OFFEN_K, '0');
   };
   const offeneUebertragen = () => { if (aktivCode() && localStorage.getItem(OFFEN_K) === '1') hochladen(aktivCode()); };
