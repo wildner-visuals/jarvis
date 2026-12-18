@@ -334,12 +334,13 @@ function heuteSeite() {
     <button class="ghost" data-act="seite" data-n="dashboard">Dashboard</button>
     <button class="ghost" data-act="seite" data-n="einstellungen">Heute einstellen</button>
   </div>
+  ${z.heuteUeberfaellig && ueber.length ? ueberfaelligKarte(ueber) : ''}
   ${z.heuteFrueher && frueher.length ? `<section class="card warnung"><h3>Noch offen von früher</h3>
     ${frueher.map(t => planerZeile(t)).join('')}</section>` : ''}
   <section class="card"><h3>Heute</h3>
     ${heuteListe.length ? heuteListe.map(t => planerZeile(t)).join('') : '<p class="hinweis">Heute ist nichts eingeplant.</p>'}
   </section>
-  ${z.heuteUeberfaellig && ueber.length ? ueberfaelligKarte(ueber) : ''}
+  ${!heuteListe.length && !frueher.length && !ueber.length ? '<p class="hinweis">Heute ist alles erledigt. Zeit für Angebote, Rezepte oder den Lager-Check.</p>' : ''}
   ${z.heuteAnfragen && neueAnfragen.length ? `<section class="card"><h3>Neue Anfragen</h3>
     <button class="ghost klein" data-act="seite" data-n="anfragen">${neueAnfragen.length} ansehen</button></section>` : ''}`;
 }
