@@ -34,7 +34,9 @@
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
   const adresse = (a) => 'https://wildner-visuals.github.io/' + (a.repo || WEB[a.id]) + '/';
-  const meine = () => APPS.filter((a) => !a.nur || ich.admin);
+  // Sichtbarkeit aus der Datenbank (Tabelle app_sichtbarkeit, nur Julius ändert sie). Ohne Eintrag gilt die alte Regel mit „nur“.
+  let SICHT = {};
+  const meine = () => APPS.filter((a) => (SICHT[a.id] ? SICHT[a.id].jarvis : (!a.nur || ich.admin)));
   const meineSeiten = () => (ich.admin ? SEITEN : []);
   const HERKUNFT = Object.assign({ jarvis: 'Jarvis' }, ...APPS.map((a) => ({ [a.id]: a.name })));
 
@@ -224,6 +226,38 @@
     wurzel.addEventListener('click', (e) => { if (Date.now() - fertigUm < 400) e.preventDefault(); }, true);
   }
 
+  /* ---------- Sichtbarkeit der Apps (nur Julius) ---------- */
+  // Pro App: bei mir in Jarvis, im Lu-Cockpit, im User-Cockpit
+  async function sichtbarkeitLaden() {
+    try {
+      const zeilen = await H.api('app_sichtbarkeit?select=app_id,jarvis,lu_cockpit,user_cockpit');
+      SICHT = Object.fromEntries(zeilen.map((z) => [z.app_id, z]));
+      kacheln();
+    } catch (e) { /* ohne Tabelle: alte Regel */ }
+  }
+  const sichtStandard = (a) => ({ app_id: a.id, jarvis: !a.nur, lu_cockpit: true, user_cockpit: true });
+  async function sichtbarkeitSpeichern(neu) {
+    SICHT[neu.app_id] = neu;
+    kacheln();
+    try {
+      await H.api('app_sichtbarkeit?on_conflict=app_id', { methode: 'POST', kopf: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: neu });
+    } catch (e) { H.toast('Sichtbarkeit nicht gespeichert. Bitte später erneut.', 'warn'); }
+  }
+  function sichtbarkeitZeichnen() {
+    if (!ich || !ich.admin) { $('sicht-karte').hidden = true; return; }
+    $('sicht-karte').hidden = false;
+    const felder = [['jarvis', 'Bei mir (Jarvis)'], ['lu_cockpit', 'Lu-Cockpit'], ['user_cockpit', 'User-Cockpit']];
+    $('sichtbarkeit').replaceChildren(...APPS.map((a) => H.el('div', { class: 'app-zeile' }, [
+      H.el('b', { text: a.name }),
+      ...felder.map(([feld, name]) => {
+        const box = H.el('input', { type: 'checkbox', role: 'switch' });
+        box.checked = !!(SICHT[a.id] || sichtStandard(a))[feld];
+        box.addEventListener('change', () => sichtbarkeitSpeichern({ ...(SICHT[a.id] || sichtStandard(a)), app_id: a.id, [feld]: box.checked }));
+        return H.el('label', { class: 'schalter' }, [H.el('span', null, [name]), box]);
+      })
+    ])));
+  }
+
   /* ---------- App-Auswahl (pro Person) ---------- */
   async function auswahlSpeichern() {
     const s = aus();
@@ -375,6 +409,7 @@
       await dashLaden();
       if (!dbFehlt) {
         await auswahlLaden();
+        await sichtbarkeitLaden();
         // Code aus der Registrierung einlösen, sobald das Konto zum ersten Mal angemeldet ist
         const code = ich.meta.einladungscode;
         if (code && !lesen(schluessel('eingeloest'), false)) {
@@ -384,7 +419,7 @@
       return ich;
     },
     heuteLaden() { if (ich) { heuteLaden(); dashLaden(); } },
-    einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); gruppenLaden(); },
+    einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); sichtbarkeitZeichnen(); gruppenLaden(); },
     abmelden() { ich = null; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('vorne').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
   };
 })();
