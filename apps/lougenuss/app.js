@@ -122,6 +122,8 @@ let tab = 'start', view = null, stapel = [], dokFilter = 'alle', rsuche = '';
 const gehe = v => { if (view) stapel.push(view); view = v; window.scrollTo(0, 0); render(); };
 const zurueck = () => { view = stapel.pop() || null; window.scrollTo(0, 0); render(); };
 const gotoTab = t => { tab = t; view = null; stapel = []; window.scrollTo(0, 0); render(); };
+/* Beim Öffnen und Zurückkehren in die App immer auf „Heute“; ein offenes Formular bleibt, damit nichts verloren geht */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !view) gotoTab('start'); });
 
 function render(still) {
   document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -138,7 +140,7 @@ function render(still) {
 }
 function tabAnsicht() {
   switch (tab) {
-    case 'start': return { titel: 'Übersicht', sub: E().firma, html: startSeite() };
+    case 'start': return { titel: 'Heute', sub: new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }), html: heuteSeite() };
     case 'projekte': return { titel: 'Projekte', sub: 'Aufträge und Kalkulation', html: projekteSeite() };
     case 'dokumente': return { titel: 'Angebote & Rechnungen', html: dokSeite() };
     case 'planer': return { titel: 'Planer', sub: 'Wann was passieren muss', html: planerSeite() };
@@ -148,6 +150,7 @@ function tabAnsicht() {
 function ansicht(v) {
   const map = {
     projekt: projektAnsicht, dok: dokAnsicht, rezept: rezeptAnsicht, anfrage: anfrageAnsicht,
+    dashboard: () => ({ titel: 'Dashboard', sub: E().firma, html: startSeite() }),
     rezepte: () => ({ titel: 'Rezepte', html: rezepteSeite() }),
     lager: () => ({ titel: 'Material', sub: 'Bestand und Mindestmengen', html: lagerSeite() }),
     anfragen: () => ({ titel: 'Anfragen', html: anfragenSeite() }),
@@ -309,7 +312,36 @@ function formAnsicht(v) {
   return { titel: 'Übersicht', html: startSeite() };
 }
 
-/* ---------- Übersicht ---------- */
+/* ---------- Heute (Startseite beim Öffnen) ---------- */
+function ueberfaelligKarte(ueber) {
+  return `<section class="card warnung"><h3>Überfällige Zahlungen</h3>
+    ${ueber.map(d => `<div class="zahlung"><button class="zname" data-act="dok" data-id="${d.id}"><strong>${esc(d.kunde || d.nr)}</strong><small>${esc(d.nr)} · ${tageText(tageUeber(d))}</small></button><b>${eur(dokSumme(d))}</b>
+    ${mahnReif(d) ? `<button class="primary klein" data-act="erinnern" data-id="${d.id}">Erinnerungstext kopieren</button>` : `<small class="spaeter">Erinnern ab ${datumDE(erinnernAb(d))}</small>`}</div>`).join('')}</section>`;
+}
+function heuteSeite() {
+  const h = heute();
+  const offenPlan = S.planer.filter(t => !t.erledigt);
+  const heuteListe = offenPlan.filter(t => t.datum === h).concat(lieferungen().filter(t => t.datum === h)).sort(nachTermin);
+  const frueher = offenPlan.filter(t => t.datum < h).sort(nachTermin);
+  const ueber = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'offen' && ueberfaellig(d)).sort((a, b) => tageUeber(b) - tageUeber(a));
+  const neueAnfragen = S.anfragen.filter(a => a.status === 'neu');
+  return `
+  <div class="schnell">
+    <button class="primary" data-act="form" data-n="planerForm">+ Planer-Eintrag</button>
+    <button class="ghost" data-act="form" data-n="stundeForm">+ Stunden</button>
+    <button class="ghost" data-act="seite" data-n="dashboard">Dashboard</button>
+  </div>
+  ${frueher.length ? `<section class="card warnung"><h3>Noch offen von früher</h3>
+    ${frueher.map(t => planerZeile(t)).join('')}</section>` : ''}
+  <section class="card"><h3>Heute</h3>
+    ${heuteListe.length ? heuteListe.map(t => planerZeile(t)).join('') : '<p class="hinweis">Heute ist nichts eingeplant.</p>'}
+  </section>
+  ${ueber.length ? ueberfaelligKarte(ueber) : ''}
+  ${neueAnfragen.length ? `<section class="card"><h3>Neue Anfragen</h3>
+    <button class="ghost klein" data-act="seite" data-n="anfragen">${neueAnfragen.length} ansehen</button></section>` : ''}`;
+}
+
+/* ---------- Übersicht / Dashboard ---------- */
 function startSeite() {
   const offen = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'offen');
   const summeOffen = offen.reduce((s, d) => s + dokSumme(d), 0);
