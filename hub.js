@@ -66,10 +66,8 @@
     const k = H.el('a', { class: 'kachel', href: a.repo ? adresse(a) : 'apps/' + a.ordner + '/' }, [bild, H.el('span', { text: a.name })]);
     k.style.setProperty('--c', a.farbe);
     k.dataset.id = a.id; k.dataset.name = a.name.toLowerCase(); k.draggable = false;
-    k.addEventListener('click', (e) => { if (!e.defaultPrevented) merkeBenutzt(a.id); });
     return k;
   }
-  const merkeBenutzt = (id) => merken(schluessel('zuletzt'), [id, ...lesen(schluessel('zuletzt'), []).filter((x) => x !== id)].slice(0, 4));
   function kacheln() {
     const versteckt = aus().liste;
     const zeigbar = (liste) => liste.filter((a) => !versteckt.includes(a.id)).sort((a, b) => platz(a.id) - platz(b.id));
@@ -79,19 +77,11 @@
     $('webseiten-kopf').hidden = !seiten.length;
     $('apps-zahl').textContent = sichtbar.length + ' · lange drücken zum Verschieben';
     if (!sichtbar.length) $('kacheln').append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
-    // Zuletzt benutzt: höchstens vier, als kleine Reihe
-    const alle = [...sichtbar, ...seiten];
-    const zuletzt = lesen(schluessel('zuletzt'), []).map((id) => alle.find((a) => a.id === id)).filter(Boolean);
-    $('zuletzt').replaceChildren(...zuletzt.map((a) => {
-      const k = kachel(a); k.className = 'mini'; return k;
-    }));
-    $('zuletzt').hidden = !zuletzt.length;
     filtern();
   }
   function filtern() {
     const q = $('app-suche').value.trim().toLowerCase();
     document.querySelectorAll('#kacheln .kachel, #webseiten .kachel').forEach((k) => { k.hidden = !!q && !k.dataset.name.includes(q); });
-    $('zuletzt').hidden = !!q || !$('zuletzt').children.length;
   }
 
   /* ---------- Teilen: Link senden oder QR-Code zeigen ---------- */
@@ -290,7 +280,6 @@
       sortierbar($('kacheln'));
       sortierbar($('webseiten'));
       $('app-suche').addEventListener('input', filtern);
-      $('zuletzt').addEventListener('contextmenu', (e) => e.preventDefault());
       formular('gruppe-beitreten', beitreten);
       formular('gruppe-neu', async (name) => { await rpc('sa_gruppe_anlegen', { p_name: name }); H.toast('Gruppe angelegt.', 'ok'); });
     },

@@ -93,7 +93,7 @@
     ['Wächter:', 'Sind die YouTube-Zahlen veraltet, steht daneben „Aktualisieren“.'],
     ['Webseiten dabei:', 'eigene Gruppe im Dashboard.'],
     ['Teilen mit QR-Code:', 'in den Einstellungen bei jeder App „Teilen“, dann Link senden oder QR-Code zeigen.'],
-    ['Drei Neue:', 'Suche über den Apps, „Zuletzt benutzt“ und der nächste Termin im Dashboard.'],
+    ['Neu im Dashboard:', 'Suche über den Apps und der nächste Termin im Dashboard.'],
     ['Apps verschieben:', 'Im Dashboard eine Kachel lange drücken und an ihren Platz ziehen.'],
     ['Finanzrechner und Tagebuch:', 'liegen jetzt auch im Dashboard.'],
     ['Aktualisieren im Hintergrund:', 'Tippe im Fenster auf „Minimieren“. Der Fortschritt läuft oben weiter, ein Tipp darauf öffnet es wieder.'],
