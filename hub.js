@@ -68,9 +68,30 @@
     k.dataset.id = a.id; k.dataset.name = a.name.toLowerCase(); k.draggable = false;
     return k;
   }
-  // Eigene Gruppen (pro Gerät): { eigene: [{ id, name }], zu: { kachelId: gruppenId } }
+  // Eigene Gruppen (auf allen Geräten gleich, liegen beim Konto): { eigene: [{ id, name }], zu: { kachelId: gruppenId } }
   const gruppen = () => lesen(schluessel('gruppen'), { eigene: [], zu: {} });
-  const gruppenMerken = (g) => { merken(schluessel('gruppen'), g); kacheln(); };
+  const gruppenMerken = (g) => { merken(schluessel('gruppen'), g); kacheln(); dashSpeichern(); };
+  const dashLokal = () => ({ gruppen: gruppen(), reihe: lesen(schluessel('reihe'), []) });
+  async function dashSpeichern() {
+    merken(schluessel('dash-offen'), true);
+    const stand = JSON.stringify(dashLokal());
+    try {
+      await H.konto({ data: { jarvis_dash: JSON.parse(stand) } });
+      if (stand === JSON.stringify(dashLokal())) merken(schluessel('dash-offen'), false);
+    } catch (e) { /* ohne Netz: beim nächsten Abgleich */ }
+  }
+  async function dashLaden() {
+    if (lesen(schluessel('dash-offen'), false)) return dashSpeichern();   // hier geändert, noch nicht gesendet
+    try {
+      const u = await H.konto(), d = u.user_metadata && u.user_metadata.jarvis_dash;
+      if (!ich || lesen(schluessel('dash-offen'), false)) return;
+      if (d) {
+        if (JSON.stringify(d) === JSON.stringify(dashLokal())) return;
+        merken(schluessel('gruppen'), d.gruppen); merken(schluessel('reihe'), d.reihe);
+        kacheln();
+      } else if (gruppen().eigene.length || Object.keys(gruppen().zu).length) dashSpeichern();   // erstes Gerät mit Gruppen
+    } catch (e) { /* ohne Netz: Stand vom Gerät */ }
+  }
   function gruppeAnlegen(alt) {
     const name = (prompt(alt ? 'Neuer Name der Gruppe' : 'Wie soll die Gruppe heißen?', alt ? alt.name : '') || '').trim().slice(0, 30);
     if (!name || !ich) return;
@@ -169,6 +190,7 @@
       const da = [...wurzel.querySelectorAll('.kachel')].map((c) => c.dataset.id);
       merken(schluessel('reihe'), da.concat(lesen(schluessel('reihe'), []).filter((id) => !da.includes(id))));
       if (neu) { const g = gruppen(); g.zu[k.dataset.id] = neu.closest('.gruppe').dataset.gruppe; gruppenMerken(g); }
+      else dashSpeichern();
     }
     wurzel.addEventListener('pointerdown', (e) => {
       const k = e.target.closest('.kachel');
@@ -342,6 +364,7 @@
         kacheln();
       } catch (e) { dbFehlt = /404/.test(e.message); }
       await heuteLaden();
+      await dashLaden();
       if (!dbFehlt) {
         await auswahlLaden();
         // Code aus der Registrierung einlösen, sobald das Konto zum ersten Mal angemeldet ist
@@ -352,7 +375,7 @@
       }
       return ich;
     },
-    heuteLaden() { if (ich) heuteLaden(); },
+    heuteLaden() { if (ich) { heuteLaden(); dashLaden(); } },
     einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); gruppenLaden(); },
     abmelden() { ich = null; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
   };

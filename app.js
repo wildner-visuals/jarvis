@@ -165,6 +165,19 @@
     window.JHub.abmelden();
   }
 
+  // Eigene Konto-Daten lesen (ohne body) oder ergänzen (mit body): gleicht Gruppen zwischen Geräten ab
+  async function konto(body) {
+    const t = await gueltigesToken();
+    if (!t) throw new Error('Bitte neu anmelden.');
+    const r = await fetch(C.url + '/auth/v1/user', {
+      method: body ? 'PUT' : 'GET',
+      headers: { apikey: C.key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!r.ok) throw new Error('Konto ' + r.status);
+    return r.json();
+  }
+
   /* ---------- Daten ---------- */
   async function api(pfad, optionen) {
     const o = optionen || {};
@@ -680,7 +693,7 @@
   $('hub-abmelden').addEventListener('click', abmeldenFragen);
   $('einstellungen-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); });
   $('einstellungen-zu').addEventListener('click', () => tab('start'));
-  window.JHub.init({ api, el, toast, blatt });
+  window.JHub.init({ api, konto, el, toast, blatt });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
   /* Aufträge an den Mac: Stand wird abgefragt, bis der Mac fertig meldet */
