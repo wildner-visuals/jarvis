@@ -89,6 +89,14 @@ let tab = 'geraete';
 let view = null;          /* null = Reiter-Ansicht, sonst {name, id, geraet, importId} */
 let stapel = [];          /* Verlauf für Zurück */
 let suche = '';
+let schnell = false; /* Filter: nur Rezepte bis 30 Minuten */
+/* Minuten aus Angaben wie „25 Min“ oder „1 Std 10 Min“; unbekannt = null */
+function zeitMinuten(z) {
+  const s = String(z || '');
+  const nums = [...s.matchAll(/\d+/g)].map(m => Number(m[0]));
+  if (!nums.length) return null;
+  return /Std|h\b/i.test(s) ? nums[0] * 60 + (nums[1] || 0) : nums[0];
+}
 const portion = {};       /* gewählte Portionen je Rezept, nur für die Ansicht, nichts wird am Rezept geändert */
 
 const geraet = id => S.geraete.find(g => g.id === id);
@@ -175,12 +183,13 @@ function geraetAnsicht(id) {
 /* ---------- Alle Rezepte ---------- */
 function rezeptInhalt() {
   const q = suche.trim().toLowerCase();
-  const liste = S.rezepte.filter(r => !q || r.titel.toLowerCase().includes(q) || (r.zutaten || '').toLowerCase().includes(q)).sort(nachTitel);
+  const liste = S.rezepte.filter(r => (!q || r.titel.toLowerCase().includes(q) || (r.zutaten || '').toLowerCase().includes(q)) && (!schnell || (zeitMinuten(r.zeit) ?? Infinity) <= 30)).sort(nachTitel);
   return liste.length ? rezeptZeilen(liste) : (S.rezepte.length ? `<p class="hinweis">Nichts gefunden für „${esc(suche.trim())}“.</p>`
     : `<div class="leer">${gSymbol('g-topf')}<b>Noch keine Rezepte</b><br>Leg eins an, übertrag einen Screenshot oder stöber in den Ideen.</div>`);
 }
 function rezepteListe() {
   return `<input class="suche" type="search" placeholder="Rezept oder Zutat suchen" value="${esc(suche)}" data-input="suche">
+    <div class="knopfreihe"><button class="chip wahl ${schnell ? 'an' : ''}" data-act="schnell" aria-pressed="${schnell}">⏱ Bis 30 Min</button>${S.rezepte.length ? '<button class="chip wahl" data-act="zufall">🎲 Was koche ich heute?</button>' : ''}</div>
     <div id="rlist">${rezeptInhalt()}</div>
     <button class="primary" data-act="rezept-neu">+ Neues Rezept</button>
     <button class="ghost" data-act="zu-einfuegen">Screenshots übertragen</button>`;
@@ -411,6 +420,8 @@ document.addEventListener('click', e => {
   switch (a) {
     case 'geraet': gehe({ name: 'geraet', id }); break;
     case 'rezept': gehe({ name: 'rezept', id }); break;
+    case 'zufall': if (S.rezepte.length) gehe({ name: 'rezept', id: S.rezepte[Math.floor(Math.random() * S.rezepte.length)].id }); break;
+    case 'schnell': schnell = !schnell; render(); break;
     case 'zurueck': zurueck(); break;
     case 'rezept-neu': gehe({ name: 'edit', geraet: t.dataset.geraet || null }); break;
     case 'rezept-bearbeiten': gehe({ name: 'edit', id }); break;

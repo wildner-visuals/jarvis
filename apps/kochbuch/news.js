@@ -1,9 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-gaenge';
+  const NEWS_ID = '2026-12-18-schnell-zufall';
   const TITLE = 'Neu im Kochbuch';
   const NEWS = [
+    ['Was koche ich heute?', 'Der Würfel bei den Rezepten zieht ein Rezept aus deiner Sammlung.'],
+    ['Bis 30 Minuten:', 'Ein Tipp zeigt nur Rezepte, die höchstens eine halbe Stunde dauern.'],
     ['Nach Gängen:', 'Auf der Einkaufsliste sortiert ein Tipp alles nach Obst & Gemüse, Kühlregal, Brot und so weiter.'],
     ['Neue Farbe:', 'Das Kochbuch ist jetzt kräutergrün statt orange, mit passendem Symbol und ruhigerem Dunkelmodus.'],
   ];
