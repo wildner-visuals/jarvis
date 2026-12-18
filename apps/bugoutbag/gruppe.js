@@ -37,10 +37,21 @@
     }
     return x.responseText ? JSON.parse(x.responseText) : null;
   };
+  // Heute-Einträge für die Gruppe (Cockpit „Heute“): Vorräte, die in den nächsten 60 Tagen ablaufen oder abgelaufen sind
+  const feedVon = (roh) => {
+    try {
+      const d = JSON.parse(roh), pad = n => String(n).padStart(2, '0'), n = new Date(), F = 'Läuft bald ab';
+      const tag = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+      const bis = k => Math.round((new Date(k + 'T12:00:00') - new Date(tag + 'T12:00:00')) / 86400000);
+      const liste = (d.items || []).flatMap(i => (i.chargen || []).filter(c => c.menge > 0 && c.verfall && bis(c.verfall) <= 60).map(c => ({ name: i.name, verfall: c.verfall })))
+        .sort((a, b) => a.verfall.localeCompare(b.verfall));
+      return { funktionen: [F], heute: liste.map(x => { const t = bis(x.verfall); return { funktion: F, titel: x.name, zeit: x.verfall + 'T08:00:00', details: t < 0 ? 'abgelaufen seit ' + x.verfall : t === 0 ? 'läuft heute ab' : 'läuft in ' + t + ' Tagen ab' }; }) };
+    } catch (e) { return {}; }
+  };
   const hochladen = (code) => {
     const roh = localStorage.getItem(KEY);
     if (roh == null || !code) return;
-    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: { roh: roh } });
+    rpc('grp_speichern', { p_code: code, p_app: APP, p_data: Object.assign({ roh: roh }, feedVon(roh)) });
     eingang.call(localStorage, OFFEN_K, '0');
   };
   const offeneUebertragen = () => { if (aktivCode() && localStorage.getItem(OFFEN_K) === '1') hochladen(aktivCode()); };
