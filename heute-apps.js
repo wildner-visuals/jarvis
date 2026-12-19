@@ -437,7 +437,8 @@
       zeichne() {
         const d = KARTEN.wochenbild.stand || L(WB_KEY);
         if (!d || !d.titel) return { kurz: 'Noch keine Aufgabe', inhalt: [hinweis('Öffne die Foto-Challenge einmal, dann erscheint die Aufgabe hier.')] };
-        return { kurz: d.fertig + ' von ' + d.von + ' mit Foto', inhalt: [info(d.titel, 'Woche ' + (d.woche + 1) + ' · ' + d.fertig + ' von ' + d.von)] };
+        const kein = wbGruppe() ? [] : [hinweis('Keine Gruppe gewählt. In Haus-Cockpit eine Gruppe wählen, dann synchronisiert die Karte.')];
+        return { kurz: d.fertig + ' von ' + d.von + ' mit Foto', inhalt: [info(d.titel, 'Woche ' + (d.woche + 1) + ' · ' + d.fertig + ' von ' + d.von), ...kein] };
       }
     },
 
