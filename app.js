@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-19-runde-6';
+  const NEWS_ID = '2026-12-19-optik-3';
   const NEWS = [
+    ['Neuer Look:', 'Begrüßung zweizeilig, drei gleiche Aktions-Kacheln, schlanker „Nächster Termin“, Termine nach Uhrzeit, Fortschrittsbalken bei Projekten und ein Chat mit Vorschlägen.'],
     ['Kontoverwaltung:', 'Jedes User-Konto hat einen eigenen Reiter. Darunter schaltest du die Apps einzeln frei, oder mit „Alle an“ auf einmal.'],
     ['Einstellungen aufgeräumt:', 'Alle Karten sind eingeklappt, Details erst beim Antippen. Die Sichtbarkeit der Apps hat drei Reiter (Jarvis, Lu, User) mit „Alle an / Alle aus“.'],
     ['Fokus-Runden:', 'Fertige 25-Minuten-Runden zählt Jarvis jetzt in „Meine Woche“ mit.'],
@@ -608,7 +609,19 @@
     const v = $('chat-verlauf');
     const nahe = v.scrollHeight - v.scrollTop - v.clientHeight < 80;
     v.replaceChildren();
-    if (!chatZeilen.length) v.append(leer('Schreib Jarvis etwas. Die Antwort kommt, sobald dein Mac wach ist und der Sync läuft.'));
+    if (!chatZeilen.length) {
+      const vorschlaege = ['Was ist heute offen?', 'Fasse meine Woche zusammen', 'Was wartet auf mich?'].map((t) => {
+        const b = el('button', { type: 'button', class: 'chip', text: t });
+        b.addEventListener('click', () => { const f = $('chat-text'); f.value = t; f.focus(); });
+        return b;
+      });
+      v.append(el('div', { class: 'chat-leer' }, [
+        el('div', { class: 'ringe', 'aria-hidden': 'true' }, [el('span'), el('span'), el('span')]),
+        el('h2', { text: 'Frag Jarvis etwas' }),
+        el('p', { class: 'leise', text: 'Die Antwort kommt, sobald dein Mac wach ist und der Sync läuft.' }),
+        el('div', { class: 'chat-vorschlaege' }, vorschlaege)
+      ]));
+    }
     chatZeilen.forEach((z) => {
       let klasse = 'blase ' + z.rolle;
       if (z.rolle === 'user' && !z.erledigt) klasse += ' wartet';

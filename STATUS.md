@@ -1,5 +1,12 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Optik Runde 3 von 3: Feinschliff (Service Worker v80)
+- Chat: leerer Zustand mit drei Ringen, Überschrift und drei Vorschlags-Chips („Was ist heute offen?“ …), die den Text ins Feld setzen (nichts wird automatisch gesendet). Warum: ein leerer grauer Satz sah kaputt aus.
+- Offene Fächer auf Heute bekommen links einen Streifen in der Farbe ihres Symbols; Trennlinien in der Sitzungsliste sind gerade statt abgerundet. Aktiver Reiter unten mit feinem Schein, Beschriftung kräftiger. Kopfzeile: kleiner Punkt vor „Stand“ (grün frisch, gelb wenn der Mac nicht sendet). Warum: man sieht den Zustand, ohne zu lesen.
+- Neuigkeiten-Blatt hat einen Eintrag „Neuer Look“ (Kennung 2026-12-19-optik-3, erscheint einmal).
+- Hinweis: Lokal meldet die Konsole 404 für die Symbole von „Lougenuss“ und „Wildner Visuals“; auf GitHub Pages liegen die Repos auf derselben Domain, dort laden sie. Kein Fehler.
+- Geprüft am Mac (390 px, dunkel und hell) mit erfundenen Daten. Nicht geprüft: iPhone, echte Daten, Einstellungen und Kontoverwaltung nicht neu angefasst.
+
 ## Stand 19.12.2026, Optik Runde 2 von 3: Dashboard, Termine, Projekte (Service Worker v79)
 - Dashboard: „Nächster Termin“ ist eine schlanke Zeile mit leuchtendem Punkt statt eines großen Kastens, das Suchfeld hat eine Lupe, die Abschnittsüberschrift („DEINE APPS“) ist klein und ruhig. Warum: der Kasten war so hoch wie eine App-Kachel und zog den Blick vom Wichtigen weg.
 - Termine: innerhalb eines Tages jetzt nach Uhrzeit sortiert (vorher stand „Zahnarzt 14:30“ vor „Dienstbesprechung 09:00“). Kapsel „heute“ kräftiger.

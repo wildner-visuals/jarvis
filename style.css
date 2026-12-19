@@ -876,3 +876,24 @@ details.einklapp[open] > summary { margin-bottom: 8px; }
 @media (prefers-color-scheme: light) { .status-kapsel.fertig { color: #0d6b43; } }
 [data-ansicht="start"] > .karte > #naechster-termin > span { line-height: 1.25; }
 [data-ansicht="start"] > .karte > #heute-eintraege:empty + #naechster-termin { padding: 12px 14px 12px 30px; border: 1px solid var(--linie); margin-top: 8px; }
+
+/* ---------- Optik-Runde 3 (19. Dezember 2026): Feinschliff ---------- */
+/* Chat: freundlicher leerer Zustand mit Vorschlägen */
+.chat-leer { margin: auto; text-align: center; padding: 24px 12px; max-width: 320px; }
+.chat-leer h2 { font-size: 20px; color: var(--text); margin: 6px 0 4px; }
+.chat-leer p { margin: 0 0 16px; font-size: 14px; }
+.chat-vorschlaege { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chat-vorschlaege .chip { margin: 0; padding: 8px 14px; font-size: 14px; color: var(--text); }
+/* Offenes Fach: Streifen in der Farbe des Fachs, saubere Trennlinien in Listen */
+.fach[open] > summary { box-shadow: inset 3px 0 0 var(--f, var(--akzent)); }
+.sitzung { border-radius: 0; }
+.sitzung:active { border-radius: 10px; }
+/* Leiste unten: aktiver Reiter bekommt einen feinen Schein, Beschriftung kräftiger */
+.tabs button.aktiv { box-shadow: 0 0 0 1px color-mix(in srgb, var(--akzent) 35%, transparent), 0 4px 14px color-mix(in srgb, var(--akzent) 16%, transparent); }
+.tabs button { font-weight: 500; }
+.tabs button.aktiv { font-weight: 700; }
+/* Kopfzeile: Stand mit weichem Punkt (grün frisch, gelb alt) */
+#stand::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 6px 1px 0; border-radius: 50%; background: var(--gut); box-shadow: 0 0 6px var(--gut); vertical-align: middle; }
+#stand.warnung::before { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
+/* Wer weniger Bewegung will, bekommt keine Schein-Übergänge */
+@media (prefers-reduced-motion: reduce) { .fach[open] > .fach-inhalt { animation: none; } }
