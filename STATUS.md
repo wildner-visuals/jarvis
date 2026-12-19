@@ -1,5 +1,11 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Optik Runde 2 von 3: Dashboard, Termine, Projekte (Service Worker v79)
+- Dashboard: „Nächster Termin“ ist eine schlanke Zeile mit leuchtendem Punkt statt eines großen Kastens, das Suchfeld hat eine Lupe, die Abschnittsüberschrift („DEINE APPS“) ist klein und ruhig. Warum: der Kasten war so hoch wie eine App-Kachel und zog den Blick vom Wichtigen weg.
+- Termine: innerhalb eines Tages jetzt nach Uhrzeit sortiert (vorher stand „Zahnarzt 14:30“ vor „Dienstbesprechung 09:00“). Kapsel „heute“ kräftiger.
+- Projekte, Letzter Lauf: Fortschrittsbalken „1 von 3 fertig“, Status als farbige Kapsel mit richtigen Umlauten („läuft“ statt „laeuft“). Warum: der Stand war nur an einem kleinen grauen Wort zu lesen.
+- Geprüft am Mac (390 px) mit erfundenen Daten. Nicht geprüft: iPhone, heller Look.
+
 ## Stand 19.12.2026, Optik Runde 1 von 3: Heute (Service Worker v78)
 - Begrüßung zweizeilig: kleines „GUTEN MORGEN“, darunter das Datum groß. Warum: vorher hing ein „·“ am Zeilenende und das Datum brach mitten ab.
 - Drei Aktionen („Idee einsprechen“, „Ich habe Zeit“, „Fokus 25 Min“) sind gleich große Kacheln mit Symbol über dem Text, statt zwei Knöpfe plus einer breiten Zeile. Warum: ruhiger, ein Blick, alle drei gleich wichtig.

@@ -853,3 +853,26 @@ details.einklapp[open] > summary { margin-bottom: 8px; }
 /* Fächer: Zahl-Kapsel „knapp“ etwas kompakter, Zeilen luftiger */
 .fach summary { min-height: 56px; }
 .fach-zahl { letter-spacing: .2px; }
+
+/* ---------- Optik-Runde 2 (19. Dezember 2026): Dashboard, Termine, Projekte ---------- */
+/* Dashboard: nächster Termin als schlanke Zeile mit Punkt, Suchfeld mit Lupe */
+[data-ansicht="start"] > .karte:has(> #naechster-termin:not([hidden])) { padding: 0; border: 0; background: none; box-shadow: none; margin: 4px 0 10px; }
+[data-ansicht="start"] > .karte > #naechster-termin { padding: 11px 14px; border: 1px solid var(--linie); border-radius: 14px; background: linear-gradient(90deg, color-mix(in srgb, var(--akzent) 12%, var(--flaeche)), var(--flaeche)); align-items: center; flex-wrap: nowrap; gap: 10px; position: relative; padding-left: 28px; }
+[data-ansicht="start"] > .karte > #naechster-termin::before { content: ""; position: absolute; left: 13px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--akzent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--akzent) 22%, transparent); }
+[data-ansicht="start"] > .karte > #naechster-termin > span:first-child { flex: none; }
+[data-ansicht="start"] > .karte > #naechster-termin > span:last-child { font-weight: 600; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#app-suche { padding-left: 42px; background: var(--flaeche) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa6c4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat 13px 50% / 20px; }
+.apps-kopf h2 { font-size: 13px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--leise); }
+/* Termine: Karten-Überschriften ruhiger, „heute“-Kapsel kräftiger */
+.wann.heute { background: color-mix(in srgb, var(--akzent) 24%, transparent); color: var(--akzent); font-weight: 600; }
+/* Projekte: Fortschritt */
+.fortschritt-kopf { display: flex; align-items: center; gap: 12px; margin: 10px 0 12px; }
+.fortschritt-kopf b { font-size: 14px; flex: none; font-variant-numeric: tabular-nums; }
+.fortschritt-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--linie); overflow: hidden; }
+.fortschritt-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--akzent2), var(--gut)); transition: width .5s cubic-bezier(.2,.8,.3,1); }
+.status-kapsel { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--linie); color: var(--leise); white-space: nowrap; }
+.status-kapsel.fertig { background: var(--gut-bg); color: var(--gut); }
+.status-kapsel.laeuft { background: var(--b-wartet-bg); color: var(--b-wartet-text); }
+@media (prefers-color-scheme: light) { .status-kapsel.fertig { color: #0d6b43; } }
+[data-ansicht="start"] > .karte > #naechster-termin > span { line-height: 1.25; }
+[data-ansicht="start"] > .karte > #heute-eintraege:empty + #naechster-termin { padding: 12px 14px 12px 30px; border: 1px solid var(--linie); margin-top: 8px; }

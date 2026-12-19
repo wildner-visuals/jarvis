@@ -503,7 +503,8 @@
       if (!liste || !liste.length) { box.append(leer(id === 'termine-naechste' ? 'Keine offenen Termine.' : 'Nichts überfällig.')); continue; }
       const tageVon = (x) => (typeof x === 'string' ? null : P.terminZeit(x, new Date()).tage);
       let gruppe = '';
-      [...liste].sort((a, c) => (tageVon(a) ?? 9999) - (tageVon(c) ?? 9999)).forEach((x) => {
+      const minVon = (x) => (typeof x === 'string' ? 0 : (P.terminZeit(x, new Date()).min ?? 1440));
+      [...liste].sort((a, c) => (tageVon(a) ?? 9999) - (tageVon(c) ?? 9999) || minVon(a) - minVon(c)).forEach((x) => {
         const g = tageVon(x);
         const neu = id !== 'termine-naechste' || g === null ? '' : g <= 0 ? 'Heute' : g <= 7 ? 'Nächste 7 Tage' : 'Später';
         if (neu && neu !== gruppe) box.append(el('div', { class: 'kleinbuchstaben gruppe', text: neu }));
@@ -585,12 +586,19 @@
       b.addEventListener('click', () => { sessionStorage.setItem('jarvis.filter', k); zeichneProjekte(); });
       chips.append(b);
     });
-    fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ' · ' + f.stand : '') }), chips);
+    const alleSchritte = f.schritte || [];
+    const fertig = alleSchritte.filter((x) => x.status === 'fertig').length;
+    fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ' · ' + f.stand : '') }));
+    if (alleSchritte.length) {
+      const bar = el('i', null); bar.style.width = Math.round((fertig / alleSchritte.length) * 100) + '%';
+      fb.append(el('div', { class: 'fortschritt-kopf' }, [el('b', { text: fertig + ' von ' + alleSchritte.length + ' fertig' }), el('div', { class: 'fortschritt-bar', 'aria-hidden': 'true' }, [bar])]));
+    }
+    fb.append(chips);
     const schritte = (f.schritte || []).filter((s) => filter === 'alle' || s.status === filter);
     if (!schritte.length) fb.append(leer('Nichts in dieser Ansicht.'));
     schritte.forEach((s) => {
       const st = s.status === 'fertig' ? 'ok' : (s.status === 'laeuft' ? 'warnung' : '');
-      fb.append(zeile([el('div', null, [el('span', { class: 'stufe ' + st }), s.text || ''])], el('span', { class: 'sub', text: s.status || '' })));
+      fb.append(zeile([el('div', null, [el('span', { class: 'stufe ' + st }), s.text || ''])], el('span', { class: 'status-kapsel ' + (s.status || ''), text: ({ laeuft: 'läuft', wartet: 'wartet', fertig: 'fertig' })[s.status] || s.status || '' })));
     });
   }
 
