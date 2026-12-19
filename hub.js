@@ -358,8 +358,19 @@
   async function alleFreischalten(konto, apps, an) {
     const todo = apps.filter((a) => (FREIGABEN[konto.id] || new Set()).has(a.id) !== an);
     if (!todo.length) return;
-    if (an && !confirm(todo.length + (todo.length === 1 ? ' App' : ' Apps') + ' für ' + konto.benutzername + ' freischalten? Es geht pro App ein Hinweis raus.')) return;
-    for (const a of todo) await freischalten(konto, a, an);
+    if (an && !confirm(todo.length + (todo.length === 1 ? ' App' : ' Apps') + ' für ' + konto.benutzername + ' freischalten? Die Person bekommt einen gemeinsamen Hinweis.')) return;
+    const set = FREIGABEN[konto.id] = FREIGABEN[konto.id] || new Set();
+    todo.forEach((a) => (an ? set.add(a.id) : set.delete(a.id)));
+    kontenZeichnen();
+    const namen = todo.map((a) => a.name), text = namen.length > 4 ? namen.length + ' neue Apps freigeschaltet: ' + namen.slice(0, 4).join(', ') + ' und mehr' : (namen.length === 1 ? 'Neue App freigeschaltet: ' : 'Neue Apps freigeschaltet: ') + namen.join(', ');
+    try {
+      await rpc('konto_freischalten_viele', { p_konto: konto.id, p_apps: todo.map((a) => a.id), p_an: an, p_text: text });
+      H.toast(an ? todo.length + ' Apps für ' + konto.benutzername + ' freigeschaltet. Ein Hinweis ist raus.' : todo.length + ' Apps für ' + konto.benutzername + ' gesperrt.', 'ok');
+    } catch (e) {
+      todo.forEach((a) => (an ? set.delete(a.id) : set.add(a.id)));
+      kontenZeichnen();
+      H.toast('Freischaltung nicht gespeichert. Bitte später erneut.', 'warn');
+    }
   }
   function kontenZeichnen() {
     const box = $('konten-liste');

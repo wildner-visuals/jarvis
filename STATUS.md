@@ -1,5 +1,8 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Runde 6b (Service Worker v77)
+- „Alle an“ in der Kontoverwaltung schickt jetzt einen gemeinsamen Hinweis („Neue Apps freigeschaltet: …“) statt einen pro App. Dafür neue Datenbankfunktion `konto_freischalten_viele` (Projekt Privat, nur Julius darf sie aufrufen, die alte Funktion bleibt). Warum: 19 Hinweise auf einmal wären Spam. Nicht geprüft: echter Aufruf (würde echte Hinweise auslösen).
+
 ## Stand 19.12.2026, Runde 6 (Service Worker v76)
 - Kontoverwaltung: ein Reiter pro User-Konto (scrollt waagerecht), darunter Zähler, E-Mail, Schalter je App und „Alle an / Alle aus“. Warum: jedes User-Cockpit wird einzeln freigeschaltet, die lange Akkordeon-Liste war zu unruhig.
 - „Alle an“ fragt vorher nach, weil pro App ein Hinweis an die Person geht (Datenbankfunktion konto_freischalten sendet pro Aufruf einen). Offen: ein Sammel-Hinweis wäre besser, braucht eine neue Datenbankfunktion.
