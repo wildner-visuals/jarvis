@@ -124,6 +124,23 @@
   const unter = kontoApp('unterstuetzung', 'unterstuetzung-v1');
   const lougenuss = kontoApp('lougenuss', 'lougenuss-cockpit-v1');
 
+  // Foto-Challenge: Zusammenfassung (Aufgabe, Anzahl mit Foto) liegt in der Haushalts-Gruppe von Haus-Cockpit.
+  // Entscheidung 19.12.2026: dieselbe Gruppe wie Haus, weil die Foto-Gruppe ein Haushalt ist. Fotos selbst bleiben in „Öffentlich“.
+  const WB_KEY = 'wochenbild.zusammen.v1';
+  const wbGruppe = () => localStorage.getItem('gruppe.haus-cockpit.aktiv');
+  const wbSync = {
+    bereit: () => !!(wbGruppe() && localStorage.getItem(WB_KEY) != null),
+    holen: async () => {
+      const c = wbGruppe(); const raw = localStorage.getItem(WB_KEY);
+      if (!c || raw == null) return;
+      await rpc('grp_speichern', { p_code: c, p_app: 'wochenbild', p_data: { roh: raw } });
+      const z = await rpc('grp_lesen', { p_code: c, p_app: 'wochenbild' });
+      const roh = z && z[0] && z[0].data && typeof z[0].data.roh === 'string' ? z[0].data.roh : null;
+      try { KARTEN.wochenbild.stand = roh ? JSON.parse(roh) : null; } catch (e) { KARTEN.wochenbild.stand = null; }
+    },
+    merken: () => {}
+  };
+
   // Höchstens alle 20 Sekunden neu holen; Fehler (kein Netz) lassen den Stand vom Gerät stehen
   const geholt = new Map();
   async function frisch(a) {
@@ -411,6 +428,16 @@
           H.toast('Eingetragen.', 'info', { text: 'Rückgängig', tun: () => aendern(null, 'rauchfrei.v1', (d) => { d.log = d.log.filter((e) => e.t !== t); }) });
         });
         return { kurz: c + ' von höchstens ' + grenze, art: c > grenze ? 'schlecht' : '', inhalt: [info('Heute geraucht', c + ' / ' + grenze, c > grenze ? 'schlecht' : ''), plus] };
+      }
+    },
+
+    wochenbild: {
+      stand: null,
+      sync: () => [wbSync],
+      zeichne() {
+        const d = KARTEN.wochenbild.stand || L(WB_KEY);
+        if (!d || !d.titel) return { kurz: 'Noch keine Aufgabe', inhalt: [hinweis('Öffne die Foto-Challenge einmal, dann erscheint die Aufgabe hier.')] };
+        return { kurz: d.fertig + ' von ' + d.von + ' mit Foto', inhalt: [info(d.titel, 'Woche ' + (d.woche + 1) + ' · ' + d.fertig + ' von ' + d.von)] };
       }
     },
 
