@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-19-runde-4';
+  const NEWS_ID = '2026-12-19-runde-5';
   const NEWS = [
+    ['Einstellungen aufgeräumt:', 'Alle Karten sind eingeklappt, Details erst beim Antippen. Die Sichtbarkeit der Apps hat drei Reiter (Jarvis, Lu, User) mit „Alle an / Alle aus“.'],
     ['Fokus-Runden:', 'Fertige 25-Minuten-Runden zählt Jarvis jetzt in „Meine Woche“ mit.'],
     ['Fokus-Timer:', 'Auf Heute startet ein Knopf eine 25-Minuten-Runde. Die Zeit läuft im Tab-Titel mit und überlebt ein Neuladen.'],
     ['Meine Woche:', 'Neues Fach im Dashboard: sieben Balken mit deinen abgehakten Sitzungen, Serie und ein Knopf zum Teilen des Wochenrückblicks (zählt ab jetzt auf diesem Handy).'],
@@ -760,7 +761,7 @@
   function abmeldenFragen() { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); }
   $('hub-abmelden').addEventListener('click', abmeldenFragen);
   $('einstellungen-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); });
-  $('konten-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); $('konten-karte').scrollIntoView(); });
+  $('konten-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); $('konten-karte').open = true; $('konten-karte').scrollIntoView(); });
   $('einstellungen-zu').addEventListener('click', () => tab('start'));
   window.JHub.init({ api, konto, el, toast, blatt });
 

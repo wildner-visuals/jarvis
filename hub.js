@@ -287,22 +287,35 @@
     } catch (e) { H.toast('Sichtbarkeit nicht gespeichert. Bitte erneut auf Speichern tippen.', 'warn'); }
     sichtKnopf();
   }
+  // Drei Reiter (Jarvis, Lu, User), je eine ruhige Liste mit einem Schalter pro App und „Alle an / Alle aus“
+  const SICHT_FELDER = [['jarvis', 'Jarvis', 'Bei mir in Jarvis'], ['lu_cockpit', 'Lu', 'Im Lu-Cockpit'], ['user_cockpit', 'User', 'Im User-Cockpit']];
+  let sichtReiter = 'jarvis';
+  const sichtWert = (a, feld) => !!(ENTWURF[a.id] || SICHT[a.id] || sichtStandard(a))[feld];
+  function sichtSetzen(a, feld, an) {
+    ENTWURF[a.id] = { ...(ENTWURF[a.id] || SICHT[a.id] || sichtStandard(a)), app_id: a.id, [feld]: an };
+  }
   function sichtbarkeitZeichnen() {
     if (!ich || !ich.admin) { $('sicht-karte').hidden = true; return; }
     $('sicht-karte').hidden = false;
-    const felder = [['jarvis', 'Bei mir (Jarvis)'], ['lu_cockpit', 'Lu-Cockpit'], ['user_cockpit', 'User-Cockpit']];
-    $('sichtbarkeit').replaceChildren(...APPS.map((a) => H.el('div', { class: 'app-zeile' }, [
-      H.el('b', { text: a.name }),
-      ...felder.map(([feld, name]) => {
-        const box = H.el('input', { type: 'checkbox', role: 'switch' });
-        box.checked = !!(ENTWURF[a.id] || SICHT[a.id] || sichtStandard(a))[feld];
-        box.addEventListener('change', () => {
-          ENTWURF[a.id] = { ...(ENTWURF[a.id] || SICHT[a.id] || sichtStandard(a)), app_id: a.id, [feld]: box.checked };
-          sichtKnopf();
-        });
-        return H.el('label', { class: 'schalter' }, [H.el('span', null, [name]), box]);
-      })
-    ])));
+    const feld = sichtReiter, info = SICHT_FELDER.find((f) => f[0] === feld);
+    const reiter = H.el('div', { class: 'sicht-reiter', role: 'tablist' }, SICHT_FELDER.map(([f, kurz]) => {
+      const n = APPS.filter((a) => sichtWert(a, f)).length;
+      const k = H.el('button', { type: 'button', role: 'tab', class: f === feld ? 'aktiv' : '' }, [H.el('b', { text: kurz }), H.el('small', { text: n + ' von ' + APPS.length })]);
+      k.setAttribute('aria-selected', f === feld ? 'true' : 'false');
+      k.addEventListener('click', () => { sichtReiter = f; sichtbarkeitZeichnen(); });
+      return k;
+    }));
+    const an = APPS.filter((a) => sichtWert(a, feld)).length;
+    const alle = H.el('button', { type: 'button', class: 'knopf zweit klein-knopf', text: an === APPS.length ? 'Alle aus' : 'Alle an' });
+    alle.addEventListener('click', () => { const neuWert = an !== APPS.length; APPS.forEach((a) => { if (sichtWert(a, feld) !== neuWert) sichtSetzen(a, feld, neuWert); }); sichtbarkeitZeichnen(); });
+    const kopf = H.el('div', { class: 'sicht-kopf' }, [H.el('span', { class: 'leise', text: info[2] }), alle]);
+    const liste = H.el('div', { class: 'sicht-liste' }, APPS.map((a) => {
+      const box = H.el('input', { type: 'checkbox', role: 'switch' });
+      box.checked = sichtWert(a, feld);
+      box.addEventListener('change', () => { sichtSetzen(a, feld, box.checked); sichtKnopf(); sichtbarkeitZeichnen(); });
+      return H.el('label', { class: 'schalter' }, [H.el('span', null, [a.name]), box]);
+    }));
+    $('sichtbarkeit').replaceChildren(reiter, kopf, liste);
     sichtKnopf();
   }
 

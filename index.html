@@ -98,23 +98,22 @@
 
     <section class="ansicht" data-ansicht="einstellungen" hidden>
       <button type="button" class="knopf zweit klein-knopf" id="einstellungen-zu">‹ Jarvis</button>
-      <div class="karte">
-        <h2>Apps wählen</h2>
+      <details class="karte einklapp">
+        <summary><h2>Apps wählen</h2><small>Was in Jarvis zu sehen ist</small></summary>
         <div id="auswahl"></div>
-      </div>
-      <div class="karte" id="sicht-karte" hidden>
-        <h2>Sichtbarkeit der Apps</h2>
-        <p class="leise">Wo eine App erscheint: bei dir in Jarvis, im Lu-Cockpit oder im User-Cockpit.</p>
+      </details>
+      <details class="karte einklapp" id="sicht-karte" hidden open>
+        <summary><h2>Sichtbarkeit der Apps</h2><small>Jarvis, Lu, User einzeln</small></summary>
         <div id="sichtbarkeit"></div>
         <button type="button" class="knopf breit" id="sicht-speichern" disabled>Gespeichert</button>
-      </div>
-      <div class="karte" id="konten-karte" hidden>
-        <h2>Kontoverwaltung</h2>
+      </details>
+      <details class="karte einklapp" id="konten-karte" hidden>
+        <summary><h2>Kontoverwaltung</h2><small>Konten und Freischaltung</small></summary>
         <p class="leise">Konten aus dem User-Cockpit. Pro Konto schaltest du Apps einzeln frei, die Person bekommt dann einen Hinweis. Ohne Freischaltung sieht und speichert ein Konto keine App.</p>
         <div id="konten-liste"></div>
-      </div>
-      <div class="karte">
-        <h2>Gruppen</h2>
+      </details>
+      <details class="karte einklapp">
+        <summary><h2>Gruppen</h2><small>Einladungscode, neue Gruppe</small></summary>
         <div id="gruppen-liste"></div>
         <form id="gruppe-beitreten" class="block" hidden>
           <label class="leise" for="beitritt-code">Einladungscode</label>
@@ -126,12 +125,12 @@
           <input id="neu-gruppe" type="text" maxlength="40" placeholder="Name der Gruppe">
           <button type="submit" class="knopf zweit">Gruppe anlegen</button>
         </form>
-      </div>
-      <div class="karte">
-        <h2>Konto</h2>
+      </details>
+      <details class="karte einklapp">
+        <summary><h2>Konto</h2><small>Anmeldung</small></summary>
         <p class="leise" id="konto-mail"></p>
         <button type="button" class="knopf zweit breit" id="hub-abmelden">Abmelden</button>
-      </div>
+      </details>
     </section>
 
     <section class="ansicht" data-ansicht="heute" hidden>

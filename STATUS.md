@@ -1,5 +1,10 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Runde 5 (Service Worker v75)
+- Einstellungen: jede Karte ist ein Einklapp-Fach mit einer Zeile Hinweis; Details erst beim Antippen. Warum: Julius will viele Details haben, aber erst wenn er sie braucht.
+- Sichtbarkeit der Apps: drei Reiter (Jarvis, Lu, User) mit Zähler „14 von 19“, ein Schalter pro App, „Alle an / Alle aus“ je Reiter. Vorher drei Schalter pro App untereinander (57 Zeilen). Warum: ein Tipp statt 19 für „alle bei Lu freischalten“. Speichern bleibt gesammelt.
+- Offen: Kontoverwaltung (Freischaltung je Konto) ist noch die lange Liste; Vorschlag: gleiche Reiter-Logik, wartet auf Julius.
+
 ## Stand 19.12.2026, Runde 4 (Service Worker v74)
 - Fertige Fokus-Runden zählen in „Meine Woche“ und im Wochenrückblick mit. Warum: der Timer soll etwas hinterlassen. Offen: Hintergrund-Benachrichtigung bewusst nicht gebaut (iOS erlaubt sie in der Web-App nur mit Push-Server).
 - Entscheidung: Verlauf bleibt lokal; Jarvis zeigt die leere Heute-Karte auf alten iOS-Versionen weiter, weil die Karte dort nur leer, nicht kaputt ist.

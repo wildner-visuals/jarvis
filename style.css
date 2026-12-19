@@ -807,3 +807,21 @@ body.dicht .kachel img, body.dicht .kachel .buchstabe { width: 40px; height: 40p
 /* ---------- Runde 3 (19. Dezember 2026): Fokus-Timer ---------- */
 .jetzt-knoepfe .fokus-knopf { grid-column: 1 / -1; }
 .fokus-knopf.laeuft { background: color-mix(in srgb, var(--akzent) 18%, transparent); border-color: var(--akzent); font-variant-numeric: tabular-nums; }
+
+/* ---------- Runde 5: Sichtbarkeit in drei Reitern ---------- */
+.sicht-reiter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--linie) 45%, transparent); margin: 6px 0 10px; }
+.sicht-reiter button { display: grid; gap: 1px; justify-items: center; min-height: 52px; border: 0; border-radius: 10px; background: transparent; color: var(--leise); font: inherit; cursor: pointer; }
+.sicht-reiter button b { font-size: 15px; }
+.sicht-reiter button small { font-size: 11px; }
+.sicht-reiter button.aktiv { background: var(--flaeche); color: var(--text); box-shadow: 0 1px 6px #0004; }
+.sicht-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
+.sicht-kopf .klein-knopf { margin-top: 0; }
+.sicht-liste { max-height: 52vh; overflow-y: auto; }
+
+details.einklapp > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; cursor: pointer; min-height: 44px; }
+details.einklapp > summary::-webkit-details-marker { display: none; }
+details.einklapp > summary h2 { margin: 0; }
+details.einklapp > summary small { color: var(--leise); font-size: 12px; margin-left: auto; text-align: right; }
+details.einklapp > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--leise); border-bottom: 2px solid var(--leise); transform: rotate(45deg); transition: transform .2s; flex: none; margin-left: 6px; }
+details.einklapp[open] > summary::after { transform: rotate(-135deg); }
+details.einklapp[open] > summary { margin-bottom: 8px; }
