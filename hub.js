@@ -46,6 +46,7 @@
   const $ = (id) => document.getElementById(id);
   let H = null;            // Hilfen aus app.js
   let ich = null;          // { id, email, meta, admin }
+  const SUPER_APP_SQL = false;   // auf true setzen, sobald supabase-super-app.sql in Supabase läuft
   let dbFehlt = false;     // supabase-super-app.sql noch nicht ausgeführt
 
   const lesen = (k, sonst) => { try { return JSON.parse(localStorage.getItem(k)) ?? sonst; } catch (e) { return sonst; } };
@@ -403,6 +404,8 @@
   }
   async function heuteLaden() {
     $('heute-datum').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' });
+    // Die Tabelle "eintraege" gibt es nur mit supabase-super-app.sql, die nie ausgeführt wurde: nicht mehr bei jedem Start anfragen
+    if (!SUPER_APP_SQL) { dbFehlt = true; return heuteZeichnen(null); }
     try {
       const liste = await H.api('eintraege?select=id,titel,inhalt,herkunft_app&datum=eq.' + window.JPlus.datum(new Date()) + '&order=erstellt_am');
       dbFehlt = false;
@@ -489,7 +492,7 @@
     async abgleichen() {
       if (!ich) return ich;
       try {
-        ich.admin = !!(await rpc('sa_ist_admin'));
+        ich.admin = !!(await rpc('ist_pan'));
         merken(schluessel('admin'), ich.admin);
         kacheln();
       } catch (e) { dbFehlt = /404/.test(e.message); }
