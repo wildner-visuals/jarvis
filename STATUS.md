@@ -1,5 +1,9 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Runde 3 (Service Worker v73)
+- Idee, Fokus-Timer: Knopf in „Jetzt zählt“ startet 25 Minuten. Restzeit im Knopf und im Tab-Titel, überlebt Neuladen, am Ende Vibration und Hinweis. Warum: Julius arbeitet in Blöcken, ein eigener Timer spart die Uhr-App. Offen: kein Ton und keine Push-Meldung, wenn Jarvis im Hintergrund ist.
+- Geprüft: Syntax und Vorschau am Mac. Nicht geprüft: iPhone.
+
 ## Stand 19.12.2026, Runde 2 (Service Worker v72)
 - Idee 1, Meine Woche: neues Fach mit sieben Balken (abgehakte Sitzungen pro Tag) und Serie. Zählt lokal ab dem ersten Öffnen. Warum: Julius sieht, was er geschafft hat, nicht nur was offen ist. Offen: Verlauf nur auf diesem Gerät, davor leer.
 - Idee 2, Wochenrückblick teilen: Text mit Sitzungen, YouTube-Aufrufe (letzte 7 Videos, nicht 7 Tage), Ideen, Wochenlimit, Termine.

@@ -803,3 +803,7 @@ body.dicht .kachel img, body.dicht .kachel .buchstabe { width: 40px; height: 40p
   body[data-zeit="abend"] { --glow: #5a2a6a55; }
   body[data-zeit="nacht"] { --glow: #0a183088; }
 }
+
+/* ---------- Runde 3 (19. Dezember 2026): Fokus-Timer ---------- */
+.jetzt-knoepfe .fokus-knopf { grid-column: 1 / -1; }
+.fokus-knopf.laeuft { background: color-mix(in srgb, var(--akzent) 18%, transparent); border-color: var(--akzent); font-variant-numeric: tabular-nums; }

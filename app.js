@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-19-runde-2';
+  const NEWS_ID = '2026-12-19-runde-3';
   const NEWS = [
+    ['Fokus-Timer:', 'Auf Heute startet ein Knopf eine 25-Minuten-Runde. Die Zeit läuft im Tab-Titel mit und überlebt ein Neuladen.'],
     ['Meine Woche:', 'Neues Fach im Dashboard: sieben Balken mit deinen abgehakten Sitzungen, Serie und ein Knopf zum Teilen des Wochenrückblicks (zählt ab jetzt auf diesem Handy).'],
     ['Tageszeit:', 'Der Schein oben im dunklen Look wechselt leise zwischen Morgen, Abend und Nacht.'],
     ['Zuletzt genutzt:', 'Im Dashboard stehen deine vier letzten Apps ganz oben. Mit dem Raster-Knopf wechselst du zu kleinen Kacheln, vier pro Zeile.'],
@@ -1583,6 +1584,30 @@
     if (sofort) start();
   }
   $('idee-knopf').addEventListener('click', () => ideeZeigen(true));
+
+  /* Fokus-Timer: 25 Minuten, überlebt ein Neuladen, Zeit steht auch im Tab-Titel */
+  const FOKUS_ENDE = 'jarvis.fokusEnde', TITEL0 = document.title;
+  let fokusTakt = 0;
+  function fokusTick() {
+    const ende = Number(localStorage.getItem(FOKUS_ENDE) || 0), rest = ende - Date.now();
+    const t = $('fokus-text'), k = $('fokus-knopf');
+    if (!ende) { clearInterval(fokusTakt); fokusTakt = 0; t.textContent = 'Fokus 25 Min'; k.classList.remove('laeuft'); document.title = TITEL0; return; }
+    if (rest <= 0) {
+      localStorage.removeItem(FOKUS_ENDE); fokusTick();
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      toast('Fokus-Runde geschafft. Kurz aufstehen und trinken.', 'gut');
+      return;
+    }
+    const m = Math.floor(rest / 60000), s = Math.floor((rest % 60000) / 1000);
+    t.textContent = 'Fokus ' + m + ':' + String(s).padStart(2, '0') + ' · Stopp';
+    k.classList.add('laeuft'); document.title = m + ':' + String(s).padStart(2, '0') + ' Fokus';
+    if (!fokusTakt) fokusTakt = setInterval(fokusTick, 1000);
+  }
+  $('fokus-knopf').addEventListener('click', () => {
+    if (localStorage.getItem(FOKUS_ENDE)) { localStorage.removeItem(FOKUS_ENDE); toast('Fokus gestoppt'); } else localStorage.setItem(FOKUS_ENDE, String(Date.now() + 25 * 60000));
+    fokusTick();
+  });
+  fokusTick();
 
   /* Suche über Termine, Projekte, Ideen, Sitzungen und Chat */
   /* Befehle: Schnellzugriff, solange das Suchfeld leer ist */
