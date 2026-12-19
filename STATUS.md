@@ -1,5 +1,11 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Runde 2 (Service Worker v72)
+- Idee 1, Meine Woche: neues Fach mit sieben Balken (abgehakte Sitzungen pro Tag) und Serie. Zählt lokal ab dem ersten Öffnen. Warum: Julius sieht, was er geschafft hat, nicht nur was offen ist. Offen: Verlauf nur auf diesem Gerät, davor leer.
+- Idee 2, Wochenrückblick teilen: Text mit Sitzungen, YouTube-Aufrufe (letzte 7 Videos, nicht 7 Tage), Ideen, Wochenlimit, Termine.
+- Look: Schein oben wechselt je nach Tageszeit (nur dunkler Look).
+- Geprüft: nur Syntax (node --check) und Vorschau am Mac. Nicht geprüft: iPhone, echte Daten.
+
 ## Stand 19.12.2026, Runde 1 (Service Worker v71)
 - Übersichtlicher: Kopfzeile ohne Zeilenumbruch („Stand 02:31 · vor 2 Min.“). Im Dashboard verschwindet die leere „Heute“-Karte samt „Die gemeinsame Tabelle ist noch nicht eingerichtet“. Warum: Die Meldung stand dauerhaft da, weil `supabase-super-app.sql` nie lief, und war reiner Lärm.
 - Idee 1, Zuletzt genutzt: vier letzte Apps als Chips oben im Dashboard (zählt auf diesem Gerät beim Tippen). Dazu ein Raster-Knopf für kompakte Kacheln (vier pro Zeile statt drei). Warum: 19 Apps heißt sieben Zeilen Scrollen.

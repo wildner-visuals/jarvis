@@ -787,3 +787,19 @@ body.dicht .kachel img, body.dicht .kachel .buchstabe { width: 40px; height: 40p
 .befehl { justify-content: flex-start; }
 .befehl > span:last-child { flex: 1; align-items: flex-start; text-align: left; }
 .befehl .sub { display: block; flex: none; max-width: none; text-align: left; font-size: 13px; }
+
+/* ---------- Runde 2 (19. Dezember 2026): Meine Woche, Tageszeit ---------- */
+.wb { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 130px; margin: 6px 0 10px; }
+.wb-spalte { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.wb-spalte b { font-size: 12px; min-height: 15px; font-variant-numeric: tabular-nums; color: var(--text); }
+.wb-balken { width: 100%; flex: 1; display: flex; align-items: flex-end; border-radius: 8px; background: color-mix(in srgb, var(--linie) 55%, transparent); overflow: hidden; }
+.wb-balken i { display: block; width: 100%; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, var(--akzent), var(--akzent2)); transform-origin: bottom; animation: wachsen .5s cubic-bezier(.2,.8,.3,1) both; }
+.wb-spalte:not(.mit) .wb-balken i { opacity: .25; }
+.wb-spalte small { font-size: 11px; color: var(--leise); text-transform: uppercase; letter-spacing: .4px; }
+.wb-spalte.heute small { color: var(--akzent); font-weight: 700; }
+/* Tageszeit: der Schein oben ändert sich leise */
+@media (prefers-color-scheme: dark) {
+  body[data-zeit="morgen"] { --glow: #3a5a8a66; }
+  body[data-zeit="abend"] { --glow: #5a2a6a55; }
+  body[data-zeit="nacht"] { --glow: #0a183088; }
+}

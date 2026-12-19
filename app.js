@@ -90,8 +90,10 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-19-runde-1';
+  const NEWS_ID = '2026-12-19-runde-2';
   const NEWS = [
+    ['Meine Woche:', 'Neues Fach im Dashboard: sieben Balken mit deinen abgehakten Sitzungen, Serie und ein Knopf zum Teilen des Wochenrückblicks (zählt ab jetzt auf diesem Handy).'],
+    ['Tageszeit:', 'Der Schein oben im dunklen Look wechselt leise zwischen Morgen, Abend und Nacht.'],
     ['Zuletzt genutzt:', 'Im Dashboard stehen deine vier letzten Apps ganz oben. Mit dem Raster-Knopf wechselst du zu kleinen Kacheln, vier pro Zeile.'],
     ['Diese Woche:', 'Bei Termine zeigt ein Streifen die nächsten sieben Tage mit Punkten, Antippen zeigt die Termine des Tages.'],
     ['Kontingent-Verlauf:', 'Unter Claude-Kontingent zeichnet Jarvis eine Linie der letzten 24 Stunden (sammelt ab jetzt, solange Jarvis offen ist).'],
@@ -641,6 +643,7 @@
   /* ---------- Ablauf ---------- */
   function gruss() {
     const h = new Date().getHours();
+    document.body.dataset.zeit = h < 5 ? 'nacht' : h < 11 ? 'morgen' : h < 17 ? 'tag' : h < 22 ? 'abend' : 'nacht';
     const wort = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : h < 22 ? 'Guten Abend' : 'Gute Nacht';
     let offen = 0;
     // Ab 20 Uhr: wie viel vom Tag noch offen ist, ohne Druck
@@ -1063,9 +1066,44 @@
     for (const id in lokal) if (!lokal[id].weg && new Date(lokal[id].zeit).toDateString() === heute) karte.set(id, { id: id, titel: lokal[id].titel, zeit: new Date(lokal[id].zeit).toISOString() });
     return [...karte.values()].sort((a, c) => String(c.zeit).localeCompare(String(a.zeit)));
   }
+  /* Meine Woche: wie viele Sitzungen pro Tag abgehakt wurden. Zählt nur auf diesem Handy, ab dem ersten Öffnen. */
+  const BILANZ = 'jarvis.bilanz';
+  const tagKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  function bilanzLesen() { try { return JSON.parse(localStorage.getItem(BILANZ) || '{}') || {}; } catch (e) { return {}; } }
+  function bilanzMerken(n) {
+    const o = bilanzLesen(), k = tagKey(new Date());
+    if (o[k] === undefined || n > o[k]) o[k] = n;
+    Object.keys(o).sort().slice(0, -45).forEach((x) => delete o[x]);
+    try { localStorage.setItem(BILANZ, JSON.stringify(o)); } catch (e) { /* voll: nur keine Bilanz */ }
+  }
+  function zeichneWocheBilanz() {
+    const o = bilanzLesen(), heute = new Date(); heute.setHours(12, 0, 0, 0);
+    const tage = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(heute.getTime() - i * 86400000); tage.push({ d, n: o[tagKey(d)] || 0, da: o[tagKey(d)] !== undefined }); }
+    const summe = tage.reduce((s, t) => s + t.n, 0), max = Math.max(1, ...tage.map((t) => t.n));
+    let serie = 0;
+    for (let i = 0; i < 45; i++) { const n = o[tagKey(new Date(heute.getTime() - i * 86400000))] || 0; if (n > 0) serie++; else if (i > 0) break; }
+    const aufrufe = (((w('content') || {}).verlauf) || []).slice(-7).reduce((s, x) => s + (x.aufrufe || 0), 0);
+    kurz('woche', summe ? summe + (summe === 1 ? ' Sitzung abgehakt' : ' Sitzungen abgehakt') : 'Noch nichts gezählt', serie > 1 ? serie + ' Tage' : '', serie > 1 ? 'gut' : '');
+    const box = $('woche-inhalt');
+    const balken = el('div', { class: 'wb', role: 'img', 'aria-label': 'Abgehakte Sitzungen der letzten sieben Tage' }, tage.map((t, i) => {
+      const s = el('i'); s.style.height = Math.max(4, Math.round((t.n / max) * 100)) + '%';
+      return el('div', { class: 'wb-spalte' + (i === 6 ? ' heute' : '') + (t.n ? ' mit' : '') }, [el('b', { text: t.n ? String(t.n) : '' }), el('div', { class: 'wb-balken' }, [s]), el('small', { text: t.d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '') })]);
+    }));
+    const teile = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'Wochenrückblick teilen' });
+    teile.addEventListener('click', () => {
+      const ko = w('kontingent'), f = ko && (ko.fenster || []).find((x) => /woche/i.test(x.label));
+      const termine = termineHeute().length;
+      teilen('Meine Woche', ['Meine Woche', summe + ' Sitzungen abgehakt' + (serie > 1 ? ' (' + serie + ' Tage in Folge)' : ''), aufrufe ? 'YouTube: ' + zahl(aufrufe) + ' Aufrufe (letzte 7 Videos)' : '', f ? 'Claude-Wochenlimit: ' + Math.max(0, 100 - f.verbraucht) + ' % übrig' : '', ((w('ideen') || {}).anzahl) ? ((w('ideen') || {}).anzahl) + ' Ideen gesammelt' : '', termine ? termine + ' Termine heute' : ''].filter(Boolean).join('\n'));
+    });
+    box.replaceChildren(balken, el('p', { class: 'leise klein', text: (Object.keys(o).length < 2 ? 'Gezählt wird ab heute auf diesem Handy. ' : '') + (serie > 1 ? 'Serie: ' + serie + ' Tage in Folge mit mindestens einer abgehakten Sitzung.' : 'Jeder Tag mit mindestens einer abgehakten Sitzung zählt für die Serie.') }), teile);
+  }
+
   function zeichneErledigt(b) {
     const k = $('erledigt-karte');
     const erl = heuteErledigtListe(b);
+    if (b) bilanzMerken(erl.length);
+    zeichneWocheBilanz();
     const fertig = ((b && b.zuletzt_fertig) || []);
     k.hidden = !b || !(erl.length || fertig.length);
     if (k.hidden) return;
