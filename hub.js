@@ -353,35 +353,44 @@
       H.toast('Freischaltung nicht gespeichert. Bitte später erneut.', 'warn');
     }
   }
+  // Pro Konto ein Reiter (waagerecht scrollbar), darunter eine ruhige Liste mit einem Schalter pro App
+  let kontoReiter = null;
+  async function alleFreischalten(konto, apps, an) {
+    const todo = apps.filter((a) => (FREIGABEN[konto.id] || new Set()).has(a.id) !== an);
+    if (!todo.length) return;
+    if (an && !confirm(todo.length + (todo.length === 1 ? ' App' : ' Apps') + ' für ' + konto.benutzername + ' freischalten? Es geht pro App ein Hinweis raus.')) return;
+    for (const a of todo) await freischalten(konto, a, an);
+  }
   function kontenZeichnen() {
     const box = $('konten-liste');
     const neu = KONTEN.filter((k) => k.rolle === 'user');
     const fest = KONTEN.filter((k) => k.rolle !== 'user');
     $('konten-knopf').textContent = 'Kontoverwaltung' + (neu.length ? ' (' + neu.length + ')' : '');
     if (kontenFehler) return box.replaceChildren(H.el('p', { class: 'leise', text: 'Konten gerade nicht erreichbar.' }));
+    const festText = fest.length ? [H.el('p', { class: 'leise klein', text: 'Feste Konten (volle Freigabe): ' + fest.map((k) => k.benutzername).join(', ') })] : [];
+    if (!neu.length) return box.replaceChildren(H.el('p', { class: 'leise', text: 'Noch niemand hat sich im User-Cockpit angemeldet.' }), ...festText);
     // Nur Apps, die im User-Cockpit überhaupt erscheinen dürfen (Schalter oben in der Sichtbarkeit)
     const frei = APPS.filter((a) => !SICHT[a.id] || SICHT[a.id].user_cockpit);
-    const zeilen = neu.map((k) => {
-      const set = FREIGABEN[k.id] || new Set();
-      const apps = frei.map((a) => {
-        const box = H.el('input', { type: 'checkbox', role: 'switch' });
-        box.checked = set.has(a.id);
-        box.addEventListener('change', () => freischalten(k, a, box.checked));
-        return H.el('label', { class: 'schalter' }, [H.el('span', { text: a.name }), box]);
-      });
-      const d = H.el('details', { class: 'konto-zeile' }, [
-        H.el('summary', null, [H.el('b', { text: k.benutzername }), H.el('span', { class: 'leise klein', text: set.size ? set.size + (set.size === 1 ? ' App' : ' Apps') : 'noch keine App' })]),
-        H.el('div', { class: 'leise klein', text: k.email + ' · seit ' + datum(k.angelegt) }),
-        ...apps
-      ]);
-      d.open = KONTO_OFFEN.has(k.id);   // beim Schalten nicht zuklappen
-      d.addEventListener('toggle', () => { d.open ? KONTO_OFFEN.add(k.id) : KONTO_OFFEN.delete(k.id); });
-      return d;
-    });
-    box.replaceChildren(
-      ...(zeilen.length ? zeilen : [H.el('p', { class: 'leise', text: 'Noch niemand hat sich im User-Cockpit angemeldet.' })]),
-      ...(fest.length ? [H.el('p', { class: 'leise klein', text: 'Feste Konten (volle Freigabe): ' + fest.map((k) => k.benutzername).join(', ') })] : [])
-    );
+    if (!kontoReiter || !neu.some((k) => k.id === kontoReiter)) kontoReiter = neu[0].id;
+    const k = neu.find((x) => x.id === kontoReiter), set = FREIGABEN[k.id] || new Set();
+    const reiter = H.el('div', { class: 'konto-reiter', role: 'tablist' }, neu.map((x) => {
+      const n = (FREIGABEN[x.id] || new Set()).size;
+      const t = H.el('button', { type: 'button', role: 'tab', class: x.id === kontoReiter ? 'aktiv' : '' }, [H.el('b', { text: x.benutzername }), H.el('small', { text: n ? n + (n === 1 ? ' App' : ' Apps') : 'keine App' })]);
+      t.setAttribute('aria-selected', x.id === kontoReiter ? 'true' : 'false');
+      t.addEventListener('click', () => { kontoReiter = x.id; kontenZeichnen(); });
+      return t;
+    }));
+    const nAn = frei.filter((a) => set.has(a.id)).length;
+    const alle = H.el('button', { type: 'button', class: 'knopf zweit klein-knopf', text: nAn === frei.length ? 'Alle aus' : 'Alle an' });
+    alle.addEventListener('click', () => alleFreischalten(k, frei, nAn !== frei.length));
+    const kopf = H.el('div', { class: 'sicht-kopf' }, [H.el('span', { class: 'leise klein', text: k.email + ' · seit ' + datum(k.angelegt) + ' · ' + nAn + ' von ' + frei.length }), alle]);
+    const liste = H.el('div', { class: 'sicht-liste' }, frei.map((a) => {
+      const sw = H.el('input', { type: 'checkbox', role: 'switch' });
+      sw.checked = set.has(a.id);
+      sw.addEventListener('change', () => freischalten(k, a, sw.checked));
+      return H.el('label', { class: 'schalter' }, [H.el('span', { text: a.name }), sw]);
+    }));
+    box.replaceChildren(reiter, kopf, liste, ...festText);
   }
 
   /* ---------- App-Auswahl (pro Person) ---------- */

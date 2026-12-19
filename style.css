@@ -825,3 +825,11 @@ details.einklapp > summary small { color: var(--leise); font-size: 12px; margin-
 details.einklapp > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--leise); border-bottom: 2px solid var(--leise); transform: rotate(45deg); transition: transform .2s; flex: none; margin-left: 6px; }
 details.einklapp[open] > summary::after { transform: rotate(-135deg); }
 details.einklapp[open] > summary { margin-bottom: 8px; }
+
+/* Runde 6: Konto-Reiter */
+.konto-reiter { display: flex; gap: 6px; overflow-x: auto; padding: 4px; margin: 6px 0 10px; border-radius: 14px; background: color-mix(in srgb, var(--linie) 45%, transparent); scrollbar-width: none; }
+.konto-reiter::-webkit-scrollbar { display: none; }
+.konto-reiter button { flex: none; display: grid; gap: 1px; justify-items: center; min-width: 92px; min-height: 52px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--leise); font: inherit; cursor: pointer; }
+.konto-reiter button b { font-size: 15px; }
+.konto-reiter button small { font-size: 11px; }
+.konto-reiter button.aktiv { background: var(--flaeche); color: var(--text); box-shadow: 0 1px 6px #0004; }

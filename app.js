@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-19-runde-5';
+  const NEWS_ID = '2026-12-19-runde-6';
   const NEWS = [
+    ['Kontoverwaltung:', 'Jedes User-Konto hat einen eigenen Reiter. Darunter schaltest du die Apps einzeln frei, oder mit „Alle an“ auf einmal.'],
     ['Einstellungen aufgeräumt:', 'Alle Karten sind eingeklappt, Details erst beim Antippen. Die Sichtbarkeit der Apps hat drei Reiter (Jarvis, Lu, User) mit „Alle an / Alle aus“.'],
     ['Fokus-Runden:', 'Fertige 25-Minuten-Runden zählt Jarvis jetzt in „Meine Woche“ mit.'],
     ['Fokus-Timer:', 'Auf Heute startet ein Knopf eine 25-Minuten-Runde. Die Zeit läuft im Tab-Titel mit und überlebt ein Neuladen.'],

@@ -1,5 +1,10 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Runde 6 (Service Worker v76)
+- Kontoverwaltung: ein Reiter pro User-Konto (scrollt waagerecht), darunter Zähler, E-Mail, Schalter je App und „Alle an / Alle aus“. Warum: jedes User-Cockpit wird einzeln freigeschaltet, die lange Akkordeon-Liste war zu unruhig.
+- „Alle an“ fragt vorher nach, weil pro App ein Hinweis an die Person geht (Datenbankfunktion konto_freischalten sendet pro Aufruf einen). Offen: ein Sammel-Hinweis wäre besser, braucht eine neue Datenbankfunktion.
+- Geprüft am Mac mit erfundenen Konten: Reiter wechseln, Zähler, Alle an. Nicht geprüft: echtes Freischalten (Hinweis geht an echte Personen), iPhone.
+
 ## Stand 19.12.2026, Runde 5 (Service Worker v75)
 - Einstellungen: jede Karte ist ein Einklapp-Fach mit einer Zeile Hinweis; Details erst beim Antippen. Warum: Julius will viele Details haben, aber erst wenn er sie braucht.
 - Sichtbarkeit der Apps: drei Reiter (Jarvis, Lu, User) mit Zähler „14 von 19“, ein Schalter pro App, „Alle an / Alle aus“ je Reiter. Vorher drei Schalter pro App untereinander (57 Zeilen). Warum: ein Tipp statt 19 für „alle bei Lu freischalten“. Speichern bleibt gesammelt.
