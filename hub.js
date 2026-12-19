@@ -20,6 +20,7 @@
     { id: 'levelirl', name: 'Level-IRL', farbe: '#b4f06a', ordner: 'levelirl', nur: true },
     { id: 'rauchfrei', name: 'Rauchfrei', farbe: '#6fd0ff', ordner: 'rauchfrei', nur: true },
     { id: 'lager', name: 'Lager', farbe: '#d9b98a', ordner: 'lager', nur: true },
+    { id: 'kammer', name: 'Kammer', farbe: '#8fc7b5', ordner: 'kammer', nur: true },
     { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#f2a65a', ordner: 'lougenuss', nur: true },
     { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4fd1b8', ordner: 'finanzrechner', nur: true },
     { id: 'tagebuch', name: 'Tagebuch', farbe: '#d6b4fc', ordner: 'tagebuch', nur: true },
@@ -35,7 +36,7 @@
     { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' }
   ];
   // Adresse der Einzel-App zum Weitergeben
-  const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
+  const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
   const adresse = (a) => 'https://wildner-visuals.github.io/' + (a.repo || WEB[a.id]) + '/';
   // Sichtbarkeit aus der Datenbank (Tabelle app_sichtbarkeit, nur Julius ändert sie). Ohne Eintrag gilt die alte Regel mit „nur“.
   let SICHT = {};

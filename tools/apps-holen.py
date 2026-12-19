@@ -32,6 +32,7 @@ LISTE = {
     "levelirl": ("Level-IRL", "levelirl-"),
     "rauchfrei": ("Rauchfrei", "rauchfrei-"),
     "lager": ("Lager", "lager-"),
+    "kammer": ("Kammer", "kammer-"),
     "lougenuss": ("Lougenuss-Cockpit", "lougenuss-cockpit-"),
     "arbeitsbuch": ("../Arbeitsbuch", "arbeitsbuch-"),
 }
