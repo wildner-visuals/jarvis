@@ -343,7 +343,7 @@
     } else {
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
     }
-    kurz('kontingent', (knapp ? [knapp, ...stände] : stände).join(' · ') || 'Noch keine Werte', '', knapp ? 'schlecht' : '');
+    kurz('kontingent', stände.join(' · ') || 'Noch keine Werte', knapp ? 'knapp' : '', knapp ? 'schlecht' : '');
 
     const tb = w('tagesbot');
     const tk = $('tagesbot-inhalt');
@@ -652,8 +652,8 @@
     let offen = 0;
     // Ab 20 Uhr: wie viel vom Tag noch offen ist, ohne Druck
     if (h >= 20) { try { offen = punkteOffen().length; } catch (e) { offen = 0; } }
-    $('gruss').textContent = wort + ' · ' + new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
-      + (offen ? ` · noch ${offen} offen` : '');
+    const g = $('gruss');
+    g.replaceChildren(el('span', { class: 'gruss-wort', text: wort }), el('span', { class: 'gruss-datum', text: new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + (offen ? ` · noch ${offen} offen` : '') }));
   }
   const reiterStelle = {};   // wo man in jedem Reiter war
   function tab(name) {

@@ -1,5 +1,11 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Optik Runde 1 von 3: Heute (Service Worker v78)
+- Begrüßung zweizeilig: kleines „GUTEN MORGEN“, darunter das Datum groß. Warum: vorher hing ein „·“ am Zeilenende und das Datum brach mitten ab.
+- Drei Aktionen („Idee einsprechen“, „Ich habe Zeit“, „Fokus 25 Min“) sind gleich große Kacheln mit Symbol über dem Text, statt zwei Knöpfe plus einer breiten Zeile. Warum: ruhiger, ein Blick, alle drei gleich wichtig.
+- Leere „Deine Apps direkt hier“-Karte linksbündig und niedriger. Claude-Kontingent: Zeile zeigt nur die Werte, „knapp“ steht als rote Kapsel rechts. Warum: „Leer Sonntag um 20:33 · 5 Std. …“ wurde abgeschnitten; die Prognose steht aufgeklappt weiter im Fach.
+- Geprüft am Mac (390 px) mit erfundenen Daten. Nicht geprüft: iPhone, heller Look.
+
 ## Stand 19.12.2026, Runde 6b (Service Worker v77)
 - „Alle an“ in der Kontoverwaltung schickt jetzt einen gemeinsamen Hinweis („Neue Apps freigeschaltet: …“) statt einen pro App. Dafür neue Datenbankfunktion `konto_freischalten_viele` (Projekt Privat, nur Julius darf sie aufrufen, die alte Funktion bleibt). Warum: 19 Hinweise auf einmal wären Spam. Nicht geprüft: echter Aufruf (würde echte Hinweise auslösen).
 
