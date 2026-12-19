@@ -178,6 +178,12 @@
     <div class="aktionen"><button class="knopf" id="cloud-abgleich">Mit Cloud abgleichen (nur Pan)</button></div>
     <div class="aktionen"><button class="knopf zweit" id="cloud-abmelden">Abmelden</button></div>
     <div class="klein" id="cloud-status"></div>
+    <h2 style="margin-top:18px">App-Sperre</h2>
+    <div class="klein">Nach der Anmeldung mit dem Pan-Passwort kannst du hier einen 4-stelligen Code festlegen. Beim Öffnen reicht dann der Code (auch ohne Internet), optional Face ID.</div>
+    <div class="aktionen"><button class="knopf" id="sperre-code">Code festlegen</button></div>
+    <div class="aktionen"><button class="knopf zweit" id="sperre-face">Face ID aktivieren</button></div>
+    <div class="aktionen"><button class="knopf zweit" id="sperre-weg" hidden>Code entfernen</button></div>
+    <div class="klein" id="sperre-status"></div>
     <label for="imp-datei">Sicherung wiederherstellen (.json)</label>
     <input type="file" id="imp-datei" accept=".json,application/json">
     <div class="klein" style="margin-top:12px">Tipp: In Safari auf „Teilen → Zum Home-Bildschirm“ tippen, dann startet die App wie eine normale App.</div>
@@ -504,6 +510,25 @@ $('cloud-abgleich').onclick = async () => {
   try { $('cloud-status').textContent = await ArbeitsCloud.abgleichen(); }
   catch (e) { $('cloud-status').textContent = e.message; }
 };
+function sperreZeigen() {
+  const st = ArbeitsCloud.sperrStatus();
+  $('sperre-code').textContent = st.code ? 'Code ändern' : 'Code festlegen';
+  $('sperre-face').hidden = !st.code || st.face || !st.faceMoeglich;
+  $('sperre-weg').hidden = !st.code;
+  $('sperre-status').textContent = st.code ? 'Code aktiv' + (st.face ? ', Face ID aktiv.' : '.') : 'Keine Sperre über Code, nur Passwort.';
+}
+$('sperre-code').onclick = async () => {
+  const c = prompt('Neuer 4-stelliger Code:'); if (c === null) return;
+  const c2 = prompt('Code zur Bestätigung noch einmal eingeben:'); if (c2 === null) return;
+  try { if (c !== c2) throw new Error('Die beiden Codes sind nicht gleich.'); await ArbeitsCloud.codeSetzen(c); $('sperre-status').textContent = 'Code gespeichert.'; sperreZeigen(); }
+  catch (e) { $('sperre-status').textContent = e.message; }
+};
+$('sperre-face').onclick = async () => {
+  try { await ArbeitsCloud.faceEinrichten(); sperreZeigen(); }
+  catch (e) { $('sperre-status').textContent = 'Face ID nicht eingerichtet: ' + (e.message || e.name); }
+};
+$('sperre-weg').onclick = () => { if (confirm('Code und Face ID entfernen? Beim Öffnen fragt die App dann wieder das Passwort.')) { ArbeitsCloud.codeEntfernen(); sperreZeigen(); } };
+sperreZeigen();
 $('cloud-abmelden').onclick = () => { $('cloud-status').textContent = ArbeitsCloud.abmelden(); };
 $('imp-datei').onchange = ev => {
   const datei = ev.target.files[0];

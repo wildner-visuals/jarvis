@@ -103,27 +103,125 @@
   /* Entfernt nur die Anmeldung auf diesem Gerät. Die Einträge bleiben erhalten. Danach fragt die App wieder nach dem Passwort. */
   function abmelden() { lsDel(SK); location.reload(); return 'Abgemeldet.'; }
 
-  /* Passwortabfrage bei jedem Öffnen. Die App bleibt bis zur Anmeldung verdeckt. Braucht Internet für die Anmeldung. */
-  function sperre() {
+  /* ---------- App-Sperre: 4-stelliger Code und optional Face ID ----------
+     Der Code wird nur als Hash (PBKDF2 mit Salt) auf diesem Gerät gespeichert, nie im Klartext und nie in der Cloud.
+     Face ID/Touch ID läuft über WebAuthn (Plattform-Authenticator) als reine Entsperr-Abfrage auf dem Gerät.
+     Voraussetzung: einmal mit dem Pan-Passwort angemeldet. Nach 5 falschen Codes ist wieder das Passwort nötig. */
+  const PK = 'arbeitsbuch-code', FK = 'arbeitsbuch-faceid', ZK = 'arbeitsbuch-code-fehler';
+  const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const unhex = (h) => new Uint8Array(h.match(/../g).map((x) => parseInt(x, 16)));
+  async function hashen(code, saltHex) {
+    const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: unhex(saltHex), iterations: 150000, hash: 'SHA-256' }, m, 256));
+  }
+  const codeGesetzt = () => !!lsGet(PK);
+  const faceGesetzt = () => !!lsGet(FK);
+  async function codeSetzen(code) {
+    if (!sitzung()) throw new Error('Bitte erst mit dem Pan-Passwort anmelden.');
+    if (!/^\d{4}$/.test(code)) throw new Error('Der Code muss genau 4 Ziffern haben.');
+    const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+    lsSet(PK, JSON.stringify({ salt, hash: await hashen(code, salt) })); lsDel(ZK);
+  }
+  async function codePruefen(code) {
+    let d; try { d = JSON.parse(lsGet(PK)); } catch (e) { d = null; }
+    return !!d && (await hashen(code, d.salt)) === d.hash;
+  }
+  function codeEntfernen() { lsDel(PK); lsDel(FK); lsDel(ZK); }
+  const faceMoeglich = () => !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+  async function faceEinrichten() {
+    if (!codeGesetzt()) throw new Error('Lege zuerst einen Code fest.');
+    if (!faceMoeglich()) throw new Error('Face ID geht hier nicht (nur in Safari/Home-Bildschirm-App über https).');
+    const c = await navigator.credentials.create({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      rp: { name: 'Arbeitsbuch' }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'pan', displayName: 'Pan' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
+      timeout: 60000 } });
+    lsSet(FK, hex(c.rawId));
+  }
+  async function faceFragen() {
+    const id = lsGet(FK); if (!id) return false;
+    try {
+      await navigator.credentials.get({ publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: unhex(id) }],
+        userVerification: 'required', timeout: 60000 } });
+      return true;
+    } catch (e) { return false; }
+  }
+  const sperrStatus = () => ({ code: codeGesetzt(), face: faceGesetzt(), faceMoeglich: faceMoeglich() });
+
+  const BOX = 'position:fixed;inset:0;z-index:99999;background:#14181c;color:#eaeff3;display:flex;align-items:center;justify-content:center;padding:24px;font:16px system-ui,-apple-system,sans-serif';
+  const EING = 'width:100%;box-sizing:border-box;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #2b333b;background:#1d2329;color:#eaeff3;font:inherit';
+  const GOLD = 'width:100%;padding:13px;border:0;border-radius:10px;background:#d8b26e;color:#14181c;font:inherit;font-weight:600';
+  const ZWEIT = 'width:100%;padding:12px;margin-top:10px;border:1px solid #2b333b;border-radius:10px;background:none;color:#9aa6b2;font:inherit';
+
+  /* Passwort-Maske (Erstanmeldung, oder wenn Code vergessen/gesperrt) */
+  function passwortMaske() {
     const box = document.createElement('div');
-    box.id = 'anmeldung';
-    box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#14181c;color:#eaeff3;display:flex;align-items:center;justify-content:center;padding:24px;font:16px system-ui,-apple-system,sans-serif';
+    box.id = 'anmeldung'; box.style.cssText = BOX;
     box.innerHTML = '<form style="width:100%;max-width:320px">' +
       '<h1 style="font-size:22px;margin:0 0 12px">Arbeitsbuch</h1>' +
       '<label style="font-size:13px;color:#9aa6b2">Passwort (Pan)</label>' +
-      '<input id="anm-pw" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #2b333b;background:#1d2329;color:#eaeff3;font:inherit">' +
+      '<input id="anm-pw" type="password" autocomplete="current-password" required style="' + EING + '">' +
       '<div id="anm-fehler" role="alert" style="color:#ff7a7a;min-height:1.2em;font-size:14px"></div>' +
-      '<button type="submit" style="width:100%;padding:13px;border:0;border-radius:10px;background:#d8b26e;color:#14181c;font:inherit;font-weight:600">Anmelden</button></form>';
+      '<button type="submit" style="' + GOLD + '">Anmelden</button></form>';
     document.body.appendChild(box);
     const pw = box.querySelector('#anm-pw'), fehler = box.querySelector('#anm-fehler'), knopf = box.querySelector('button');
     box.querySelector('form').addEventListener('submit', async (ev) => {
       ev.preventDefault(); fehler.textContent = ''; knopf.disabled = true;
-      try { await anmelden(pw.value); box.remove(); }
+      try { await anmelden(pw.value); lsDel(ZK); box.remove(); }
       catch (e) { fehler.textContent = e.message === 'Failed to fetch' ? 'Keine Verbindung. Zum Anmelden braucht die App Internet.' : e.message; knopf.disabled = false; pw.select(); }
     });
     pw.focus();
   }
+
+  /* Code-Maske: 4 Ziffern, Face ID wird beim Öffnen automatisch angeboten */
+  function codeMaske() {
+    const box = document.createElement('div');
+    box.id = 'anmeldung'; box.style.cssText = BOX;
+    box.innerHTML = '<div style="width:100%;max-width:320px;text-align:center">' +
+      '<h1 style="font-size:22px;margin:0 0 6px">Arbeitsbuch</h1>' +
+      '<div style="font-size:14px;color:#9aa6b2;margin-bottom:14px">Code eingeben</div>' +
+      '<div id="pk-punkte" style="font-size:30px;letter-spacing:10px;height:40px">○○○○</div>' +
+      '<div id="pk-fehler" role="alert" style="color:#ff7a7a;min-height:1.4em;font-size:14px;margin-bottom:8px"></div>' +
+      '<div id="pk-feld" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>' +
+      (faceGesetzt() ? '<button id="pk-face" style="' + ZWEIT + '">Mit Face ID entsperren</button>' : '') +
+      '<button id="pk-pw" style="' + ZWEIT + '">Mit Passwort anmelden</button></div>';
+    document.body.appendChild(box);
+    const punkte = box.querySelector('#pk-punkte'), fehler = box.querySelector('#pk-fehler'), feld = box.querySelector('#pk-feld');
+    let eingabe = '', sperre = false;
+    const zeigen = () => { punkte.textContent = '●'.repeat(eingabe.length) + '○'.repeat(4 - eingabe.length); };
+    const auf = () => box.remove();
+    const taste = (t, wert) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.style.cssText = 'padding:16px 0;font:600 22px system-ui;border:0;border-radius:12px;background:#1d2329;color:#eaeff3' + (wert === null ? ';visibility:hidden' : '');
+      b.addEventListener('click', () => druecken(wert)); feld.appendChild(b);
+    };
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach((z) => taste(z, z));
+    taste('', null); taste('0', '0'); taste('⌫', 'x');
+    async function druecken(w) {
+      if (sperre || w === null) return;
+      fehler.textContent = '';
+      if (w === 'x') { eingabe = eingabe.slice(0, -1); zeigen(); return; }
+      if (eingabe.length >= 4) return;
+      eingabe += w; zeigen();
+      if (eingabe.length < 4) return;
+      sperre = true;
+      if (await codePruefen(eingabe)) { lsDel(ZK); auf(); return; }
+      const n = (parseInt(lsGet(ZK), 10) || 0) + 1; lsSet(ZK, String(n));
+      eingabe = ''; zeigen(); sperre = false;
+      if (n >= 5) { lsDel(ZK); box.remove(); passwortMaske(); return; }
+      fehler.textContent = 'Code stimmt nicht (' + n + ' von 5).';
+    }
+    box.querySelector('#pk-pw').addEventListener('click', () => { box.remove(); passwortMaske(); });
+    const fb = box.querySelector('#pk-face');
+    const face = async () => { if (await faceFragen()) auf(); };
+    if (fb) { fb.addEventListener('click', face); face(); }
+  }
+
+  /* Beim Öffnen: mit Code (und Sitzung vorhanden) nur Code/Face ID, sonst Passwort */
+  function sperre() { (codeGesetzt() && sitzung()) ? codeMaske() : passwortMaske(); }
   sperre();
 
-  window.ArbeitsCloud = { abgleichen, spaeter, abmelden };
+  window.ArbeitsCloud = { abgleichen, spaeter, abmelden, sperrStatus, codeSetzen, codeEntfernen, faceEinrichten };
 })();
