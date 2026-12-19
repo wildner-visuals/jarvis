@@ -90,8 +90,12 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-18-meine-apps';
+  const NEWS_ID = '2026-12-19-runde-1';
   const NEWS = [
+    ['Zuletzt genutzt:', 'Im Dashboard stehen deine vier letzten Apps ganz oben. Mit dem Raster-Knopf wechselst du zu kleinen Kacheln, vier pro Zeile.'],
+    ['Diese Woche:', 'Bei Termine zeigt ein Streifen die nächsten sieben Tage mit Punkten, Antippen zeigt die Termine des Tages.'],
+    ['Kontingent-Verlauf:', 'Unter Claude-Kontingent zeichnet Jarvis eine Linie der letzten 24 Stunden (sammelt ab jetzt, solange Jarvis offen ist).'],
+    ['Befehle in der Suche:', 'Die Lupe zeigt bei leerem Feld Schnellbefehle: Idee einsprechen, Ich habe Zeit, Sitzungen durchlesen, Aktualisieren, Chat.'],
     ['Meine Apps auf Heute:', 'Habits abhaken, To-Dos (Heute, Woche, Monat, Paar) und Einkaufsliste direkt auf der Heute-Seite. Alles landet sofort in der App.'],
     ['Du bestimmst:', 'ganz unten „Heute anpassen“. Apps ein- und ausschalten, Teile und Listen wählen, Reihenfolge ändern.'],
     ['Heute ist kompakter:', 'Jeder Bereich ist eine Zeile mit Kurzstand. Antippen klappt ihn auf, und er bleibt so.'],
@@ -238,7 +242,7 @@
     const alt = !n || Date.now() - new Date(n).getTime() > 20 * 60 * 1000;
     const stand = n ? new Date(n).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
     const heute = n && new Date(n).toDateString() === new Date().toDateString();
-    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : (alt ? 'Mac sendet nicht · ' : 'Stand ') + (heute ? stand.split(', ')[1] + ' Uhr' : stand) + vorText(n);
+    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : (alt ? 'Mac sendet nicht · ' : 'Stand ') + (heute ? stand.split(', ')[1] : stand) + vorText(n);
     $('stand').classList.toggle('warnung', alt);
     return stand;
   }
@@ -275,6 +279,33 @@
     });
   });
 
+  /* Kontingent-Verlauf: alle 15 Minuten ein Messpunkt, 7 Tage lang, nur auf diesem Gerät.
+     Gemessen wird nur, solange Jarvis offen ist; Lücken bleiben Lücken. */
+  const KV = 'jarvis.kv';
+  function kvMerken(ko) {
+    const rest = (re) => { const f = (ko.fenster || []).find((x) => re.test(x.label)); return f ? Math.max(0, 100 - f.verbraucht) : null; };
+    let l = []; try { l = JSON.parse(localStorage.getItem(KV) || '[]'); } catch (e) { l = []; }
+    const jetzt = Date.now();
+    if (l.length && jetzt - l[l.length - 1][0] < 900000) return;
+    l.push([jetzt, rest(/stunden/i), rest(/woche/i)]);
+    l = l.filter((p) => p[0] > jetzt - 7 * 86400000).slice(-700);
+    try { localStorage.setItem(KV, JSON.stringify(l)); } catch (e) { /* voll: nur kein Verlauf */ }
+  }
+  function kvLinie() {
+    let l = []; try { l = JSON.parse(localStorage.getItem(KV) || '[]'); } catch (e) { l = []; }
+    const von = Date.now() - 24 * 3600000, p = l.filter((x) => x[0] >= von && x[1] !== null);
+    if (p.length < 3) return el('p', { class: 'leise klein', text: 'Verlauf: wird ab jetzt auf diesem Gerät gesammelt (alle 15 Minuten, solange Jarvis offen ist).' });
+    const B = 300, H = 64, x = (t) => ((t - von) / (Date.now() - von)) * B, y = (v) => H - (v / 100) * (H - 4) - 2;
+    // Beim Zurücksetzen des Fensters springt der Wert nach oben: dort die Linie unterbrechen
+    let d = '';
+    p.forEach((q, i) => { const v = p[i - 1]; d += (!v || q[1] > v[1] + 8 || q[0] - v[0] > 3600000 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1) + ' '; });
+    const svg = '<svg viewBox="0 0 ' + B + ' ' + H + '" class="kv-linie" role="img" aria-label="Verlauf des 5-Stunden-Limits, 24 Stunden"><line x1="0" y1="' + y(15) + '" x2="' + B + '" y2="' + y(15) + '" class="kv-knapp"/><path d="' + d + '"/></svg>';
+    const box = el('div', { class: 'kv' });
+    box.innerHTML = svg;
+    box.append(el('div', { class: 'kv-fuss' }, [el('span', { text: '24 Std. zurück' }), el('span', { text: '5-Std.-Limit, Rest in %' }), el('span', { text: 'jetzt' })]));
+    return box;
+  }
+
   function zeichneHeute() {
     const b = w('briefing');
     $('briefing').textContent = typeof b === 'string' ? b : '–';
@@ -300,6 +331,8 @@
           el('div', { class: 'sub', text: prognoseText(p) })
         ]));
       });
+      kvMerken(ko);
+      kk.append(kvLinie());
       if (ko.stand) kk.append(el('div', { class: 'leise klein', text: 'Stand ' + new Date(ko.stand * 1000).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }));
     } else {
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
@@ -428,10 +461,36 @@
     box.hidden = !x;
     if (x) box.replaceChildren(el('span', { class: 'leise klein', text: 'Nächster Termin' }), el('span', { text: feld(x[0], ['titel', 'text', 'name', 'was']) + ' · ' + P.tageText(x[1]) }));
   }
+  /* Wochenstreifen: sieben Tage ab heute, Punkte = Termine, Tippen zeigt die Termine des Tages */
+  let wocheTag = 0;
+  function zeichneWoche(t) {
+    const box = $('termine-woche');
+    const heute = new Date(); heute.setHours(0, 0, 0, 0);
+    const alle = (t.naechste || []).filter((n) => typeof n !== 'string').map((n) => ({ n, z: P.terminZeit(n, new Date()) }));
+    const streifen = el('div', { class: 'woche', role: 'group', 'aria-label': 'Sieben Tage ab heute' });
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(heute.getTime() + i * 86400000);
+      const hier = alle.filter((a) => a.z.tage === i);
+      const b = el('button', { type: 'button', class: 'woche-tag' + (i === 0 ? ' heute' : '') + (i === wocheTag ? ' aktiv' : '') + (hier.length ? ' mit' : ''), 'aria-pressed': String(i === wocheTag), 'aria-label': d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + hier.length + (hier.length === 1 ? ' Termin' : ' Termine') }, [
+        el('small', { text: d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '') }),
+        el('b', { text: String(d.getDate()) }),
+        el('span', { class: 'woche-punkte', 'aria-hidden': 'true' }, hier.slice(0, 3).map(() => el('i')))
+      ]);
+      b.addEventListener('click', () => { wocheTag = i; zeichneWoche(t); });
+      streifen.append(b);
+    }
+    const tag = alle.filter((a) => a.z.tage === wocheTag).sort((a, c) => (a.z.min ?? 0) - (c.z.min ?? 0));
+    const d0 = new Date(heute.getTime() + wocheTag * 86400000);
+    const kopf = wocheTag === 0 ? 'Heute' : wocheTag === 1 ? 'Morgen' : d0.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    box.replaceChildren(streifen, el('div', { class: 'woche-liste' }, tag.length
+      ? tag.map(({ n }) => zeile([el('div', { text: feld(n, ['titel', 'text', 'name', 'was']) }), el('div', { class: 'sub', text: [n.uhrzeit, n.bereich].filter(Boolean).join(' · ') })]))
+      : [el('p', { class: 'leise klein', text: kopf + ': frei.' })]));
+  }
   function zeichneTermine() {
     const t = w('termine') || {};
     terminZaehler(t);
     naechsterTermin(t);
+    zeichneWoche(t);
     for (const [id, liste] of [['termine-naechste', t.naechste], ['termine-ueberfaellig', t.ueberfaellig]]) {
       const box = $(id);
       box.replaceChildren();
@@ -1488,12 +1547,29 @@
   $('idee-knopf').addEventListener('click', () => ideeZeigen(true));
 
   /* Suche über Termine, Projekte, Ideen, Sitzungen und Chat */
+  /* Befehle: Schnellzugriff, solange das Suchfeld leer ist */
+  function befehle() {
+    const sym = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+    const liste = [
+      ['Idee einsprechen', 'Sprechen oder tippen', sym('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), () => ideeZeigen(true)],
+      ['Ich habe Zeit', 'Zwei Vorschläge für jetzt', sym('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'), () => zeitZeigen(Number(lesen('jarvis.zeit', 15)) || 15)],
+      ['Alle Sitzungen durchlesen', sitzungenOffen().length + ' offen', sym('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), () => { if (sitzungenOffen().length) kartenStart(); else toast('Keine offenen Sitzungen.', 'info'); }],
+      ['Aktualisieren', 'Mac-Stand neu holen', sym('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>'), () => $('neu-laden').click()],
+      ['Zum Chat', 'Jarvis etwas schreiben', sym('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), () => tab('chat')]
+    ];
+    return [el('div', { class: 'kleinbuchstaben', text: 'Befehle' }), ...liste.map(([t, s, svg, tun]) => {
+      const sy = el('span', { class: 'befehl-sym' }); sy.innerHTML = svg;
+      const b = el('button', { class: 'treffer-zeile befehl', type: 'button' }, [sy, el('span', null, [el('span', { text: t }), el('span', { class: 'sub', text: s })])]);
+      b.addEventListener('click', () => { plusZu(); tun(); });
+      return b;
+    })];
+  }
   async function sucheZeigen() {
     const feldSuche = el('input', { type: 'search', id: 'suche-feld', placeholder: 'Termin, Projekt, Idee …', 'aria-label': 'Suchen', autocomplete: 'off', enterkeyhint: 'search' });
     const treffer = el('div', { class: 'treffer', 'aria-live': 'polite' });
     const zeigen = () => {
       const liste = P.suchen(P.verzeichnis(w, sitzungenOffen(), chatZeilen), feldSuche.value);
-      if (!feldSuche.value.trim()) return treffer.replaceChildren(leer('Durchsucht Termine, Projekte, Ideen, Sitzungen und Chat.'));
+      if (!feldSuche.value.trim()) return treffer.replaceChildren(...befehle(), leer('Oder tippen: durchsucht Termine, Projekte, Ideen, Sitzungen und Chat.'));
       if (!liste.length) return treffer.replaceChildren(leer('Nichts gefunden. Versuch ein kürzeres Wort.'));
       treffer.replaceChildren(...['Termine', 'Projekte', 'Ideen', 'Sitzungen', 'Chat'].flatMap((art) => {
         const t = liste.filter((x) => x.art === art);

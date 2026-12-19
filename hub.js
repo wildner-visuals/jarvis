@@ -72,7 +72,31 @@
     const k = H.el('a', { class: 'kachel', href: a.repo ? adresse(a) : 'apps/' + a.ordner + '/' }, [bild, H.el('span', { text: a.name })]);
     k.style.setProperty('--c', a.farbe);
     k.dataset.id = a.id; k.dataset.name = a.name.toLowerCase(); k.draggable = false;
+    k.addEventListener('click', () => nutzen(a.id));
     return k;
+  }
+  /* Zuletzt genutzt: zählt auf diesem Gerät, welche Kachel du öffnest */
+  const nutzungLesen = () => lesen(schluessel('nutzung'), {});
+  function nutzen(id) { const n = nutzungLesen(); n[id] = { n: ((n[id] || {}).n || 0) + 1, t: Date.now() }; merken(schluessel('nutzung'), n); }
+  function zuletztZeigen(alle) {
+    const n = nutzungLesen();
+    const liste = alle.filter((a) => n[a.id]).sort((x, y) => n[y.id].t - n[x.id].t).slice(0, 4);
+    $('zuletzt-box').hidden = !liste.length;
+    $('zuletzt').replaceChildren(...liste.map((a) => {
+      const bild = a.repo
+        ? (a.bild ? H.el('img', { src: '/' + a.repo + '/icons/icon-192.png', alt: '', width: '30', height: '30' }) : H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] }))
+        : H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '30', height: '30', decoding: 'async' });
+      const c = H.el('a', { class: 'chip-app', href: a.repo ? adresse(a) : 'apps/' + a.ordner + '/' }, [bild, H.el('span', { text: a.name })]);
+      c.style.setProperty('--c', a.farbe);
+      c.addEventListener('click', () => nutzen(a.id));
+      return c;
+    }));
+  }
+  // Kompakte Ansicht: vier schmale Kacheln pro Zeile (gilt auf allen Geräten gleich pro Gerät)
+  function dichteSetzen(an) {
+    document.body.classList.toggle('dicht', an);
+    $('dichte').setAttribute('aria-pressed', String(an));
+    $('dichte').setAttribute('aria-label', an ? 'Große Kacheln' : 'Kompakte Ansicht');
   }
   // Eigene Gruppen (auf allen Geräten gleich, liegen beim Konto): { eigene: [{ id, name }], zu: { kachelId: gruppenId } }
   const gruppen = () => lesen(schluessel('gruppen'), { eigene: [], zu: {} });
@@ -133,6 +157,7 @@
     boxen.apps.replaceChildren(); boxen.web.replaceChildren();
     alle.forEach((a) => (boxen[g.zu[a.id]] || boxen[SEITEN.includes(a) ? 'web' : 'apps']).append(kachel(a)));
     $('gruppe-web').hidden = !meineSeiten().length && !boxen.web.children.length;
+    zuletztZeigen(alle);
     const anzahl = boxen.apps.children.length;
     $('apps-zahl').textContent = anzahl + (anzahl === 1 ? ' App' : ' Apps');
     if (!alle.length) boxen.apps.append(H.el('p', { class: 'leise', text: 'Alle Apps ausgeblendet. Unten in den Einstellungen wieder einschalten.' }));
@@ -390,9 +415,8 @@
   function heuteZeichnen(liste) {
     const box = $('heute-eintraege');
     box.replaceChildren();
-    if (dbFehlt) return box.append(H.el('p', { class: 'leise', text: 'Die gemeinsame Tabelle ist noch nicht eingerichtet.' }));
-    if (!liste) return box.append(H.el('p', { class: 'leise', text: 'Gerade nicht erreichbar.' }));
-    if (!liste.length) return box.append(H.el('p', { class: 'leise', text: 'Heute steht nichts an.' }));
+    // Nichts zu zeigen: Karte bleibt leer und wird ausgeblendet (CSS), statt „noch nicht eingerichtet“ oder „nichts an“ zu melden
+    if (dbFehlt || !liste || !liste.length) return;
     liste.forEach((x) => {
       const knopf = H.el('button', { type: 'button', class: 'knopf zweit klein-knopf', text: 'Übergeben' });
       knopf.addEventListener('click', () => H.blatt('Eintrag übergeben', [['Kommt noch:', '„' + x.titel + '“ an eine andere App übergeben ist in dieser Ausbaustufe nur vorbereitet.']]));
@@ -476,6 +500,8 @@
       sortierbar($('dash-gruppen'));
       $('gruppe-dazu').addEventListener('click', () => gruppeAnlegen());
       $('app-suche').addEventListener('input', filtern);
+      dichteSetzen(lesen('jarvis.dichte', false));
+      $('dichte').addEventListener('click', () => { const an = !document.body.classList.contains('dicht'); merken('jarvis.dichte', an); dichteSetzen(an); });
       $('sicht-speichern').addEventListener('click', sichtbarkeitSpeichern);
       formular('gruppe-beitreten', beitreten);
       formular('gruppe-neu', async (name) => { await rpc('sa_gruppe_anlegen', { p_name: name }); H.toast('Gruppe angelegt.', 'ok'); });

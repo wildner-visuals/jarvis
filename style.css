@@ -739,3 +739,51 @@ body.blatt-offen { overflow: hidden; }
 .konto-zeile { border-bottom: 1px solid var(--linie); padding: 6px 0; }
 .konto-zeile summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }
 .konto-zeile > .leise { margin-bottom: 4px; overflow-wrap: anywhere; }
+
+/* ---------- Runde 1 (19. Dezember 2026): Zuletzt genutzt, kompakte Kacheln, Verlauf, Wochenstreifen, Befehle ---------- */
+#stand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
+.marke > div:last-child { min-width: 0; }
+.apps-rechts { display: inline-flex; align-items: center; gap: 10px; }
+.dichte { width: 36px; height: 36px; min-height: 36px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1px solid var(--linie); background: transparent; color: var(--leise); cursor: pointer; }
+.dichte svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.dichte[aria-pressed="true"] { color: var(--akzent); border-color: color-mix(in srgb, var(--akzent) 55%, var(--linie)); background: color-mix(in srgb, var(--akzent) 12%, transparent); }
+.zuletzt-box { margin: 14px 0 2px; }
+.zuletzt { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+.zuletzt::-webkit-scrollbar { display: none; }
+.chip-app { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border-radius: 999px; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; background: linear-gradient(120deg, color-mix(in srgb, var(--c) 16%, var(--flaeche2)), var(--flaeche)); border: 1px solid color-mix(in srgb, var(--c) 32%, var(--linie)); }
+.chip-app img, .chip-app .buchstabe { width: 30px; height: 30px; border-radius: 9px; }
+.chip-app .buchstabe { display: grid; place-items: center; font-style: normal; background: color-mix(in srgb, var(--c) 30%, var(--flaeche2)); }
+body.dicht .kacheln { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+body.dicht .kachel { min-height: 92px; padding: 12px 4px 8px; gap: 6px; font-size: 11.5px; }
+body.dicht .kachel img, body.dicht .kachel .buchstabe { width: 40px; height: 40px; }
+@media (max-width: 340px) { body.dicht .kacheln { grid-template-columns: repeat(3, 1fr); } }
+/* Kontingent-Verlauf */
+.kv { margin: 12px 0 6px; padding: 10px 12px 8px; border: 1px solid var(--linie); border-radius: 14px; background: var(--flaeche); }
+.kv-linie { width: 100%; height: 64px; display: block; overflow: visible; }
+.kv-linie path { fill: none; stroke: var(--akzent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.kv-linie .kv-knapp { stroke: var(--schlecht); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; vector-effect: non-scaling-stroke; }
+.kv-fuss { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 11px; color: var(--leise); }
+/* Wochenstreifen */
+.woche { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.woche-tag { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 66px; padding: 8px 0 6px; border-radius: 14px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--text); font: inherit; cursor: pointer; transition: transform .12s, background .15s; }
+.woche-tag:active { transform: scale(.94); }
+.woche-tag small { font-size: 11px; color: var(--leise); text-transform: uppercase; letter-spacing: .5px; }
+.woche-tag b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.woche-tag.heute small { color: var(--akzent); }
+.woche-tag.aktiv { background: color-mix(in srgb, var(--akzent) 18%, var(--flaeche2)); border-color: color-mix(in srgb, var(--akzent) 60%, var(--linie)); }
+.woche-punkte { display: flex; gap: 3px; min-height: 6px; }
+.woche-punkte i { width: 6px; height: 6px; border-radius: 50%; background: var(--akzent); }
+.woche-tag:not(.mit) .woche-punkte i { display: none; }
+.woche-liste { margin-top: 12px; }
+/* Befehle in der Suche */
+.befehl { display: flex; align-items: center; gap: 12px; text-align: left; }
+.befehl > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.befehl-sym { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; color: var(--akzent); background: color-mix(in srgb, var(--akzent) 14%, transparent); }
+.befehl-sym svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Leere „Heute“-Karte im Dashboard ausblenden; mit nächstem Termin bleibt nur dieser */
+.karte:has(> #heute-eintraege:empty) > h2 { display: none; }
+.karte:has(> #heute-eintraege:empty):has(> #naechster-termin[hidden]) { display: none; }
+.karte > #heute-eintraege:empty + #naechster-termin { margin-top: 0; padding-top: 0; border-top: 0; }
+.befehl { justify-content: flex-start; }
+.befehl > span:last-child { flex: 1; align-items: flex-start; text-align: left; }
+.befehl .sub { display: block; flex: none; max-width: none; text-align: left; font-size: 13px; }

@@ -74,9 +74,13 @@
         <div id="naechster-termin" class="naechster" hidden></div>
       </div>
       <input type="search" id="app-suche" placeholder="App oder Seite suchen" aria-label="App oder Seite suchen" autocomplete="off">
+      <section class="zuletzt-box" id="zuletzt-box" hidden>
+        <div class="apps-kopf"><h2>Zuletzt genutzt</h2></div>
+        <div id="zuletzt" class="zuletzt"></div>
+      </section>
       <div id="dash-gruppen">
         <section class="gruppe" data-gruppe="apps">
-          <div class="apps-kopf"><h2 id="apps-titel">Deine Apps</h2><span class="leise klein" id="apps-zahl"></span></div>
+          <div class="apps-kopf"><h2 id="apps-titel">Deine Apps</h2><span class="apps-rechts"><span class="leise klein" id="apps-zahl"></span><button type="button" class="dichte" id="dichte" aria-label="Kompakte Ansicht" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.5"/><rect x="9.5" y="3" width="5" height="5" rx="1.5"/><rect x="16" y="3" width="5" height="5" rx="1.5"/><rect x="3" y="9.5" width="5" height="5" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.5"/><rect x="16" y="9.5" width="5" height="5" rx="1.5"/><rect x="3" y="16" width="5" height="5" rx="1.5"/><rect x="9.5" y="16" width="5" height="5" rx="1.5"/><rect x="16" y="16" width="5" height="5" rx="1.5"/></svg></button></span></div>
           <div id="kacheln" aria-labelledby="apps-titel" class="kacheln"></div>
         </section>
         <section class="gruppe" data-gruppe="web" id="gruppe-web">
@@ -214,6 +218,10 @@
     </section>
 
     <section class="ansicht" data-ansicht="termine" hidden>
+      <div class="karte woche-karte">
+        <h2>Diese Woche</h2>
+        <div id="termine-woche"></div>
+      </div>
       <div class="karte">
         <h2>Nächste Termine</h2>
         <div id="termine-naechste"></div>

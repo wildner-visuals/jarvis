@@ -1,5 +1,13 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Runde 1 (Service Worker v71)
+- Übersichtlicher: Kopfzeile ohne Zeilenumbruch („Stand 02:31 · vor 2 Min.“). Im Dashboard verschwindet die leere „Heute“-Karte samt „Die gemeinsame Tabelle ist noch nicht eingerichtet“. Warum: Die Meldung stand dauerhaft da, weil `supabase-super-app.sql` nie lief, und war reiner Lärm.
+- Idee 1, Zuletzt genutzt: vier letzte Apps als Chips oben im Dashboard (zählt auf diesem Gerät beim Tippen). Dazu ein Raster-Knopf für kompakte Kacheln (vier pro Zeile statt drei). Warum: 19 Apps heißt sieben Zeilen Scrollen.
+- Idee 2, Kontingent-Verlauf: Linie der letzten 24 Stunden unter den Limit-Balken. Messpunkt alle 15 Minuten, 7 Tage, nur auf diesem Gerät, nur solange Jarvis offen ist. Warum: Julius will sehen, wie schnell das Limit sinkt, nicht nur den Stand. Offen: Lücken, wenn Jarvis zu ist; wird erst mit der Zeit aussagekräftig.
+- Idee 3, Befehle in der Suche: bei leerem Suchfeld Schnellbefehle (Idee einsprechen, Ich habe Zeit, Sitzungen durchlesen, Aktualisieren, Chat).
+- Grafik: Termine hat oben „Diese Woche“, sieben Tage mit Punkten, Antippen zeigt den Tag.
+- Geprüft am Mac mit erfundenen Daten (Mock der Datenbank, 390 px): Heute, Dashboard kompakt, Zuletzt genutzt, Kontingent-Verlauf, Termine mit Wochenstreifen, Suche mit Befehlen. Nicht geprüft: iPhone, echte Daten, `:has()` auf älteren iOS-Versionen (Karte bleibt dort sichtbar, nur leer).
+
 ## Stand 19.12.2026: Dashboard übersichtlicher (Service Worker v66)
 - Unten im Dashboard: „+ Neue Gruppe“ und „Einstellungen“ nebeneinander, „Kontoverwaltung“ volle Breite darunter (vorher drei gestapelte Knöpfe).
 - Zähler bei „Deine Apps“ nur noch „N Apps“. Der Zusatz „lange drücken zum Verschieben“ ist weg. Warum: Der Satz wiederholte sich und machte die Zeile unruhig.
