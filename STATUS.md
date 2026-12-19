@@ -1,5 +1,9 @@
 # Status: Jarvis
 
+## Stand 19.12.2026, Runde 4 (Service Worker v74)
+- Fertige Fokus-Runden zählen in „Meine Woche“ und im Wochenrückblick mit. Warum: der Timer soll etwas hinterlassen. Offen: Hintergrund-Benachrichtigung bewusst nicht gebaut (iOS erlaubt sie in der Web-App nur mit Push-Server).
+- Entscheidung: Verlauf bleibt lokal; Jarvis zeigt die leere Heute-Karte auf alten iOS-Versionen weiter, weil die Karte dort nur leer, nicht kaputt ist.
+
 ## Stand 19.12.2026, Runde 3 (Service Worker v73)
 - Idee, Fokus-Timer: Knopf in „Jetzt zählt“ startet 25 Minuten. Restzeit im Knopf und im Tab-Titel, überlebt Neuladen, am Ende Vibration und Hinweis. Warum: Julius arbeitet in Blöcken, ein eigener Timer spart die Uhr-App. Offen: kein Ton und keine Push-Meldung, wenn Jarvis im Hintergrund ist.
 - Geprüft: Syntax und Vorschau am Mac. Nicht geprüft: iPhone.

@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-19-runde-3';
+  const NEWS_ID = '2026-12-19-runde-4';
   const NEWS = [
+    ['Fokus-Runden:', 'Fertige 25-Minuten-Runden zählt Jarvis jetzt in „Meine Woche“ mit.'],
     ['Fokus-Timer:', 'Auf Heute startet ein Knopf eine 25-Minuten-Runde. Die Zeit läuft im Tab-Titel mit und überlebt ein Neuladen.'],
     ['Meine Woche:', 'Neues Fach im Dashboard: sieben Balken mit deinen abgehakten Sitzungen, Serie und ein Knopf zum Teilen des Wochenrückblicks (zählt ab jetzt auf diesem Handy).'],
     ['Tageszeit:', 'Der Schein oben im dunklen Look wechselt leise zwischen Morgen, Abend und Nacht.'],
@@ -1091,13 +1092,15 @@
       const s = el('i'); s.style.height = Math.max(4, Math.round((t.n / max) * 100)) + '%';
       return el('div', { class: 'wb-spalte' + (i === 6 ? ' heute' : '') + (t.n ? ' mit' : '') }, [el('b', { text: t.n ? String(t.n) : '' }), el('div', { class: 'wb-balken' }, [s]), el('small', { text: t.d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '') })]);
     }));
+    let runden = 0;
+    try { const fr = JSON.parse(localStorage.getItem('jarvis.fokusRunden') || '{}'); tage.forEach((t) => { runden += fr[tagKey(t.d)] || 0; }); } catch (e) { runden = 0; }
     const teile = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: 'Wochenrückblick teilen' });
     teile.addEventListener('click', () => {
       const ko = w('kontingent'), f = ko && (ko.fenster || []).find((x) => /woche/i.test(x.label));
       const termine = termineHeute().length;
-      teilen('Meine Woche', ['Meine Woche', summe + ' Sitzungen abgehakt' + (serie > 1 ? ' (' + serie + ' Tage in Folge)' : ''), aufrufe ? 'YouTube: ' + zahl(aufrufe) + ' Aufrufe (letzte 7 Videos)' : '', f ? 'Claude-Wochenlimit: ' + Math.max(0, 100 - f.verbraucht) + ' % übrig' : '', ((w('ideen') || {}).anzahl) ? ((w('ideen') || {}).anzahl) + ' Ideen gesammelt' : '', termine ? termine + ' Termine heute' : ''].filter(Boolean).join('\n'));
+      teilen('Meine Woche', ['Meine Woche', summe + ' Sitzungen abgehakt' + (runden ? ', ' + runden + ' Fokus-Runden' : '') + (serie > 1 ? ' (' + serie + ' Tage in Folge)' : ''), aufrufe ? 'YouTube: ' + zahl(aufrufe) + ' Aufrufe (letzte 7 Videos)' : '', f ? 'Claude-Wochenlimit: ' + Math.max(0, 100 - f.verbraucht) + ' % übrig' : '', ((w('ideen') || {}).anzahl) ? ((w('ideen') || {}).anzahl) + ' Ideen gesammelt' : '', termine ? termine + ' Termine heute' : ''].filter(Boolean).join('\n'));
     });
-    box.replaceChildren(balken, el('p', { class: 'leise klein', text: (Object.keys(o).length < 2 ? 'Gezählt wird ab heute auf diesem Handy. ' : '') + (serie > 1 ? 'Serie: ' + serie + ' Tage in Folge mit mindestens einer abgehakten Sitzung.' : 'Jeder Tag mit mindestens einer abgehakten Sitzung zählt für die Serie.') }), teile);
+    box.replaceChildren(balken, el('p', { class: 'leise klein', text: (Object.keys(o).length < 2 ? 'Gezählt wird ab heute auf diesem Handy. ' : '') + (runden ? runden + (runden === 1 ? ' Fokus-Runde' : ' Fokus-Runden') + ' (je 25 Min). ' : '') + (serie > 1 ? 'Serie: ' + serie + ' Tage in Folge mit mindestens einer abgehakten Sitzung.' : 'Jeder Tag mit mindestens einer abgehakten Sitzung zählt für die Serie.') }), teile);
   }
 
   function zeichneErledigt(b) {
@@ -1594,6 +1597,7 @@
     if (!ende) { clearInterval(fokusTakt); fokusTakt = 0; t.textContent = 'Fokus 25 Min'; k.classList.remove('laeuft'); document.title = TITEL0; return; }
     if (rest <= 0) {
       localStorage.removeItem(FOKUS_ENDE); fokusTick();
+      try { const o = JSON.parse(localStorage.getItem('jarvis.fokusRunden') || '{}'), k = tagKey(new Date()); o[k] = (o[k] || 0) + 1; Object.keys(o).sort().slice(0, -45).forEach((x) => delete o[x]); localStorage.setItem('jarvis.fokusRunden', JSON.stringify(o)); zeichneWocheBilanz(); } catch (e) { /* ohne Zähler */ }
       if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
       toast('Fokus-Runde geschafft. Kurz aufstehen und trinken.', 'gut');
       return;
