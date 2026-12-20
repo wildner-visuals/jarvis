@@ -1,7 +1,7 @@
 /* Service Worker: macht das Cockpit offline nutzbar. Bei Änderungen an Dateien VERSION erhöhen. */
-const VERSION = 'v23';
+const VERSION = 'v24';
 const CACHE = 'hub-lougenuss-cockpit-' + VERSION;
-const FILES = ['passwort-auge.js', 'update-sofort.js', './', 'index.html', 'style.css', 'cloud.js', 'app.js', 'kalender.js', 'mengen.js', 'groesse.js', 'kopf.svg', 'zoomsperre.js', 'hilfe.js', 'news.js', 'manifest.webmanifest',
+const FILES = ['passwort-auge.js', 'update-sofort.js', './', 'index.html', 'style.css', 'cloud.js', 'app.js', 'kalender.js', 'mengen.js', 'groesse.js', 'kopf.svg', 'zoomsperre.js', 'hilfe.js', 'news.js', 'push.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -18,4 +18,15 @@ self.addEventListener('fetch', e => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return res;
   }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('index.html'))));
+});
+
+// --- Web-Push (gemeinsam) ---
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) {}
+  event.waitUntil(self.registration.showNotification(d.title || 'Nachricht', { body: d.text || '', data: { url: d.url || '/' } }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(clients.openWindow('./'));
 });
