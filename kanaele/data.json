@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21T16:00:00+01:00",
+  "stand": "2026-12-21T16:16:04+01:00",
   "kanaele": [
     {
       "name": "Die Lage in 60 Sekunden",
@@ -12,7 +12,7 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 145
+          "aufrufe": 125
         },
         {
           "titel": "Proteste in Israel gegen die neue Regierung",
@@ -36,14 +36,14 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 34
+          "aufrufe": 29
         },
         {
           "titel": "Warum sind Tempo-Taschentücher so gefaltet?",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 63
+          "aufrufe": 53
         }
       ],
       "abos": 0,
@@ -60,14 +60,14 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 96
+          "aufrufe": 80
         },
         {
           "titel": "Jacob Elordi zeigt neuen Vokuhila",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 71
+          "aufrufe": 67
         }
       ],
       "abos": 0,
@@ -84,7 +84,7 @@
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 322
+          "aufrufe": 311
         }
       ],
       "abos": 0,
@@ -101,14 +101,14 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 125
+          "aufrufe": 121
         },
         {
           "titel": "Ruhige Fahrt unter der Brücke | Lo-Fi Calm",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 838
+          "aufrufe": 827
         }
       ],
       "abos": 0,
