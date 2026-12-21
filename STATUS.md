@@ -1,3 +1,6 @@
+## Stand 21.12.2026, Kanäle: Sichtprobe
+- Kanal-Seite (`kanaele/`) kennt jetzt den Status `sichtprobe`: blaue Kapsel „Sichtprobe ›“ vor dem Titel, Tippen öffnet das Video auf YouTube (Feld `link`; ohne Link steht „Link folgt“), darunter der Grund (`grund`). Eigene Kachel „Sichtprobe“ oben, Sichtproben stehen im Kanal ganz oben. Warum: Bei gravierenden Änderungen soll Julius das Video selbst ansehen, nicht nur Zahlen. Geprüft am Mac (390 px) mit der Test-Folge; nicht geprüft: iPhone, echter YouTube-Link (noch keiner hochgeladen).
+
 # Status: Jarvis
 
 ## Stand 19.12.2026, Optik Runde 3 von 3: Feinschliff (Service Worker v80)
