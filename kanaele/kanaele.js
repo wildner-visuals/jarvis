@@ -22,10 +22,49 @@
     box.append(kopf, spur, el('div', 'klein', rest));
     return box;
   }
+  // Kalender: je Kanal eine Zeile, je Tag drei Slots, Farbe = Status.
+  function kalender(kanaele) {
+    const SLOTS = ['08:30', '13:00', '19:30'];
+    const min = (z) => Number(z.slice(0, 2)) * 60 + Number(z.slice(3, 5));
+    const slot = (z) => SLOTS.reduce((a, b) => (Math.abs(min(b) - min(z)) < Math.abs(min(a) - min(z)) ? b : a));
+    const iso = (t) => t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+    let versatz = -1;
+    function zeichne() {
+      const tage = Array.from({ length: 7 }, (_, i) => { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() + versatz + i); return t; });
+      const kurz = (t) => t.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+      $('kal-titel').textContent = kurz(tage[0]) + ' – ' + kurz(tage[6]);
+      const tab = el('table'); const kopf = el('tr'); kopf.append(el('th'));
+      const heute = iso(new Date());
+      tage.forEach((t) => kopf.append(el('th', iso(t) === heute ? 'heute' : '', t.toLocaleDateString('de-DE', { weekday: 'short' }) + ' ' + t.getDate())));
+      tab.append(kopf);
+      kanaele.forEach((k) => {
+        const tr = el('tr'); const name = el('td', '', k.kurz); name.style.color = k.farbe; tr.append(name);
+        tage.forEach((t) => {
+          const tag = iso(t); const td = el('td', tag === heute ? 'heute' : '');
+          SLOTS.forEach((s) => {
+            const treffer = k.videos.filter((v) => v.datum === tag && v.zeit && slot(v.zeit) === s);
+            const v = treffer.find((x) => x.status === 'oeffentlich') || treffer.find((x) => x.status === 'geplant') || treffer[0];
+            const b = el('button', 'p ' + (v ? (v.status === 'sichtprobe' ? 'hochgeladen' : v.status) : ''));
+            const info = k.name + ', ' + kurz(t) + ', ' + s + ' Uhr: ' + (v ? v.titel : 'noch offen');
+            b.title = info; b.setAttribute('aria-label', info);
+            b.addEventListener('click', () => { $('kal-info').textContent = info; });
+            td.append(b);
+          });
+          tr.append(td);
+        });
+        tab.append(tr);
+      });
+      $('kalender').replaceChildren(tab);
+    }
+    $('zurueck').addEventListener('click', () => { versatz -= 7; zeichne(); });
+    $('vor').addEventListener('click', () => { versatz += 7; zeichne(); });
+    zeichne();
+  }
   fetch('data.json?' + Date.now()).then((r) => r.json()).then((d) => {
     const st = new Date(d.stand);
     $('stand').textContent = 'Stand: ' + st.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + ', ' +
       st.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+    kalender(d.kanaele);
     const alle = d.kanaele.flatMap((k) => k.videos);
     const sum = alle.reduce((s, v) => s + v.aufrufe, 0);
     const abos = d.kanaele.reduce((s, k) => s + (k.abos || 0), 0);

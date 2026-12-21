@@ -34,15 +34,28 @@ a.k{color:var(--leise);font-size:12px}
 .spur{height:8px;background:var(--linie);border-radius:99px;overflow:hidden}
 .fuell{height:100%;width:0;border-radius:99px;transition:width 1.2s ease-out}
 @media (prefers-reduced-motion: reduce){.fuell{transition:none}}
+.kal{overflow-x:auto}.kal-kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.kal-kopf button{background:var(--karte);color:var(--text);border:1px solid var(--linie);border-radius:10px;min-width:44px;min-height:36px;font-size:18px}
+.kal table{width:100%;border-collapse:collapse;table-layout:fixed}.kal th{font-weight:500;font-size:11px;color:var(--leise);padding:2px 0}.kal th:first-child{width:52px}.kal td{border-top:1px solid var(--linie);padding:6px 1px;text-align:center}.kal td:first-child{text-align:left;font-size:12px}
+.kal .heute{background:#232b3a}.p{display:block;width:12px;height:12px;border-radius:4px;margin:2px auto;background:transparent;border:1px solid var(--linie);padding:0}
+.p.oeffentlich{background:#3ddc97;border-color:#3ddc97}.p.geplant{background:#ffc857;border-color:#ffc857}.p.hochgeladen{background:#5aa9ff;border-color:#5aa9ff}
+.legende{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--leise);margin:8px 0}.legende .p{display:inline-block;margin:0 5px -1px 0}#kal-info{font-size:13px;min-height:1.4em}
+@media (max-width:480px){.summe{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <h1>Kanäle</h1>
 <div class="stand" id="stand">lädt …</div>
 <div class="summe" id="summe"></div>
+<div class="kachel kal" style="margin-bottom:16px">
+<div class="kal-kopf"><button id="zurueck" aria-label="frühere Tage">‹</button><strong id="kal-titel"></strong><button id="vor" aria-label="spätere Tage">›</button></div>
+<div id="kalender"></div>
+<div class="legende"><span><i class="p oeffentlich"></i>online</span><span><i class="p geplant"></i>geplant</span><span><i class="p hochgeladen"></i>hochgeladen, ohne Termin</span><span><i class="p"></i>noch offen</span></div>
+<div class="klein">Je Tag drei Kästchen: 8:30, 13:00, 19:30 Uhr. Antippen zeigt den Titel.</div>
+<div id="kal-info"></div>
+</div>
 <div id="liste"></div>
 <p id="fehler"></p>
 <p class="klein">Sichtprobe = Video mit gravierender Änderung (neuer Stil, neue Stimme, neues Format); Tippen öffnet es auf YouTube. Zahlen werden vom Mac-Auftrag eingelesen (YouTube Studio) und nicht live aktualisiert. Zum Aktualisieren in Claude sagen: „Aktualisiere die Kanal-Zahlen.“</p>
-<script src="kanaele.js"></script>
+<script src="kanaele.js?v=2"></script>
 </body>
 </html>
