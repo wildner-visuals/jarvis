@@ -430,7 +430,7 @@
       return [H.el('label', { class: 'schalter' }, [H.el('span', null, [name, hinweis ? H.el('small', { text: ' (' + hinweis + ')' }) : null]), box]), box];
     };
     $('auswahl').replaceChildren(
-      ...[...meine(), ...meineSeiten()].map((a) => {
+      ...[...meine(), ...meineSeiten()].sort((a, b) => a.name.localeCompare(b.name, 'de')).map((a) => {
         const [z, box] = zeile(a.name, !versteckt.includes(a.id), false);
         box.addEventListener('change', () => {
           const liste = aus().liste.filter((x) => x !== a.id);
