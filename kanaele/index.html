@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:16px;padding-top:max(16px,env(safe-area-inset-top));max-width:760px;margin-inline:auto}
 h1{font-size:22px;margin:0 0 2px}
 .stand{color:var(--leise);font-size:13px;margin-bottom:16px}
-.summe{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.summe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 .kachel{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:12px}
 .kachel b{display:block;font-size:24px}
 .kachel span{color:var(--leise);font-size:12px}
@@ -25,7 +25,7 @@ li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:
 li .t{flex:1;min-width:0}
 li .a{white-space:nowrap;font-variant-numeric:tabular-nums}
 .chip{display:inline-block;font-size:11px;border-radius:99px;padding:1px 8px;margin-right:6px;border:1px solid var(--linie);color:var(--leise)}
-.chip.o{color:#6ee7a8;border-color:#2e6e53}.chip.g{color:#ffc857;border-color:#7a6126}
+.chip.s{color:#7cc4ff;border-color:#2c5f8a;text-decoration:none}a.chip.s{background:#12304a}.grund{color:var(--leise);font-size:12px;margin-top:3px}.chip.o{color:#6ee7a8;border-color:#2e6e53}.chip.g{color:#ffc857;border-color:#7a6126}
 a.k{color:var(--leise);font-size:12px}
 #fehler{color:#ff7a7a}
 </style>
@@ -36,7 +36,7 @@ a.k{color:var(--leise);font-size:12px}
 <div class="summe" id="summe"></div>
 <div id="liste"></div>
 <p id="fehler"></p>
-<p class="klein">Zahlen werden vom Mac-Auftrag eingelesen (YouTube Studio) und nicht live aktualisiert. Zum Aktualisieren in Claude sagen: „Aktualisiere die Kanal-Zahlen.“</p>
+<p class="klein">Sichtprobe = Video mit gravierender Änderung (neuer Stil, neue Stimme, neues Format); Tippen öffnet es auf YouTube. Zahlen werden vom Mac-Auftrag eingelesen (YouTube Studio) und nicht live aktualisiert. Zum Aktualisieren in Claude sagen: „Aktualisiere die Kanal-Zahlen.“</p>
 <script src="kanaele.js"></script>
 </body>
 </html>
