@@ -293,5 +293,7 @@
     fertig = true;
     if (!aktiv()) torOhneGruppe(); else knopf();
   });
+  // Zurücksetzen: den (leeren) Stand sofort in die aktive Gruppe/den Account hochladen, sonst holt der Start den alten Stand zurück.
+  window.gruppeHochladenSofort = () => { if (aktiv()) hochladen(aktivCode()); };
   window.gruppeVergessen = () => { localStorage.removeItem(LISTE_K); localStorage.removeItem(AKTIV_K); localStorage.removeItem(OFFEN_K); location.reload(); };
 })();

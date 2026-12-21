@@ -4,11 +4,10 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = 'rauchfrei-v13';
+  const NEWS_ID = 'rauchfrei-v14';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
-    'Neu: Unter „Mein Weg“ kannst du alles auf diesem Gerät zurücksetzen.',
-    'Der Account-Knopf sitzt jetzt unter dem Support-Knopf und überdeckt ihn nicht mehr.',
+    'Zurücksetzen unter „Mein Weg“ setzt jetzt auch den Stand im Account auf 0 zurück. Der Account bleibt.',
   ];
   const AUSLOESER = ['Stress', 'Kaffee', 'Pause', 'Langeweile', 'Alkohol', 'Nach dem Essen', 'Gesellschaft', 'Gewohnheit'];
   const TIPPS = [
@@ -473,8 +472,10 @@
 
   /* ---------- Zurücksetzen ---------- */
   $('btn-reset').addEventListener('click', () => {
-    if (!confirm('Alle Daten auf diesem Gerät löschen (Gründe, Plan, Zähler, Verlauf)? Das lässt sich nicht rückgängig machen.')) return;
-    localStorage.removeItem(KEY);
+    if (!confirm('Alle Daten löschen (Gründe, Plan, Zähler, Verlauf)? Dein Account bleibt, du startest wieder bei 0. Das lässt sich nicht rückgängig machen.')) return;
+    // Leerer Stand statt nur Löschen: sonst holt der Start den alten Stand aus der Cloud zurück.
+    localStorage.setItem(KEY, JSON.stringify(neu()));
+    if (window.gruppeHochladenSofort) { try { window.gruppeHochladenSofort(); } catch (e) { /* offline: der leere Stand wird beim nächsten Start hochgeladen */ } }
     localStorage.removeItem(NEWS_KEY);
     location.reload();
   });
