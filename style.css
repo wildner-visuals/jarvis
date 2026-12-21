@@ -600,7 +600,7 @@ body.blatt-offen { overflow: hidden; }
 .jetzt p.sub { font-size: 13px; }
 .jetzt .kleinbuchstaben { margin-bottom: 2px; }
 .jetzt .link-reihe { margin-top: 0; }
-.jetzt .link-reihe .link { min-height: 34px; }
+.jetzt .link-reihe .link { min-height: 40px; }
 .jetzt-knoepfe .knopf { min-height: 44px; padding: 8px; }
 .besuch { padding: 14px; margin: 10px 0; }
 .faecher { margin: 8px 0; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); overflow: hidden; }
@@ -744,7 +744,7 @@ body.blatt-offen { overflow: hidden; }
 #stand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
 .marke > div:last-child { min-width: 0; }
 .apps-rechts { display: inline-flex; align-items: center; gap: 10px; }
-.dichte { width: 36px; height: 36px; min-height: 36px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1px solid var(--linie); background: transparent; color: var(--leise); cursor: pointer; }
+.dichte { width: 44px; height: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1px solid var(--linie); background: transparent; color: var(--leise); cursor: pointer; }
 .dichte svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .dichte[aria-pressed="true"] { color: var(--akzent); border-color: color-mix(in srgb, var(--akzent) 55%, var(--linie)); background: color-mix(in srgb, var(--akzent) 12%, transparent); }
 .zuletzt-box { margin: 14px 0 2px; }
@@ -903,3 +903,19 @@ details.einklapp[open] > summary { margin-bottom: 8px; }
 #stand.warnung::before { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
 /* Wer weniger Bewegung will, bekommt keine Schein-Übergänge */
 @media (prefers-reduced-motion: reduce) { .fach[open] > .fach-inhalt { animation: none; } }
+
+/* ---------- Feinschliff 21.12. ---------- */
+/* Schalter statt Kästchen (Sichtbarkeit und Konten) */
+input[type="checkbox"][role="switch"] { -webkit-appearance: none; appearance: none; width: 44px; height: 26px; min-height: 26px; padding: 0; margin: 0; flex: 0 0 44px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche2); position: relative; cursor: pointer; transition: background .2s, border-color .2s; }
+input[type="checkbox"][role="switch"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--leise); transition: transform .2s cubic-bezier(.2,.8,.3,1), background .2s; }
+input[type="checkbox"][role="switch"]:checked { background: var(--akzent2); border-color: var(--akzent2); }
+input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18px); background: #fff; }
+/* Kacheln laufen beim Öffnen nacheinander ein, am Computer heben sie sich beim Zeigen */
+[data-ansicht="start"] .kachel { animation: einblenden .3s ease-out backwards; }
+[data-ansicht="start"] .kachel:nth-child(3n+2) { animation-delay: 40ms; }
+[data-ansicht="start"] .kachel:nth-child(3n) { animation-delay: 80ms; }
+@media (hover: hover) {
+  .kachel:hover { transform: translateY(-3px); box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 28%, transparent); }
+  .fach > summary:hover, .besuch-zeile:hover, .treffer-zeile:hover { filter: brightness(1.15); }
+}
+.eingabe .senden svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

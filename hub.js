@@ -67,10 +67,16 @@
   const aus = () => lesen(schluessel('aus'), { liste: [], offen: false });
   // Eigene Reihenfolge (pro Gerät); neue Apps hängen hinten an
   const platz = (id) => { const i = lesen(schluessel('reihe'), []).indexOf(id); return i < 0 ? 999 : i; };
+  // Fehlt ein Symbol (offline, Seite umgezogen), steht der Anfangsbuchstabe da statt eines kaputten Bildes
+  function symbol(a, px) {
+    const buchstabe = () => H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] });
+    if (a.repo && !a.bild) return buchstabe();
+    const img = H.el('img', { src: (a.repo ? '/' + a.repo : 'apps/' + a.ordner) + '/icons/icon-192.png', alt: '', width: String(px), height: String(px), decoding: 'async' });
+    img.addEventListener('error', () => img.replaceWith(buchstabe()));
+    return img;
+  }
   function kachel(a) {
-    const bild = a.repo
-      ? (a.bild ? H.el('img', { src: '/' + a.repo + '/icons/icon-192.png', alt: '', width: '52', height: '52' }) : H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] }))
-      : H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '52', height: '52', decoding: 'async' });
+    const bild = symbol(a, 52);
     const k = H.el('a', { class: 'kachel', href: a.repo ? adresse(a) : 'apps/' + a.ordner + '/' }, [bild, H.el('span', { text: a.name })]);
     k.style.setProperty('--c', a.farbe);
     k.dataset.id = a.id; k.dataset.name = a.name.toLowerCase(); k.draggable = false;
@@ -85,9 +91,7 @@
     const liste = alle.filter((a) => n[a.id]).sort((x, y) => n[y.id].t - n[x.id].t).slice(0, 4);
     $('zuletzt-box').hidden = !liste.length;
     $('zuletzt').replaceChildren(...liste.map((a) => {
-      const bild = a.repo
-        ? (a.bild ? H.el('img', { src: '/' + a.repo + '/icons/icon-192.png', alt: '', width: '30', height: '30' }) : H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] }))
-        : H.el('img', { src: 'apps/' + a.ordner + '/icons/icon-192.png', alt: '', width: '30', height: '30', decoding: 'async' });
+      const bild = symbol(a, 30);
       const c = H.el('a', { class: 'chip-app', href: a.repo ? adresse(a) : 'apps/' + a.ordner + '/' }, [bild, H.el('span', { text: a.name })]);
       c.style.setProperty('--c', a.farbe);
       c.addEventListener('click', () => nutzen(a.id));
