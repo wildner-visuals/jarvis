@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21T12:30:00+01:00",
+  "stand": "2026-12-21T12:50:00+01:00",
   "kanaele": [
     {
       "name": "Die Lage in 60 Sekunden",
@@ -52,20 +52,13 @@
       "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
       "videos": [
         {
-          "titel": "TEST Schlüsselwort-Stil: Kate und William (gleiche Folge, neuer Look)",
-          "datum": "2026-12-21",
-          "zeit": "",
-          "status": "sichtprobe",
-          "aufrufe": 0,
-          "link": "",
-          "grund": "Neuer Stil: Papiergrund, eine Akzentfarbe, Schlüsselwort je Satzteil. Datei: news-channel/exports/test_keyword_011.mp4"
-        },
-        {
           "titel": "Kate und William: Weihnachtsbaum statt Porträt",
           "datum": "2026-12-21",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "sichtprobe",
+          "aufrufe": 0,
+          "link": "https://youtube.com/shorts/Qt-D78IfJPc",
+          "grund": "Erste Folge im neuen Schlüsselwort-Stil (Papiergrund, eine Akzentfarbe, Schlüsselwort je Satzteil). Geplant 13:00, ersetzt die alte Fassung."
         },
         {
           "titel": "Jacob Elordi zeigt neuen Vokuhila",
