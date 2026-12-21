@@ -6,6 +6,9 @@
 - Geprüft: Funktionstest mit erfundenen Daten 22/22, Bilder dunkel, hell, 320 px (headless Chrome). Nicht geprüft: iPhone, echte Daten.
 - Bewusst offen: Dashboard nicht nach Themen gruppiert, weil die Reihenfolge Julius selbst zieht.
 
+## Stand 22.12.2026: Apps sortieren (v87)
+- Im Dashboard neben dem Raster-Knopf: Manuell, Meist genutzt, A–Z, Z–A. Warum: bei vielen Apps will Julius nicht alles von Hand ordnen. Eigene Reihenfolge bleibt gespeichert, erst Ziehen in einer anderen Sortierung übernimmt diese als neue eigene. Wahl und Nutzungszähler gelten je Gerät. Offen: auf dem iPhone noch nicht geprüft.
+
 ## Stand 21.12.2026, Kanal-Dashboard beim Alles-Aktualisieren
 - „Alles aktualisieren“ (Mac-Lauf) holt jetzt auch das Kanal-Dashboard: Schritt `kanaele_sync.py` (Jarvis-Cockpit) liest den öffentlichen YouTube-Feed je Kanal, trägt neue Videos und den Status „oeffentlich“ ein, committet und pusht nur `kanaele/data.json`. Schritt steht in der Fortschrittsliste. „Nur Bots“ und „YouTube“ berühren es nicht. Warum: Julius will mit einem Knopf alles aktuell haben.
 - Bewusst nicht geändert: Aufrufe, Abos und Wiedergabestunden. Der Feed zeigt niedrigere Aufrufe als das Studio (Test: 13 statt 29), deshalb bleiben die Studio-Zahlen stehen. Abos und Stunden kommen nur mit Anmeldung (`youtube.json` hat noch kein refresh_token).

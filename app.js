@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-21-feinschliff';
+  const NEWS_ID = '2026-12-22-sortieren';
   const NEWS = [
+    ['Apps sortieren:', 'Im Dashboard neben dem Raster-Knopf: Manuell, Meist genutzt, A–Z oder Z–A. Deine eigene Reihenfolge bleibt gespeichert, bis du in einer anderen Sortierung selbst eine Kachel verschiebst.'],
     ['Suche öffnet Apps:', 'Lupe antippen, „lag“ tippen, Lager öffnen. Bei Terminen von heute steht jetzt, in wie vielen Stunden.'],
     ['Aufgeräumter:', '„Noch offen“ steht unter dem Datum, „Seit deinem letzten Besuch“ zeigt erst drei Punkte, in den Einstellungen sind Kästchen jetzt Schalter.'],
     ['Neuer Look:', 'Begrüßung zweizeilig, drei gleiche Aktions-Kacheln, schlanker „Nächster Termin“, Termine nach Uhrzeit, Fortschrittsbalken bei Projekten und ein Chat mit Vorschlägen.'],

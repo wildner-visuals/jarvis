@@ -67,6 +67,17 @@
   const aus = () => lesen(schluessel('aus'), { liste: [], offen: false });
   // Eigene Reihenfolge (pro Gerät); neue Apps hängen hinten an
   const platz = (id) => { const i = lesen(schluessel('reihe'), []).indexOf(id); return i < 0 ? 999 : i; };
+  // Anzeige-Reihenfolge (pro Gerät): hand, oft, az, za. Die eigene Reihenfolge bleibt dabei gespeichert.
+  const sortArt = () => lesen('jarvis.sortierung', 'hand');
+  function sortieren(liste) {
+    const s = sortArt(), n = nutzungLesen(), oft = (a) => (n[a.id] || {}).n || 0;
+    liste.sort((a, b) => platz(a.id) - platz(b.id));
+    if (s === 'az') liste.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+    if (s === 'za') liste.sort((a, b) => b.name.localeCompare(a.name, 'de'));
+    if (s === 'oft') liste.sort((a, b) => oft(b) - oft(a));   // Gleichstand: eigene Reihenfolge
+    return liste;
+  }
+  function sortSetzen(s) { merken('jarvis.sortierung', s); $('sortierung').value = s; }
   // Fehlt ein Symbol (offline, Seite umgezogen), steht der Anfangsbuchstabe da statt eines kaputten Bildes
   function symbol(a, px) {
     const buchstabe = () => H.el('b', { class: 'buchstabe', 'aria-hidden': 'true', text: a.name[0] });
@@ -156,7 +167,7 @@
   function kacheln() {
     const versteckt = aus().liste, g = gruppen();
     const zeigbar = (liste) => liste.filter((a) => !versteckt.includes(a.id));
-    const alle = zeigbar(meine().concat(meineSeiten())).sort((a, b) => platz(a.id) - platz(b.id));
+    const alle = sortieren(zeigbar(meine().concat(meineSeiten())));
     $('eigene-gruppen').replaceChildren(...g.eigene.map(eigeneGruppe));
     const boxen = {};
     document.querySelectorAll('#dash-gruppen .gruppe').forEach((s) => { boxen[s.dataset.gruppe] = s.querySelector('.kacheln'); });
@@ -201,7 +212,8 @@
 
   /* ---------- Kacheln verschieben: lange drücken, dann ziehen ---------- */
   function sortierbar(wurzel) {
-    let box = null, hin = null, vor = null, druck = null, zieht = null, x = 0, y = 0, rollen = null, fertigUm = 0;
+    let box = null, hin = null, vor = null, druck = null, zieht = null, x = 0, y = 0, rollen = null, fertigUm = 0, vorher = '';
+    const stand = () => [...wurzel.querySelectorAll('.kachel')].map((c) => c.dataset.id).join();
     // In der eigenen Gruppe rücken die Kacheln sofort; in eine andere wandert die Kachel erst beim
     // Loslassen (bleibt bis dahin an ihrem Platz, sonst verliert iOS die Berührung)
     function markieren(neu) {
@@ -227,6 +239,8 @@
       const k = zieht, neu = e && e.type === 'pointercancel' ? null : hin;
       k.classList.remove('zieht'); box.classList.remove('sortiert'); markieren(null); zieht = null; fertigUm = Date.now();
       if (neu) neu.insertBefore(k, vor && vor.parentNode === neu ? vor : null);
+      else if (stand() === vorher) return;   // nur gedrückt: eigene Reihenfolge nicht überschreiben
+      sortSetzen('hand');   // von Hand gezogen: ab jetzt gilt das Gezogene
       // ausgeblendete behalten ihren Platz hinten
       const da = [...wurzel.querySelectorAll('.kachel')].map((c) => c.dataset.id);
       merken(schluessel('reihe'), da.concat(lesen(schluessel('reihe'), []).filter((id) => !da.includes(id))));
@@ -239,7 +253,7 @@
       x = e.clientX; y = e.clientY;
       clearTimeout(druck);
       druck = setTimeout(() => {
-        zieht = k; box = k.parentNode; k.classList.add('zieht'); box.classList.add('sortiert');
+        vorher = stand(); zieht = k; box = k.parentNode; k.classList.add('zieht'); box.classList.add('sortiert');
         if (navigator.vibrate) navigator.vibrate(15);
         rollen = setInterval(() => {
           const d = y > innerHeight - 130 ? 12 : y < 130 ? -12 : 0;
@@ -540,6 +554,8 @@
       $('gruppe-dazu').addEventListener('click', () => gruppeAnlegen());
       $('app-suche').addEventListener('input', filtern);
       dichteSetzen(lesen('jarvis.dichte', false));
+      $('sortierung').value = sortArt();
+      $('sortierung').addEventListener('change', (e) => { sortSetzen(e.target.value); kacheln(); });
       $('dichte').addEventListener('click', () => { const an = !document.body.classList.contains('dicht'); merken('jarvis.dichte', an); dichteSetzen(an); });
       $('sicht-speichern').addEventListener('click', sichtbarkeitSpeichern);
       formular('gruppe-beitreten', beitreten);

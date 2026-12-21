@@ -926,3 +926,8 @@ input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18p
 .besuch-kopf .link { flex: none; white-space: nowrap; }
 @media (max-width: 360px) { .kopf-knoepfe { gap: 4px; } .kopf .ringe.klein { display: none; } }
 @media (prefers-color-scheme: light) { .buchstabe { background: color-mix(in srgb, var(--c) 34%, #fff); color: color-mix(in srgb, var(--c) 45%, #111); } }
+
+/* Sortier-Auswahl über den App-Kacheln (16px, sonst zoomt iOS beim Antippen) */
+.sortierung { font: inherit; font-size: 16px; width: auto; min-height: 44px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--text); cursor: pointer; }
+.apps-kopf h2 { white-space: nowrap; }
+@media (max-width: 430px) { #apps-zahl { display: none; } }
