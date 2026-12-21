@@ -17,6 +17,14 @@
     if (t === null) return '';
     return t === 0 ? 'heute' : t === 1 ? 'morgen' : t === -1 ? 'gestern' : t > 1 ? 'in ' + t + ' Tagen' : 'vor ' + -t + ' Tagen';
   }
+  // „in 2 Std. 5 Min.“ bis zu einer Uhrzeit von heute (Minuten seit Mitternacht); leer, wenn schon vorbei
+  function inZeit(min, jetzt) {
+    const d = min === null || min === undefined ? -1 : min - (jetzt.getHours() * 60 + jetzt.getMinutes());
+    if (d < 0) return '';
+    if (d === 0) return 'jetzt';
+    const s = Math.floor(d / 60), m = d % 60;
+    return 'in ' + (s ? s + ' Std.' : '') + (s && m ? ' ' : '') + (m ? m + ' Min.' : '');
+  }
   function termine(w) {
     const t = w('termine') || {};
     return [...(t.ueberfaellig || []), ...(t.naechste || [])].map((x) => (typeof x === 'string' ? { text: x } : x));
@@ -33,7 +41,7 @@
       if (z.tage === null) return;
       const vorbei = z.tage === 0 && z.min !== null && z.min < jetzt.getHours() * 60 + jetzt.getMinutes();
       if (z.tage < 0 || vorbei) p.push({ id, art: 'Termin vorbei', titel: name, sub: 'Erledigt oder verschieben? War ' + wann, min: 5, rang: vorbei ? 60 : 78, ziel: 'termine' });
-      else if (z.tage === 0) p.push({ id, art: 'Heute', titel: name, sub: wann, min: 15, rang: 100, ziel: 'termine' });
+      else if (z.tage === 0) p.push({ id, art: 'Heute', titel: name, sub: wann, min: 15, rang: 100, ziel: 'termine', uhr: z.min });
       else if (z.tage === 1) p.push({ id, art: 'Morgen', titel: name, sub: 'Kurz vorbereiten, ' + wann, min: 15, rang: 72, ziel: 'termine' });
       else if (z.tage <= 7) p.push({ id, art: 'Bald', titel: name, sub: 'Schon vorbereiten, ' + wann, min: 30, rang: 50 - z.tage, ziel: 'termine' });
     });
@@ -126,5 +134,5 @@
     }).filter(Boolean).sort((a, b) => b.punkte - a.punkte).map((r) => r.x);
   }
 
-  window.JPlus = { terminZeit, tageText, offenePunkte, zeitfenster, resetZeit, prognose, abdruck, unterschied, verzeichnis, suchen, datum: (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
+  window.JPlus = { inZeit, terminZeit, tageText, offenePunkte, zeitfenster, resetZeit, prognose, abdruck, unterschied, verzeichnis, suchen, datum: (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
 })();

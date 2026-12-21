@@ -821,7 +821,11 @@ body.dicht .kachel img, body.dicht .kachel .buchstabe { width: 40px; height: 40p
 details.einklapp > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; cursor: pointer; min-height: 44px; }
 details.einklapp > summary::-webkit-details-marker { display: none; }
 details.einklapp > summary h2 { margin: 0; }
-details.einklapp > summary small { color: var(--leise); font-size: 12px; margin-left: auto; text-align: right; }
+details.einklapp > summary small { color: var(--leise); font-size: 12px; }
+/* Titel und Hinweis untereinander: nebeneinander brachen beide um */
+details.einklapp > summary { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 2px; }
+details.einklapp > summary h2, details.einklapp > summary small { grid-column: 1; }
+details.einklapp > summary::after { grid-column: 2; grid-row: 1 / span 2; }
 details.einklapp > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--leise); border-bottom: 2px solid var(--leise); transform: rotate(45deg); transition: transform .2s; flex: none; margin-left: 6px; }
 details.einklapp[open] > summary::after { transform: rotate(-135deg); }
 details.einklapp[open] > summary { margin-bottom: 8px; }
@@ -839,6 +843,8 @@ details.einklapp[open] > summary { margin-bottom: 8px; }
 [data-ansicht="heute"] .gruss { display: grid; gap: 1px; margin: 10px 2px 12px; }
 .gruss-wort { font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--akzent); }
 .gruss-datum { font-size: 24px; font-weight: 760; letter-spacing: -.4px; line-height: 1.15; color: var(--text); }
+.gruss-offen { justify-self: start; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--leise); background: var(--flaeche2); border: 1px solid var(--linie); border-radius: 999px; padding: 3px 10px; }
+.besuch-mehr { color: var(--akzent); font-weight: 600; }
 /* Aktionen: drei gleiche Kacheln, Symbol über dem Text */
 .jetzt-knoepfe { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .jetzt-knoepfe .fokus-knopf { grid-column: auto; }

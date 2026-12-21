@@ -514,7 +514,7 @@
         const datum = typeof x === 'string' ? '' : feld(x, ['datum', 'zeit', 'frist', 'stand']);
         const tage = typeof x === 'string' ? null : P.terminZeit(x, new Date()).tage;
         box.append(zeile([el('div', { text: titel }), el('div', { class: 'sub', text: [datumText(datum), x.uhrzeit, x.bereich].filter(Boolean).join(' · ') })],
-          tage === null ? null : el('span', { class: 'wann' + (tage === 0 ? ' heute' : tage < 0 ? ' vorbei' : ''), text: P.tageText(tage) })));
+          tage === null ? null : el('span', { class: 'wann' + (tage === 0 ? ' heute' : tage < 0 ? ' vorbei' : ''), text: (tage === 0 && P.inZeit(P.terminZeit(x, new Date()).min, new Date())) || P.tageText(tage) })));
       });
     }
   }
@@ -674,7 +674,7 @@
     // Ab 20 Uhr: wie viel vom Tag noch offen ist, ohne Druck
     if (h >= 20) { try { offen = punkteOffen().length; } catch (e) { offen = 0; } }
     const g = $('gruss');
-    g.replaceChildren(el('span', { class: 'gruss-wort', text: wort }), el('span', { class: 'gruss-datum', text: new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + (offen ? ` · noch ${offen} offen` : '') }));
+    g.replaceChildren(el('span', { class: 'gruss-wort', text: wort }), el('span', { class: 'gruss-datum', text: new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) }), ...(offen ? [el('span', { class: 'gruss-offen', text: offen === 1 ? 'Noch 1 offen' : `Noch ${offen} offen` })] : []));
   }
   const reiterStelle = {};   // wo man in jedem Reiter war
   function tab(name) {
@@ -1476,7 +1476,7 @@
       zeichneJetzt();
       toast('Bis morgen ausgeblendet.', 'info', { text: 'Rückgängig', tun: () => { merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: spaeterLesen().filter((i) => i !== x.id) }); zeichneJetzt(); } });
     });
-    box.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Jetzt zählt · ' + x.art }), el('h2', { class: 'jetzt-titel', text: x.titel }), el('p', { class: 'sub', text: x.sub }), el('div', { class: 'link-reihe' }, [los, sp]));
+    box.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Jetzt zählt · ' + x.art }), el('h2', { class: 'jetzt-titel', text: x.titel }), el('p', { class: 'sub', text: x.sub + (P.inZeit(x.uhr, new Date()) ? ' · ' + P.inZeit(x.uhr, new Date()) : '') }), el('div', { class: 'link-reihe' }, [los, sp]));
   }
 
   /* Ringe: außen der Tag (Punkte = Termine heute), Mitte 5-Stunden-Limit, innen Wochenlimit */
@@ -1551,11 +1551,19 @@
     if (!neu.length) return;
     const zu = el('button', { class: 'link ruhig', type: 'button', text: 'Gesehen' });
     zu.addEventListener('click', () => { besuchBasis = null; k.hidden = true; });
-    k.replaceChildren(el('div', { class: 'besuch-kopf' }, [el('h2', { text: 'Seit deinem letzten Besuch' }), zu]), ...neu.map((x) => {
+    const zeilen = neu.map((x) => {
       const b = el('button', { class: 'besuch-zeile', type: 'button' }, [el('span', { text: x.text }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]);
       b.addEventListener('click', () => springen(x));
       return b;
-    }));
+    });
+    // Nur die ersten drei zeigen, damit die Überblick-Zeilen nicht aus dem Bild rutschen
+    const rest = zeilen.splice(3);
+    if (rest.length) {
+      const mehr = el('button', { class: 'besuch-zeile besuch-mehr', type: 'button', text: rest.length === 1 ? '1 weitere Änderung' : rest.length + ' weitere Änderungen' });
+      mehr.addEventListener('click', () => mehr.replaceWith(...rest));
+      zeilen.push(mehr);
+    }
+    k.replaceChildren(el('div', { class: 'besuch-kopf' }, [el('h2', { text: 'Seit deinem letzten Besuch' }), zu]), ...zeilen);
   }
 
   /* Idee einsprechen: geht als Chat-Nachricht mit festem Anfang an den Mac, der sie im Ideen-Eingang ablegt */
@@ -1655,13 +1663,19 @@
     })];
   }
   async function sucheZeigen() {
-    const feldSuche = el('input', { type: 'search', id: 'suche-feld', placeholder: 'Termin, Projekt, Idee …', 'aria-label': 'Suchen', autocomplete: 'off', enterkeyhint: 'search' });
+    const feldSuche = el('input', { type: 'search', id: 'suche-feld', placeholder: 'App, Termin, Projekt, Idee …', 'aria-label': 'Suchen', autocomplete: 'off', enterkeyhint: 'search' });
     const treffer = el('div', { class: 'treffer', 'aria-live': 'polite' });
     const zeigen = () => {
       const liste = P.suchen(P.verzeichnis(w, sitzungenOffen(), chatZeilen), feldSuche.value);
-      if (!feldSuche.value.trim()) return treffer.replaceChildren(...befehle(), leer('Oder tippen: durchsucht Termine, Projekte, Ideen, Sitzungen und Chat.'));
-      if (!liste.length) return treffer.replaceChildren(leer('Nichts gefunden. Versuch ein kürzeres Wort.'));
-      treffer.replaceChildren(...['Termine', 'Projekte', 'Ideen', 'Sitzungen', 'Chat'].flatMap((art) => {
+      if (!feldSuche.value.trim()) return treffer.replaceChildren(...befehle(), leer('Oder tippen: durchsucht Apps, Termine, Projekte, Ideen, Sitzungen und Chat.'));
+      // Apps und Webseiten direkt öffnen: die Kacheln im Dashboard sind die Liste (nur was sichtbar geschaltet ist)
+      const apps = P.suchen([...document.querySelectorAll('#dash-gruppen .kachel')].map((k) => ({ titel: k.textContent, k })), feldSuche.value).slice(0, 6).map((x) => {
+        const b = el('button', { class: 'treffer-zeile', type: 'button' }, [el('span', { text: x.titel }), el('span', { class: 'sub', text: 'Öffnen ›' })]);
+        b.addEventListener('click', () => { plusZu(); x.k.click(); });
+        return b;
+      });
+      if (!liste.length && !apps.length) return treffer.replaceChildren(leer('Nichts gefunden. Versuch ein kürzeres Wort.'));
+      treffer.replaceChildren(...(apps.length ? [el('div', { class: 'kleinbuchstaben', text: 'Apps' }), ...apps] : []), ...['Termine', 'Projekte', 'Ideen', 'Sitzungen', 'Chat'].flatMap((art) => {
         const t = liste.filter((x) => x.art === art);
         return t.length ? [el('div', { class: 'kleinbuchstaben', text: art + ' (' + t.length + ')' }), ...t.slice(0, 8).map((x) => {
           const b = el('button', { class: 'treffer-zeile', type: 'button' }, [el('span', { text: x.titel }), el('span', { class: 'sub', text: x.sub })]);
