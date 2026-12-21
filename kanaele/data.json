@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21T15:45:00+01:00",
+  "stand": "2026-12-21T16:00:00+01:00",
   "kanaele": [
     {
       "name": "Die Lage in 60 Sekunden",
@@ -12,16 +12,18 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 109
+          "aufrufe": 145
         },
         {
           "titel": "Proteste in Israel gegen die neue Regierung",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 101
+          "aufrufe": 110
         }
-      ]
+      ],
+      "abos": 0,
+      "stunden28": 0.1
     },
     {
       "name": "Warum eigentlich?",
@@ -34,16 +36,18 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 27
+          "aufrufe": 34
         },
         {
           "titel": "Warum sind Tempo-Taschentücher so gefaltet?",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 51
+          "aufrufe": 63
         }
-      ]
+      ],
+      "abos": 0,
+      "stunden28": 0.0
     },
     {
       "name": "Promi-Kurier",
@@ -56,16 +60,18 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 80
+          "aufrufe": 96
         },
         {
           "titel": "Jacob Elordi zeigt neuen Vokuhila",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 64
+          "aufrufe": 71
         }
-      ]
+      ],
+      "abos": 0,
+      "stunden28": 0.0
     },
     {
       "name": "Clip the World",
@@ -78,9 +84,11 @@
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 311
+          "aufrufe": 322
         }
-      ]
+      ],
+      "abos": 0,
+      "stunden28": 0.1
     },
     {
       "name": "Lo-Fi Visuals",
@@ -93,16 +101,23 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 121
+          "aufrufe": 125
         },
         {
           "titel": "Ruhige Fahrt unter der Brücke | Lo-Fi Calm",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 769
+          "aufrufe": 838
         }
-      ]
+      ],
+      "abos": 0,
+      "stunden28": 0.2
     }
-  ]
+  ],
+  "ziele": {
+    "abos": 1000,
+    "stunden_12m": 4000,
+    "shorts_aufrufe_90t": 10000000
+  }
 }
