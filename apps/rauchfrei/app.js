@@ -4,13 +4,11 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = 'rauchfrei-v12';
+  const NEWS_ID = 'rauchfrei-v13';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
-    'Neu: Im Lust-Moment erinnert dich ein Satz an einen offenen Wunsch, für den du das Geld sparst.',
-    'Neu: Unter „Heute“ siehst du den nächsten Meilenstein für deinen Körper und wie lange es noch bis dahin ist.',
-    'Der Knopf „Ich hab gerade Lust zu rauchen“ steht jetzt ganz oben, das Eintragen direkt darunter. So ist die Hilfe zuerst da.',
-    'Ruhigere Farben ohne Orange und ein neues Symbol. Gelb heißt nur noch: Du bist nah an deiner Grenze.',
+    'Neu: Unter „Mein Weg“ kannst du alles auf diesem Gerät zurücksetzen.',
+    'Der Account-Knopf sitzt jetzt unter dem Support-Knopf und überdeckt ihn nicht mehr.',
   ];
   const AUSLOESER = ['Stress', 'Kaffee', 'Pause', 'Langeweile', 'Alkohol', 'Nach dem Essen', 'Gesellschaft', 'Gewohnheit'];
   const TIPPS = [
@@ -471,6 +469,14 @@
       } catch (err) { toast('Die Datei passt nicht'); }
     };
     reader.readAsText(f);
+  });
+
+  /* ---------- Zurücksetzen ---------- */
+  $('btn-reset').addEventListener('click', () => {
+    if (!confirm('Alle Daten auf diesem Gerät löschen (Gründe, Plan, Zähler, Verlauf)? Das lässt sich nicht rückgängig machen.')) return;
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(NEWS_KEY);
+    location.reload();
   });
 
   /* ---------- Navigation ---------- */
