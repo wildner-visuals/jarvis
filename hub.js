@@ -33,7 +33,8 @@
     { id: 'w-fabrik', name: 'Agenten-Fabrik', farbe: '#7fd0a8', repo: 'agenten-fabrik' },
     { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' },
     { id: 'w-cockpit-tinkerbell', name: 'Lou\'s Cockpit', farbe: '#e6b8ff', repo: 'cockpit-tinkerbell' },
-    { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' }
+    { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' },
+    { id: 'w-kanaele', name: 'Kanäle', farbe: '#ff6b6b', repo: 'jarvis/kanaele' }
   ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch' };
