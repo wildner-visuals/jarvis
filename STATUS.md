@@ -1,3 +1,11 @@
+## Stand 21.12.2026, Verbesserungsdurchgang in 4 Runden (Service Worker v85)
+1. Übersicht: „Noch N offen“ als eigene Marke (vorher Umbruch mit „·“ am Zeilenanfang), „Seit deinem letzten Besuch“ zeigt drei Punkte plus „weitere“, Einstellungs-Karten mit Titel und Hinweis untereinander. Warum: ruhiger, weniger Scrollen.
+2. Klüger: Die Lupe findet Apps und Webseiten und öffnet sie; Termine von heute zeigen „in 2 Std.“. Warum: weniger Tippen, Dringlichkeit auf einen Blick.
+3. Schöner: Schalter statt Kästchen, Kacheln laufen ein, Buchstaben-Symbol statt kaputtem Bild, Senden-Pfeil, größere Tippflächen.
+4. Feinschliff: 320 px ohne Überlauf, Buchstaben-Symbole im hellen Look lesbar, Neuigkeiten erneuert.
+- Geprüft: Funktionstest mit erfundenen Daten 22/22, Bilder dunkel, hell, 320 px (headless Chrome). Nicht geprüft: iPhone, echte Daten.
+- Bewusst offen: Dashboard nicht nach Themen gruppiert, weil die Reihenfolge Julius selbst zieht.
+
 ## Stand 21.12.2026, Kanal-Dashboard beim Alles-Aktualisieren
 - „Alles aktualisieren“ (Mac-Lauf) holt jetzt auch das Kanal-Dashboard: Schritt `kanaele_sync.py` (Jarvis-Cockpit) liest den öffentlichen YouTube-Feed je Kanal, trägt neue Videos und den Status „oeffentlich“ ein, committet und pusht nur `kanaele/data.json`. Schritt steht in der Fortschrittsliste. „Nur Bots“ und „YouTube“ berühren es nicht. Warum: Julius will mit einem Knopf alles aktuell haben.
 - Bewusst nicht geändert: Aufrufe, Abos und Wiedergabestunden. Der Feed zeigt niedrigere Aufrufe als das Studio (Test: 13 statt 29), deshalb bleiben die Studio-Zahlen stehen. Abos und Stunden kommen nur mit Anmeldung (`youtube.json` hat noch kein refresh_token).

@@ -919,3 +919,10 @@ input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18p
   .fach > summary:hover, .besuch-zeile:hover, .treffer-zeile:hover { filter: brightness(1.15); }
 }
 .eingabe .senden svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.kopf .marke { min-width: 0; }
+.kopf .marke > div:last-child { min-width: 0; }
+#stand { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.besuch-kopf h2 { min-width: 0; }
+.besuch-kopf .link { flex: none; white-space: nowrap; }
+@media (max-width: 360px) { .kopf-knoepfe { gap: 4px; } .kopf .ringe.klein { display: none; } }
+@media (prefers-color-scheme: light) { .buchstabe { background: color-mix(in srgb, var(--c) 34%, #fff); color: color-mix(in srgb, var(--c) 45%, #111); } }
