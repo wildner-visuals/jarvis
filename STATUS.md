@@ -1,3 +1,9 @@
+## Stand 21.12.2026, Kanal-Dashboard beim Alles-Aktualisieren
+- „Alles aktualisieren“ (Mac-Lauf) holt jetzt auch das Kanal-Dashboard: Schritt `kanaele_sync.py` (Jarvis-Cockpit) liest den öffentlichen YouTube-Feed je Kanal, trägt neue Videos und den Status „oeffentlich“ ein, committet und pusht nur `kanaele/data.json`. Schritt steht in der Fortschrittsliste. „Nur Bots“ und „YouTube“ berühren es nicht. Warum: Julius will mit einem Knopf alles aktuell haben.
+- Bewusst nicht geändert: Aufrufe, Abos und Wiedergabestunden. Der Feed zeigt niedrigere Aufrufe als das Studio (Test: 13 statt 29), deshalb bleiben die Studio-Zahlen stehen. Abos und Stunden kommen nur mit Anmeldung (`youtube.json` hat noch kein refresh_token).
+- Offen: Julius' einmalige YouTube-Anmeldung (Link im Cockpit), dann können Aufrufe, Abos und Stunden automatisch kommen. Mehrere Kanäle über ein Konto sind noch nicht geprüft. Anmeldung wartet auf Julius.
+- Geprüft: Testlauf ohne Push (keine Duplikate nach Umlaut-Fix), Syntax, Sync-Dienst neu gestartet (läuft). Nicht geprüft: echter Push vom Mac-Dienst (passiert beim nächsten Alles-Aktualisieren), Pages nach dem Push.
+
 ## Stand 21.12.2026, Kanäle: Sichtprobe
 - Kanal-Seite (`kanaele/`) kennt jetzt den Status `sichtprobe`: blaue Kapsel „Sichtprobe ›“ vor dem Titel, Tippen öffnet das Video auf YouTube (Feld `link`; ohne Link steht „Link folgt“), darunter der Grund (`grund`). Eigene Kachel „Sichtprobe“ oben, Sichtproben stehen im Kanal ganz oben. Warum: Bei gravierenden Änderungen soll Julius das Video selbst ansehen, nicht nur Zahlen. Geprüft am Mac (390 px) mit der Test-Folge; nicht geprüft: iPhone, echter YouTube-Link (noch keiner hochgeladen).
 
