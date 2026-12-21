@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-drehliste';
+  const NEWS_ID = '2026-12-18-drehliste-fein';
   const TITLE = 'Neu: Bucket Shot';
   const NEWS = [
+    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
     ['Drehliste teilen:', 'Die offenen Shots als Text, nach Kategorie und Ort sortiert.'],
     ['Als Vorlage kopieren:', 'Ein Projekt mit denselben Shots, alle wieder offen, für die nächste Reise.'],
     ['Was drehe ich jetzt?', 'Ein Tipp zieht dir einen offenen Shot, wenn du nicht weißt, womit du anfangen sollst.'],

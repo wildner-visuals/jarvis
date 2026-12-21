@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-stimmung';
+  const NEWS_ID = '2026-12-18-stimmung-fein';
   const TITLE = 'Neu im Tagebuch';
   const NEWS = [
+    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um und alles ist mit der Tastatur besser zu sehen.'],
     ['Stimmung filtern:', 'Über der Liste kannst du nach einer Stimmung filtern, zum Beispiel nur die fröhlichen Tage.'],
     ['Diese Woche:', 'Auf der Startseite siehst du die Stimmung der letzten 7 Tage auf einen Blick.'],
     ['Jahr in Farben', 'Unter deinen Einträgen kannst du aufklappen, wie dein Jahr gestimmt war: ein Kästchen je Tag.'],

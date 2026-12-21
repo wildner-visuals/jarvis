@@ -293,3 +293,13 @@ span.chip { display: inline-flex; align-items: center; min-height: 34px; padding
 /* Urlaubsgruppe: Tab-Leiste nur mit Einkauf und Mehr */
 .modus-urlaub .tabbar [data-tab="heute"], .modus-urlaub .tabbar [data-tab="geraete"], .modus-urlaub .tabbar [data-tab="rezepte"], .modus-urlaub .tabbar [data-tab="ideen"] { display: none; }
 .modus-urlaub .tabbar { justify-content: center; gap: 48px; }
+
+/* ---------- Feinschliff 21.12. ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { transition: scale .1s ease-out, filter .15s ease-out; }
+button:active:not(:disabled) { scale: .97; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }

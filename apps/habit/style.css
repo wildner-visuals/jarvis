@@ -303,3 +303,13 @@ select{width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px
 .hinweis-abend{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-size:14px}
 .hinweis-abend[hidden]{display:none}
 .wochenziel{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+/* ---------- Feinschliff 21.12. ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { transition: scale .1s ease-out, filter .15s ease-out; }
+button:active:not(:disabled) { scale: .97; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }

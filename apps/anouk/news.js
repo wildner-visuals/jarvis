@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-jahr-erinnerung';
+  const NEWS_ID = '2026-12-18-jahr-erinnerung-fein';
   const TITLE = 'Neu in der Anouk-App';
   const NEWS = [
+    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um und alles ist mit der Tastatur besser zu sehen.'],
     ['Wochenfotos im Jahr:', 'Auf der Startseite siehst du, wie viele Wochenfotos du dieses Jahr schon gemacht hast.'],
     ['Vor einem Jahr:', 'Hast du an einem Tag schon mal eine Erinnerung geschrieben, zeigt die Startseite sie am selben Tag des Jahres wieder.'],
     ['Lebenstag:', 'Oben siehst du, der wievielte Lebenstag heute ist und wann der nächste Monatstag kommt.'],

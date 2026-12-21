@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-17-optik2';
+  const NEWS_ID = '2026-12-17-optik2-fein';
   const TITLE = 'Neu im Finanzrechner';
   const NEWS = [
+    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
     ['Klarer aufgebaut:', 'Was im Monat übrig bleibt, steht jetzt groß und farbig oben. Knöpfe und Auswahl sind ruhiger geordnet.'],
     ['Neue Farben:', 'Symbol, Kopfbild und Kalender sind jetzt durchgehend in Petrol und Mint.'],
   ];

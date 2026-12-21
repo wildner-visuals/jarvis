@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-alarm-notruf';
+  const NEWS_ID = '2026-12-18-alarm-notruf-fein';
   const TITLE = 'Neu: Bug-Out-Bag';
   const NEWS = [
+    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
     ['Bei Alarm mitnehmen:', 'Eine kurze Liste zum Abhaken auf der Übersicht, was du beim Gehen schnappst.'],
     ['Notrufnummern:', 'Die wichtigsten Nummern stehen unten auf der Übersicht, zum Antippen.'],
     ['Kurzer Check:', 'Ein Tipp zieht drei Dinge aus deinem Rucksack, die du kurz prüfst.'],

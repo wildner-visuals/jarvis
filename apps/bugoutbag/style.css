@@ -141,3 +141,13 @@ body:has(> [data-push-knopf]) main { padding-bottom: 16px; }
 .haken { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 44px; background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: 6px 0; }
 .haken span { font-size: 18px; width: 22px; text-align: center; }
 .notruf { display: block; padding: 8px 0; color: inherit; text-decoration: none; }
+
+/* ---------- Feinschliff 21.12. ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { transition: scale .1s ease-out, filter .15s ease-out; }
+button:active:not(:disabled) { scale: .97; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }

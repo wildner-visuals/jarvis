@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-01-real-money';
+  const NEWS_ID = '2026-12-01-real-money-fein';
   const TITLE = 'Neu in Level-IRL';
   const NEWS = [
+    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
     ['Boss-Patch:', '„Real Money“ ist neu formuliert: Auto waschen oder Nachbarn helfen. Der saisonale Rasen ist raus.'],
   ];
   const KEY = 'level-irl.news';   // je App eigen: alle Apps teilen sich dieselbe Adresse

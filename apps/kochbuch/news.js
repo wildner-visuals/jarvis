@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-schnell-zufall';
+  const NEWS_ID = '2026-12-18-schnell-zufall-fein';
   const TITLE = 'Neu im Kochbuch';
   const NEWS = [
+    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
     ['Was koche ich heute?', 'Der Würfel bei den Rezepten zieht ein Rezept aus deiner Sammlung.'],
     ['Bis 30 Minuten:', 'Ein Tipp zeigt nur Rezepte, die höchstens eine halbe Stunde dauern.'],
     ['Nach Gängen:', 'Auf der Einkaufsliste sortiert ein Tipp alles nach Obst & Gemüse, Kühlregal, Brot und so weiter.'],

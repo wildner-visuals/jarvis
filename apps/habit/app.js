@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = 'habit-v20-abend';
+  const NEWS_ID = 'habit-v20-abend-fein';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
+    'Feinschliff: Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.',
     'Neu: Ab 20 Uhr zeigt Heute, welche Routinen noch offen sind. Und der Rückblick zeigt dein Wochenziel: 5 ganze Tage.',
     'Neu: Der Wochenrückblick lässt sich als Bild teilen, mit deinen Tagesbalken und deiner Serie.',
     'Ruhigere Farben: Violett, Türkis und helles Grün statt Rosa, Gelb und Orange. Deine Routinen behalten ihren Platz und Verlauf.',

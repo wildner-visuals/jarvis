@@ -1,5 +1,5 @@
 // Version erhöhen, wenn sich Dateien ändern
-const VERSION = 'hub-bucketshot-v18';
+const VERSION = 'hub-bucketshot-v19';
 const FILES = ['gruppe.js', 'update-sofort.js', './', 'hilfe.js', 'ziehen.js', 'push.js', 'zoomsperre.js', 'index.html', 'style.css', 'app.js', 'fotos.js', 'sprache.js', 'bilder.js', 'news.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

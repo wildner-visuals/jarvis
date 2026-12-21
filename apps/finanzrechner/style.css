@@ -227,3 +227,13 @@ body #cl h1{font-family:var(--display);font-size:26px}
 body #cl p,body #cl label{color:var(--mute)!important}
 body #cl select,body #cl input{background-color:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
 body #cl button{background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:999px;min-height:50px}
+
+/* ---------- Feinschliff 21.12. ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { transition: scale .1s ease-out, filter .15s ease-out; }
+button:active:not(:disabled) { scale: .97; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }

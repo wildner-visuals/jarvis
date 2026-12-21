@@ -349,3 +349,13 @@ form select { -webkit-appearance: none; appearance: none; background-image: line
 .monate i{display:block;width:100%;min-height:2px;border-radius:5px 5px 2px 2px;background:var(--accent,#8f7bff);flex:none}
 .monate div{position:relative;padding-bottom:18px}
 .monate span{position:absolute;bottom:0;font-size:11px;opacity:.7}
+
+/* ---------- Feinschliff 21.12. ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { transition: scale .1s ease-out, filter .15s ease-out; }
+button:active:not(:disabled) { scale: .97; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }

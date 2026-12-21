@@ -66,6 +66,16 @@
   .tagnav input[type=date] { flex:1 1 0; min-width:0; height:42px; font:inherit; font-size:15px; padding:6px; border:1px solid #d1d5db; border-radius:10px; background:#fff; color:var(--text); }
   .tagliste button { display:flex; justify-content:space-between; width:100%; padding:11px 12px; margin-bottom:6px; border:none; border-radius:10px; background:var(--hell); color:var(--text); font-size:15px; }
   .tagliste button.aktiv { background:var(--akzent); color:#fff; }
+
+/* ---------- Feinschliff 21.12. ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { transition: scale .1s ease-out, filter .15s ease-out; }
+button:active:not(:disabled) { scale: .97; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
 <script src="../../zurueck.js" defer></script>
 </head>

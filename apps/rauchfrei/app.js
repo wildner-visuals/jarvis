@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = 'rauchfrei-v14';
+  const NEWS_ID = 'rauchfrei-v14-fein';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
+    'Feinschliff: Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.',
     'Zurücksetzen unter „Mein Weg“ setzt jetzt auch den Stand im Account auf 0 zurück. Der Account bleibt.',
   ];
   const AUSLOESER = ['Stress', 'Kaffee', 'Pause', 'Langeweile', 'Alkohol', 'Nach dem Essen', 'Gesellschaft', 'Gewohnheit'];
