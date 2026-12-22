@@ -255,19 +255,48 @@ function laden() {
   return [];
 }
 const nurEintraege = liste => (liste || []).filter(e => e && typeof e === 'object');
-// Gelöschtes bleibt auf diesem Gerät gelöscht, auch wenn der Abgleich es aus der Cloud wieder mitbringt
-const WEG_KEY = 'arbeitsbuch-geloescht';
-const geloescht = () => { try { return new Set(JSON.parse(localStorage.getItem(WEG_KEY)) || []); } catch (e) { return new Set(); } };
-function merkeGeloescht(ids, weg) {
-  const s = geloescht(); ids.forEach(id => weg ? s.add(id) : s.delete(id));
-  try { localStorage.setItem(WEG_KEY, JSON.stringify([...s])); } catch (e) {}
+// Gelöschtes: je Eintrag nur ID und Löschzeit (kein Inhalt). Damit verschwindet es auch in der Cloud und auf anderen Geräten.
+const WEG_KEY = 'arbeitsbuch-geloescht';      // frühere Form: Liste von IDs
+const GRAB_KEY = 'arbeitsbuch-grabsteine';    // { id: Löschzeit }
+const lesen = (k, leer) => { try { return JSON.parse(localStorage.getItem(k)) || leer; } catch (e) { return leer; } };
+const merken = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function grabsteine() {
+  const g = lesen(GRAB_KEY, {}), alte = lesen(WEG_KEY, []);
+  let neu = false;
+  (Array.isArray(alte) ? alte : []).forEach(id => { if (typeof id === 'string' && id && !g[id]) { g[id] = new Date().toISOString(); neu = true; } });
+  if (neu) merken(GRAB_KEY, g);
+  return g;
 }
-let eintraege = nurEintraege(laden());
+function merkeGeloescht(ids, weg) {
+  const g = grabsteine(), alte = new Set(lesen(WEG_KEY, []));
+  ids.filter(id => typeof id === 'string' && id).forEach(id => {
+    if (weg) { g[id] = new Date().toISOString(); alte.add(id); } else { delete g[id]; alte.delete(id); }
+  });
+  merken(GRAB_KEY, g); merken(WEG_KEY, [...alte]);
+}
+// Trennt Einträge und Löschvermerke. Je ID zählt der neuere Stand: nach dem Löschen Geändertes bleibt erhalten.
+function aufteilen(liste) {
+  const g = grabsteine(), zurueck = [];
+  liste.filter(e => e.geloescht === true).forEach(e => {
+    if (typeof e.id === 'string' && e.id && String(e.geaendert || '') > String(g[e.id] || '')) g[e.id] = String(e.geaendert);
+  });
+  const lebend = liste.filter(e => {
+    if (e.geloescht === true) return false;
+    if (!g[e.id]) return true;
+    if (String(e.geaendert || '') <= g[e.id]) return false;
+    zurueck.push(e.id); delete g[e.id]; return true;
+  });
+  merken(GRAB_KEY, g);
+  if (zurueck.length) merken(WEG_KEY, lesen(WEG_KEY, []).filter(id => !zurueck.includes(id)));
+  return lebend;
+}
+let eintraege = aufteilen(nurEintraege(laden()));
 let ansichtTag = heute(); // der Tag, dessen Einträge gerade angezeigt werden
 function speichern() { localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); if (window.ArbeitsCloud) ArbeitsCloud.spaeter(); }
 // Schnittstelle für cloud.js (ohne Hochladen, damit kein Schleifen entsteht)
-window.arbeitsbuchStand = () => eintraege;
-window.arbeitsbuchSetzen = liste => { const weg = geloescht(); eintraege = nurEintraege(liste).filter(e => !weg.has(e.id)); localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); alleZeichnen(); };
+window.arbeitsbuchStand = () => eintraege.concat(Object.entries(grabsteine()).map(([id, zeit]) =>
+  ({ id, geloescht: true, typ: 'geloescht', datum: '', geaendert: zeit })));
+window.arbeitsbuchSetzen = liste => { eintraege = aufteilen(nurEintraege(liste)); localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); alleZeichnen(); };
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 
 // --- Typ-Auswahl und Formular ---
@@ -629,7 +658,8 @@ $('imp-datei').onchange = ev => {
       const neu = normalisieren(JSON.parse(leser.result));
       let hinzu = 0;
       merkeGeloescht(neu.map(e => e && e.id), false); // aus der Sicherung Zurückgeholtes darf wieder erscheinen
-      nurEintraege(neu).forEach(e => { if (!eintraege.some(x => x.id === e.id)) { eintraege.push(e); hinzu++; } });
+      // Zeitstempel „jetzt“, damit ein früherer Löschvermerk (auch von einem anderen Gerät) das Zurückgeholte nicht wieder entfernt
+      nurEintraege(neu).filter(e => !e.geloescht).forEach(e => { if (!eintraege.some(x => x.id === e.id)) { eintraege.push({ ...e, geaendert: new Date().toISOString() }); hinzu++; } });
       speichern(); alleZeichnen();
       alert(`Wiederhergestellt: ${hinzu} neue Einträge. Vorhandene blieben unverändert.`);
     } catch (e) {

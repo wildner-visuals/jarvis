@@ -1,12 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-pruefung';
+  const NEWS_ID = '2026-12-22-mwst';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
-    ['Nichts geht verloren:', 'Ohne Name oder Datum speichert die App nicht mehr, und bevor deine Eingaben weg wären, fragt sie dich.'],
-    ['Lieferung vergessen?', 'Ist ein Liefertag vorbei und das Projekt nicht „Geliefert“, steht es zwei Wochen auf „Heute“.'],
-    ['Rechnungen:', 'Die Zeilen ergeben jetzt auf den Cent die Summe, und du wirst bei doppelter Nummer gewarnt.']
+    ['Mehrwertsteuer:', 'Den Satz kannst du jetzt unter „Einstellungen“ wählen, zum Beispiel 7 %.'],
+    ['Alte Belege', 'behalten ihren Satz. Der neue gilt für alles, was du ab jetzt anlegst.']
   ];
   const KEY = 'lougenuss-cockpit.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

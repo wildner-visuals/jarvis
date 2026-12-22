@@ -35,7 +35,7 @@ const addTage = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d
 /* ---------- Daten ---------- */
 function leer() {
   return {
-    einstellungen: { firma: 'Lougenuss', inhaber: '', adresse: '', kontakt: '', steuernummer: '', stundensatz: 35, aufschlag: 30, zahlungsziel: 14, mahnfrist: 7, kleinunternehmer: true, zahlungshinweis: '',
+    einstellungen: { firma: 'Lougenuss', inhaber: '', adresse: '', kontakt: '', steuernummer: '', stundensatz: 35, aufschlag: 30, zahlungsziel: 14, mahnfrist: 7, kleinunternehmer: true, mwst: 19, zahlungshinweis: '',
       heuteTermine: true, heuteFrueher: true, heuteUeberfaellig: true, heuteAnfragen: true },
     projekte: [], dokumente: [], stunden: [], rezepte: [], planer: [], lager: [], anfragen: [], galerie: []
   };
@@ -71,6 +71,10 @@ const L = id => finde(S.lager, id), A = id => finde(S.anfragen, id), G = id => f
 const betrag = p => Math.round(zahl(p.menge) * zahl(p.preis) * 100) / 100;
 const sumPos = pos => Math.round((pos || []).reduce((s, p) => s + betrag(p), 0) * 100) / 100;
 const dokSumme = d => sumPos(d.positionen);
+// Jedes Dokument merkt sich seinen Satz; ältere ohne Angabe wurden mit 19 % erstellt
+const dokMwst = d => Number.isFinite(d.mwst) ? d.mwst : 19;
+const dokUst = d => Math.round(dokSumme(d) * dokMwst(d)) / 100;
+const dokBrutto = d => Math.round((dokSumme(d) + dokUst(d)) * 100) / 100;
 const faelligAm = d => addTage(d.datum, d.zahlungsziel != null ? d.zahlungsziel : E().zahlungsziel);
 // Mahnfrist: so viele Tage nach Fälligkeit schlägt das Cockpit eine Erinnerung vor. Es verschickt nichts selbst.
 const mahnfrist = () => Math.max(0, Math.round(E().mahnfrist == null ? 7 : zahl(E().mahnfrist)));
@@ -467,7 +471,7 @@ function blatt(d) {
   const titel = d.art === 'angebot' ? 'Angebot' : 'Rechnung';
   const fuss = e.kleinunternehmer
     ? '<p class="fuss">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>'
-    : `<p class="fuss">zzgl. 19 % USt ${eur(summe * 0.19)} · Gesamt ${eur(summe * 1.19)}</p>`;
+    : `<p class="fuss">zzgl. ${fmtN(dokMwst(d))} % USt ${eur(dokUst(d))} · Gesamt ${eur(dokBrutto(d))}</p>`;
   const zahlbar = d.art === 'rechnung' && d.status !== 'bezahlt' ? `<br>Zahlbar bis ${datumDE(faelligAm(d))}` : '';
   return `<article class="blatt">
     <header class="bkopf"><div class="bfirma"><strong>${esc(e.firma)}</strong><br>${esc(e.inhaber)}<br>${esc(e.adresse).replace(/\n/g, '<br>')}<br>${esc(e.kontakt)}${e.steuernummer ? '<br>Steuer-Nr. ' + esc(e.steuernummer) : ''}</div>
@@ -671,6 +675,7 @@ function einstellungenSeite() {
       { k: 'stundensatz', l: 'Stundensatz in €', t: 'num' }, { k: 'aufschlag', l: 'Standard-Aufschlag in %', t: 'num' },
       { k: 'zahlungsziel', l: 'Zahlungsziel in Tagen', t: 'num' }, { k: 'mahnfrist', l: 'Mahnfrist: Erinnerung vorschlagen nach Tagen Verzug', t: 'num' },
       { k: 'kleinunternehmer', l: 'Kleinunternehmer (keine USt auf der Rechnung)', t: 'check' },
+      { k: 'mwst', l: 'Mehrwertsteuer in % (nur ohne Kleinunternehmer, gilt für neue Angebote und Rechnungen)', t: 'num' },
       { k: 'zahlungshinweis', l: 'Zahlungshinweis auf der Rechnung (Bankverbindung)', t: 'area', rows: 3 },
       { k: 'heuteTermine', l: 'Heute zeigen: Termine und Lieferungen von heute', t: 'check' },
       { k: 'heuteFrueher', l: 'Heute zeigen: Noch offen von früher', t: 'check' },
@@ -692,7 +697,8 @@ async function formSenden(f) {
   });
   Object.keys(werte).forEach(k => { if (/Id$/.test(k) && werte[k] === '') werte[k] = null; });
   if (kind === 'einstellungen') {
-    ['stundensatz', 'aufschlag', 'zahlungsziel'].forEach(k => { if (werte[k] == null) delete werte[k]; });   // leer = alter Wert
+    ['stundensatz', 'aufschlag', 'zahlungsziel', 'mwst'].forEach(k => { if (werte[k] == null) delete werte[k]; });   // leer = alter Wert
+    if (werte.mwst < 0 || werte.mwst > 100) delete werte.mwst;
     Object.assign(E(), werte); speichern(); toast('Einstellungen gespeichert.'); return zurueck();
   }
   const pos = f.querySelector('#pos-liste');
@@ -718,6 +724,7 @@ async function formSenden(f) {
   if (kind === 'anfragen' && !id && !werte.status) werte.status = 'neu';
   const liste = S[kind];
   const obj = id ? finde(liste, id) : null;
+  if (kind === 'dokumente' && !obj) werte.mwst = E().mwst;
   if (obj) Object.assign(obj, werte);
   else liste.push({ id: uid(), angelegt: new Date().toISOString(), ...werte });
   if (!speichern()) { if (!obj) liste.pop(); return; }
@@ -738,23 +745,23 @@ function angebotAusProjekt(p) {
   const basis = k.mat + k.arbeit;
   const aufschl = k.verkauf - basis;
   if (aufschl > 0.005) pos.push({ name: 'Gestaltung & Aufschlag', menge: 1, einheit: '', preis: Math.round(aufschl * 100) / 100 });
-  const d = { id: uid(), art: 'angebot', nr: naechsteNr('angebot'), datum: heute(), kunde: p.kunde || '', kundeAdresse: '', projektId: p.id, status: 'entwurf', positionen: pos, angelegt: heute() };
+  const d = { id: uid(), art: 'angebot', nr: naechsteNr('angebot'), datum: heute(), kunde: p.kunde || '', kundeAdresse: '', projektId: p.id, status: 'entwurf', mwst: E().mwst, positionen: pos, angelegt: heute() };
   S.dokumente.push(d); speichern(); return d;
 }
 // Kopie eines Dokuments mit neuer Nummer: Angebote als Entwurf, Rechnungen offen
 function kopieDokument(d) {
   const k = { id: uid(), art: d.art, nr: naechsteNr(d.art), datum: heute(), kunde: d.kunde || '', kundeAdresse: d.kundeAdresse || '', projektId: d.projektId || null,
-    status: d.art === 'angebot' ? 'entwurf' : 'offen', positionen: (d.positionen || []).map(x => ({ ...x })), angelegt: heute() };
+    status: d.art === 'angebot' ? 'entwurf' : 'offen', mwst: E().mwst, positionen: (d.positionen || []).map(x => ({ ...x })), angelegt: heute() };
   if (d.art === 'rechnung') k.zahlungsziel = E().zahlungsziel;
   S.dokumente.push(k); speichern(); return k;
 }
 function kopieAlsRechnung(d) {
-  const r = { id: uid(), art: 'rechnung', nr: naechsteNr('rechnung'), datum: heute(), kunde: d.kunde, kundeAdresse: d.kundeAdresse, projektId: d.projektId || null, status: 'offen', zahlungsziel: E().zahlungsziel, positionen: (d.positionen || []).map(x => ({ ...x })), angelegt: heute() };
+  const r = { id: uid(), art: 'rechnung', nr: naechsteNr('rechnung'), datum: heute(), kunde: d.kunde, kundeAdresse: d.kundeAdresse, projektId: d.projektId || null, status: 'offen', zahlungsziel: E().zahlungsziel, mwst: dokMwst(d), positionen: (d.positionen || []).map(x => ({ ...x })), angelegt: heute() };
   S.dokumente.push(r); speichern(); return r;
 }
 function erinnerungsText(d) {
   const e = E();
-  return `Liebe/r ${d.kunde},\n\nzu unserer Rechnung ${d.nr} vom ${datumDE(d.datum)} über ${eur(E().kleinunternehmer ? dokSumme(d) : dokSumme(d) * 1.19)} ist laut unseren Unterlagen noch kein Zahlungseingang verzeichnet. Die Zahlung war bis zum ${datumDE(faelligAm(d))} fällig.\n\nFalls sich das überschnitten hat, betrachte diese Nachricht bitte als gegenstandslos. Andernfalls bitten wir um Überweisung.\n\nHerzliche Grüße\n${e.inhaber || e.firma}`;
+  return `Liebe/r ${d.kunde},\n\nzu unserer Rechnung ${d.nr} vom ${datumDE(d.datum)} über ${eur(E().kleinunternehmer ? dokSumme(d) : dokBrutto(d))} ist laut unseren Unterlagen noch kein Zahlungseingang verzeichnet. Die Zahlung war bis zum ${datumDE(faelligAm(d))} fällig.\n\nFalls sich das überschnitten hat, betrachte diese Nachricht bitte als gegenstandslos. Andernfalls bitten wir um Überweisung.\n\nHerzliche Grüße\n${e.inhaber || e.firma}`;
 }
 function jsonExport() {
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });

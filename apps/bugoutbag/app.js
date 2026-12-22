@@ -108,6 +108,11 @@
   const menge = (i) => runden(i.chargen.reduce((s, c) => s + (Number(c.menge) || 0), 0));
   const fehlt = (i) => i.soll > 0 && menge(i) < i.soll;
 
+  // Abgelaufenes zählt weiter als vorhanden (Julius, 22.12.), wird aber überall mit ⚠ und Wort markiert
+  const istAlt = (c) => !!c.verfall && tageBis(c.verfall) < 0;
+  const altMenge = (i) => runden(i.chargen.filter(istAlt).reduce((s, c) => s + (Number(c.menge) || 0), 0));
+  const altText = (i, einheit = '') => (altMenge(i) ? `⚠ ${altMenge(i) < menge(i) ? `${zahl(altMenge(i))}${einheit} ` : ''}vorhanden, abgelaufen` : '');
+
   // Der früheste Ablauf zählt: abgelaufen, bald (WARN_TAGE) oder ok
   function status(i) {
     const mit = i.chargen.filter((c) => c.menge > 0 && c.verfall);
@@ -115,7 +120,7 @@
     const frueh = mit.slice().sort((a, b) => a.verfall.localeCompare(b.verfall))[0];
     const t = tageBis(frueh.verfall);
     const extra = mit.length > 1 ? ` · ${mit.length} Chargen` : '';
-    if (t < 0) return { key: 'abgelaufen', text: `abgelaufen seit ${datumText(frueh.verfall)}${extra}`, tage: t };
+    if (t < 0) return { key: 'abgelaufen', text: `${altText(i)} seit ${datumText(frueh.verfall)}${extra}`, tage: t };
     if (t <= WARN_TAGE) return { key: 'bald', text: `läuft ab ${datumText(frueh.verfall)} (${t === 0 ? 'heute' : t === 1 ? 'morgen' : `in ${t} Tagen`})${extra}`, tage: t };
     return { key: 'ok', text: `haltbar bis ${datumText(frueh.verfall)}${extra}`, tage: t };
   }
@@ -153,7 +158,7 @@
     const m = menge(i);
     const mangel = fehlt(i);
     const detail = i.chargen.filter((c) => c.menge > 0).length > 1
-      ? `<div class="chargenliste">${i.chargen.filter((c) => c.menge > 0).sort((a, b) => (a.verfall || 'z').localeCompare(b.verfall || 'z')).map((c) => `${zahl(c.menge)} × ${c.verfall ? datumText(c.verfall) : 'ohne Datum'}`).join(' · ')}</div>` : '';
+      ? `<div class="chargenliste">${i.chargen.filter((c) => c.menge > 0).sort((a, b) => (a.verfall || 'z').localeCompare(b.verfall || 'z')).map((c) => (istAlt(c) ? `<span class="alt">⚠ ${zahl(c.menge)} × ${datumText(c.verfall)} abgelaufen</span>` : `${zahl(c.menge)} × ${c.verfall ? datumText(c.verfall) : 'ohne Datum'}`)).join(' · ')}</div>` : '';
     return `<li class="eintrag ${s.key}" data-edit="${i.id}">
       <div class="kopf"><div class="name">${esc(i.name)}</div><div class="ist ${mangel ? 'mangel' : ''}"><strong>${zahl(m)}</strong><span class="muted"> / ${zahl(i.soll)}</span></div></div>
       <div class="meta">${prioTag(i)}${i.ort ? ` <span class="muted">· ${esc(i.ort)}</span>` : ''}</div>
@@ -178,18 +183,20 @@
     const offen = alle.filter(fehlt);
     const sehr = offen.filter((i) => i.prio === 1).length;
     const gruppe = GRUPPEN.find((g) => g.id === aktiveGruppe);
+    const nAlt = kritisch.filter((x) => x.s.key === 'abgelaufen').length;
     const liste = sortiert(alle.filter((i) => i.gruppe === aktiveGruppe));
 
     let h = `<header class="top"><h1>Bug-Out-Bag</h1><p>Was ist da, was fehlt, was läuft ab.</p></header>
       <section class="ueberblick">
         <div><strong>${alle.length}</strong><span>Produkte</span></div>
         <div class="${sehr ? 'rot' : ''}"><strong>${offen.length}</strong><span>fehlen${sehr ? ` (${sehr} sehr wichtig)` : ''}</span></div>
-        <div class="${kritisch.some((x) => x.s.key === 'abgelaufen') ? 'rot' : kritisch.length ? 'warn' : ''}"><strong>${kritisch.length}</strong><span>prüfen</span></div>
+        <div class="${nAlt ? 'rot' : kritisch.length ? 'warn' : ''}"><strong>${kritisch.length}</strong><span>prüfen${nAlt ? ` (⚠ ${nAlt} abgelaufen)` : ''}</span></div>
       </section>`;
     const b = bereitschaft();
     if (b != null) h += `<section class="bereit" aria-label="Vorrat zu ${b} Prozent vollständig">
         <div class="bereit-kopf"><span>Vorrat vollständig</span><strong>${b} %</strong></div>
         <div class="bereit-balken${b === 100 ? ' voll' : ''}"><i data-ziel="${b}" style="width:${letzteBereitschaft ?? b}%"></i></div>
+        ${nAlt ? `<p class="alt">⚠ Mitgezählt, aber abgelaufen: ${nAlt === 1 ? '1 Produkt' : `${nAlt} Produkte`}</p>` : ''}
       </section>`;
     if (!alle.length) h += `<div class="leer-gross"><div class="leer-bild" aria-hidden="true">🎒</div><strong>Dein Rucksack ist noch leer</strong><span>Unter „Produkte“ trägst du ein, was du hast. Mit „Vorschläge übernehmen“ bekommst du eine fertige Liste nach BBK.</span><button class="btn primary" data-view="produkte">Zu den Produkten</button></div>`;
     if (!alle.length) return h;
@@ -197,14 +204,14 @@
     if (wasser) {
       const tage = Math.floor(menge(wasser) / (2 * daten.plan.personen));
       const alt = runden(wasser.chargen.filter((c) => c.verfall && tageBis(c.verfall) < 0).reduce((s, c) => s + c.menge, 0));
-      h += `<button type="button" class="reicht" data-view="rechner"><span>💧</span><span><strong>Dein Wasser reicht ${tage === 1 ? '1 Tag' : `${tage} Tage`}</strong><small>für ${daten.plan.personen === 1 ? '1 Person' : `${daten.plan.personen} Personen`}, Ziel ${daten.plan.tage} Tage${alt ? ` · davon ${zahl(alt)} Liter über dem Datum` : ''}</small></span><em>Rechner ›</em></button>`;
+      h += `<button type="button" class="reicht" data-view="rechner"><span>💧</span><span><strong>Dein Wasser reicht ${tage === 1 ? '1 Tag' : `${tage} Tage`}</strong><small>für ${daten.plan.personen === 1 ? '1 Person' : `${daten.plan.personen} Personen`}, Ziel ${daten.plan.tage} Tage${alt ? `<span class="alt"> · ⚠ davon ${zahl(alt)} Liter vorhanden, abgelaufen</span>` : ''}</small></span><em>Rechner ›</em></button>`;
     }
     if (kritisch.length) h += `<h2>Jetzt prüfen</h2><ul class="liste">${kritisch.map(({ i }) => zeileUebersicht(i)).join('')}</ul>`;
     if (kalenderListe().length) h += `<div class="knoepfe"><button class="btn" data-act="kalender">🔔 Vor dem Ablaufen erinnern</button></div>
       <p class="tip">Legt jedes Ablaufdatum in deinen Kalender, mit Hinweis 30 und 7 Tage vorher. Nach Änderungen einfach noch mal tippen.</p>`;
     if (offen.length) {
       h += `<h2>Einkaufsliste (${offen.length})</h2>
-        <ul class="liste">${sortiert(offen).map((i) => `<li class="eintrag" data-edit="${i.id}"><div class="kopf"><div class="name">${esc(i.name)}</div><div class="ist mangel"><strong>+${zahl(i.soll - menge(i))}</strong></div></div>${i.ort ? `<div class="meta"><span class="muted">${esc(i.ort)}</span></div>` : ''}</li>`).join('')}</ul>
+        <ul class="liste">${sortiert(offen).map((i) => `<li class="eintrag" data-edit="${i.id}"><div class="kopf"><div class="name">${esc(i.name)}</div><div class="ist mangel"><strong>+${zahl(i.soll - menge(i))}</strong></div></div>${i.ort ? `<div class="meta"><span class="muted">${esc(i.ort)}</span></div>` : ''}${altMenge(i) ? `<div class="status abgelaufen">${altText(i)}</div>` : ''}</li>`).join('')}</ul>
         <div class="knoepfe"><button class="btn" data-act="einkauf">Einkaufsliste teilen</button></div>`;
     }
     const zieh = stichprobe.map((id) => daten.items.find((i) => i.id === id)).filter(Boolean);
@@ -250,7 +257,7 @@
       <ul class="liste">${BBK.map((z) => {
         const it = bbkItem(z), b = bedarf(z[3]), da = it ? menge(it) : 0, p = Math.min(100, da / b * 100);
         return `<li class="eintrag"><div class="kopf"><div class="name">${esc(z[2].replace(/ \((Liter|kg)\)/, '').replace('Trinkwasser in Flaschen', 'Getränke'))}</div><div class="ist"><strong>${zahl(b)}</strong><span class="muted"> ${z[4]}</span></div></div>
-          <div class="meta muted">${esc(z[5])}${it ? ` · da: ${zahl(da)} ${z[4]}` : ''}</div>${it ? `<div class="bereit-balken klein${p >= 100 ? ' voll' : ''}"><i style="width:${p}%"></i></div>` : ''}</li>`;
+          <div class="meta muted">${esc(z[5])}${it ? ` · da: ${zahl(da)} ${z[4]}` : ''}</div>${it && altMenge(it) ? `<div class="status abgelaufen">${altText(it, ` ${z[4]}`)}</div>` : ''}${it ? `<div class="bereit-balken klein${p >= 100 ? ' voll' : ''}"><i style="width:${p}%"></i></div>` : ''}</li>`;
       }).join('')}</ul>
       <div class="knoepfe"><button class="btn primary breit" data-act="ziele">Als Ziele in meine Liste übernehmen</button></div>
       <p class="tip">Grundlage sind die Empfehlungen des Bundesamts für Bevölkerungsschutz (BBK) für Erwachsene, etwa 2.200 kcal am Tag. Im Wasser ist ein halber Liter zum Kochen schon drin. Für Babys, Tiere und Medikamente bitte selbst planen.</p>`;
@@ -266,7 +273,7 @@
 
   // Produkte: eintragen und ändern
   let suche = '';
-  const produktZeile = (i) => `<li class="eintrag" data-id="${i.id}">
+  const produktZeile = (i) => `<li class="eintrag ${status(i).key}" data-id="${i.id}">
           <div class="kopf"><div class="name">${esc(i.name)}</div><div class="muted">${zahl(menge(i))} / ${zahl(i.soll)}</div></div>
           <div class="meta">${prioTag(i)}${suche ? ` <span class="muted">· ${esc(gruppeName(i.gruppe))}</span>` : ''}${i.ort ? ` <span class="muted">· ${esc(i.ort)}</span>` : ''}</div>
           ${status(i).text ? `<div class="status ${status(i).key}">${esc(status(i).text)}</div>` : ''}
@@ -329,7 +336,7 @@
   const chargenZeile = (c = { menge: '', verfall: '' }) => `<div class="charge">
       <input name="cm" type="number" min="0" step="any" inputmode="decimal" value="${esc(c.menge)}" aria-label="Menge">
       <input name="cv" type="date" value="${esc(c.verfall)}" aria-label="Ablaufdatum">
-      <button type="button" class="weg" data-act="cdel" aria-label="Charge entfernen">×</button>
+      <button type="button" class="weg" data-act="cdel" aria-label="Charge entfernen">×</button>${istAlt(c) && Number(c.menge) > 0 ? '<span class="alt">⚠ vorhanden, abgelaufen</span>' : ''}
     </div>`;
 
   function formular(item) {

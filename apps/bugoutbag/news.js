@@ -1,12 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-suche';
+  const NEWS_ID = '2026-12-22-abgelaufen';
   const TITLE = 'Neu: Bug-Out-Bag';
   const NEWS = [
-    ['Suchen:', 'Unter „Produkte“ findest du alles sofort, auch nach Ort wie „Keller“.'],
-    ['Alarm-Liste:', 'Du siehst, wie viel schon gepackt ist, und setzt die Haken mit einem Tipp zurück.'],
-    ['Ehrlicher:', 'Beim Wasser steht jetzt dabei, wenn ein Teil über dem Datum ist.'],
+    ['Abgelaufen:', 'Du siehst jetzt überall mit ⚠ und in Rot, was zwar noch da, aber abgelaufen ist.'],
+    ['Zählt weiter:', 'Deine Mengen ändern sich dadurch nicht.'],
   ];
   const KEY = 'bugoutbag.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

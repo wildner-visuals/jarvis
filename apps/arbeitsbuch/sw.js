@@ -1,5 +1,5 @@
 /* Macht das Arbeitsbuch ohne Internet öffnbar. Erst Netz, sonst Speicher. Bei Änderungen VERSION erhöhen. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'hub-arbeitsbuch-' + VERSION;
 const FILES = ['./', 'index.html', 'cloud.js', 'passwort-auge.js', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

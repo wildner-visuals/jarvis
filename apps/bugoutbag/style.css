@@ -158,3 +158,11 @@ button:active:not(:disabled) { scale: .97; }
 .reiter.schnell button{padding:0 2px;white-space:nowrap}
 .suchfeld{width:100%;min-height:46px;margin:14px 0 0;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;-webkit-appearance:none}
 @media (max-width:360px){h1{font-size:1.45rem}}
+
+/* 22.12.: abgelaufen, aber noch da – immer mit ⚠ und Wort, nicht nur Farbe */
+.alt { color: var(--rot); font-weight: 700; }
+.bereit p.alt { margin: 8px 0 0; font-size: .85rem; }
+.reicht small .alt { font-size: inherit; }
+.charge > .alt { grid-column: 1 / -1; font-size: .85rem; }
+.charge input { min-width: 0; width: 100%; }
+@media (max-width: 360px) { .charge { grid-template-columns: 64px minmax(0, 1fr) 40px; gap: 6px; } }
