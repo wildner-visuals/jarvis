@@ -1,3 +1,7 @@
+## Stand 22.12.2026: Daily Prompter (v93)
+- Neue Kachel, nur für Julius. Warum: Voiceover für den Daily-Vlog direkt aus Jarvis aufnehmen.
+- Nicht geprüft: iPhone (Aufnahme und Senden).
+
 ## Stand 22.12.2026: Live-Hintergrund (v91)
 - Neue Datei `hintergrund.js`: eigenes HUD auf Canvas (Ringe, Kern, Suchstrahl, Umlaufbahnen, Sechsecke, Datenbalken, Teilchen), am Handy, am Rechner und auf der Anmeldeseite. Ersetzt die CSS-Ringe am Rechner. Warum: Julius wollte einen Live-Hintergrund wie bei seiner Google-Suche „coole hintergründe live jarvis“; nur der Stil, keine fremden Bilder.
 - Karten und Kacheln leicht durchscheinend, 30 Bilder pro Sekunde, bei „Bewegung reduzieren“ Standbild. Warum: sichtbar, aber lesbar und akkuschonend.

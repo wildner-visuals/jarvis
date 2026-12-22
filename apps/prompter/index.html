@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Daily Prompter</title>
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="stylesheet" href="style.css">
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Daily <span>Prompter</span></h1>
+  <button id="neu" class="rund" aria-label="Neuigkeiten">✦</button>
+  <button id="hilfe" class="rund" aria-label="Hilfe">?</button>
+</header>
+<main>
+  <textarea id="text" aria-label="Skript" placeholder="Dein Skript für heute …&#10;&#10;[Kaffee] Der Morgen startet ruhig."></textarea>
+  <div id="lauf" hidden></div>
+  <div id="marke" hidden></div>
+  <div id="zahl" hidden></div>
+</main>
+<p id="info"></p>
+<footer>
+  <div id="pegel" hidden title="Mikrofon-Pegel"><i></i></div>
+  <div id="regler">
+    <label>Tempo<input id="tempo" type="range" min="10" max="120" value="35"></label>
+    <label>Schrift<input id="groesse" type="range" min="20" max="52" value="30"></label>
+  </div>
+  <audio id="hoeren" controls hidden></audio>
+  <div id="knoepfe">
+    <button id="auf"><i></i><span>Aufnehmen</span></button>
+    <button id="teilen" hidden>Senden ↑</button>
+  </div>
+</footer>
+<dialog id="d"><div id="di"></div><form method="dialog"><button>Verstanden</button></form></dialog>
+<script src="zoomsperre.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
