@@ -1,200 +1,249 @@
 {
-  "stand": "2026-12-22T02:45+01:00",
-  "kanaele": [
+ "stand": "2026-12-22T06:30+01:00",
+ "kanaele": [
+  {
+   "name": "Die Lage in 60 Sekunden",
+   "kurz": "Lage",
+   "farbe": "#2E86E0",
+   "id": "UC2PjpN10UNRIk8LEJ-JqUjQ",
+   "videos": [
     {
-      "name": "Die Lage in 60 Sekunden",
-      "kurz": "Lage",
-      "farbe": "#2E86E0",
-      "id": "UC2PjpN10UNRIk8LEJ-JqUjQ",
-      "videos": [
-        {
-          "titel": "EZB-Aufseherin rät: Bargeld für den Notfall",
-          "datum": "2026-12-22",
-          "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Nach Serbien-Explosion: Polen schützt seine TNT-Fabrik",
-          "datum": "2026-12-21",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 149
-        },
-        {
-          "titel": "Proteste in Israel gegen die neue Regierung",
-          "datum": "2026-12-21",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 111
-        }
-      ],
-      "abos": 0,
-      "stunden28": 0.1
+     "titel": "UN-Sicherheitsrat einigt sich auf Übergangschefin Pollard",
+     "datum": "2026-12-22",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
     },
     {
-      "name": "Warum eigentlich?",
-      "kurz": "Warum",
-      "farbe": "#C77B30",
-      "id": "UCiVtyrJJgm6_LareA0_EQYA",
-      "videos": [
-        {
-          "titel": "Warum sehen wir im Winter unseren Atem?",
-          "datum": "2026-12-22",
-          "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Warum ist Schnee weiß?",
-          "datum": "2026-12-22",
-          "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Warum stellen wir einen Weihnachtsbaum auf?",
-          "datum": "2026-12-22",
-          "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Warum gibt es zu Weihnachten Christstollen?",
-          "datum": "2026-12-21",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 35
-        },
-        {
-          "titel": "Warum sind Tempo-Taschentücher so gefaltet?",
-          "datum": "2026-12-21",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 69
-        }
-      ],
-      "abos": 0,
-      "stunden28": 0.0
+     "titel": "Pflegeheim: Eigenanteil steigt auf 3.361 Euro im Monat",
+     "datum": "2026-12-22",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
     },
     {
-      "name": "Promi-Kurier",
-      "kurz": "Promi",
-      "farbe": "#E0245E",
-      "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
-      "videos": [
-        {
-          "titel": "Lance Henriksen ist gestorben",
-          "datum": "2026-12-22",
-          "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Kate und William: Weihnachtsbaum statt Porträt",
-          "datum": "2026-12-21",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 89
-        },
-        {
-          "titel": "Jacob Elordi zeigt neuen Vokuhila",
-          "datum": "2026-12-21",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 70
-        }
-      ],
-      "abos": 0,
-      "stunden28": 0.0
+     "titel": "EZB-Aufseherin rät: Bargeld für den Notfall",
+     "datum": "2026-12-22",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
     },
     {
-      "name": "Clip the World",
-      "kurz": "CTW",
-      "farbe": "#8A5CF6",
-      "id": "UCjlFO_jNVG-j3cZDpQsbZwg",
-      "videos": [
-        {
-          "titel": "Nachts hinter dem Laster her | GTA 6 mit Kommentar",
-          "datum": "2026-12-22",
-          "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Nachts mit dem Pickup durch die Stadt | GTA 6 mit Kommentar",
-          "datum": "2026-12-22",
-          "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Abendfahrt nach Vice City: Skyline im letzten Licht in GTA 6",
-          "datum": "2026-12-22",
-          "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Schotterweg, Pickup, kein Ziel | GTA 6 mit Kommentar",
-          "datum": "2026-12-21",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 311
-        }
-      ],
-      "abos": 0,
-      "stunden28": 0.1
+     "titel": "Nach Serbien-Explosion: Polen schützt seine TNT-Fabrik",
+     "datum": "2026-12-21",
+     "zeit": "13:00",
+     "status": "oeffentlich",
+     "aufrufe": 149
     },
     {
-      "name": "Lo-Fi Visuals",
-      "kurz": "Lo-Fi",
-      "farbe": "#2FB5A0",
-      "id": "UCyUeqiHk8wtM9l3taf0iGPA",
-      "videos": [
-        {
-          "titel": "Goldenes Licht auf der Landstraße | Lo-Fi Calm zum Durchatmen",
-          "datum": "2026-12-22",
-          "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Motorradfahrt Richtung Skyline | Lo-Fi Calm zum Durchatmen",
-          "datum": "2026-12-22",
-          "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Abendfahrt zur Skyline: 29 Sekunden zum Durchatmen",
-          "datum": "2026-12-22",
-          "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "titel": "Nachtfahrt durch die Stadt | Lo-Fi Calm",
-          "datum": "2026-12-21",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 125
-        },
-        {
-          "titel": "Ruhige Fahrt unter der Brücke | Lo-Fi Calm",
-          "datum": "2026-12-21",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 845
-        }
-      ],
-      "abos": 0,
-      "stunden28": 0.2
+     "titel": "Proteste in Israel gegen die neue Regierung",
+     "datum": "2026-12-21",
+     "zeit": "08:30",
+     "status": "oeffentlich",
+     "aufrufe": 111
     }
-  ],
-  "ziele": {
-    "abos": 1000,
-    "stunden_12m": 4000,
-    "shorts_aufrufe_90t": 10000000
+   ],
+   "abos": 0,
+   "stunden28": 0.1
+  },
+  {
+   "name": "Warum eigentlich?",
+   "kurz": "Warum",
+   "farbe": "#C77B30",
+   "id": "UCiVtyrJJgm6_LareA0_EQYA",
+   "videos": [
+    {
+     "titel": "Warum bekommen wir Gänsehaut?",
+     "datum": "2026-12-23",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Warum sehen wir im Winter unseren Atem?",
+     "datum": "2026-12-22",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Warum ist Schnee weiß?",
+     "datum": "2026-12-22",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Warum stellen wir einen Weihnachtsbaum auf?",
+     "datum": "2026-12-22",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Warum gibt es zu Weihnachten Christstollen?",
+     "datum": "2026-12-21",
+     "zeit": "13:00",
+     "status": "oeffentlich",
+     "aufrufe": 35
+    },
+    {
+     "titel": "Warum sind Tempo-Taschentücher so gefaltet?",
+     "datum": "2026-12-21",
+     "zeit": "08:30",
+     "status": "oeffentlich",
+     "aufrufe": 69
+    }
+   ],
+   "abos": 0,
+   "stunden28": 0.0
+  },
+  {
+   "name": "Promi-Kurier",
+   "kurz": "Promi",
+   "farbe": "#E0245E",
+   "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
+   "videos": [
+    {
+     "titel": "Frankie Valli ist gestorben",
+     "datum": "2026-12-22",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Katy Karrenbauer: Ich liebe das Leben",
+     "datum": "2026-12-22",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Lance Henriksen ist gestorben",
+     "datum": "2026-12-22",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Kate und William: Weihnachtsbaum statt Porträt",
+     "datum": "2026-12-21",
+     "zeit": "13:00",
+     "status": "oeffentlich",
+     "aufrufe": 89
+    },
+    {
+     "titel": "Jacob Elordi zeigt neuen Vokuhila",
+     "datum": "2026-12-21",
+     "zeit": "08:30",
+     "status": "oeffentlich",
+     "aufrufe": 70
+    }
+   ],
+   "abos": 0,
+   "stunden28": 0.0
+  },
+  {
+   "name": "Clip the World",
+   "kurz": "CTW",
+   "farbe": "#8A5CF6",
+   "id": "UCjlFO_jNVG-j3cZDpQsbZwg",
+   "videos": [
+    {
+     "titel": "Sonne tief auf der Landstraße | GTA 6 mit Kommentar",
+     "datum": "2026-12-23",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Nachts hinter dem Laster her | GTA 6 mit Kommentar",
+     "datum": "2026-12-22",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Nachts mit dem Pickup durch die Stadt | GTA 6 mit Kommentar",
+     "datum": "2026-12-22",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Abendfahrt nach Vice City: Skyline im letzten Licht in GTA 6",
+     "datum": "2026-12-22",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Schotterweg, Pickup, kein Ziel | GTA 6 mit Kommentar",
+     "datum": "2026-12-21",
+     "zeit": "08:30",
+     "status": "oeffentlich",
+     "aufrufe": 311
+    }
+   ],
+   "abos": 0,
+   "stunden28": 0.1
+  },
+  {
+   "name": "Lo-Fi Visuals",
+   "kurz": "Lo-Fi",
+   "farbe": "#2FB5A0",
+   "id": "UCyUeqiHk8wtM9l3taf0iGPA",
+   "videos": [
+    {
+     "titel": "Abendfahrt im Buggy | Lo-Fi Calm zum Durchatmen",
+     "datum": "2026-12-23",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Goldenes Licht auf der Landstraße | Lo-Fi Calm zum Durchatmen",
+     "datum": "2026-12-22",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Motorradfahrt Richtung Skyline | Lo-Fi Calm zum Durchatmen",
+     "datum": "2026-12-22",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Abendfahrt zur Skyline: 29 Sekunden zum Durchatmen",
+     "datum": "2026-12-22",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Nachtfahrt durch die Stadt | Lo-Fi Calm",
+     "datum": "2026-12-21",
+     "zeit": "13:00",
+     "status": "oeffentlich",
+     "aufrufe": 125
+    },
+    {
+     "titel": "Ruhige Fahrt unter der Brücke | Lo-Fi Calm",
+     "datum": "2026-12-21",
+     "zeit": "08:30",
+     "status": "oeffentlich",
+     "aufrufe": 845
+    }
+   ],
+   "abos": 0,
+   "stunden28": 0.2
   }
+ ],
+ "ziele": {
+  "abos": 1000,
+  "stunden_12m": 4000,
+  "shorts_aufrufe_90t": 10000000
+ }
 }
