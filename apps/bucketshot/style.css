@@ -141,3 +141,10 @@ button:active:not(:disabled) { scale: .97; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* Während ein Fenster ausblendet, zählt kein zweiter Tipp (sonst doppelte Projekte oder Shots) */
+.overlay.zu { pointer-events: none; }
+.heute-tag { margin: 6px 0 10px; font-weight: 700; color: #5ef2c2; }
+.toast-knopf { min-height: 44px; }
+/* Titel unter den Account-Knopf, damit nichts verdeckt wird */
+.zurueck + h1 { margin-top: 30px; }

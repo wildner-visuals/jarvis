@@ -22,7 +22,8 @@ const nowMonth = () => { const d = new Date(); return d.getFullYear() + '-' + St
 const shiftMonth = (m, delta) => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo - 1 + delta, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 const monthName = m => { const [y, mo] = m.split('-').map(Number); return new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(new Date(y, mo - 1, 1)); };
 const monthShort = (y, i) => new Intl.DateTimeFormat('de-DE', { month: 'short' }).format(new Date(y, i, 1));
-const parseAmount = s => { const str = String(s).trim().replace(/\s/g, ''); const n = Number(str.includes(',') ? str.replace(/\./g, '').replace(',', '.') : str); return str !== '' && isFinite(n) ? n : NaN; };
+// „1.234“ ohne Komma ist auf Deutsch eintausendzweihundertvierunddreißig, nicht 1,23
+const parseAmount = s => { const str = String(s).trim().replace(/[\s€]/g, ''); const n = Number(str.includes(',') || /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(str) ? str.replace(/\./g, '').replace(',', '.') : str); return str !== '' && isFinite(n) ? n : NaN; };
 const signCls = n => (n > 0.004 ? 'pos' : n < -0.004 ? 'neg' : '');
 const numStr = n => String(n).replace('.', ',');
 
@@ -288,11 +289,12 @@ function budgetOptions(m, sel) {
 }
 function budgetsCard(c, withHint) {
   if (!c.budgets.length) return withHint ? '<div class="card"><h2>Budgets</h2><p class="mute small">Noch keine variablen Budgets. Lege im Tab „Plan“ Posten vom Typ „Variabel“ an (z. B. Lebensmittel), dann kannst du Ausgaben dagegen buchen.</p></div>' : '';
+  const tage = ui.month === nowMonth() ? abbuchungen(ui.month).letzter - new Date().getDate() + 1 : 0;   // Resttage mit heute
   return '<div class="card"><h2>Budgets · ' + esc(monthName(ui.month)) + '</h2>' + c.budgets.map(b => {
     const p = b.budget > 0 ? Math.min(1, b.spent / b.budget) : (b.spent > 0 ? 1 : 0), over = b.spent > b.budget + 0.004, left = b.budget - b.spent;
     return `<div style="padding:6px 0"><div class="row"><span style="color:inherit"><b>${esc(b.e.name)}</b> <span class="tag">${esc(personLabel(b.e.person))}</span></span><span class="${over ? 'neg' : ''}">${fmt(b.spent)} / ${fmt(b.budget)}</span></div>
     <svg viewBox="0 0 100 3" width="100%" height="8" preserveAspectRatio="none" role="img" aria-label="${pctf.format(p)} verbraucht"><rect width="100" height="3" rx="1.5" fill="currentColor" opacity=".15"/><rect width="${p * 100}" height="3" rx="1.5" style="fill:${over ? '#dc2626' : 'var(--accent)'}"/></svg>
-    <div class="small ${over ? 'neg' : 'mute'}">${over ? 'überzogen um ' + fmt(-left) : 'noch ' + fmt(left) + ' frei'}</div></div>`;
+    <div class="small ${over ? 'neg' : 'mute'}">${over ? 'überzogen um ' + fmt(-left) : 'noch ' + fmt(left) + ' frei' + (tage > 1 && left >= 1 ? ' · etwa ' + fmt(left / tage) + ' pro Tag' : '')}</div></div>`;
   }).join('') + '</div>';
 }
 function viewTx() {
@@ -327,11 +329,11 @@ function viewYear() {
     const hgt = Math.abs(r.c.rest) / maxAbs * 40, x = r.i * 20 + 3, pos = r.c.rest >= 0;
     return `<rect x="${x}" y="${pos ? 44 - hgt : 44}" width="14" height="${Math.max(hgt, 0.5)}" rx="2" fill="${pos ? '#16a34a' : '#dc2626'}"><title>${esc(monthShort(y, r.i))}: ${fmt(r.c.rest)}</title></rect><text x="${x + 7}" y="94" text-anchor="middle" font-size="7" fill="currentColor">${esc(monthShort(y, r.i).replace('.', '').slice(0, 3))}</text>`;
   }).join('');
-  const body = rows.map(r => `<tr class="${r.m === nowMonth() ? 'now' : ''}"><td>${esc(monthShort(y, r.i))}</td><td>${fmt(r.c.inc)}</td><td>${fmt(r.c.exp)}</td><td>${fmt(r.c.sav)}</td><td class="${signCls(r.c.p1.rest)}">${fmt(r.c.p1.rest)}</td><td class="${signCls(r.c.p2.rest)}">${fmt(r.c.p2.rest)}</td><td class="${signCls(r.c.rest)}">${fmt(r.c.rest)}</td></tr>`).join('');
+  const body = rows.map(r => `<tr class="${r.m === nowMonth() ? 'now' : ''}"><td>${esc(monthShort(y, r.i))}</td><td class="${signCls(r.c.rest)}">${fmt(r.c.rest)}</td><td>${fmt(r.c.inc)}</td><td>${fmt(r.c.exp)}</td><td>${fmt(r.c.sav)}</td><td class="${signCls(r.c.p1.rest)}">${fmt(r.c.p1.rest)}</td><td class="${signCls(r.c.p2.rest)}">${fmt(r.c.p2.rest)}</td></tr>`).join('');
   return `<div class="card"><h2>Jahresübersicht ${y}</h2><div class="big ${signCls(tot.inc - tot.exp)}">${fmt(tot.inc - tot.exp)}</div><div class="small mute">Jahressaldo · Ø ${fmt((tot.inc - tot.exp) / 12)} pro Monat</div>
   <svg viewBox="0 0 246 98" width="100%" role="img" aria-label="Monatlicher Saldo" style="margin-top:10px"><line x1="0" y1="44" x2="246" y2="44" stroke="currentColor" opacity=".25"/>${bars}</svg></div>
-  <div class="card"><div class="table"><table><thead><tr><th>Monat</th><th>Einnahmen</th><th>Ausgaben</th><th>Sparen</th><th>${esc(names()[0])}</th><th>${esc(names()[1])}</th><th>Saldo</th></tr></thead><tbody>${body}</tbody>
-  <tfoot><tr><td>Summe</td><td>${fmt(tot.inc)}</td><td>${fmt(tot.exp)}</td><td>${fmt(tot.sav)}</td><td>${fmt(tot.r1)}</td><td>${fmt(tot.r2)}</td><td>${fmt(tot.inc - tot.exp)}</td></tr></tfoot></table></div>
+  <div class="card"><div class="table"><table><thead><tr><th>Monat</th><th>Saldo</th><th>Einnahmen</th><th>Ausgaben</th><th>Sparen</th><th>${esc(names()[0])}</th><th>${esc(names()[1])}</th></tr></thead><tbody>${body}</tbody>
+  <tfoot><tr><td>Summe</td><td>${fmt(tot.inc - tot.exp)}</td><td>${fmt(tot.inc)}</td><td>${fmt(tot.exp)}</td><td>${fmt(tot.sav)}</td><td>${fmt(tot.r1)}</td><td>${fmt(tot.r2)}</td></tr></tfoot></table></div>
   <p class="small mute">Berechnet aus den Einträgen und ihren Gültigkeitszeiträumen. Vierteljährliche/jährliche Posten sind auf Monate verteilt. „Sparen“ ist in den Ausgaben enthalten.</p></div>`;
 }
 
@@ -470,7 +472,7 @@ function render() {
   const fresh = lastTab !== ui.tab; lastTab = ui.tab;
   $('#view').innerHTML = { overview: viewOverview, tx: viewTx, entries: viewEntries, year: viewYear, goals: viewGoals, settings: viewSettings, msgs: viewMsgs, notes: viewNotes }[ui.tab]();
   $('#title').textContent = TITLES[ui.tab];
-  $('#monthlabel').textContent = ui.tab === 'year' ? ui.month.slice(0, 4) : monthName(ui.month);
+  $('#monthlabel').textContent = ui.tab === 'year' ? ui.month.slice(0, 4) : innerWidth < 360 ? monthName(ui.month).replace(/^(\S{3})\S{2,}/, '$1.') : monthName(ui.month);   // schmal: „Dez. 2026“, sonst wird die Überschrift abgeschnitten
   $('#monthnav').classList.toggle('hidden', ['settings', 'msgs', 'notes'].includes(ui.tab));
   if (ui.tab === 'msgs') { const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; }
   document.querySelectorAll('#tabs button').forEach(b => { if (b.dataset.tab === ui.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -531,7 +533,8 @@ function txForm(id) {
   <div><label for="t-date">Datum</label><input id="t-date" type="date" required value="${esc(d.date)}"></div></div>
   <div class="two"><div><label for="t-amount">Betrag (€)</label><input id="t-amount" inputmode="decimal" required value="${d.amount === '' ? '' : esc(numStr(d.amount))}"></div>
   <div><label for="t-person">Wer</label><select id="t-person"><option value="p1" ${d.person === 'p1' ? 'selected' : ''}>${esc(names()[0])}</option><option value="p2" ${d.person === 'p2' ? 'selected' : ''}>${esc(names()[1])}</option><option value="joint" ${d.person === 'joint' ? 'selected' : ''}>Gemeinsam</option></select></div></div>
-  <label for="t-shop">Geschäft / Beschreibung</label><input id="t-shop" maxlength="80" value="${esc(d.shop)}">
+  <label for="t-shop">Geschäft / Beschreibung</label><input id="t-shop" maxlength="80" list="t-shops" value="${esc(d.shop)}">
+  <datalist id="t-shops">${[...new Set(state.txs.map(x => x.shop).filter(Boolean).reverse())].slice(0, 30).map(s => `<option value="${esc(s)}"></option>`).join('')}</datalist>
   <label for="t-cat">Kategorie</label><select id="t-cat">${CATS.map(c => `<option ${c === d.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
   <label for="t-budget">Auf Budget buchen</label><select id="t-budget">${budgetOptions(d.date.slice(0, 7), d.budgetId)}</select>
   <label for="t-note">Notiz</label><input id="t-note" maxlength="200" value="${esc(d.note)}">
@@ -619,6 +622,7 @@ function submitDeposit() {
   const g = state.goals.find(x => x.id === $('#d-id').value); if (!g) return;
   const v = parseAmount($('#d-amt').value);
   if (isNaN(v)) return toast('Ungültiger Betrag');
+  if (round2(g.saved + v) < 0) return toast('So viel ist in diesem Ziel nicht drin.');
   g.saved = round2(g.saved + v); save(); closeDialog(); render();
 }
 // Alle Buchungen als Tabelle (CSV mit Semikolon, Excel-tauglich mit Umlauten)
@@ -640,15 +644,15 @@ function exportCsv() {
 }
 
 async function exportData() {
-  const stamp = new Date().toISOString().slice(0, 10);
-  state.lastBackup = new Date().toISOString(); save();
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const stamp = todayStr(), jetzt = new Date().toISOString();
+  const gesichert = () => { state.lastBackup = jetzt; save(); render(); };
+  const blob = new Blob([JSON.stringify({ ...state, lastBackup: jetzt }, null, 2)], { type: 'application/json' });
   const file = new File([blob], `finanzrechner-backup-${stamp}.json`, { type: 'application/json' });
   try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Finanzrechner Backup' }); render(); return; }
-  } catch (e) { if (e && e.name === 'AbortError') { render(); return; } }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Finanzrechner Backup' }); gesichert(); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Backup exportiert'); render();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Backup exportiert'); gesichert();
 }
 function importData() {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json';
@@ -712,6 +716,12 @@ document.addEventListener('input', ev => {
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.id === 'f-type' || t.id === 'f-interval') { abbuchungsFelder(); return; }
+  // Neue Buchung: bei bekanntem Geschäft Art, Kategorie und Person wie beim letzten Mal
+  if (t.id === 't-shop' && dlg.open && !$('#t-id').value) {
+    const q = t.value.trim().toLowerCase(), alt = q && [...state.txs].reverse().find(x => x.shop.toLowerCase() === q);
+    if (alt) { $('#t-kind').value = alt.kind; $('#t-cat').value = alt.category; $('#t-person').value = alt.person; refreshBudgetSelect('t'); }
+    return;
+  }
   const m = /^([tr])-(cat|person|date)$/.exec(t.id || '');
   if (m && dlg.open) { refreshBudgetSelect(m[1]); return; }
   if (ui.tab !== 'settings' || dlg.open) return;

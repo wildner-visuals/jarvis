@@ -4,14 +4,12 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = 'habit-v20-abend-fein';
+  const NEWS_ID = 'habit-v27-reihe';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
-    'Feinschliff: Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.',
-    'Neu: Ab 20 Uhr zeigt Heute, welche Routinen noch offen sind. Und der Rückblick zeigt dein Wochenziel: 5 ganze Tage.',
-    'Neu: Der Wochenrückblick lässt sich als Bild teilen, mit deinen Tagesbalken und deiner Serie.',
-    'Ruhigere Farben: Violett, Türkis und helles Grün statt Rosa, Gelb und Orange. Deine Routinen behalten ihren Platz und Verlauf.',
-    'Häkchen-Routinen sind jetzt eine Zeile: rechts auf den Kreis tippen, fertig. Dazu ein neues Symbol mit deinem Capybara.',
+    'Neu: An jeder Routine siehst du, wie viele Tage in Folge du sie schon schaffst.',
+    'Neu: Die Statistik nennt dir deinen stärksten Wochentag.',
+    'Behoben: Deine Tagesnotiz wird schon beim Tippen gesichert und doppeltes Speichern legt nichts doppelt an.',
   ];
   const FARBEN = ['#5ef2c2', '#8f7bff', '#b8ec7c', '#7aa2ff', '#38d6ff', '#c49bff'];
   // Frühere Farben (Rosa, Gelb, Orange) auf die neue Palette umstellen, eins zu eins
@@ -95,10 +93,20 @@
     d.v = 6;
     return d;
   }
+  // Kaputte Einträge (z. B. aus einer fremden Sicherungsdatei) dürfen die App nicht lahmlegen
+  function saeubern(d) {
+    d.routines = d.routines.filter((r) => r && typeof r === 'object' && r.id && typeof r.name === 'string');
+    d.routines.forEach((r) => {
+      if (!(r.ziel >= 1)) r.ziel = 1;
+      if (!(r.schritt >= 1)) r.schritt = 1;
+    });
+    if (!d.log || typeof d.log !== 'object') d.log = {};
+    return d;
+  }
   function laden() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
-      if (d && Array.isArray(d.routines)) return migrieren(d);
+      if (d && Array.isArray(d.routines)) return migrieren(saeubern(d));
     } catch (e) { /* kaputte Daten: neu anfangen */ }
     // Erster Start
     return { routines: [], log: {}, petName: 'Capy', grenze: 0, v: 6 };
@@ -215,6 +223,21 @@
       s++;
     }
     return s;
+  }
+
+  // Tage in Folge für eine einzelne Routine. Freie Tage zählen nicht, ein noch offener Tag bricht nichts ab.
+  function reihe(r, bis) {
+    const start = Object.keys(db.log).sort()[0];
+    if (!start || r.limit) return 0;
+    let n = 0;
+    for (let d = keyZuDatum(bis); dkey(d) >= start; d = addTage(d, -1)) {
+      const k = dkey(d);
+      if (db.ruhe && db.ruhe[k]) continue;
+      if (!zaehlt(k, r)) { if (dran(k, r)) break; continue; }
+      if (erfuellt(k, r)) n++;
+      else if (k !== bis) break;
+    }
+    return n;
   }
 
   /* ---------- Capybara als SVG ---------- */
@@ -384,7 +407,7 @@
           const kaestchen = Array.from({ length: Math.max(r.ziel, c) }, (_, i) =>
             `<span class="zig ${i < c ? (i >= r.ziel ? 'ueber' : 'an') : ''}"></span>`).join('');
           const rest = r.ziel - c;
-          return `<article class="karte limit ${ueber ? 'ueber' : ''}" style="--c:${esc(r.farbe)}" data-id="${r.id}">
+          return `<article class="karte limit ${ueber ? 'ueber' : ''}" style="--c:${esc(r.farbe)}" data-id="${esc(r.id)}">
             <div class="karte-kopf">
               <div class="emo">${esc(r.emoji)}</div>
               <div class="info">
@@ -401,12 +424,13 @@
         }
         const p = Math.min(100, Math.round((c / r.ziel) * 100));
         const done = c >= r.ziel;
+        const folge = reihe(r, T);
         const kopf = `
           <div class="karte-kopf">
             <div class="emo">${esc(r.emoji)}</div>
             <div class="info">
               <h3>${esc(r.name)}</h3>
-              <p>${r.ziel > 1 ? `<b>${fmt(c)}</b> / ${fmt(r.ziel)}${r.einheit ? ' ' + esc(r.einheit) : ''}` : done ? 'Erledigt' : 'Noch offen'}</p>
+              <p>${r.ziel > 1 ? `<b>${fmt(c)}</b> / ${fmt(r.ziel)}${r.einheit ? ' ' + esc(r.einheit) : ''}` : done ? 'Erledigt' : 'Noch offen'}${folge >= 2 ? ` · <span class="folge">🔥 ${folge} Tage</span>` : ''}</p>
             </div>
             ${r.ziel > 1
               ? `<button class="fertig-btn" data-act="voll" aria-label="${esc(r.name)} direkt auf Ziel setzen">✓</button>`
@@ -419,7 +443,7 @@
                <button data-act="minus" ${c <= 0 ? 'disabled' : ''}>−${fmt(r.schritt)}</button>
                <button class="plus" data-act="plus" ${done ? 'disabled' : ''}>+${fmt(r.schritt)}</button>
              </div>`;
-        return `<article class="karte ${done ? 'fertig' : ''}" style="--c:${esc(r.farbe)}" data-id="${r.id}">${kopf}${aktion}</article>`;
+        return `<article class="karte ${done ? 'fertig' : ''}" style="--c:${esc(r.farbe)}" data-id="${esc(r.id)}">${kopf}${aktion}</article>`;
       }).join('') : '';
     }).join('');
 
@@ -440,14 +464,15 @@
     ansicht = neu >= heuteKey() ? null : neu;
     render();
   }
-  // Tagesnotiz speichern, sobald das Feld verlassen wird; leer löscht sie
-  $('tag-notiz').addEventListener('change', (e) => {
+  // Tagesnotiz: beim Tippen sichern (nichts geht verloren, wenn die App zugeht); leer löscht sie
+  function notizSichern(e) {
     const t = e.target.value.trim().slice(0, 400);
     db.notizen = db.notizen || {};
     if (t) db.notizen[tag()] = t; else delete db.notizen[tag()];
     speichern();
-    toast('Notiz gespeichert');
-  });
+  }
+  $('tag-notiz').addEventListener('input', notizSichern);
+  $('tag-notiz').addEventListener('change', (e) => { notizSichern(e); toast('Notiz gespeichert'); });
   $('tag-zurueck').addEventListener('click', () => wechsle(-1));
   $('tag-vor').addEventListener('click', () => wechsle(1));
   $('tag-heute').addEventListener('click', () => { ansicht = null; render(); });
@@ -479,7 +504,7 @@
     if (navigator.vibrate) navigator.vibrate(12);
     render();
     // Animation nur für die gerade geänderte Karte
-    const karte = document.querySelector(`.karte[data-id="${r.id}"]`);
+    const karte = document.querySelector(`.karte[data-id="${CSS.escape(r.id)}"]`);
     const geschafft = nv >= r.ziel && c < r.ziel;
     if (karte) { const k = geschafft ? 'geschafft' : 'pop'; karte.classList.add(k); setTimeout(() => karte.classList.remove(k), 650); }
     if (geschafft && navigator.vibrate) navigator.vibrate([12, 40, 18]);
@@ -715,6 +740,14 @@
       return `<div class="wz"><span>${t}</span><div class="bar"><i style="width:${p}%"></i></div><b>${p} %</b></div>`;
     }).join('');
 
+    const quoten = summe.map((s, i) => (anzahl[i] >= 2 ? s / anzahl[i] : -1));
+    const top = quoten.indexOf(Math.max(...quoten));
+    const unten = Math.min(...quoten.filter((q) => q >= 0));
+    if (quoten[top] > 0 && quoten[top] > unten) {
+      const lang = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+      $('wochentage').insertAdjacentHTML('beforeend', `<p class="hint kl">Dein stärkster Tag: <b>${lang[top]}</b> mit ${Math.round(quoten[top] * 100)} %.</p>`);
+    }
+
     // Pro Routine
     $('routinen-stat').innerHTML = db.routines.length ? db.routines.map((r) => {
       const erstes = Object.keys(db.log).filter((k) => db.log[k] && db.log[k][r.id] !== undefined).sort()[0];
@@ -741,7 +774,7 @@
   function renderVerwalten() {
     $('verwalten').innerHTML = db.routines.length
       ? db.routines.map((r) => `
-        <button class="verwalten-zeile" data-edit="${r.id}" style="--c:${esc(r.farbe)}">
+        <button class="verwalten-zeile" data-edit="${esc(r.id)}" style="--c:${esc(r.farbe)}">
           <span class="emo">${esc(r.emoji)}</span>
           <span class="info"><h3>${esc(r.name)}</h3><p>${KAT_NAME[r.kat || 'routine']} · ${r.limit ? 'Höchstens' : 'Ziel'} ${fmt(r.ziel)}${r.einheit ? ' ' + esc(r.einheit) : ''}${r.limit ? ' pro Tag' : r.ziel > 1 ? ` · Schritt ${fmt(r.schritt)}` : ' · Häkchen'}${Array.isArray(r.tage) ? ' · ' + r.tage.map((i) => WOCHENTAGE[i]).join(' ') : ''}</p></span>
           <span aria-hidden="true" style="color:var(--muted)">›</span>
@@ -858,7 +891,7 @@
   $('form').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = $('f-name').value.trim();
-    if (!name) return;
+    if (!name || $('sheet').classList.contains('zu')) return;
     const ziel = Math.max(1, Math.min(10000, parseInt($('f-ziel').value, 10) || 1));
     let schritt = Math.max(1, Math.min(1000, parseInt($('f-schritt').value, 10) || 1));
     const limit = $('f-limit').checked;
@@ -918,7 +951,7 @@
         const d = JSON.parse(reader.result);
         if (!d || !Array.isArray(d.routines)) throw new Error('falsch');
         if (!confirm('Die Daten auf diesem Gerät werden durch die Datei ersetzt. Weiter?')) return;
-        db = migrieren({ routines: d.routines, log: d.log || {}, petName: d.petName || 'Capy', grenze: d.grenze, v: d.v, notizen: d.notizen || {}, ruhe: d.ruhe || {} });
+        db = migrieren(saeubern({ routines: d.routines, log: d.log || {}, petName: d.petName || 'Capy', grenze: d.grenze, v: d.v, notizen: d.notizen || {}, ruhe: d.ruhe || {} }));
         speichern();
         toast('Geladen');
         render();
@@ -987,8 +1020,10 @@
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   // Tageswechsel (z. B. App über Nacht offen): neu zeichnen, solange kein Nachtrag angezeigt wird
-  let letzterTag = heuteKey();
-  setInterval(() => {
-    if (heuteKey() !== letzterTag) { letzterTag = heuteKey(); render(); }
-  }, 60000);
+  // Auch der Abend-Hinweis ab 20 Uhr soll ohne Antippen erscheinen
+  const stand = () => heuteKey() + (new Date().getHours() >= 20 ? ' abend' : '');
+  let letzterStand = stand();
+  const nachsehen = () => { if (stand() !== letzterStand) { letzterStand = stand(); render(); } };
+  setInterval(nachsehen, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nachsehen(); });
 })();

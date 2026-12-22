@@ -3,12 +3,11 @@
   const L = window.Logic;
   const STORE = 'levelirl.v1';
   // Bei jeder spürbaren Änderung Kennung und Punkte ersetzen (und VERSION in sw.js erhöhen)
-  const NEWS_ID = '2026-12-18-ideen';
+  const NEWS_ID = '2026-12-22-ziel';
   const NEWS = [
-    ['Pausen-Tipp:', 'Nach 60 Minuten am Stück kommt ein Hinweis, kurz aufzustehen. Und die Woche zeigt deinen ruhigsten Tag.'],
-    ['Ohne Bildschirm:', 'Unter den Quests schlägt dir ein Tipp vor, was du stattdessen machen kannst.'],
-    ['Besser lesbar:', 'Karten sind ruhiger, gesperrte Abzeichen und erledigte Quests kannst du jetzt gut lesen.'],
-    ['Dein Tag heute:', 'Alle Zeiten stehen sauber untereinander, auch auf schmalen Handys.'],
+    ['Ziel erreicht:', 'Läuft dein Timer und du kommst an dein Tagesziel, bekommst du Bescheid.'],
+    ['Deine Woche:', 'Unter Stats siehst du, an wie vielen Tagen du im Ziel warst.'],
+    ['Behoben:', 'Doppeltes Tippen trägt Spielzeit nicht mehr doppelt ein.'],
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -216,7 +215,7 @@
     if (!S.timer) return '';
     const seit = Math.round((Date.now() - S.timer.start) / 60000);
     if (seit < 60) return '';
-    return `<div class="card tip"><b>🧃 Pause?</b><div><p>Du spielst seit ${L.fmt(seit)} am Stück. Steh kurz auf, trink etwas und schau aus dem Fenster.</p></div></div>`;
+    return `<div class="card tip"><b>🧃</b><div><h2>Pause?</h2><p>Du spielst seit ${L.fmt(seit)} am Stück. Steh kurz auf, trink etwas und schau aus dem Fenster.</p></div></div>`;
   }
   function viewHome() {
     const t = today(), quests = L.ownQuests(S, t).concat(L.dailyQuests(t, L.minutesOn(S, t)));
@@ -264,10 +263,12 @@
     // Der ruhigste Tag der Woche mit Eintrag
     const ruhig = w.days.filter((d) => d.logged).sort((a, b) => a.min - b.min)[0];
     const ruhigHTML = ruhig ? `<div class="card"><b>🌿 Ruhigster Tag: ${names[(L.parse(ruhig.date).getDay() + 6) % 7]}</b> <span class="muted">mit ${L.fmt(ruhig.min)}</span></div>` : '';
+    const bisHeute = w.days.filter((d) => d.date <= t && d.logged);
+    const imZiel = bisHeute.filter((d) => L.underGoal(S, d.date)).length;
     return `${header()}
       ${ruhigHTML}
       <div class="card"><h2>Diese Woche</h2><div class="bars">${w.days.map((d, i) => `<div><span>${d.logged ? (d.min / 60).toFixed(1).replace('.', ',') : ''}</span><i class="${!d.logged ? 'none' : d.min > L.goalOn(p, d.date) ? 'over' : ''}" style="height:${d.logged ? (d.min / max) * 75 : 2}%"></i>${names[i]}</div>`).join('')}</div>
-        <p class="muted small" style="margin-top:8px">${w.logged ? 'Stunden pro Tag. Pink = über deinem Ziel.' : 'Noch nichts eingetragen diese Woche. Starte den Timer auf der Basis oder trag nach – dann wachsen hier die Balken.'}</p></div>
+        <p class="muted small" style="margin-top:8px">${w.logged ? `Stunden pro Tag. Pink = über deinem Ziel. Im Ziel: ${imZiel} von ${bisHeute.length} ${bisHeute.length === 1 ? 'Tag' : 'Tagen'}.` : 'Noch nichts eingetragen diese Woche. Starte den Timer auf der Basis oder trag nach – dann wachsen hier die Balken.'}</p></div>
       <div class="tiles"><div class="card"><span class="muted small">Woche</span><strong>${L.fmt(w.total)}</strong></div><div class="card"><span class="muted small">Monat</span><strong>${L.fmt(month)}</strong></div>
         <div class="card"><span class="muted small">Ø pro Tag</span><strong>${w.logged ? L.fmt(w.avg) : '–'}</strong></div><div class="card"><span class="muted small">zur Vorwoche</span><strong>${diff === null ? '–' : (diff > 0 ? '▲ ' : diff < 0 ? '▼ ' : '') + L.fmt(Math.abs(diff))}</strong></div></div>
       ${w.avg ? `<div class="card glow center-text"><p class="muted">Bei diesem Tempo sind das pro Jahr</p><div class="huge grad">${L.yearDays(w.avg)}</div><p><b>komplette Tage vor dem Screen.</b></p><p class="muted small">Eine Stunde weniger am Tag schenkt dir ${L.yearDays(60)} volle Tage im Jahr${p.dreams.length ? ' – Zeit für: ' + esc(p.dreams.join(', ')) : ''}.</p></div>` : ''}
@@ -276,19 +277,13 @@
       <h2 style="margin-top:22px">Abzeichen · ${L.badges(S, t).filter((b) => b.got).length} / ${L.badges(S, t).length}</h2><div class="badges">${L.badges(S, t).map((b) => `<div class="badge ${b.got ? '' : 'locked'}"><b>${b.icon}</b><strong>${b.name}</strong><span class="muted">${b.text}</span></div>`).join('')}</div>`;
   }
 
-  // Erledigte Quests der letzten 7 Tage, die die Eltern noch nicht bestätigt haben (nur im Eltern-Bereich sichtbar)
+  // Erledigte Quests, die die Eltern noch nicht bestätigt haben (gleiche Zählung wie im Eltern-Bereich)
   function wartendeQuests() {
     if (!S.parent) return '';
-    const t = today();
-    let n = 0;
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(t + 'T12:00'); d.setDate(d.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      n += Object.keys(S.quests[key] || {}).filter((id) => !S.confirmed[key + '|' + id]).length;
-    }
+    const n = L.pending(S).length;
     return n
-      ? `<p><b>${n}</b> erledigte ${n === 1 ? 'Quest wartet' : 'Quests warten'} auf deine Bestätigung (letzte 7 Tage).</p>`
-      : '<p class="muted small">Alle erledigten Quests der letzten 7 Tage sind bestätigt.</p>';
+      ? `<p><b>${n}</b> erledigte ${n === 1 ? 'Quest wartet' : 'Quests warten'} auf deine Bestätigung.</p>`
+      : '<p class="muted small">Alle erledigten Quests sind bestätigt.</p>';
   }
 
   function viewProfile() {
@@ -349,6 +344,7 @@
   }
 
   function finishTimer(minutes) {
+    if (!S.timer) return;
     const { start, dev } = S.timer;
     commit(() => { addEntries(L.splitSession(start, start + minutes * 60000, dev)); S.timer = null; }, 'Session gespeichert.');
   }
@@ -580,6 +576,7 @@
     const nav = e.target.closest('[data-tab]');
     if (nav) { tab = nav.dataset.tab; render(true); scrollTo(0, 0); return; }
     const el = e.target.closest('[data-act]');
+    if (el && $('sheet').classList.contains('out') && $('sheet').contains(el)) return; // zweiter Tipp beim Schließen
     if (el) ACTIONS[el.dataset.act](el.dataset.v, el);
   });
 
@@ -609,9 +606,15 @@
   });
 
   // Laufenden Timer anzeigen; bei Tageswechsel neu zeichnen
-  let ticks = 0;
+  let ticks = 0, gemeldet = '';
   setInterval(() => {
     if (ob !== null) return;
+    // Beim Spielen: einmal am Tag Bescheid sagen, wenn das Tagesziel erreicht ist
+    if (S.timer && gemeldet !== today() && liveMinutes() >= L.goalOn(S.profile, today())) {
+      gemeldet = today();
+      toast('🎯 Dein Tagesziel ist erreicht. Guter Moment zum Aufhören.');
+      sound([660, 440]);
+    }
     if (shownDay !== today()) { shownDay = today(); render(false); return; }
     const el = $('ring-time');
     if (S.timer && el) { el.textContent = clock(running()); if (++ticks % 60 === 0) render(false); }

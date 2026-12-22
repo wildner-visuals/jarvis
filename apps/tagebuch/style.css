@@ -156,6 +156,23 @@ label { font-size: 1rem; font-weight: 700; color: var(--fg); }
 .wochen-stimmung { display: flex; justify-content: space-between; font-size: 22px; padding: 12px 14px; }
 .wochen-stimmung .wt { width: 36px; text-align: center; }
 
+/* 22.12.: Hinweise, Blättern */
+.card.hinweis { display: block; width: 100%; text-align: left; margin-top: 14px; padding: 14px 16px; border-color: var(--accent); }
+.hinweis b, .hinweis span { display: block; font-family: system-ui, -apple-system, sans-serif; }
+.hinweis span { font-size: .9rem; color: var(--muted); }
+.hinweis-datum { font: .9rem system-ui, -apple-system, sans-serif; color: var(--muted); margin-top: 6px; }
+.hinweis-datum .zurueck { padding: 0 4px; }
+.blaettern { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.toast-knopf { min-height: 44px !important; }
+.wochen-stimmung { margin-top: 14px; }
+.card.jahr { margin-top: 10px; padding: 6px 14px 10px; }
+.jahr summary { min-height: 32px; display: list-item; padding: 4px 0; }
+@media (max-width: 374px) {
+  #app > h1 { padding-right: 92px; font-size: 1.55rem; }
+  .stimm-filter { gap: 4px; flex-wrap: nowrap; }
+  .stimm-filter .chip { flex: 1; min-width: 0; padding: 0; }
+}
+
 /* ---------- Feinschliff 21.12. ---------- */
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }

@@ -76,25 +76,23 @@ const LEBENSMITTEL = {
   'Reisbrei mit Apfel': [100, 2, 0.2, 60, 1, 0.3]
 };
 const LM_NAMEN = Object.keys(LEBENSMITTEL).sort((a, b) => a.localeCompare(b, 'de'));
+const LM_KLEIN = new Map(Object.entries(LEBENSMITTEL).map(([n, v]) => [n.toLowerCase(), v]));   // „banane“ zählt wie „Banane“
 
 /* Alter in Monaten und passender Zielbereich (0, 1, 2). 3 = älter als 3 Jahre. Ohne Geburtstag: null. */
 function essenBereich() {
   if (!GEBURT) return null;
-  const t = heute();
-  let m = (t.getFullYear() - GEBURT.getFullYear()) * 12 + (t.getMonth() - GEBURT.getMonth());
-  if (t.getDate() < GEBURT.getDate()) m--;
+  const m = lebensMonate(heute());
   if (m < 4) return 0;
   if (m < 12) return 1;
   if (m < 48) return 2;
   return 3;
 }
-const essenMonate = () => { const t = heute(); let m = (t.getFullYear() - GEBURT.getFullYear()) * 12 + (t.getMonth() - GEBURT.getMonth()); if (t.getDate() < GEBURT.getDate()) m--; return m; };
 
 /* Nährwerte eines Eintrags (Summe der Posten). Unbekannte Namen werden gesammelt. */
 function essenWerte(posten) {
   const s = { werte: [0, 0, 0, 0, 0, 0], unbekannt: [] };
   posten.forEach(p => {
-    const v = LEBENSMITTEL[p.name];
+    const v = LM_KLEIN.get(String(p.name).toLowerCase());
     if (!v) { s.unbekannt.push(p.name); return; }
     const f = p.g / 100;
     v.forEach((x, i) => { s.werte[i] += x * f; });
@@ -149,7 +147,7 @@ function essenSumme(werte) {
 const eintragZeile = e => {
   const w = essenWerte(e.posten).werte;
   return '<div class="card" data-essen="' + esc(e.id) + '"><div class="cbody"><div class="ct">' + esc(e.zeit || '') + ' · ' + esc(e.mahlzeit) + '</div>' +
-    '<div class="cm">' + e.posten.map(p => esc(p.name) + ' ' + p.g + ' g').join(', ') + '</div>' +
+    '<div class="cm">' + e.posten.map(p => esc(p.name) + ' ' + Number(p.g) + ' g').join(', ') + '</div>' +
     '<div class="cm">' + Math.round(w[0]) + ' kcal' + (w[2] ? ' · Eisen ca. ' + (Math.round(w[2] * 10) / 10) + ' mg' : '') + '</div></div></div>';
 };
 
@@ -210,7 +208,8 @@ function essenSheet(id) {
   const e = id ? (state.essen || []).find(x => x.id === id) : null;
   const jetzt = new Date();
   const zeit = pad(jetzt.getHours()) + ':' + pad(jetzt.getMinutes());
-  const mOpt = MAHLZEITEN.map(m => '<option' + ((e ? e.mahlzeit : 'Mittag') === m ? ' selected' : '') + '>' + esc(m) + '</option>').join('');
+  const h = jetzt.getHours(), passend = h < 10 ? 'Frühstück' : h >= 11 && h < 14 ? 'Mittag' : h >= 17 && h < 21 ? 'Abend' : 'Zwischendurch';
+  const mOpt = MAHLZEITEN.map(m => '<option' + ((e ? e.mahlzeit : passend) === m ? ' selected' : '') + '>' + esc(m) + '</option>').join('');
   const startPosten = e ? e.posten : [null, null, null];
   openSheet(
     '<h2>' + (e ? 'Mahlzeit bearbeiten' : 'Mahlzeit eintragen') + '</h2>' +
@@ -223,10 +222,10 @@ function essenSheet(id) {
     '<button type="button" class="btn" id="esPlus">+ Lebensmittel</button>' +
     '<p class="hint" id="esVorschau"></p>' +
     '<button class="btn primary" id="esOk">Speichern</button>' +
-    (e ? '<button class="btn danger" id="esWeg">Löschen</button>' : '') +
+    (e ? '<button class="btn" id="esNochmal">Heute nochmal so gegessen</button><button class="btn danger" id="esWeg">Löschen</button>' : '') +
     '<button class="btn" id="esZu">Abbrechen</button>',
     () => {
-      const sb = $('#sheetBody');
+      const sb = $('#esPosten');   // nicht an #sheetBody hängen: das bleibt für alle Fenster bestehen
       sb.addEventListener('input', essenVorschau);
       sb.addEventListener('click', ev => {
         const w = ev.target.closest('.pw');
@@ -244,6 +243,11 @@ function essenSheet(id) {
         if (e) Object.assign(e, daten);
         else state.essen.push({ id: uid(), von: nameVon(window.Cloud && Cloud.user()), ...daten });
         save(); closeSheet(); renderEssen(); toast('Mahlzeit gespeichert');
+      };
+      if ($('#esNochmal')) $('#esNochmal').onclick = () => {
+        const neu = { id: uid(), von: nameVon(window.Cloud && Cloud.user()), datum: iso(heute()), zeit, mahlzeit: passend, posten: e.posten.map(p => ({ ...p })) };
+        state.essen.push(neu); save(); closeSheet(); renderEssen();
+        toast('Für heute eingetragen', 'Rückgängig', () => { state.essen = state.essen.filter(x => x.id !== neu.id); save(); renderEssen(); });
       };
       if ($('#esWeg')) $('#esWeg').onclick = () => {
         if (!confirm('Diese Mahlzeit löschen?')) return;

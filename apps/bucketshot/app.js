@@ -136,7 +136,7 @@
   let ansicht = { projekt: null, tab: 'shots', filter: 'alle' };
 
   function lade() {
-    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.projekte)) return d; } catch (e) {}
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.projekte)) { d.projekte = d.projekte.filter((p) => p && typeof p.name === 'string'); d.projekte.forEach((p) => { p.shots = (p.shots || []).filter((x) => x && typeof x.titel === 'string'); }); return d; } } catch (e) {}
     return { projekte: [] };
   }
   const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('Speichern nicht möglich'); } };
@@ -215,6 +215,16 @@
     if (heute <= bis) return 'läuft gerade';
     return 'vorbei';
   }
+  // Während des Drehs: welcher Drehtag ist heute, und was ist dafür noch offen?
+  function heuteZeile(p) {
+    if (countdown(p) !== 'läuft gerade') return false;
+    const heute = new Date(); heute.setHours(0, 0, 0, 0);
+    const nr = Math.round((heute - new Date(p.von + 'T00:00')) / 864e5) + 1;
+    const offen = p.shots.filter((x) => x.tag === nr && !x.fertig).length;
+    const geplant = p.shots.some((x) => x.tag === nr);
+    return h('p', { class: 'heute-tag' }, `Heute ist Tag ${nr}` + (geplant ? (offen ? ` · ${offen} ${offen === 1 ? 'Shot' : 'Shots'} für heute offen` : ' · alles für heute im Kasten') : ''));
+  }
+
   function stand(p) {
     const ges = p.shots.length, fertig = p.shots.filter((s) => s.fertig).length;
     return { ges, fertig, prozent: ges ? Math.round((fertig / ges) * 100) : 0 };
@@ -231,7 +241,8 @@
     const kopf = h('div', {}, h('h1', {}, 'Bucket Shot'),
       h('p', { class: 'sub' }, 'Shotlists für deine Videos'));
     const liste = db.projekte.length
-      ? db.projekte.map((p, nr) => {
+      // Anstehendes und Laufendes zuerst (nach Datum), Vorbeigegangenes ans Ende
+      ? [...db.projekte].sort((a, b) => (countdown(a) === 'vorbei') - (countdown(b) === 'vorbei') || String(a.von || '9999').localeCompare(String(b.von || '9999'))).map((p, nr) => {
           const s = stand(p);
           return h('div', { class: 'karte', role: 'button', tabindex: '0', style: `--i:${nr}`, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } }, onclick: () => { ansicht = { projekt: p.id, tab: 'shots', filter: 'alle' }; zeige(); } },
             p.shots.length > 0 && h('div', { class: 'streifen' }, streifen(p)),
@@ -258,6 +269,7 @@
       h('button', { class: 'zurueck', onclick: () => { ansicht.projekt = null; zeige(); } }, '‹ Alle Projekte'),
       h('h1', {}, p.name),
       h('p', { class: 'sub' }, [p.ort, zeitraum(p), countdown(p), p.mit && 'mit ' + p.mit].filter(Boolean).join(' · ')),
+      heuteZeile(p),
       balken(p, s),
       h('div', { class: 'zahl' }, s.ges && s.fertig === s.ges ? `Alle ${s.ges} Shots im Kasten` : `${s.fertig} von ${s.ges} im Kasten · ${s.ges - s.fertig} offen`),
       h('div', { class: 'tabs', role: 'tablist' },
@@ -273,7 +285,7 @@
     if (!offen.length) return;
     const x = offen[Math.floor(Math.random() * offen.length)];
     letzterZufall = x.id;
-    toast(`Jetzt: ${x.titel} (${x.kat})`);
+    toast(`Jetzt: ${x.titel} (${x.kat})`, 'Im Kasten', () => { x.fertig = true; zuletzt = x.id; speichern(); zeige(); toast('Im Kasten'); });
   }
 
   // Drehliste als Text: offene Shots, nach Kategorie und Ort
@@ -291,6 +303,10 @@
     if ('name' in p) kopie.name = `${p.name} (Kopie)`;
     if ('titel' in p) kopie.titel = `${p.titel} (Kopie)`;
     db.projekte.push(kopie);
+    // Eigene Vorbildfotos mitnehmen (sie hängen an der Shot-Nummer)
+    p.shots.forEach((s, i) => {
+      if (s.foto) F.hole(s.id).then((bild) => bild && F.setze(kopie.shots[i].id, bild)).then(() => zeige()).catch(() => {});
+    });
     ansicht.projekt = kopie.id;
     speichern(); zeige(); toast('Projekt kopiert');
   }
@@ -299,6 +315,7 @@
     const kat = h('select', { 'aria-label': 'Kategorie' }, KATS.map((k) => h('option', { value: k, selected: k === 'B-Roll' }, k)));
     const add = () => {
       const t = feld.value.trim(); if (!t) return;
+      if (vorhanden(p, t)) { toast('Den Shot gibt es schon'); return; }
       p.shots.push({ id: id(), titel: t, kat: kat.value, ort: '', notiz: '', fertig: false, eigen: true });
       zuletzt = p.shots[p.shots.length - 1].id;
       speichern(); zeige(); toast('Shot hinzugefügt');
@@ -307,9 +324,7 @@
     feld.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
     const neu = h('div', { class: 'neu' }, feld, h('button', { class: 'btn primary', onclick: add, 'aria-label': 'Hinzufügen' }, '+'));
     const chips = h('div', { class: 'chips' }, [['alle', 'Alle'], ['offen', 'Offen'], ['fertig', 'Im Kasten']].map(([f, l]) =>
-      h('button', { class: 'chip', 'aria-pressed': ansicht.filter === f, onclick: () => { ansicht.filter = f; zeige(); } }, l)),
-      h('button', { class: 'chip', onclick: () => drehlisteTeilen(p) }, 'Drehliste teilen'),
-      h('button', { class: 'chip', onclick: () => projektKopieren(p) }, 'Als Vorlage kopieren'));
+      h('button', { class: 'chip', 'aria-pressed': ansicht.filter === f, onclick: () => { ansicht.filter = f; zeige(); } }, l)));
     const sichtbar = p.shots.filter((x) => ansicht.filter === 'alle' || (ansicht.filter === 'fertig') === !!x.fertig);
     const gruppen = [...new Set([...KATS, ...p.shots.map((x) => x.kat)])].map((k) => [k, sichtbar.filter((x) => x.kat === k)]).filter(([, l]) => l.length);
     const liste = gruppen.length ? gruppen.map(([k, l], nr) => h('div', { class: 'gruppe', style: `--i:${nr}` },
@@ -326,6 +341,8 @@
         h('button', { class: 'btn', onclick: () => ideenDialog(p) }, `Shot-Ideen (${ideenFuer(p).length})`),
         p.shots.filter((x) => !x.fertig).length > 1 && h('button', { class: 'btn', onclick: () => zufallsShot(p) }, '🎲 Was drehe ich jetzt?'),
         h('button', { class: 'btn', onclick: () => shotlisteKopieren(p) }, 'Shotliste kopieren'),
+        h('button', { class: 'btn', onclick: () => drehlisteTeilen(p) }, 'Drehliste teilen'),
+        h('button', { class: 'btn', onclick: () => projektKopieren(p) }, 'Als Vorlage kopieren'),
         h('button', { class: 'btn', onclick: () => projektDialog(p) }, 'Projekt bearbeiten')));
   }
 
@@ -514,7 +531,7 @@
     const k = h('select', {}, [...new Set([...KATS, x.kat])].map((o) => h('option', { value: o, selected: o === x.kat }, o)));
     const o = h('input', { type: 'text', value: x.ort || '', placeholder: 'Wo?' });
     const n = h('textarea', {}); n.value = x.notiz || ''; n.placeholder = 'Kamerawinkel, Licht, Idee …';
-    const tage = Math.min(30, dauerTage(p) >= 99 ? 30 : dauerTage(p));
+    const tage = Math.max(x.tag || 0, Math.min(30, dauerTage(p) >= 99 ? 30 : dauerTage(p)));
     const tagWahl = h('select', {}, [h('option', { value: '' }, 'kein Drehtag'),
       ...Array.from({ length: tage }, (_, i) => h('option', { value: String(i + 1), selected: x.tag === i + 1 }, `Tag ${i + 1}`))]);
     const skizze = window.ShotBild(x);
@@ -575,8 +592,10 @@
       let p = db.projekte.find((e) => e.name.toLowerCase() === String(q.name).toLowerCase());
       if (!p) { p = { id: id(), name: String(q.name), ort: '', von: '', bis: '', mit: '', infos: '', shots: [] }; neuS += ergaenzeStandard(p); db.projekte.push(p); neuP++; }
       ['ort', 'von', 'bis', 'mit', 'art'].forEach((k) => { if (q[k]) p[k] = String(q[k]); });
-      if (q.infos) p.infos = p.infos && p.infos !== q.infos ? p.infos + '\n\n' + q.infos : String(q.infos);
+      // Derselbe Text wird beim erneuten Import nicht noch einmal angehängt
+      if (q.infos && !(p.infos || '').includes(String(q.infos))) p.infos = p.infos ? p.infos + '\n\n' + q.infos : String(q.infos);
       (q.shots || []).forEach((s) => {
+        if (!s) return;
         const titel = String(typeof s === 'string' ? s : s.titel || '').trim();
         if (!titel || p.shots.some((e) => e.titel.toLowerCase() === titel.toLowerCase())) return;
         p.shots.push({ id: id(), titel, kat: (s && s.kat) || 'Sonstiges', ort: (s && s.ort) || '', notiz: (s && s.notiz) || '', fertig: !!(s && s.fertig), eigen: !!(s && s.eigen), ...(s && Number(s.tag) > 0 ? { tag: Number(s.tag) } : {}) });

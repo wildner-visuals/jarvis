@@ -1,15 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-stimmung-fein';
+  const NEWS_ID = '2026-12-22-blaettern';
   const TITLE = 'Neu im Tagebuch';
   const NEWS = [
-    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um und alles ist mit der Tastatur besser zu sehen.'],
-    ['Stimmung filtern:', 'Über der Liste kannst du nach einer Stimmung filtern, zum Beispiel nur die fröhlichen Tage.'],
-    ['Diese Woche:', 'Auf der Startseite siehst du die Stimmung der letzten 7 Tage auf einen Blick.'],
-    ['Jahr in Farben', 'Unter deinen Einträgen kannst du aufklappen, wie dein Jahr gestimmt war: ein Kästchen je Tag.'],
-    ['Ruhigeres Dunkel:', 'Flieder und Pflaume statt Rosa, dazu ein neues App-Symbol.'],
-    ['Liste auf einen Blick:', 'Der Tag steht groß neben jedem Eintrag. Drucken findest du jetzt neben der Suche.'],
+    ['Blättern:', 'Unter einem Eintrag kommst du mit „Älter“ und „Neuer“ direkt zum nächsten.'],
+    ['Nichts geht verloren:', 'Ein angefangener Eintrag steht oben in der Liste. Beim Bearbeiten fragt die App nach, bevor Änderungen wegfallen.'],
+    ['Sicherung:', 'War deine letzte Sicherung vor über 30 Tagen, erinnert dich die App daran.'],
   ];
   const KEY = 'tagebuch.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

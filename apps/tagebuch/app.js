@@ -19,7 +19,9 @@
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
       if (d && Array.isArray(d.entries)) {
-        return { entries: d.entries, settings: Object.assign({ name: '', size: 'normal' }, d.settings) };
+        // alte oder kaputte Einträge dürfen die App nicht stoppen
+        const entries = d.entries.filter((e) => e && typeof e === 'object').map((e) => Object.assign({}, e, { id: String(e.id), date: String(e.date || ''), title: String(e.title || ''), text: String(e.text || ''), mood: String(e.mood || '') }));
+        return { entries, settings: Object.assign({ name: '', size: 'normal' }, d.settings) };
       }
     } catch (e) { /* leerer Start */ }
     return { entries: [], settings: { name: '', size: 'normal' } };
@@ -44,6 +46,16 @@
   let stimmungFilter = ''; // Filter nach Stimmung (Emoji), leer = alle
   let form = null;               // Formular beim Schreiben oder Bearbeiten
   const blank = () => ({ id: null, date: L.today(), title: '', text: '', mood: '', frage: 0 });
+
+  // beim Bearbeiten: wurde etwas geändert, das beim Verlassen verloren ginge?
+  const ungesichert = () => {
+    if (!form || !form.id) return false;
+    const e = data.entries.find((x) => x.id === form.id);
+    return !!e && (form.date !== e.date || form.title !== e.title || form.text !== e.text || form.mood !== e.mood || form.bild !== undefined);
+  };
+  const darfWeg = () => !ungesichert() || confirm('Deine Änderungen sind noch nicht gespeichert. Trotzdem verlassen?');
+  const hatInhalt = (f) => !!(f && (String(f.title || '').trim() || String(f.text || '').trim() || f.mood || f.bild));
+  const entwurfOffen = () => { const d = (form && !form.id) ? form : draftLoad(); return d && !d.id && hatInhalt(d) ? d : null; };
 
   let toastTimer;
   // Meldung unten, optional mit Knopf (z. B. „Rückgängig“)
@@ -130,9 +142,13 @@
     return `<details class="card jahr"><summary>Dein ${jahr} in Farben</summary><div aria-hidden="true">${zeilen}</div><p class="legende">${legende}</p></details>`;
   };
 
+  // ab 5 Einträgen erinnern, wenn die letzte Sicherung über 30 Tage her ist
+  const sicherungFaellig = () => data.entries.length >= 5 && !(Date.now() - (Number(data.settings.gesichert) || 0) < 30 * 864e5);
   const pageList = () => `
     <h1>Tagebuch</h1>
     <p class="sub">${[anzahlText(data.entries.length) || 'Dein Tagebuch ist noch leer', schreibSerie() > 1 ? `${schreibSerie()} Tage in Folge geschrieben` : ''].filter(Boolean).join(' · ')}</p>
+    ${!search && entwurfOffen() ? `<button type="button" class="card hinweis" data-act="tab" data-to="write"><b>Angefangener Eintrag</b><span>Weiterschreiben →</span></button>` : ''}
+    ${!search && sicherungFaellig() ? '<button type="button" class="card hinweis" data-act="tab" data-to="settings"><b>Zeit für eine Sicherung</b><span>Die Einträge liegen nur auf diesem Gerät →</span></button>' : ''}
     ${wocheStimmungHtml()}
     ${rueckblickHtml()}
     ${jahrHtml()}
@@ -140,6 +156,12 @@
     ${data.entries.length ? `<div class="stimm-filter" role="group" aria-label="Nach Stimmung filtern">${L.MOODS.map(([em, lab]) => `<button type="button" class="chip${stimmungFilter === em ? ' an' : ''}" data-act="stimm" data-mood="${em}" aria-pressed="${stimmungFilter === em}" aria-label="${esc(lab)}">${em}</button>`).join('')}</div>` : ''}
     ${data.entries.length ? `<div class="suche"><input type="search" id="suche" placeholder="Einträge durchsuchen" value="${esc(search)}" aria-label="Einträge durchsuchen"><button type="button" class="btn ghost" data-act="tab" data-to="print" aria-label="Zusammenfassung drucken">Drucken</button></div>` : ''}
     <div class="liste" id="liste">${listeHtml()}</div>`;
+
+  const blaettern = (id) => {
+    const l = L.sortEntries(data.entries), i = l.findIndex((x) => x.id === id);
+    const knopf = (x, text) => x ? `<button type="button" class="btn ghost fit" data-act="zeige" data-id="${esc(x.id)}">${text}</button>` : '<span></span>';
+    return l.length > 1 ? `<nav class="blaettern" aria-label="Blättern">${knopf(l[i + 1], '← Älter')}${knopf(l[i - 1], 'Neuer →')}</nav>` : '';
+  };
 
   const pageDetail = () => {
     const e = data.entries.find((x) => x.id === view.id);
@@ -155,7 +177,8 @@
       <div class="row">
         <button type="button" class="btn fit" data-act="bearbeiten" data-id="${esc(e.id)}">Bearbeiten</button>
         <button type="button" class="btn danger fit" data-act="loeschen" data-id="${esc(e.id)}">Löschen</button>
-      </div>`;
+      </div>
+      ${blaettern(e.id)}`;
   };
 
   const pageWrite = () => {
@@ -165,6 +188,7 @@
       <h1>${neu ? 'Neuer Eintrag' : 'Eintrag bearbeiten'}</h1>
       <label for="datum">Datum</label>
       <input type="date" id="datum" data-feld="date" value="${esc(f.date)}">
+      ${neu && hatInhalt(f) && f.date < L.today() ? `<p class="hinweis-datum">Angefangen für ${esc(datumKurz(f.date))}. <button type="button" class="zurueck" data-act="heuteDatum">Auf heute setzen</button></p>` : ''}
       <label for="titel">Titel (optional)</label>
       <input id="titel" data-feld="title" value="${esc(f.title)}" maxlength="120" placeholder="Zum Beispiel: Ein guter Tag">
       <h2>Stimmung</h2>
@@ -265,8 +289,8 @@
 
   /* ---------- Aktionen ---------- */
   const startNeu = () => {
-    const d = draftLoad();
-    form = d && !d.id ? d : blank();
+    // halbfertiger Eintrag samt Foto aus dieser Sitzung, sonst der gemerkte Entwurf
+    form = entwurfOffen() || blank();
     go('write');
   };
 
@@ -306,6 +330,8 @@
     go('detail', { id: e.id });
   };
 
+  const gesichert = () => { data.settings.gesichert = Date.now(); save(); };
+
   const exportieren = async () => {
     const name = `tagebuch-sicherung-${L.today()}.json`;
     // Fotos kommen mit in die Datei, sonst wären sie bei einem neuen Handy weg
@@ -319,6 +345,7 @@
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file] });
+        gesichert();
         return;
       }
     } catch (e) {
@@ -332,6 +359,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+    gesichert();
     toast('Sicherung gespeichert');
   };
 
@@ -343,14 +371,17 @@
     switch (t.dataset.act) {
       case 'tab': {
         const to = t.dataset.to;
+        if (to === 'write' && view.page === 'write') return;
+        if (!darfWeg()) return;
+        if (form && form.id) form = null;
         if (to === 'write') return startNeu();
         if (to === 'print') return go('print', { from: '', to: '' });
-        form = null;
         return go(to);
       }
       case 'stimm': stimmungFilter = stimmungFilter === t.dataset.mood ? '' : t.dataset.mood; render(); break;
       case 'zeige':
         return go('detail', { id });
+      case 'heuteDatum': form.date = L.today(); draftSave(); return render();
       case 'bearbeiten': {
         const e = data.entries.find((x) => x.id === id);
         if (!e) return;
@@ -395,6 +426,7 @@
       case 'speichern':
         return speichern();
       case 'abbrechen': {
+        if (!darfWeg()) return;
         const zurueck = form.id;
         form = null;
         return go('detail', { id: zurueck });
@@ -419,6 +451,7 @@
         if (!confirm('Das lässt sich nicht rückgängig machen. Ganz sicher?')) return;
         data.entries = [];
         save();
+        draftClear(); form = null;
         F.leeren().catch(() => {});
         toast('Alle Einträge gelöscht');
         return go('settings');
@@ -501,5 +534,10 @@
 
   applySize();
   render();
+  // neuer Tag: Frage des Tages, Serie und Rückblick neu zeichnen
+  let gezeigtAm = L.today();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && gezeigtAm !== L.today() && view.page === 'list') { gezeigtAm = L.today(); render(); }
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

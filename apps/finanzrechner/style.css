@@ -237,3 +237,6 @@ button:active:not(:disabled) { scale: .97; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* 22.12.: „Code“ (gruppe.js) lag genau auf „Support“ – Support eine Zeile tiefer */
+.hh-btn{top:calc(52px + env(safe-area-inset-top))!important}

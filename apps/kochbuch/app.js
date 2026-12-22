@@ -8,6 +8,7 @@ const STANDARD_GERAETE = [['airfryer', 'Airfryer'], ['pfanne', 'Pfanne'], ['topf
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const jetzt = () => new Date().toISOString();
+const vonText = v => v && v !== 'Unbekannt' ? esc(v) + ', ' : '';
 const datum = iso => iso ? new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) : '';
 const multi = (n, ein, mehr) => n + ' ' + (n === 1 ? ein : mehr);
 function autorName() {
@@ -27,12 +28,18 @@ function laden() {
     if (d && Array.isArray(d.rezepte) && Array.isArray(d.geraete)) {
       d.importe = d.importe || [];
       d.einstellungen = d.einstellungen || { schrift: 'hand' };
-      return ekErgaenzen(d);
+      return ekErgaenzen(heil(d));
     }
   } catch (e) { /* kaputt oder leer: neu anlegen */ }
   return leer();
 }
 let S = laden();
+/* Rezepte aus alten Ständen oder Backups können Listen vermissen; ohne sie bliebe die Seite leer */
+function heil(d) {
+  d.rezepte = d.rezepte.filter(r => r && typeof r === 'object');
+  d.rezepte.forEach(r => { r.titel = String(r.titel || 'Ohne Namen'); ['geraete', 'notizen', 'fotos'].forEach(k => { if (!Array.isArray(r[k])) r[k] = []; }); });
+  return d;
+}
 
 function speichern() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -94,9 +101,31 @@ function zeitMinuten(z) {
   const s = String(z || '');
   const nums = [...s.matchAll(/\d+/g)].map(m => Number(m[0]));
   if (!nums.length) return null;
-  return /Std|h\b/i.test(s) ? nums[0] * 60 + (nums[1] || 0) : nums[0];
+  const std = s.match(/(\d+(?:[.,]\d+)?)\s*(?:Std|h\b|Stunde)/i);
+  if (std) return Math.round(Number(std[1].replace(',', '.')) * 60) + Number((s.slice(std.index + std[0].length).match(/\d+/) || [0])[0]);
+  return nums[0];
 }
 const portion = {};       /* gewählte Portionen je Rezept, nur für die Ansicht, nichts wird am Rezept geändert */
+
+/* Beim Kochen: erledigte Schritte durchstreichen und das Display wach halten (nur für diese Sitzung) */
+const fertig = new Set();
+let wach = null;
+async function wachSchalten(an = !wach) {
+  if (!an) { const w = wach; wach = null; if (w && w.release) w.release().catch(() => {}); }
+  else {
+    try { wach = await navigator.wakeLock.request('screen'); }
+    catch (e) { toast('Das geht gerade nicht (Stromsparmodus?).'); return; }
+  }
+  const b = document.querySelector('[data-act="wach"]');
+  if (b) { b.classList.toggle('an', !!wach); b.setAttribute('aria-pressed', String(!!wach)); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && wach) wachSchalten(true); });
+document.addEventListener('click', e => {
+  const li = e.target.closest('[data-schritt]'); if (!li) return;
+  const k = li.dataset.schritt;
+  if (fertig.has(k)) fertig.delete(k); else fertig.add(k);
+  li.classList.toggle('fertig', fertig.has(k));
+});
 
 const geraet = id => S.geraete.find(g => g.id === id);
 const rezept = id => S.rezepte.find(r => r.id === id);
@@ -106,6 +135,7 @@ function gehe(v) { if (view) stapel.push(view); view = v; richtung = 'vor'; wind
 function zurueck() { view = stapel.pop() || null; richtung = 'zurueck'; window.scrollTo(0, 0); render(); }
 
 function render() {
+  if (wach && !(view && view.name === 'rezept')) wachSchalten(false);
   /* Urlaubsgruppe: nur Einkauf (ihre Liste) und Mehr (Gruppen zum Wechseln) */
   const urlaubModus = S.modus === 'urlaub';
   document.body.classList.toggle('modus-urlaub', urlaubModus);
@@ -180,10 +210,13 @@ function geraetAnsicht(id) {
 }
 
 /* ---------- Alle Rezepte ---------- */
-function rezeptInhalt() {
+function gefiltert() {
   const q = suche.trim().toLowerCase();
-  const liste = S.rezepte.filter(r => (!q || r.titel.toLowerCase().includes(q) || (r.zutaten || '').toLowerCase().includes(q)) && (!schnell || (zeitMinuten(r.zeit) ?? Infinity) <= 30)).sort(nachTitel);
-  return liste.length ? rezeptZeilen(liste) : (S.rezepte.length ? `<p class="hinweis">Nichts gefunden für „${esc(suche.trim())}“.</p>`
+  return S.rezepte.filter(r => (!q || r.titel.toLowerCase().includes(q) || (r.zutaten || '').toLowerCase().includes(q)) && (!schnell || (zeitMinuten(r.zeit) ?? Infinity) <= 30)).sort(nachTitel);
+}
+function rezeptInhalt() {
+  const liste = gefiltert();
+  return liste.length ? rezeptZeilen(liste) : (S.rezepte.length ? `<p class="hinweis">${suche.trim() ? `Nichts gefunden für „${esc(suche.trim())}“.` : 'Kein Rezept mit höchstens 30 Minuten. Trag bei deinen Rezepten eine Zeit ein.'}</p>`
     : `<div class="leer">${gSymbol('g-topf')}<b>Noch keine Rezepte</b><br>Leg eins an, übertrag einen Screenshot oder stöber in den Ideen.</div>`);
 }
 function rezepteListe() {
@@ -263,11 +296,11 @@ function zutatenKarte(key, zutaten, portionen, hand) {
     ${f !== 1 ? `<p class="hinweis">Umgerechnet von ${esc(basis ? portionen : 'einfacher Menge')}. Garzeiten und Mengen im Text unten bleiben gleich. <button class="link" data-act="portion" data-um="0">Zurücksetzen</button></p>` : ''}</section>`;
 }
 /* Mehrere Zeilen ohne eigene Nummern werden zu nummerierten Schritten */
-function schritteHtml(text, hand) {
+function schritteHtml(text, hand, key) {
   const z = String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
   if (!z.length) return '<p class="hinweis">Noch nichts eingetragen.</p>';
   if (z.length < 2) return `<div class="text${hand}">${esc(z[0])}</div>`;
-  return `<ol class="schritte${hand}">${z.map(s => `<li>${esc(s.replace(/^(?:\d+[.)]|[-•*–])\s+/, ''))}</li>`).join('')}</ol>`;
+  return `<ol class="schritte${hand}">${z.map((s, i) => `<li${key ? ` data-schritt="${esc(key)}:${i}"${fertig.has(key + ':' + i) ? ' class="fertig"' : ''}` : ''}>${esc(s.replace(/^(?:\d+[.)]|[-•*–])\s+/, ''))}</li>`).join('')}</ol>`;
 }
 
 /* ---------- Rezept ansehen ---------- */
@@ -277,11 +310,11 @@ function rezeptAnsicht(id) {
   const hand = S.einstellungen.schrift === 'hand' ? ' hand' : '';
   const chips = r.geraete.map(geraet).filter(Boolean).map(g => `<span class="chip">${esc(g.name)}</span>`).join('') || '<span class="hinweis">Kein Gerät</span>';
   const meta = [r.zeit ? '⏱ ' + esc(r.zeit) : '', r.portionen ? 'Für ' + esc(r.portionen) : '', (r.mahl || []).map(k => (EK_MAHLZEITEN.find(m => m[0] === k) || [])[1]).filter(Boolean).join(', ')].filter(Boolean).join(' · ');
-  const fotos = r.fotos.map(f => `<figure><img src="${f.data}" alt="Foto vom Gericht">
-    <figcaption>${esc(f.von)}, ${datum(f.at)} <button class="x" data-act="foto-loeschen" data-id="${r.id}" data-fid="${f.id}" aria-label="Foto löschen">×</button></figcaption></figure>`).join('');
+  const fotos = r.fotos.map(f => `<figure><img src="${esc(f.data)}" alt="Foto vom Gericht">
+    <figcaption>${vonText(f.von)}${datum(f.at)} <button class="x" data-act="foto-loeschen" data-id="${r.id}" data-fid="${f.id}" aria-label="Foto löschen">×</button></figcaption></figure>`).join('');
   const notizen = r.notizen.map(n => `<div class="notiz${hand}">
     <p>${esc(n.text).replace(/\n/g, '<br>')}</p>
-    <small>${esc(n.von)}, ${datum(n.at)} <button class="x" data-act="notiz-loeschen" data-id="${r.id}" data-nid="${n.id}" aria-label="Notiz löschen">×</button></small></div>`).join('');
+    <small>${vonText(n.von)}${datum(n.at)} <button class="x" data-act="notiz-loeschen" data-id="${r.id}" data-nid="${n.id}" aria-label="Notiz löschen">×</button></small></div>`).join('');
   return { titel: r.titel, html: `
     <div class="topbar"><button class="zur" data-act="zurueck">‹ Zurück</button>
       <div class="knopfreihe"><button class="ghost klein" data-act="rezept-bearbeiten" data-id="${r.id}">Bearbeiten</button></div></div>
@@ -289,7 +322,9 @@ function rezeptAnsicht(id) {
     <div class="chips">${chips}</div>
     ${meta ? `<p class="meta">${meta}</p>` : ''}
     ${zutatenKarte(r.id, r.zutaten, r.portionen, hand)}
-    <section class="card"><h3>Zubereitung</h3>${schritteHtml(r.schritte, hand)}</section>
+    <section class="card"><h3>Zubereitung</h3>${schritteHtml(r.schritte, hand, r.id)}
+      ${String(r.schritte || '').trim().includes('\n') ? '<p class="hinweis">Tipp einen Schritt an, wenn er erledigt ist.</p>' : ''}
+      ${'wakeLock' in navigator ? `<button class="chip wahl${wach ? ' an' : ''}" data-act="wach" aria-pressed="${!!wach}">☀️ Bildschirm anlassen</button>` : ''}</section>
     <div class="knopfreihe"><button class="ghost voll" data-act="plan-aus-rezept" data-id="${r.id}">In den Wochenplan</button>
       <button class="ghost voll" data-act="rezept-einkauf" data-id="${r.id}">Zutaten auf die Einkaufsliste</button></div>
     <section class="card"><h3>Fotos vom Gericht</h3>${fotos ? `<div class="fotos">${fotos}</div>` : ''}
@@ -316,7 +351,7 @@ function editAnsicht(v) {
     const an = (werte.mahl || []).includes(k);
     return `<button type="button" class="chip${an ? ' an' : ''}" data-act="chip" data-mahl="${k}" aria-pressed="${an}">${l}</button>`;
   }).join('');
-  const bilder = im ? `<div class="scrollbilder">${im.bilder.map(b => `<img src="${b}" alt="Screenshot">`).join('')}</div>` : '';
+  const bilder = im ? `<div class="scrollbilder">${im.bilder.map(b => `<img src="${esc(b)}" alt="Screenshot">`).join('')}</div>` : '';
   const titel = r ? 'Bearbeiten' : im ? 'Übertragen' : 'Neues Rezept';
   return { titel, html: `
     ${bilder}
@@ -392,7 +427,8 @@ function mehrSeite() {
   const kb = Math.round(new Blob([localStorage.getItem(KEY) || '']).size / 1024);
   const schrift = S.einstellungen.schrift;
   return `
-    <div class="card"><h3>Du</h3><p>Notizen und Fotos zeigen deinen Namen: ${esc(autorName())}</p></div>
+    <div class="card"><h3>Du</h3><label>Dein Name<input id="mein-name" type="text" maxlength="30" autocomplete="off" placeholder="z. B. Alex" value="${esc(localStorage.getItem('kochbuch.name') || '')}"></label>
+      <p class="hinweis">Steht dann bei deinen neuen Notizen, Fotos und im Wochenplan.</p></div>
     ${gruppenKarte()}
     <div class="card"><h3>Schrift</h3><p class="hinweis">Rezepte und Notizen in Handschrift oder normal anzeigen.</p>
       <div class="knopfreihe">
@@ -419,7 +455,12 @@ document.addEventListener('click', e => {
   switch (a) {
     case 'geraet': gehe({ name: 'geraet', id }); break;
     case 'rezept': gehe({ name: 'rezept', id }); break;
-    case 'zufall': if (S.rezepte.length) gehe({ name: 'rezept', id: S.rezepte[Math.floor(Math.random() * S.rezepte.length)].id }); break;
+    case 'zufall': {
+      const l = gefiltert();
+      if (!l.length) { toast('Kein Rezept passt zum Filter.'); break; }
+      gehe({ name: 'rezept', id: l[Math.floor(Math.random() * l.length)].id }); break;
+    }
+    case 'wach': wachSchalten(); break;
     case 'schnell': schnell = !schnell; render(); break;
     case 'zurueck': zurueck(); break;
     case 'rezept-neu': gehe({ name: 'edit', geraet: t.dataset.geraet || null }); break;
@@ -531,6 +572,7 @@ document.addEventListener('submit', e => {
 
 document.addEventListener('change', async e => {
   const el = e.target;
+  if (el.id === 'mein-name') { localStorage.setItem('kochbuch.name', el.value.trim()); toast(el.value.trim() ? '✓ Name gespeichert' : 'Name entfernt'); }
   if (el.id === 'import-datei') {
     const files = [...el.files]; el.value = '';
     if (!files.length) return;
@@ -558,7 +600,7 @@ document.addEventListener('change', async e => {
       const d = JSON.parse(await f.text());
       if (!d || !Array.isArray(d.rezepte) || !Array.isArray(d.geraete)) throw new Error('falsch');
       if (!confirm('Die aktuellen Daten durch das Backup ersetzen?')) return;
-      S = ekErgaenzen(d); S.importe = S.importe || []; S.einstellungen = S.einstellungen || { schrift: 'hand' };
+      S = ekErgaenzen(heil(d)); S.importe = S.importe || []; S.einstellungen = S.einstellungen || { schrift: 'hand' };
       speichern(); view = null; stapel = []; render(); toast('Backup eingespielt.');
     } catch (err) { toast('Diese Datei ist kein Kochbuch-Backup.'); }
   }
@@ -568,7 +610,7 @@ function exportieren() {
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'kochbuch-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'kochbuch-' + heuteYmd() + '.json';
   a.click();
 }
 

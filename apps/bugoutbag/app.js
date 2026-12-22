@@ -68,10 +68,17 @@
   const runden = (n) => Math.round(n * 10) / 10;
   const zahl = (n) => runden(n).toLocaleString('de-DE');
 
+  // Einträge aus alten Ständen oder Sicherungen geradeziehen, damit Sortieren und Anzeige nicht abbrechen
+  function heil(items) {
+    return items.filter((i) => i && typeof i === 'object').map((i) => ({
+      ...i, id: String(i.id || neueId()).replace(/[^\w-]/g, ''), name: String(i.name || 'Ohne Namen'), gruppe: gruppeVon(i.gruppe), soll: Math.max(0, Number(i.soll) || 0),
+      chargen: (Array.isArray(i.chargen) ? i.chargen : []).filter((c) => c && typeof c === 'object').map((c) => ({ menge: Math.max(0, Number(c.menge) || 0), verfall: /^\d{4}-\d{2}-\d{2}$/.test(c.verfall) ? c.verfall : '' })),
+    }));
+  }
   function laden() {
     try {
       const neu = JSON.parse(localStorage.getItem(KEY));
-      if (neu && Array.isArray(neu.items)) return { plan: planVon(neu.plan), items: neu.items.map((i) => ({ ...i, chargen: Array.isArray(i.chargen) ? i.chargen : [] })) };
+      if (neu && Array.isArray(neu.items)) return { plan: planVon(neu.plan), items: heil(neu.items) };
     } catch (e) { /* weiter mit Altbestand */ }
     // Altbestand aus Version 2 oder 1 übernehmen: ein Eintrag mit Ist und Ablauf wird eine Charge
     for (const key of ALT_KEYS) {
@@ -189,7 +196,8 @@
     const wasser = daten.items.find((i) => i.gruppe === 'wasser' && /\(liter\)/i.test(i.name));
     if (wasser) {
       const tage = Math.floor(menge(wasser) / (2 * daten.plan.personen));
-      h += `<button type="button" class="reicht" data-view="rechner"><span>💧</span><span><strong>Dein Wasser reicht ${tage === 1 ? '1 Tag' : `${tage} Tage`}</strong><small>für ${daten.plan.personen === 1 ? '1 Person' : `${daten.plan.personen} Personen`}, Ziel ${daten.plan.tage} Tage</small></span><em>Rechner ›</em></button>`;
+      const alt = runden(wasser.chargen.filter((c) => c.verfall && tageBis(c.verfall) < 0).reduce((s, c) => s + c.menge, 0));
+      h += `<button type="button" class="reicht" data-view="rechner"><span>💧</span><span><strong>Dein Wasser reicht ${tage === 1 ? '1 Tag' : `${tage} Tage`}</strong><small>für ${daten.plan.personen === 1 ? '1 Person' : `${daten.plan.personen} Personen`}, Ziel ${daten.plan.tage} Tage${alt ? ` · davon ${zahl(alt)} Liter über dem Datum` : ''}</small></span><em>Rechner ›</em></button>`;
     }
     if (kritisch.length) h += `<h2>Jetzt prüfen</h2><ul class="liste">${kritisch.map(({ i }) => zeileUebersicht(i)).join('')}</ul>`;
     if (kalenderListe().length) h += `<div class="knoepfe"><button class="btn" data-act="kalender">🔔 Vor dem Ablaufen erinnern</button></div>
@@ -197,14 +205,15 @@
     if (offen.length) {
       h += `<h2>Einkaufsliste (${offen.length})</h2>
         <ul class="liste">${sortiert(offen).map((i) => `<li class="eintrag" data-edit="${i.id}"><div class="kopf"><div class="name">${esc(i.name)}</div><div class="ist mangel"><strong>+${zahl(i.soll - menge(i))}</strong></div></div>${i.ort ? `<div class="meta"><span class="muted">${esc(i.ort)}</span></div>` : ''}</li>`).join('')}</ul>
-        <div class="knoepfe"><button class="btn" data-act="einkauf">Einkaufsliste kopieren</button></div>`;
+        <div class="knoepfe"><button class="btn" data-act="einkauf">Einkaufsliste teilen</button></div>`;
     }
     const zieh = stichprobe.map((id) => daten.items.find((i) => i.id === id)).filter(Boolean);
     h += `<div class="knoepfe"><button class="btn" data-act="stichprobe">🎲 3 Dinge kurz prüfen</button></div>`;
     if (zieh.length) h += `<p class="tip">Funktioniert es noch, ist es voll, liegt es am Platz?</p><ul class="liste">${zieh.map(zeileUebersicht).join('')}</ul>`;
     // Bei Alarm mitnehmen: feste Liste zum Abhaken, nur auf diesem Gerät
-    const alarm = JSON.parse(localStorage.getItem('bugoutbag.alarm') || '{}');
-    h += `<h2>Bei Alarm mitnehmen</h2><ul class="liste">${ALARM.map(([id, t]) => `<li class="eintrag"><button type="button" class="haken" data-alarm="${id}" aria-pressed="${!!alarm[id]}"><span>${alarm[id] ? '✓' : '○'}</span> ${esc(t)}</button></li>`).join('')}</ul>`;
+    const alarm = alarmStand(), gepackt = ALARM.filter(([id]) => alarm[id]).length;
+    h += `<h2>Bei Alarm mitnehmen${gepackt ? ` (${gepackt}/${ALARM.length})` : ''}</h2><ul class="liste">${ALARM.map(([id, t]) => `<li class="eintrag"><button type="button" class="haken" data-alarm="${id}" aria-pressed="${!!alarm[id]}"><span>${alarm[id] ? '✓' : '○'}</span> ${esc(t)}</button></li>`).join('')}</ul>`;
+    if (gepackt) h += `<div class="knoepfe"><button class="btn" data-act="alarm-neu">Haken zurücksetzen</button></div>`;
     // Notrufnummern in Deutschland, zum Antippen
     h += `<h2>Notrufnummern</h2><ul class="liste">${NOTRUF.map(([n, t]) => `<li class="eintrag"><a class="notruf" href="tel:${n.replace(/\s/g, '')}"><strong>${esc(n)}</strong> ${esc(t)}</a></li>`).join('')}</ul>`;
     h += gruppenReiter('uebersicht');
@@ -256,28 +265,36 @@
   }
 
   // Produkte: eintragen und ändern
+  let suche = '';
+  const produktZeile = (i) => `<li class="eintrag" data-id="${i.id}">
+          <div class="kopf"><div class="name">${esc(i.name)}</div><div class="muted">${zahl(menge(i))} / ${zahl(i.soll)}</div></div>
+          <div class="meta">${prioTag(i)}${suche ? ` <span class="muted">· ${esc(gruppeName(i.gruppe))}</span>` : ''}${i.ort ? ` <span class="muted">· ${esc(i.ort)}</span>` : ''}</div>
+          ${status(i).text ? `<div class="status ${status(i).key}">${esc(status(i).text)}</div>` : ''}
+        </li>`;
+  // Ohne Suchwort die gewählte Gruppe, mit Suchwort alle Gruppen (auch nach Ort)
+  function produktListe() {
+    const q = suche.trim().toLowerCase();
+    const liste = sortiert(daten.items.filter((i) => (q ? `${i.name} ${i.ort || ''}`.toLowerCase().includes(q) : i.gruppe === aktiveGruppe)));
+    if (liste.length) return `<ul class="liste">${liste.map(produktZeile).join('')}</ul>`;
+    return q ? `<p class="leer">Nichts gefunden für „${esc(suche.trim())}“.</p>`
+      : `<div class="leer-gross"><div class="leer-bild" aria-hidden="true">📦</div><strong>Noch nichts in ${esc(gruppeName(aktiveGruppe))}</strong><span>Tipp auf „+ Produkt“ oder übernimm die Vorschläge.</span></div>`;
+  }
   function produkteHtml() {
-    const liste = sortiert(daten.items.filter((i) => i.gruppe === aktiveGruppe));
     let h = `<header class="top"><h1>Produkte</h1><p>Hier trägst du ein, was du hast und wie viel du davon brauchst.</p></header>
       <div class="knoepfe">
         <button class="btn primary" data-act="neu">+ Produkt</button>
         <button class="btn" data-act="vorschlag">Vorschläge übernehmen</button>
       </div>`;
+    if (daten.items.length) h += `<input type="search" id="suche" class="suchfeld" placeholder="Alle Produkte durchsuchen" aria-label="Alle Produkte durchsuchen" value="${esc(suche)}">`;
     h += gruppenReiter('produkte');
-    h += liste.length
-      ? `<ul class="liste">${liste.map((i) => `<li class="eintrag" data-id="${i.id}">
-          <div class="kopf"><div class="name">${esc(i.name)}</div><div class="muted">${zahl(menge(i))} / ${zahl(i.soll)}</div></div>
-          <div class="meta">${prioTag(i)}${i.ort ? ` <span class="muted">· ${esc(i.ort)}</span>` : ''}</div>
-          ${status(i).text ? `<div class="status ${status(i).key}">${esc(status(i).text)}</div>` : ''}
-        </li>`).join('')}</ul>`
-      : `<div class="leer-gross"><div class="leer-bild" aria-hidden="true">📦</div><strong>Noch nichts in ${esc(gruppeName(aktiveGruppe))}</strong><span>Tipp auf „+ Produkt“ oder übernimm die Vorschläge.</span></div>`;
+    h += `<div id="produktliste">${produktListe()}</div>`;
     h += `<h2>Sichern</h2>
       <div class="knoepfe">
         <button class="btn" data-act="export">Liste sichern (Datei)</button>
         <label class="btn" for="import">Sicherung laden</label>
         <input type="file" id="import" accept="application/json" hidden>
       </div>
-      <p class="tip">Die Liste liegt nur auf diesem Gerät. Regelmäßig sichern.</p>`;
+      <p class="tip">Sichere die Liste ab und zu als Datei, dann ist sie auch ohne Netz und Account da.</p>`;
     return h;
   }
 
@@ -288,6 +305,7 @@
     ['schluessel', 'Schlüssel'], ['wasser', 'Trinkflasche'], ['licht', 'Taschenlampe'],
     ['notiz', 'Zettel mit wichtigen Nummern und Adressen'],
   ];
+  const alarmStand = () => { try { return JSON.parse(localStorage.getItem('bugoutbag.alarm')) || {}; } catch (e) { return {}; } };
   const NOTRUF = [['112', 'Feuer, Rettungsdienst, Notarzt'], ['110', 'Polizei'], ['116 117', 'Ärztlicher Bereitschaftsdienst'], ['0800 111 0 111', 'Telefonseelsorge']];
   function render() {
     const schluessel = ansicht + '|' + aktiveGruppe;
@@ -315,6 +333,7 @@
     </div>`;
 
   function formular(item) {
+    if (document.querySelector('.overlay:not(.zu)')) return;   // Doppeltippen öffnet nicht zwei Fenster
     const bearbeiten = !!item;
     const d = item || { name: '', gruppe: aktiveGruppe, prio: 2, soll: 1, ort: '', notiz: '', chargen: [] };
     const back = document.createElement('div');
@@ -420,7 +439,7 @@
         const neu = JSON.parse(reader.result);
         if (!neu || !Array.isArray(neu.items)) throw new Error('format');
         if (!confirm(`${neu.items.length} Produkte aus der Datei laden und die jetzigen ersetzen?`)) return;
-        daten = { plan: planVon(neu.plan), items: neu.items.map((i) => ({ ...i, chargen: Array.isArray(i.chargen) ? i.chargen : [] })) };
+        daten = { plan: planVon(neu.plan), items: heil(neu.items) };
         speichern(); render(); toast('Sicherung geladen');
       } catch (e) { toast('Die Datei passt nicht.'); }
     };
@@ -434,6 +453,7 @@
     const zeilen = offen.map((i) => `- ${zahl(i.soll - menge(i))} × ${i.name}${i.ort ? ' (' + i.ort + ')' : ''}`);
     const text = `Einkaufsliste Notfallrucksack\n${zeilen.join('\n')}`;
     const fertig = () => toast(`${offen.length} Produkte kopiert`);
+    if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(fertig, () => toast('Kopieren nicht möglich'));
     else toast('Kopieren nicht möglich');
   }
@@ -457,6 +477,7 @@
     if (act) {
       const a = act.dataset.act;
       if (a === 'neu') return formular(null);
+      if (a === 'alarm-neu') { localStorage.removeItem('bugoutbag.alarm'); return render(); }
       if (a === 'vorschlag') return vorschlaegeUebernehmen();
       if (a === 'export') return exportieren();
       if (a === 'einkauf') return einkaufKopieren();
@@ -468,13 +489,16 @@
     if (ed) { const it = daten.items.find((i) => i.id === ed.dataset.edit); if (it) formular(it); return; }
     const al = e.target.closest('[data-alarm]');
     if (al) {
-      const alarm = JSON.parse(localStorage.getItem('bugoutbag.alarm') || '{}');
+      const alarm = alarmStand();
       alarm[al.dataset.alarm] = !alarm[al.dataset.alarm];
       localStorage.setItem('bugoutbag.alarm', JSON.stringify(alarm));
       return render();
     }
     const li = e.target.closest('.eintrag[data-id]');
     if (li && ansicht === 'produkte') formular(daten.items.find((i) => i.id === li.dataset.id));
+  });
+  app.addEventListener('input', (e) => {
+    if (e.target.id === 'suche') { suche = e.target.value; document.getElementById('produktliste').innerHTML = produktListe(); }
   });
   app.addEventListener('change', (e) => {
     if (e.target.id === 'import' && e.target.files[0]) importieren(e.target.files[0]);

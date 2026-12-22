@@ -151,3 +151,10 @@ button:active:not(:disabled) { scale: .97; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* 22.12.: Kopf läuft nicht mehr unter Support/Account, Schnellwahl bricht um, Suche */
+.top{padding-right:104px}
+.schnell{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-left:0;margin-right:0;padding:2px 0}
+.reiter.schnell button{padding:0 2px;white-space:nowrap}
+.suchfeld{width:100%;min-height:46px;margin:14px 0 0;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;-webkit-appearance:none}
+@media (max-width:360px){h1{font-size:1.45rem}}

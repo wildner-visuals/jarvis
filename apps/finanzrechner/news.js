@@ -1,12 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-17-optik2-fein';
+  const NEWS_ID = '2026-12-22-betraege';
   const TITLE = 'Neu im Finanzrechner';
   const NEWS = [
-    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
-    ['Klarer aufgebaut:', 'Was im Monat übrig bleibt, steht jetzt groß und farbig oben. Knöpfe und Auswahl sind ruhiger geordnet.'],
-    ['Neue Farben:', 'Symbol, Kopfbild und Kalender sind jetzt durchgehend in Petrol und Mint.'],
+    ['Tausender richtig:', 'Tippst du „1.500“ ohne Komma ein, liest die App jetzt eintausendfünfhundert statt 1,50.'],
+    ['Pro Tag:', 'Bei deinen Budgets siehst du, was dir bis Monatsende je Tag bleibt.'],
+    ['Schneller buchen:', 'Wählst du ein bekanntes Geschäft, sind Kategorie und Person schon ausgefüllt. Der Support-Knopf ist auch wieder zu sehen.'],
   ];
   const KEY = 'finanzrechner.news';   // je App eigen: alle Apps teilen sich dieselbe Adresse
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

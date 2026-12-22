@@ -1,15 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-jahr-erinnerung-fein';
+  const NEWS_ID = '2026-12-22-pruefung';
   const TITLE = 'Neu in der Anouk-App';
   const NEWS = [
-    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um und alles ist mit der Tastatur besser zu sehen.'],
-    ['Wochenfotos im Jahr:', 'Auf der Startseite siehst du, wie viele Wochenfotos du dieses Jahr schon gemacht hast.'],
-    ['Vor einem Jahr:', 'Hast du an einem Tag schon mal eine Erinnerung geschrieben, zeigt die Startseite sie am selben Tag des Jahres wieder.'],
-    ['Lebenstag:', 'Oben siehst du, der wievielte Lebenstag heute ist und wann der nächste Monatstag kommt.'],
-    ['Ruhigeres Blau:', 'Das Gelb ist weg, App und Symbol sind jetzt durchgehend blau.'],
-    ['Abends besser lesbar:', 'Im Dunkelmodus siehst du wieder, was gerade dran ist, und die Datumsfelder sind hell genug.'],
+    ['Schneller beim Essen:', 'Öffne eine Mahlzeit und tippe auf „Heute nochmal so gegessen“. Die Mahlzeit ist nach Uhrzeit schon vorausgewählt.'],
+    ['Alles wiederfinden:', 'Auf der Startseite kannst du alle Erinnerungen aufklappen, im Kalender den Rückblick antippen und zu heute zurückspringen.'],
+    ['Fehler behoben:', 'Die Haken-Kästchen bei den Ideen sind wieder sichtbar, und Lebenstag und Monatstag zählen jetzt richtig.'],
   ];
   const KEY = 'anouk.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

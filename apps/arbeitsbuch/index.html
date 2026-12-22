@@ -7,11 +7,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Arbeitsbuch">
 <meta name="theme-color" content="#1f2937">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Arbeitsbuch</title>
 <style>
-  :root { --bg:#f4f5f7; --card:#fff; --text:#1f2937; --muted:#6b7280; --akzent:#1f2937; --hell:#e5e7eb; --gefahr:#b91c1c; }
+  :root { --bg:#f4f5f7; --card:#fff; --text:#1f2937; --muted:#5f6672; --akzent:#1f2937; --hell:#e5e7eb; --gefahr:#b91c1c; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif; background:var(--bg); color:var(--text); font-size:16px; -webkit-text-size-adjust:100%; }
   header { padding:calc(env(safe-area-inset-top) + 14px) 16px 4px; }
@@ -76,6 +77,22 @@ button:active:not(:disabled) { scale: .97; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* ---------- 22.12.: Tippflächen und dunkle Ansicht ---------- */
+.tagnav button, .tagnav input[type=date] { height:44px; }
+.tagnav button[id^="tag-z"], .tagnav button[id="tag-vor"] { min-width:44px; }
+.eintrag .aktionen button.knopf, button.knopf, .typen button { min-height:44px; }
+.fuss button, .tagliste button { min-height:44px; }
+.fotos .x::after { content:""; position:absolute; inset:-10px; }
+#woche-kopieren { width:100%; margin-top:8px; }
+@media (max-width:360px) { .tagnav { gap:4px; } .tagnav button { padding:0 8px; min-width:40px; } .tagnav input[type=date] { font-size:14px; padding:4px; } }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111418; --card:#1b2027; --text:#e8ebef; --muted:#9aa4b2; --akzent:#dbe2ea; --hell:#2a313a; --gefahr:#ff8f8f; }
+  input, textarea, .tagnav input[type=date] { background:#151a20; color:var(--text); border-color:#3a424d; }
+  .typen button.aktiv, button.knopf:not(.zweit):not(.gefahr):not(.aktiv), .tagliste button.aktiv { color:#111418; }
+  button.knopf.gefahr { background:transparent; border-color:#6b3434; }
+  button.knopf.aktiv { color:#111418; }
+}
 </style>
 <script src="../../zurueck.js" defer></script>
 </head>
@@ -156,6 +173,7 @@ button:active:not(:disabled) { scale: .97; }
     </div>
     <h2 id="tag-titel">Heute</h2>
     <div id="liste-heute"></div>
+    <button type="button" class="knopf zweit" id="woche-kopieren">Woche fürs Berichtsheft kopieren</button>
   </div>
 
   <div class="karte" id="verlauf-karte">
@@ -208,7 +226,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const heute = () => new Date().toLocaleDateString('sv-SE');
 const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const datumDe = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; };
+const datumDe = iso => { if (!iso) return ''; const [y, m, d] = String(iso).split('-'); return `${d}.${m}.${y}`; };
 const TYPEN = { aktivitaet: 'Aktivität', verbrauch: 'Verbrauch', buch: 'Schwarzes Buch' };
 const FELDER = {
   aktivitaet: { von: 'a-von', bis: 'a-bis', text: 'a-text' },
@@ -232,14 +250,24 @@ function laden() {
     const alt = JSON.parse(localStorage.getItem(ALT_KEY));
     if (alt) return normalisieren(alt);
   } catch (e) {}
+  // Unlesbarer Stand: Kopie zur Seite legen, bevor das nächste Speichern ihn überschreibt
+  try { const roh = localStorage.getItem(KEY); if (roh) { JSON.parse(roh); } } catch (e) { try { localStorage.setItem('arbeitsbuch-unlesbar', localStorage.getItem(KEY)); } catch (e2) {} }
   return [];
 }
-let eintraege = laden();
+const nurEintraege = liste => (liste || []).filter(e => e && typeof e === 'object');
+// Gelöschtes bleibt auf diesem Gerät gelöscht, auch wenn der Abgleich es aus der Cloud wieder mitbringt
+const WEG_KEY = 'arbeitsbuch-geloescht';
+const geloescht = () => { try { return new Set(JSON.parse(localStorage.getItem(WEG_KEY)) || []); } catch (e) { return new Set(); } };
+function merkeGeloescht(ids, weg) {
+  const s = geloescht(); ids.forEach(id => weg ? s.add(id) : s.delete(id));
+  try { localStorage.setItem(WEG_KEY, JSON.stringify([...s])); } catch (e) {}
+}
+let eintraege = nurEintraege(laden());
 let ansichtTag = heute(); // der Tag, dessen Einträge gerade angezeigt werden
 function speichern() { localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); if (window.ArbeitsCloud) ArbeitsCloud.spaeter(); }
 // Schnittstelle für cloud.js (ohne Hochladen, damit kein Schleifen entsteht)
 window.arbeitsbuchStand = () => eintraege;
-window.arbeitsbuchSetzen = liste => { eintraege = liste; localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); alleZeichnen(); };
+window.arbeitsbuchSetzen = liste => { const weg = geloescht(); eintraege = nurEintraege(liste).filter(e => !weg.has(e.id)); localStorage.setItem(KEY, JSON.stringify({ version: 2, eintraege })); alleZeichnen(); };
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 
 // --- Typ-Auswahl und Formular ---
@@ -262,7 +290,7 @@ document.querySelectorAll('.typen button').forEach(b => b.onclick = () => {
 let fotosAktuell = [];
 function fotoVorschau() {
   $('b-fotovorschau').innerHTML = fotosAktuell.map((src, i) =>
-    `<div class="bild"><img src="${src}" alt=""><button type="button" class="x" data-foto-weg="${i}" aria-label="Foto entfernen">×</button></div>`).join('');
+    `<div class="bild"><img src="${esc(src)}" alt=""><button type="button" class="x" data-foto-weg="${i}" aria-label="Foto entfernen">×</button></div>`).join('');
 }
 $('b-fotovorschau').onclick = ev => {
   const knopf = ev.target.closest('[data-foto-weg]');
@@ -297,14 +325,36 @@ $('b-fotos').onchange = async ev => {
   fotoVorschau();
 };
 
+// Entwurf: Getipptes übersteht ein Neuladen (nur auf diesem Gerät, Fotos nicht)
+const ENTWURF = 'arbeitsbuch-entwurf';
+function entwurfSichern() {
+  if (bearbeitetId) return;
+  const werte = {};
+  Object.values(FELDER).forEach(f => Object.values(f).forEach(id => { if ($(id).value) werte[id] = $(id).value; }));
+  try {
+    if (Object.keys(werte).length) localStorage.setItem(ENTWURF, JSON.stringify({ typ, werte: { ...werte, 'b-datum': $('b-datum').value } }));
+    else localStorage.removeItem(ENTWURF);
+  } catch (e) {}
+}
+function entwurfLaden() {
+  let d; try { d = JSON.parse(localStorage.getItem(ENTWURF)); } catch (e) {}
+  if (!d || !FELDER[d.typ]) return;
+  typWaehlen(d.typ);
+  Object.entries(d.werte || {}).forEach(([id, v]) => { if ($(id) && v) $(id).value = v; });
+}
+$('f-eintrag').addEventListener('input', entwurfSichern);
+
 function formularLeeren() {
+  const warAenderung = !!bearbeitetId;
   bearbeitetId = null;
+  if (!warAenderung) try { localStorage.removeItem(ENTWURF); } catch (e) {}
   Object.values(FELDER).forEach(f => Object.values(f).forEach(id => $(id).value = ''));
   fotosAktuell = [];
   $('b-datum').value = ansichtTag;
   fotoVorschau();
   $('speichern-knopf').textContent = 'Speichern';
   $('abbrechen-knopf').hidden = true;
+  if (warAenderung) entwurfLaden();
 }
 function formularFuellen(e) {
   bearbeitetId = e.id;
@@ -333,9 +383,11 @@ function gueltig(e) {
   return false;
 }
 
+let zuletztGespeichert = 0;
 $('f-eintrag').onsubmit = ev => {
   ev.preventDefault();
   const e = formularLesen();
+  if (!gueltig(e) && Date.now() - zuletztGespeichert < 900) return; // Doppeltipp auf „Speichern“
   if (!gueltig(e)) { alert('Bitte die Pflichtfelder ausfüllen.'); return; }
   const vorhandener = bearbeitetId && eintraege.find(x => x.id === bearbeitetId);
   e.id = bearbeitetId || neueId();
@@ -356,7 +408,14 @@ $('f-eintrag').onsubmit = ev => {
   if (typ === 'buch') ansichtTag = e.datum; // zeigt den Tag, an den der Eintrag gehört
   formularLeeren();
   alleZeichnen();
+  zuletztGespeichert = Date.now();
+  kurzText($('speichern-knopf'), 'Gespeichert ✓');
 };
+function kurzText(knopf, text) {
+  const alt = knopf.dataset.alt || (knopf.dataset.alt = knopf.textContent);
+  knopf.textContent = text;
+  clearTimeout(knopf._t); knopf._t = setTimeout(() => { knopf.textContent = alt; }, 1600);
+}
 
 // --- Spracheingabe (Deutsch) ---
 document.querySelectorAll('[data-diktat]').forEach(btn => btn.onclick = () => {
@@ -384,7 +443,7 @@ function eintragHtml(e) {
   } else if (e.typ === 'verbrauch') {
     inhalt = `<div><strong>${esc(e.produkt)}</strong>: ${esc(e.menge)} ${esc(e.einheit)}</div>${e.notiz ? `<div class="klein">${esc(e.notiz)}</div>` : ''}`;
   } else {
-    const fotos = e.fotos?.length ? `<div class="fotos">${e.fotos.map(src => `<img class="mini" src="${src}" alt="Foto">`).join('')}</div>` : '';
+    const fotos = e.fotos?.length ? `<div class="fotos">${e.fotos.map(src => `<img class="mini" src="${esc(src)}" alt="Foto">`).join('')}</div>` : '';
     inhalt = `<div class="kopf"><span>${e.uhrzeit ? esc(e.uhrzeit) + ' Uhr' : ''}</span></div><div class="text">${esc(e.fakten)}</div>${e.zeugen ? `<div class="klein">Zeugen: ${esc(e.zeugen)}</div>` : ''}${e.bezug ? `<div class="klein">Bezug: ${esc(e.bezug)}</div>` : ''}${fotos}`;
   }
   return `<div class="eintrag" data-id="${esc(e.id)}">
@@ -425,7 +484,7 @@ function verlaufZeichnen() {
   eintraege.forEach(e => { if (e.datum) tage[e.datum] = (tage[e.datum] || 0) + 1; });
   const liste = Object.keys(tage).sort().reverse();
   $('verlauf').innerHTML = liste.length
-    ? liste.map(t => `<button type="button" class="${t === ansichtTag ? 'aktiv' : ''}" data-tag="${t}"><span>${datumDe(t)}</span><span>${tage[t]} ${tage[t] === 1 ? 'Eintrag' : 'Einträge'}</span></button>`).join('')
+    ? liste.map(t => `<button type="button" class="${t === ansichtTag ? 'aktiv' : ''}" data-tag="${esc(t)}"><span>${esc(datumDe(t))}</span><span>${tage[t]} ${tage[t] === 1 ? 'Eintrag' : 'Einträge'}</span></button>`).join('')
     : '<div class="leer">Noch keine Einträge.</div>';
 }
 $('verlauf').onclick = ev => {
@@ -434,12 +493,12 @@ $('verlauf').onclick = ev => {
 };
 function summenZeichnen() {
   const summen = {};
-  eintraege.filter(e => e.typ === 'verbrauch').forEach(e => {
-    const k = e.produkt.toLowerCase() + '|' + e.einheit.toLowerCase();
+  eintraege.filter(e => e.typ === 'verbrauch' && e.produkt).forEach(e => {
+    const k = String(e.produkt || '').toLowerCase() + '|' + String(e.einheit || '').toLowerCase();
     if (!summen[k]) summen[k] = { produkt: e.produkt, einheit: e.einheit, menge: 0 };
     summen[k].menge += Number(e.menge) || 0;
   });
-  const werte = Object.values(summen).sort((a, b) => a.produkt.localeCompare(b.produkt, 'de'));
+  const werte = Object.values(summen).sort((a, b) => String(a.produkt || '').localeCompare(String(b.produkt || ''), 'de'));
   $('summen').innerHTML = werte.length
     ? werte.map(s => `<div class="summe"><span>${esc(s.produkt)}</span><span>${s.menge.toLocaleString('de-DE')} ${esc(s.einheit)}</span></div>`).join('')
     : '<div class="leer">Noch kein Verbrauch eingetragen.</div>';
@@ -459,6 +518,7 @@ $('liste-heute').onclick = ev => {
   } else if (knopf.dataset.aktion === 'del') {
     if (!confirm('Diesen Eintrag wirklich löschen? Das lässt sich nicht rückgängig machen.')) return;
     eintraege.splice(eintraege.indexOf(e), 1);
+    merkeGeloescht([id], true);
     speichern();
     if (bearbeitetId === id) formularLeeren();
     alleZeichnen();
@@ -476,7 +536,7 @@ function buchAlleZeichnen() {
     .sort((a, b) => (a.datum || '').localeCompare(b.datum || '') || (a.uhrzeit || '').localeCompare(b.uhrzeit || ''));
   $('buch-alle-liste').innerHTML = liste.length
     ? liste.map(e => {
-        const fotos = e.fotos?.length ? `<div class="fotos">${e.fotos.map(src => `<img class="mini" src="${src}" alt="Foto">`).join('')}</div>` : '';
+        const fotos = e.fotos?.length ? `<div class="fotos">${e.fotos.map(src => `<img class="mini" src="${esc(src)}" alt="Foto">`).join('')}</div>` : '';
         return `<div class="eintrag">
           <div class="kopf"><strong>${datumDe(e.datum)}${e.uhrzeit ? ', ' + esc(e.uhrzeit) + ' Uhr' : ''}</strong></div>
           ${e.person ? `<div class="klein">Person: ${esc(e.person)}</div>` : ''}
@@ -499,6 +559,26 @@ $('buch-alle-liste').onclick = ev => {
   if (ev.target.matches('img.mini')) { $('vollbild-bild').src = ev.target.src; $('vollbild').hidden = false; }
 };
 
+// --- Berichtsheft: Aktivitäten der Woche (Montag bis Sonntag) des angezeigten Tags ---
+function wochenText() {
+  const d = new Date(ansichtTag + 'T12:00:00');
+  d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  const teile = [];
+  for (let i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) {
+    const tag = d.toLocaleDateString('sv-SE');
+    const liste = eintraege.filter(e => e.typ === 'aktivitaet' && e.datum === tag).sort(SORT);
+    if (liste.length) teile.push(d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '\n' +
+      liste.map(e => (e.von ? e.von + (e.bis ? '–' + e.bis : '') + ' ' : '') + e.text).join('\n'));
+  }
+  return teile.join('\n\n');
+}
+$('woche-kopieren').onclick = async ev => {
+  const text = wochenText();
+  if (!text) return kurzText(ev.target, 'In dieser Woche steht noch nichts');
+  try { await navigator.clipboard.writeText(text); kurzText(ev.target, 'Woche kopiert ✓'); }
+  catch (e) { prompt('Text zum Kopieren:', text); }
+};
+
 // --- Sichern ---
 $('sichern-umschalten').onclick = () => { $('sichern-panel').hidden = !$('sichern-panel').hidden; };
 function herunterladen(dateiname, inhalt, typ) {
@@ -511,7 +591,7 @@ function herunterladen(dateiname, inhalt, typ) {
 $('exp-json').onclick = () => herunterladen(`arbeitsbuch-${heute()}.json`, JSON.stringify({ version: 2, eintraege }, null, 2), 'application/json');
 $('exp-txt').onclick = () => {
   const zeilen = eintraege.filter(e => e.typ === 'aktivitaet')
-    .sort((a, b) => a.datum.localeCompare(b.datum) || (a.von || '').localeCompare(b.von || ''))
+    .sort((a, b) => String(a.datum || '').localeCompare(String(b.datum || '')) || (a.von || '').localeCompare(b.von || ''))
     .map(e => `${datumDe(e.datum)}${e.von ? ' ' + e.von + (e.bis ? '–' + e.bis : '') : ''}\n${e.text}\n`);
   herunterladen(`berichtsheft-${heute()}.txt`, zeilen.join('\n') || 'Noch keine Einträge.', 'text/plain');
 };
@@ -548,7 +628,8 @@ $('imp-datei').onchange = ev => {
     try {
       const neu = normalisieren(JSON.parse(leser.result));
       let hinzu = 0;
-      neu.forEach(e => { if (!eintraege.some(x => x.id === e.id)) { eintraege.push(e); hinzu++; } });
+      merkeGeloescht(neu.map(e => e && e.id), false); // aus der Sicherung Zurückgeholtes darf wieder erscheinen
+      nurEintraege(neu).forEach(e => { if (!eintraege.some(x => x.id === e.id)) { eintraege.push(e); hinzu++; } });
       speichern(); alleZeichnen();
       alert(`Wiederhergestellt: ${hinzu} neue Einträge. Vorhandene blieben unverändert.`);
     } catch (e) {
@@ -571,7 +652,9 @@ document.addEventListener('visibilitychange', () => {
 
 // Start
 typWaehlen('aktivitaet');
+entwurfLaden();
 alleZeichnen();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 <script src="passwort-auge.js" defer></script>
 </body>

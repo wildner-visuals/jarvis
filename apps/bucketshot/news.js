@@ -1,16 +1,13 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-drehliste-fein';
+  const NEWS_ID = '2026-12-22-heute';
   const TITLE = 'Neu: Bucket Shot';
   const NEWS = [
-    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
-    ['Drehliste teilen:', 'Die offenen Shots als Text, nach Kategorie und Ort sortiert.'],
-    ['Als Vorlage kopieren:', 'Ein Projekt mit denselben Shots, alle wieder offen, für die nächste Reise.'],
-    ['Was drehe ich jetzt?', 'Ein Tipp zieht dir einen offenen Shot, wenn du nicht weißt, womit du anfangen sollst.'],
-    ['Filmstreifen:', 'Jedes Projekt zeigt auf der Startseite die nächsten offenen Motive und den Fortschritt in Prozent.'],
-    ['Shot-Ideen:', 'Die Vorschläge zum Ankreuzen werden wieder richtig angezeigt.'],
-    ['Aufgeräumt:', 'Ruhigere Farben in den Skizzen, klarere Auswahl, und „Speichern“ bleibt in langen Fenstern immer sichtbar.'],
+    ['Beim Dreh:', 'Läuft dein Projekt, siehst du oben den Drehtag und was dafür noch offen ist. Den gezogenen Shot hakst du direkt ab.'],
+    ['Startseite:', 'Was als Nächstes kommt, steht oben, Vergangenes unten.'],
+    ['Aufgeräumt:', '„Drehliste teilen“ und „Als Vorlage kopieren“ findest du jetzt unten im Projekt.'],
+    ['Behoben:', 'Nichts wird mehr doppelt angelegt, und die Vorlage nimmt deine Fotos mit.'],
   ];
   const KEY = 'bucketshot.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

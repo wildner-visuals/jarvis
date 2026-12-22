@@ -1,14 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-schnell-zufall-fein';
+  const NEWS_ID = '2026-12-22-kochen';
   const TITLE = 'Neu im Kochbuch';
   const NEWS = [
-    ['Feinschliff:', 'Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.'],
-    ['Was koche ich heute?', 'Der Würfel bei den Rezepten zieht ein Rezept aus deiner Sammlung.'],
-    ['Bis 30 Minuten:', 'Ein Tipp zeigt nur Rezepte, die höchstens eine halbe Stunde dauern.'],
-    ['Nach Gängen:', 'Auf der Einkaufsliste sortiert ein Tipp alles nach Obst & Gemüse, Kühlregal, Brot und so weiter.'],
-    ['Neue Farbe:', 'Das Kochbuch ist jetzt kräutergrün statt orange, mit passendem Symbol und ruhigerem Dunkelmodus.'],
+    ['Beim Kochen:', 'Tipp einen Schritt an und er wird durchgestrichen. Mit „Bildschirm anlassen“ bleibt das Handy hell.'],
+    ['Urlaubsliste:', 'Der Knopf „+ Urlaubsliste“ legt jetzt wirklich eine Liste an.'],
+    ['Dein Name:', 'Unter „Mehr“ kannst du ihn eintragen. Er steht dann bei deinen Notizen und Fotos.'],
   ];
   const KEY = 'kochbuch.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

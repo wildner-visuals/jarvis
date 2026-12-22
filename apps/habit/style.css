@@ -37,7 +37,8 @@ input,select,textarea{font-size:16px}
 @keyframes drift{to{transform:translate(6vw,4vh) scale(1.08)}}
 
 /* Kopf */
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(54px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left))}
+.top{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:calc(54px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left))}
+.top>div:first-child{padding-right:92px}
 .eyebrow{margin:0 0 2px;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .top h1{font-size:34px;line-height:1.05}
 .serie{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(169,188,255,.12);border:1px solid rgba(169,188,255,.3);color:var(--gold);font-family:var(--display);font-weight:700;white-space:nowrap}
@@ -65,13 +66,14 @@ main{padding:0 16px}
 .ring-text span{color:var(--muted);font-size:14px}
 
 /* Routinen-Karten */
-.liste{display:grid;gap:12px}
+.liste{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .karte{position:relative;padding:16px;border-radius:22px;background:var(--raised);border:1px solid var(--line);overflow:hidden;transition:transform .2s,box-shadow .4s,border-color .4s}
 .karte.fertig{border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent),0 10px 30px -12px var(--c)}
 .karte-kopf{display:flex;align-items:center;gap:12px}
 .emo{width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 18%,transparent)}
 .info{flex:1;min-width:0}
-.info h3{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info h3{font-size:18px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.verwalten-zeile .info{display:block}.verwalten-zeile .info p{display:block}
 .info p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .info p b{color:var(--text);font-family:var(--display)}
 .fertig-btn{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);display:grid;place-items:center;font-size:18px;color:var(--muted);transition:all .25s}
@@ -170,7 +172,7 @@ main{padding:0 16px}
 .news li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text)}
 
 .toast{display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);position:fixed;left:50%;bottom:calc(110px + var(--safe-b));transform:translateX(-50%);z-index:60;padding:12px 18px;border-radius:999px;background:var(--text);color:#0b0d1e;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:hoch .3s ease;white-space:nowrap}
-.toast button{min-height:32px;padding:4px 12px;border-radius:999px;background:#0b0d1e;color:var(--accent);font-weight:800;font-size:14px}
+.toast button{min-height:44px;padding:4px 12px;border-radius:999px;background:#0b0d1e;color:var(--accent);font-weight:800;font-size:14px}
 
 /* Unten: Dock */
 .dock{position:fixed;left:50%;bottom:calc(12px + var(--safe-b));transform:translateX(-50%);z-index:40;display:flex;gap:6px;padding:6px;width:min(420px,calc(100vw - 24px));border-radius:24px;background:rgba(22,25,50,.82);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
@@ -246,8 +248,9 @@ select{width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* Notiz zu einem Tag */
-.tagesnotiz{margin:14px 4px 0;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line,rgba(255,255,255,.12));padding:10px 14px}
-.tagesnotiz summary{cursor:pointer;min-height:28px;display:flex;align-items:center;font-weight:700;color:var(--muted,#9aa0c8);list-style:none}
+.tagesnotiz{margin:14px 4px 0;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line,rgba(255,255,255,.12));padding:0 14px}
+.tagesnotiz[open]{padding-bottom:12px}
+.tagesnotiz summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--muted,#9aa0c8);list-style:none}
 .tagesnotiz summary::-webkit-details-marker{display:none}
 .tagesnotiz textarea{width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:rgba(0,0,0,.15);color:inherit;font:inherit;font-size:16px;resize:vertical}
 
@@ -313,3 +316,5 @@ button:active:not(:disabled) { scale: .97; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+.folge{color:var(--gold);white-space:nowrap;font-weight:700}

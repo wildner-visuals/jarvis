@@ -1,10 +1,13 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-18-jahr-erinnerung';
+  const NEWS_ID = '2026-12-22-pruefung';
   const TITLE = 'Neu in Mein Baby';
-  const NEWS = [];   // Mein Baby ist neu: noch keine Neuigkeiten
-  if (!NEWS.length) return;
+  const NEWS = [
+    ['Schneller beim Essen:', 'Öffne eine Mahlzeit und tippe auf „Heute nochmal so gegessen“. Die Mahlzeit ist nach Uhrzeit schon vorausgewählt.'],
+    ['Alles wiederfinden:', 'Auf der Startseite kannst du alle Erinnerungen aufklappen, im Kalender den Rückblick antippen und zu heute zurückspringen.'],
+    ['Fehler behoben:', 'Die Haken-Kästchen bei den Ideen sind wieder sichtbar, und Lebenstag und Monatstag zählen jetzt richtig.'],
+  ];
   const KEY = 'meinbaby.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }
   const el = (tag, style, text) => { const n = document.createElement(tag); if (style) n.style.cssText = style; if (text) n.textContent = text; return n; };

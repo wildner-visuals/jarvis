@@ -45,23 +45,31 @@ function laden() {
     const d = JSON.parse(localStorage.getItem(KEY));
     if (d && d.einstellungen) {
       const b = leer();
-      return Object.assign(b, d, { einstellungen: Object.assign(b.einstellungen, d.einstellungen) });
+      return ordnen(Object.assign(b, d, { einstellungen: Object.assign(b.einstellungen, d.einstellungen) }));
     }
   } catch (e) { /* neu anlegen */ }
   return leer();
 }
+/* Kaputte Listen (z. B. aus einem alten Backup) dürfen die App nicht anhalten */
+function ordnen(d) {
+  Object.entries(leer()).forEach(([k, v]) => { if (Array.isArray(v)) d[k] = Array.isArray(d[k]) ? d[k].filter(x => x && typeof x === 'object') : []; });
+  return d;
+}
 let S = laden();
 function speichern() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
-  catch (e) { toast('Speicher voll. Bitte Fotos aus der Galerie entfernen.'); return; }
+  catch (e) { toast('Speicher voll. Bitte Fotos aus der Galerie entfernen.'); return false; }
   if (window.Cloud) Cloud.queuePush();
+  return true;
 }
 
 const E = () => S.einstellungen;
 const finde = (liste, id) => liste.find(x => x.id === id);
 const P = id => finde(S.projekte, id), D = id => finde(S.dokumente, id), R = id => finde(S.rezepte, id);
 const L = id => finde(S.lager, id), A = id => finde(S.anfragen, id), G = id => finde(S.galerie, id);
-const sumPos = pos => (pos || []).reduce((s, p) => s + zahl(p.menge) * zahl(p.preis), 0);
+/* Jede Zeile auf Cent runden, damit die Beträge auf der Rechnung genau die Summe ergeben */
+const betrag = p => Math.round(zahl(p.menge) * zahl(p.preis) * 100) / 100;
+const sumPos = pos => Math.round((pos || []).reduce((s, p) => s + betrag(p), 0) * 100) / 100;
 const dokSumme = d => sumPos(d.positionen);
 const faelligAm = d => addTage(d.datum, d.zahlungsziel != null ? d.zahlungsziel : E().zahlungsziel);
 // Mahnfrist: so viele Tage nach Fälligkeit schlägt das Cockpit eine Erinnerung vor. Es verschickt nichts selbst.
@@ -120,9 +128,11 @@ const chip = (txt, klasse = '') => `<span class="chip ${klasse}">${esc(txt)}</sp
 
 /* ---------- Navigation ---------- */
 let tab = 'start', view = null, stapel = [], dokFilter = 'alle', rsuche = '';
-const gehe = v => { if (view) stapel.push(view); view = v; window.scrollTo(0, 0); render(); };
-const zurueck = () => { view = stapel.pop() || null; window.scrollTo(0, 0); render(); };
-const gotoTab = t => { tab = t; view = null; stapel = []; window.scrollTo(0, 0); render(); };
+let ungespeichert = false, navZeit = 0, sendet = false;
+const verwerfen = () => !ungespeichert || confirm('Deine Eingaben sind noch nicht gespeichert. Verwerfen?');
+const gehe = v => { navZeit = Date.now(); if (view) stapel.push(view); view = v; window.scrollTo(0, 0); render(); };
+const zurueck = () => { ungespeichert = false; view = stapel.pop() || null; window.scrollTo(0, 0); render(); };
+const gotoTab = t => { ungespeichert = false; tab = t; view = null; stapel = []; window.scrollTo(0, 0); render(); };
 /* Beim Öffnen und Zurückkehren in die App immer auf „Heute“; ein offenes Formular bleibt, damit nichts verloren geht */
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !view) gotoTab('start'); });
 
@@ -323,7 +333,7 @@ function heuteSeite() {
   const h = heute();
   const offenPlan = S.planer.filter(t => !t.erledigt);
   const heuteListe = offenPlan.filter(t => t.datum === h).concat(lieferungen().filter(t => t.datum === h)).sort(nachTermin);
-  const frueher = offenPlan.filter(t => t.datum < h).sort(nachTermin);
+  const frueher = offenPlan.filter(t => t.datum < h).concat(verpasst()).sort(nachTermin);
   const ueber = S.dokumente.filter(d => d.art === 'rechnung' && d.status === 'offen' && ueberfaellig(d)).sort((a, b) => tageUeber(b) - tageUeber(a));
   const neueAnfragen = S.anfragen.filter(a => a.status === 'neu');
   const z = E();
@@ -420,7 +430,7 @@ function projektAnsicht(v) {
         <button class="ghost" data-act="form" data-n="galerieForm" data-pid="${p.id}">+ Foto</button>
       </div></section>
     <section class="card"><h3>Material & Zutaten</h3>
-      ${p.positionen && p.positionen.length ? p.positionen.map(pos => `<div class="zeile-l"><span>${esc(pos.name)} <small>${fmtN(pos.menge)} ${esc(pos.einheit || '')} à ${eur(pos.preis)}</small></span><span>${eur(zahl(pos.menge) * zahl(pos.preis))}</span></div>`).join('') : '<p class="hinweis">Noch keine Zutaten eingetragen.</p>'}
+      ${p.positionen && p.positionen.length ? p.positionen.map(pos => `<div class="zeile-l"><span>${esc(pos.name)} <small>${fmtN(pos.menge)} ${esc(pos.einheit || '')} à ${eur(pos.preis)}</small></span><span>${eur(betrag(pos))}</span></div>`).join('') : '<p class="hinweis">Noch keine Zutaten eingetragen.</p>'}
       <button class="ghost" data-act="form" data-n="projektForm" data-id="${p.id}">Zutaten bearbeiten</button></section>
     <section class="card"><h3>Stunden</h3>
       ${stunden.length ? stunden.map(s => `<div class="zeile-l"><span>${datumDE(s.datum)} · ${esc(s.text || '')}</span><span>${fmtN(s.stunden)} Std.
@@ -428,7 +438,7 @@ function projektAnsicht(v) {
     <section class="card"><h3>Planer</h3>
       ${plan.length ? plan.map(t => planerZeile(t, false)).join('') : '<p class="hinweis">Noch keine Termine. Zum Beispiel: Zwischenböden, Deko, Aufbau, Lieferung.</p>'}</section>
     ${rezept ? `<section class="card"><h3>Rezept</h3><button class="liste-btn" data-act="rezept" data-id="${rezept.id}">${esc(rezept.name)} ›</button></section>` : ''}
-    <section class="card"><h3>Fotos</h3>${fotos.length ? `<div class="fotos">${fotos.map(f => `<img src="${f.data}" alt="${esc(f.titel || 'Foto')}">`).join('')}</div>` : '<p class="hinweis">Noch keine Fotos.</p>'}</section>
+    <section class="card"><h3>Fotos</h3>${fotos.length ? `<div class="fotos">${fotos.map(f => `<img src="${esc(f.data)}" alt="${esc(f.titel || 'Foto')}">`).join('')}</div>` : '<p class="hinweis">Noch keine Fotos.</p>'}</section>
     <div class="knopfreihe"><button class="ghost gefahr" data-act="projekt-loeschen" data-id="${p.id}">Projekt löschen</button></div>` };
 }
 
@@ -464,7 +474,7 @@ function blatt(d) {
       <div class="bmeta"><h3>${titel}</h3>Nr. ${esc(d.nr)}<br>${datumDE(d.datum)}${zahlbar}</div></header>
     <div class="bkunde">${esc(d.kunde)}<br>${esc(d.kundeAdresse || '').replace(/\n/g, '<br>')}</div>
     <table class="btab"><thead><tr><th>Bezeichnung</th><th>Menge</th><th>Einzel</th><th>Betrag</th></tr></thead>
-      <tbody>${pos.map(p => `<tr><td>${esc(p.name)}</td><td>${fmtN(p.menge)} ${esc(p.einheit || '')}</td><td>${eur(p.preis)}</td><td>${eur(zahl(p.menge) * zahl(p.preis))}</td></tr>`).join('') || '<tr><td colspan="4">–</td></tr>'}</tbody>
+      <tbody>${pos.map(p => `<tr><td>${esc(p.name)}</td><td>${fmtN(p.menge)} ${esc(p.einheit || '')}</td><td>${eur(p.preis)}</td><td>${eur(betrag(p))}</td></tr>`).join('') || '<tr><td colspan="4">–</td></tr>'}</tbody>
       <tfoot><tr><th colspan="3">Summe</th><th>${eur(summe)}</th></tr></tfoot></table>
     ${fuss}
     ${d.art === 'rechnung' && e.zahlungshinweis ? `<p class="fuss">${esc(e.zahlungshinweis).replace(/\n/g, '<br>')}</p>` : ''}
@@ -494,6 +504,8 @@ const terminText = (datum, zeit) => datumDE(datum) + (zeit ? ', ' + zeit + ' Uhr
 const nachTermin = (a, b) => (a.datum + (a.zeit || '')).localeCompare(b.datum + (b.zeit || ''));
 /* Offene Liefertermine aus den Projekten stehen mit im Planer */
 const lieferungen = () => S.projekte.filter(p => p.termin && p.status !== 'Geliefert' && p.termin >= heute()).map(p => ({ lieferung: p.id, datum: p.termin, zeit: p.zeit || '', aufgabe: 'Lieferung: ' + p.name, kunde: p.kunde }));
+/* Liefertag vorbei, aber noch nicht „Geliefert“: zwei Wochen lang auf „Heute“ zeigen */
+const verpasst = () => S.projekte.filter(p => p.termin && p.status !== 'Geliefert' && p.termin < heute() && p.termin >= addTage(heute(), -14)).map(p => ({ lieferung: p.id, datum: p.termin, zeit: p.zeit || '', aufgabe: 'Lieferung noch nicht abgehakt: ' + p.name, kunde: p.kunde }));
 /* Ohne Uhrzeit erinnert der Kalender am Vorabend um 18:00 Uhr, mit Uhrzeit einen Tag und zwei Stunden vorher */
 function alsKalender(t, uid) {
   const [j, m, d] = t.datum.split('-').map(Number), [h, min] = (t.zeit || '0:0').split(':').map(Number), p = P(t.lieferung || t.projektId);
@@ -603,7 +615,7 @@ function galerieSeite() {
   const liste = [...S.galerie].sort((a, b) => (b.angelegt || '').localeCompare(a.angelegt || ''));
   const sichtbar = liste.filter(g => g.inGalerie).length;
   return `<p class="hinweis">${sichtbar} von ${liste.length} Fotos sind für die Galerie freigegeben.</p>
-    ${liste.length ? `<div class="fotos grid">${liste.map(g => `<figure><img src="${g.data}" alt="${esc(g.titel || 'Foto')}">
+    ${liste.length ? `<div class="fotos grid">${liste.map(g => `<figure><img src="${esc(g.data)}" alt="${esc(g.titel || 'Foto')}">
       <figcaption><button class="ghost klein${g.inGalerie ? ' on' : ''}" data-act="foto-toggle" data-id="${g.id}">${g.inGalerie ? 'In Galerie' : 'Nicht freigegeben'}</button>
       <button class="x" data-act="foto-loeschen" data-id="${g.id}" aria-label="Löschen">×</button></figcaption></figure>`).join('')}</div>` : '<p class="hinweis">Noch keine Fotos.</p>'}
     <button class="primary" data-act="form" data-n="galerieForm">+ Foto</button>`;
@@ -680,6 +692,7 @@ async function formSenden(f) {
   });
   Object.keys(werte).forEach(k => { if (/Id$/.test(k) && werte[k] === '') werte[k] = null; });
   if (kind === 'einstellungen') {
+    ['stundensatz', 'aufschlag', 'zahlungsziel'].forEach(k => { if (werte[k] == null) delete werte[k]; });   // leer = alter Wert
     Object.assign(E(), werte); speichern(); toast('Einstellungen gespeichert.'); return zurueck();
   }
   const pos = f.querySelector('#pos-liste');
@@ -688,7 +701,7 @@ async function formSenden(f) {
     menge: zahl(r.querySelector('[data-f=menge]').value) || 1,
     einheit: r.querySelector('[data-f=einheit]').value.trim(),
     preis: zahl(r.querySelector('[data-f=preis]').value)
-  })).filter(p => p.name);
+  })).filter(p => p.name || p.preis);   // Zeile mit Preis, aber ohne Namen nicht still verwerfen
   if (kind === 'galerie') {
     const file = f.querySelector('input[type=file]').files[0];
     if (file) {
@@ -697,6 +710,7 @@ async function formSenden(f) {
     } else if (!id) return toast('Bitte ein Foto wählen.');
   }
   if (kind === 'dokumente') {
+    if (werte.nr && S.dokumente.some(d => d.id !== id && d.nr === werte.nr) && !confirm(`Die Nummer ${werte.nr} gibt es schon. Trotzdem speichern?`)) return;
     if (!werte.nr) werte.nr = naechsteNr(werte.art);
     if (werte.status === 'bezahlt' && !werte.bezahltAm) werte.bezahltAm = heute();
     if (werte.art === 'angebot') delete werte.zahlungsziel;
@@ -706,7 +720,7 @@ async function formSenden(f) {
   const obj = id ? finde(liste, id) : null;
   if (obj) Object.assign(obj, werte);
   else liste.push({ id: uid(), angelegt: new Date().toISOString(), ...werte });
-  speichern();
+  if (!speichern()) { if (!obj) liste.pop(); return; }
   toast('Gespeichert.');
   zurueck();
 }
@@ -740,7 +754,7 @@ function kopieAlsRechnung(d) {
 }
 function erinnerungsText(d) {
   const e = E();
-  return `Liebe/r ${d.kunde},\n\nzu unserer Rechnung ${d.nr} vom ${datumDE(d.datum)} über ${eur(dokSumme(d))} ist laut unseren Unterlagen noch kein Zahlungseingang verzeichnet. Die Zahlung war bis zum ${datumDE(faelligAm(d))} fällig.\n\nFalls sich das überschnitten hat, betrachte diese Nachricht bitte als gegenstandslos. Andernfalls bitten wir um Überweisung.\n\nHerzliche Grüße\n${e.inhaber || e.firma}`;
+  return `Liebe/r ${d.kunde},\n\nzu unserer Rechnung ${d.nr} vom ${datumDE(d.datum)} über ${eur(E().kleinunternehmer ? dokSumme(d) : dokSumme(d) * 1.19)} ist laut unseren Unterlagen noch kein Zahlungseingang verzeichnet. Die Zahlung war bis zum ${datumDE(faelligAm(d))} fällig.\n\nFalls sich das überschnitten hat, betrachte diese Nachricht bitte als gegenstandslos. Andernfalls bitten wir um Überweisung.\n\nHerzliche Grüße\n${e.inhaber || e.firma}`;
 }
 function jsonExport() {
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
@@ -755,12 +769,14 @@ function csv(name, zeilen) {
 
 document.addEventListener('click', e => {
   const tb = e.target.closest('.tabbar button');
-  if (tb) return gotoTab(tb.dataset.tab);
+  if (tb) { if (verwerfen()) gotoTab(tb.dataset.tab); return; }
   const t = e.target.closest('[data-act]');
   if (!t) return;
   const a = t.dataset.act, id = t.dataset.id;
+  // Ein zweiter Tipp direkt nach dem Seitenwechsel trifft sonst den Knopf darunter
+  if (['dok-bezahlt', 'in-rechnung', 'kopie', 'angebot-aus-projekt'].includes(a) && Date.now() - navZeit < 500) return;
   switch (a) {
-    case 'zurueck': return zurueck();
+    case 'zurueck': return verwerfen() ? zurueck() : undefined;
     case 'seite': if (t.dataset.filter) dokFilter = t.dataset.filter; return gehe({ n: t.dataset.n });
     case 'form': {
       const v = { n: t.dataset.n, id: id || null, art: t.dataset.art, projektId: t.dataset.pid || null };
@@ -772,8 +788,8 @@ document.addEventListener('click', e => {
     case 'anfrage': return gehe({ n: 'anfrage', id });
     case 'projfilter': projFilter = t.dataset.wert; return render();
     case 'dokfilter': dokFilter = t.dataset.wert; return render();
-    case 'poszu': document.getElementById('pos-liste').insertAdjacentHTML('beforeend', posRow()); return;
-    case 'posweg': t.closest('.posrow').remove(); return;
+    case 'poszu': ungespeichert = true; document.getElementById('pos-liste').insertAdjacentHTML('beforeend', posRow()); return;
+    case 'posweg': ungespeichert = true; t.closest('.posrow').remove(); return;
     case 'drucken': return window.print();
     case 'erinnern': { const d = D(id); if (d) kopieren(erinnerungsText(d)); return; }
     case 'angebot-aus-projekt': {
@@ -829,7 +845,7 @@ document.addEventListener('change', e => {
       const d = JSON.parse(txt);
       if (!d || !d.einstellungen || !Array.isArray(d.dokumente)) throw new Error('falsch');
       if (!confirm('Die aktuellen Daten durch das Backup ersetzen? Das gilt auch für die Cloud.')) return;
-      const b = leer(); S = Object.assign(b, d, { einstellungen: Object.assign(b.einstellungen, d.einstellungen) });
+      const b = leer(); S = ordnen(Object.assign(b, d, { einstellungen: Object.assign(b.einstellungen, d.einstellungen) }));
       speichern(); view = null; stapel = []; render(); toast('Backup eingespielt.');
     }).catch(() => toast('Diese Datei ist kein Cockpit-Backup.'));
   }
@@ -842,6 +858,7 @@ function render2(jahr) {
 }
 
 document.addEventListener('input', e => {
+  if (e.target.closest && e.target.closest('#eingabe')) ungespeichert = true;
   if (e.target.dataset && e.target.dataset.input === 'rsuche') {
     rsuche = e.target.value;
     document.getElementById('rlist').innerHTML = rezeptListe();
@@ -850,7 +867,12 @@ document.addEventListener('input', e => {
 
 document.addEventListener('submit', e => {
   if (e.target.id !== 'eingabe') return;
-  e.preventDefault(); formSenden(e.target);
+  e.preventDefault();
+  if (sendet) return;
+  // novalidate: Pflichtfelder selbst prüfen, sonst entstehen Einträge ohne Name oder Datum
+  const leerFeld = [...e.target.querySelectorAll('[required]:not([type=file])')].find(el => !el.value.trim());
+  if (leerFeld) { leerFeld.focus(); return toast('Bitte ausfüllen: ' + leerFeld.closest('label').firstChild.textContent.trim()); }
+  sendet = true; formSenden(e.target).finally(() => { sendet = false; });
 });
 
 render();

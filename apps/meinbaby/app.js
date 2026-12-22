@@ -10,17 +10,19 @@ const THEMEN_STD = ['Allgemein', 'Geburtstag', 'Weihnachten', 'Fotoideen', 'Vide
 const WOCHENTAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
 /* ---------- Daten ---------- */
+/* nur echte Einträge: kaputte Stellen in alten Daten oder Backups dürfen die App nicht stoppen */
+function objekte(a) { return Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : []; }
 function norm(s) {
   s = s && typeof s === 'object' ? s : {};
   return {
     monate: s.monate && !Array.isArray(s.monate) ? s.monate : {},      // 'JJJJ-MM' -> { datum }   (vorhanden = gemacht)
     wochen: s.wochen && !Array.isArray(s.wochen) ? s.wochen : {},      // 'JJJJ-KWnn' -> { datum } (vorhanden = Foto gemacht)
-    erinnerungen: Array.isArray(s.erinnerungen) ? s.erinnerungen : [], // { id, datum, text }
-    ideen: Array.isArray(s.ideen) ? s.ideen : [],                      // { id, titel, url, thema, notiz, erledigt, von, datum }
+    erinnerungen: objekte(s.erinnerungen).map(e => ({ ...e, datum: String(e.datum || ''), text: String(e.text || '') })), // { id, datum, text }
+    ideen: objekte(s.ideen).map(i => ({ ...i, titel: String(i.titel || ''), datum: String(i.datum || ''), bis: /^\d{4}-\d{2}-\d{2}$/.test(i.bis || '') ? i.bis : '' })),   // { id, titel, url, thema, notiz, erledigt, von, datum, bis }
     themen: Array.isArray(s.themen) && s.themen.length ? s.themen : THEMEN_STD.slice(),
     vorwarnTage: [3, 5, 7].includes(s.vorwarnTage) ? s.vorwarnTage : 5,
     vorsorge: s.vorsorge && typeof s.vorsorge === 'object' && !Array.isArray(s.vorsorge) ? s.vorsorge : {},   // 'u6' -> { datum, termin, zeit, notiz, dosen }, siehe wachsen.js
-    essen: (Array.isArray(s.essen) ? s.essen : []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.datum || '') && Array.isArray(e.posten)),   // { id, datum, zeit, mahlzeit, posten: [{ name, g }] }, siehe essen.js
+    essen: objekte(s.essen).filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.datum || '') && Array.isArray(e.posten)).map(e => ({ ...e, posten: objekte(e.posten).map(p => ({ ...p, name: String(p.name || ''), g: Number(p.g) || 0 })) })),   // { id, datum, zeit, mahlzeit, posten: [{ name, g }] }, siehe essen.js
     meilensteine: (Array.isArray(s.meilensteine) ? s.meilensteine : []).filter(m => m && m.titel && /^\d{4}-\d{2}-\d{2}$/.test(m.datum || '')),   // { id, titel, datum, notiz }
     geburt: /^\d{4}-\d{2}-\d{2}$/.test(s.geburt || '') ? s.geburt : ''   // 'JJJJ-MM-TT', bleibt leer bis eingetragen
   };
@@ -40,7 +42,7 @@ function popupLesen() { try { return JSON.parse(localStorage.getItem(POPUP_KEY))
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
 const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const deDate = s => { const [y, m, d] = s.split('-'); return d + '.' + m + '.' + y; };
+const deDate = s => { const [y, m, d] = String(s || '').split('-'); return d ? d + '.' + m + '.' + y : ''; };
 const kurzDatum = d => pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.';
 const heute = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const tageBis = d => Math.round((d - heute()) / 86400000);
@@ -61,7 +63,7 @@ function monatsListe(anzahl = 216) {
 function lebensMonate(d) {
   if (!GEBURT) return 0;
   let n = (d.getFullYear() - GEBURT.getFullYear()) * 12 + (d.getMonth() - GEBURT.getMonth());
-  if (d.getDate() < GEBURT.getDate()) n--;
+  if (plusMonate(n) > d) n--;   // Monatstag 31. fällt in kurzen Monaten auf den letzten Tag
   return Math.max(0, n);
 }
 function altersText(n) {
@@ -163,7 +165,7 @@ function ideeDatumKarte(i) {
   const left = tageBis(new Date(i.bis + 'T00:00'));
   const klasse = left < 0 ? 's-over' : (left <= state.vorwarnTage ? 's-soon' : '');
   const pill = left < 0 ? 'überfällig' : (left === 0 ? 'heute' : 'noch ' + left + (left === 1 ? ' Tag' : ' Tage'));
-  return '<div class="card ' + klasse + '" data-idee-abh="' + i.id + '"><button class="rund" aria-label="' + esc(i.titel) + ' abhaken"></button>' +
+  return '<div class="card ' + klasse + '" data-idee-abh="' + esc(i.id) + '"><button class="rund" aria-label="' + esc(i.titel) + ' abhaken"></button>' +
     '<div class="cbody"><div class="ct">' + esc(i.titel) + '</div><div class="cm">Gewünscht bis ' + esc(fmtBis(i.bis)) + '</div></div>' +
     '<span class="pill ' + (left < 0 ? 'warn' : '') + '">' + pill + '</span></div>';
 }
@@ -184,6 +186,7 @@ function vorwarnungen() {
 }
 /* Einmal pro Tag und Typ, und nur, solange noch offen */
 function vorwarnungZeigen() {
+  if ($('#sheet').classList.contains('open') && !$('#sheet').classList.contains('closing')) return;   // Eingaben nicht überschreiben
   const offen = vorwarnungen();
   const gesehen = popupLesen(), heuteIso = iso(heute());
   const v = offen.find(x => gesehen[x.typ] !== heuteIso);
@@ -227,7 +230,7 @@ function vorwarnungZeigen() {
 }
 
 /* ---------- Seiten ---------- */
-let tab = 'home', calM = null, ideenFilter = 'Alle', ideenErledigtAus = false;
+let tab = 'home', calM = null, ideenFilter = 'Alle', ideenErledigtAus = false, alleErinnerungen = false;
 const TITEL = {
   home: ['Mein Baby', 'Was diese Woche und diesen Monat ansteht'],
   kalender: ['Kalender', 'Alles rund um dein Baby'],
@@ -272,10 +275,8 @@ function renderHome() {
   /* Lebenstag und Abstand zum nächsten Monatstag */
   let tagInfo = '';
   if (GEBURT && t >= GEBURT) {
-    const lebenstag = Math.round((t - GEBURT) / 86400000);
-    const naechster = new Date(t.getFullYear(), t.getMonth(), GEBURT.getDate());
-    if (naechster < t) naechster.setMonth(naechster.getMonth() + 1);
-    const n = tageBis(naechster);
+    const lebenstag = Math.round((t - GEBURT) / 86400000) + 1;   // der Tag der Geburt ist der 1. Lebenstag
+    const n = tageBis(plusMonate(alter && plusMonate(alter) >= t ? alter : alter + 1));
     tagInfo = 'Lebenstag ' + lebenstag + ' · ' + (n === 0 ? 'heute ist Monatstag 🎉' : n === 1 ? 'morgen ist Monatstag' : 'noch ' + n + ' Tage bis zum Monatstag');
   }
   let h = '<div class="hero"><div class="big">' + esc(heroText) + '</div><div class="small">' + esc(heroSub) + '</div>' + (tagInfo ? '<div class="small">' + esc(tagInfo) + '</div>' : '') + '</div>';
@@ -327,17 +328,19 @@ function renderHome() {
 
   /* Vor einem Jahr: Erinnerungen am selben Tag in früheren Jahren */
   const mmtt = iso(t).slice(5);
-  const vorJahr = state.erinnerungen.filter(e => e.datum.slice(5) === mmtt && e.datum.slice(0, 4) < jahr);
+  const vorJahr = state.erinnerungen.filter(e => e.datum.slice(5) === mmtt && e.datum.slice(0, 4) < jahr).sort((a, b) => b.datum.localeCompare(a.datum));
   if (vorJahr.length) {
     h += '<div class="sec">Vor ' + (Number(jahr) - Number(vorJahr[0].datum.slice(0, 4))) + ' Jahr' + (jahr - vorJahr[0].datum.slice(0, 4) === 1 ? '' : 'en') + '</div>';
-    h += '<div class="card" data-tag="' + vorJahr[0].datum + '"><div class="cbody"><div class="ct">' + esc(vorJahr[0].text) + '</div><div class="cm">' + esc(deDate(vorJahr[0].datum)) + '</div></div></div>';
+    h += '<div class="card" data-tag="' + esc(vorJahr[0].datum) + '"><div class="cbody"><div class="ct">' + esc(vorJahr[0].text) + '</div><div class="cm">' + esc(deDate(vorJahr[0].datum)) + '</div></div></div>';
   }
 
   /* Erinnerungen */
   h += '<div class="sec">Erinnerungen <em>' + state.erinnerungen.length + '</em></div>';
-  const letzte = [...state.erinnerungen].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 3);
-  h += letzte.length ? letzte.map(e => '<div class="card" data-tag="' + e.datum + '"><div class="cbody"><div class="ct">' + esc(e.text) + '</div><div class="cm">' + esc(deDate(e.datum)) + '</div></div></div>').join('')
+  const sortiert = [...state.erinnerungen].sort((a, b) => b.datum.localeCompare(a.datum));
+  const letzte = alleErinnerungen ? sortiert : sortiert.slice(0, 3);
+  h += letzte.length ? letzte.map(e => '<div class="card" data-tag="' + esc(e.datum) + '"><div class="cbody"><div class="ct">' + esc(e.text) + '</div><div class="cm">' + esc(deDate(e.datum)) + '</div></div></div>').join('')
     : '<p class="hint">Noch keine Erinnerungen. Was ihr schön fandet, kommt hier rein.</p>';
+  if (sortiert.length > 3) h += '<button class="btn" id="alleErin">' + (alleErinnerungen ? 'Nur die letzten drei zeigen' : 'Alle ' + sortiert.length + ' Erinnerungen zeigen') + '</button>';
   h += '<button class="btn" id="neueErinnerung">Erinnerung schreiben</button>';
 
   $('#view').innerHTML = h;
@@ -365,6 +368,7 @@ function renderHome() {
   bindVorsorge();
   document.querySelectorAll('[data-tag]').forEach(c => c.addEventListener('click', () => tagSheet(c.dataset.tag)));
   $('#neueErinnerung').addEventListener('click', () => erinnerungSheet(iso(heute())));
+  if ($('#alleErin')) $('#alleErin').onclick = () => { alleErinnerungen = !alleErinnerungen; renderHome(); };
 }
 
 /* Kalender */
@@ -383,6 +387,7 @@ function renderKalender() {
   let h = '<div class="kopf"><button class="btn small" id="calZurueck" aria-label="Vormonat">‹</button>' +
     '<div><b>' + namen[mon] + ' ' + jahr + '</b>' + (monatNr ? '<span class="sub">Monat ' + monatNr.n + ' · Video bis 19.</span>' : '') + '</div>' +
     '<button class="btn small" id="calVor" aria-label="Nächster Monat">›</button></div>';
+  if (jahr !== t.getFullYear() || mon !== t.getMonth()) h += '<button class="btn small zurheute" id="calHeute">Zurück zu heute</button>';
   h += '<div class="raster">' + ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(w => '<div class="wt">' + w + '</div>').join('');
   for (let i = 0; i < offset; i++) h += '<div></div>';
   for (let day = 1; day <= tage; day++) {
@@ -415,13 +420,14 @@ function renderKalender() {
   const rueck = monatsListe().filter(x => x.d <= t).reverse().slice(0, 12);
   h += rueck.length ? rueck.map(x => {
     const ok = monatErledigt(x), v = state.monate[monatKey(x.d)];
-    return '<div class="card' + (ok ? ' done' : '') + '"><div class="cbody"><div class="ct">Monat ' + x.n + ' · ' + kurzDatum(x.d) + ' ' + x.d.getFullYear() + '</div>' +
-      '<div class="cm">' + (ok ? 'Video gemacht am ' + deDate(v.datum) : 'Video fehlt') + '</div></div>' +
+    return '<div class="card' + (ok ? ' done' : '') + '" data-tag="' + iso(x.d) + '"><div class="cbody"><div class="ct">Monat ' + x.n + ' · ' + kurzDatum(x.d) + ' ' + x.d.getFullYear() + '</div>' +
+      '<div class="cm">' + (ok ? 'Video gemacht' + (v && v.datum ? ' am ' + esc(deDate(v.datum)) : '') : 'Video fehlt') + '</div></div>' +
       '<span class="pill ' + (ok ? 'ok' : '') + '">' + (ok ? 'gemacht' : 'offen') + '</span></div>';
   }).join('') : '<p class="hint">Mit dem Geburtstag unter Mehr erscheint hier der Rückblick.</p>';
   $('#view').innerHTML = h;
   $('#calZurueck').onclick = () => { calM = new Date(jahr, mon - 1, 1); renderKalender(); };
   $('#calVor').onclick = () => { calM = new Date(jahr, mon + 1, 1); renderKalender(); };
+  if ($('#calHeute')) $('#calHeute').onclick = () => { calM = null; renderKalender(); };
   document.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('click', () => tagSheet(b.dataset.tag)));
 }
 
@@ -436,9 +442,9 @@ function tagSheet(k) {
   if (d.getDay() === 0 && GEBURT && d >= GEBURT) zeilen.push(abhakZeile('woche', 0, wocheErledigt(d), 'Foto dieser Woche'));
   const termine = vorsorgeListe().filter(v => eintrag(v.id).termin === k).map(vorsorgeKarte).join('');
   const erste = state.meilensteine.filter(m => m.datum === k).map(m => '<div class="card"><div class="cbody"><div class="ct">' + esc(m.titel) + '</div><div class="cm">Meilenstein</div></div></div>').join('');
-  const ideenHeute = state.ideen.filter(i => i.bis === k && !i.erledigt).map(i => '<div class="card"><div class="cbody"><div class="ct">Idee: ' + esc(i.titel) + '</div><div class="cm">Gewünscht bis ' + esc(fmtBis(i.bis)) + '</div></div><button class="btn small primary" data-ideeabh="' + i.id + '">abhaken</button></div>').join('');
+  const ideenHeute = state.ideen.filter(i => i.bis === k && !i.erledigt).map(i => '<div class="card"><div class="cbody"><div class="ct">Idee: ' + esc(i.titel) + '</div><div class="cm">Gewünscht bis ' + esc(fmtBis(i.bis)) + '</div></div><button class="btn small primary" data-ideeabh="' + esc(i.id) + '">abhaken</button></div>').join('');
   const eintraege = state.erinnerungen.filter(e => e.datum === k);
-  const erin = eintraege.map(e => '<div class="card"><div class="cbody"><div class="ct">' + esc(e.text) + '</div></div><button class="x" data-del="' + e.id + '" aria-label="Löschen">×</button></div>').join('');
+  const erin = eintraege.map(e => '<div class="card"><div class="cbody"><div class="ct">' + esc(e.text) + '</div></div><button class="x" data-del="' + esc(e.id) + '" aria-label="Löschen">×</button></div>').join('');
   openSheet(
     '<h2>' + WOCHENTAGE[d.getDay()] + ', ' + deDate(k) + '</h2>' +
     zeilen.join('') + ideenHeute + termine + erste +
@@ -496,7 +502,7 @@ function erinnerungSheet(k) {
 /* Ideen (Links, Themen) */
 function ideeKarte(i) {
   const link = sicherUrl(i.url);
-  return '<div class="card' + (i.erledigt ? ' done' : '') + '" data-idee="' + i.id + '"><div class="cbody">' +
+  return '<div class="card' + (i.erledigt ? ' done' : '') + '" data-idee="' + esc(i.id) + '"><div class="cbody">' +
     '<div class="ct">' + esc(i.titel) + '</div>' +
     '<div class="cm"><span class="tag">' + esc(i.thema) + '</span>' + (i.von ? esc(i.von) : '') + (i.erledigt ? ' · umgesetzt' : '') + '</div>' +
     (link ? '<div class="cm"><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" data-link>' + esc(hostVon(link) || 'Link öffnen') + ' ↗</a></div>' : '') +
@@ -530,7 +536,7 @@ function renderIdeen() {
 }
 function ideeSheet(id) {
   const i = id ? state.ideen.find(x => x.id === id) : null;
-  const themaOpt = state.themen.map(t => '<option' + (i && i.thema === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+  const themaOpt = (i && i.thema && !state.themen.includes(i.thema) ? [...state.themen, i.thema] : state.themen).map(t => '<option' + (i && i.thema === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
   openSheet(
     '<h2>' + (i ? 'Idee bearbeiten' : 'Neue Idee') + '</h2>' +
     '<label class="f" for="iTitel">Titel</label><input id="iTitel" placeholder="z. B. Weihnachtsfoto am Ofen" value="' + esc(i ? i.titel : '') + '">' +
@@ -544,7 +550,8 @@ function ideeSheet(id) {
     '<button class="btn" id="iZu">Abbrechen</button>',
     () => {
       $('#iOk').onclick = () => {
-        const url = $('#iUrl').value.trim();
+        let url = $('#iUrl').value.trim();
+        if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(url)) url = 'https://' + url;   // „instagram.com/…“ reicht
         if (url && !sicherUrl(url)) { toast('Bitte einen Link mit https:// eingeben.'); return; }
         const titel = $('#iTitel').value.trim() || (url ? 'Idee von ' + hostVon(sicherUrl(url)) : '');
         if (!titel) { toast('Bitte einen Titel eingeben.'); return; }
@@ -638,6 +645,8 @@ function renderMehr() {
     const f = ev.target.files && ev.target.files[0]; if (!f) return;
     try {
       const daten = JSON.parse(await f.text());
+      ev.target.value = '';   // dieselbe Datei darf erneut gewählt werden
+      if (!daten || !['monate', 'wochen', 'erinnerungen', 'ideen'].some(k => daten[k])) { toast('Das ist kein Backup dieser App.'); return; }
       if (!confirm('Aktuelle Daten durch das Backup ersetzen?')) return;
       state = norm(daten); geburtSetzen(); save(); renderMehr(); toast('Backup eingelesen');
     } catch (e) { toast('Diese Datei passt nicht.'); }
@@ -647,4 +656,9 @@ function renderMehr() {
 /* Start (nach dem Login) */
 go('home');
 vorwarnungZeigen();
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') vorwarnungZeigen(); });
+let gezeigtAm = iso(heute());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (gezeigtAm !== iso(heute()) && !$('#sheet').classList.contains('open')) { gezeigtAm = iso(heute()); go(tab, true); }
+  vorwarnungZeigen();
+});

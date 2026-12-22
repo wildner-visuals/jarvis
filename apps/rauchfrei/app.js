@@ -4,11 +4,12 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = 'rauchfrei-v14-fein';
+  const NEWS_ID = 'rauchfrei-v22-rekord';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
-    'Feinschliff: Knöpfe reagieren beim Antippen, Überschriften brechen sauberer um, Support und Account verdecken beim Scrollen nichts mehr und die Anmeldung trägt die Farbe der App.',
-    'Zurücksetzen unter „Mein Weg“ setzt jetzt auch den Stand im Account auf 0 zurück. Der Account bleibt.',
+    'Neu: Du siehst deine längste Pause als Rekord und unter „Fortschritt“ den Vergleich zur Woche davor.',
+    'Behoben: Höchstgrenze 0 wird jetzt wirklich als 0 gespeichert.',
+    'Genauer: Am ersten Tag zählt nur die Zeit ab deinem Start als gespart.',
   ];
   const AUSLOESER = ['Stress', 'Kaffee', 'Pause', 'Langeweile', 'Alkohol', 'Nach dem Essen', 'Gesellschaft', 'Gewohnheit'];
   const TIPPS = [
@@ -49,10 +50,17 @@
     return { v: 1, eingerichtet: false, start: dkey(), startZeit: Date.now(), vorher: 20, limit: 10, auto: false, schritt: 1, tage: 7,
       preis: 9, packung: 20, log: [], lust: 0, gruende: [], wuensche: [], planStart: '' };
   }
+  // Kaputte Einträge (z. B. aus einer fremden Sicherungsdatei) dürfen die App nicht lahmlegen
+  function saeubern(d) {
+    d.log = d.log.filter((e) => e && Number.isFinite(e.t));
+    d.gruende = Array.isArray(d.gruende) ? d.gruende.filter((g) => typeof g === 'string') : [];
+    d.wuensche = Array.isArray(d.wuensche) ? d.wuensche.filter((w) => w && typeof w.name === 'string' && w.preis > 0) : [];
+    return d;
+  }
   function laden() {
     try {
       const d = JSON.parse(localStorage.getItem(KEY));
-      if (d && Array.isArray(d.log)) return { ...neu(), ...d };
+      if (d && Array.isArray(d.log)) return saeubern({ ...neu(), ...d });
     } catch (e) { /* kaputte Daten: neu anfangen */ }
     return neu();
   }
@@ -69,10 +77,12 @@
     return Math.max(0, db.limit - stufen * db.schritt);
   }
   // Wie viel vom Tag ist rum (Wachzeit 7 bis 23 Uhr), damit „gespart“ morgens nicht übertreibt
+  const wach = (d) => Math.min(1, Math.max(0, (d.getHours() + d.getMinutes() / 60 - 7) / 16));
   function tagesanteil(k) {
-    if (k !== dkey()) return 1;
-    const n = new Date();
-    return Math.min(1, Math.max(0, (n.getHours() + n.getMinutes() / 60 - 7) / 16));
+    const bis = k === dkey() ? wach(new Date()) : 1;
+    // Am ersten Tag zählt nur die Zeit ab dem Start, sonst „spart“ man Zigaretten von vor der App
+    const start = new Date(db.startZeit);
+    return k === db.start && dkey(start) === k ? Math.max(0, bis - wach(start)) : bis;
   }
   const stueck = () => db.preis / Math.max(1, db.packung);
   function weniger() {
@@ -99,6 +109,13 @@
   function seitLetzter() {
     const last = db.log.length ? Math.max(...db.log.map((e) => e.t)) : db.startZeit;
     return Date.now() - last;
+  }
+  // Längste Pause zwischen zwei Zigaretten (die laufende zählt mit)
+  function rekord() {
+    const t = db.log.map((e) => e.t).sort((a, b) => a - b);
+    let max = seitLetzter();
+    for (let i = 1; i < t.length; i++) max = Math.max(max, t[i] - t[i - 1]);
+    return max;
   }
   function dauer(ms) {
     const min = Math.floor(ms / 60000);
@@ -178,7 +195,9 @@
   $('form-wunsch').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = $('w-name').value.trim().slice(0, 60);
-    const preis = parseFloat($('w-preis').value.replace(/\./g, (m, i, s) => (s.includes(',') ? '' : m)).replace(',', '.'));
+    let eingabe = $('w-preis').value.trim().replace(/\s|€/g, '');
+    if (eingabe.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(eingabe)) eingabe = eingabe.replace(/\./g, ''); // „1.200“ sind zwölfhundert
+    const preis = parseFloat(eingabe.replace(',', '.'));
     if (!name) { $('w-name').focus(); return; }
     if (!(preis > 0)) { toast('Bitte einen Preis eintragen'); $('w-preis').focus(); return; }
     db.wuensche.push({ id: Date.now().toString(36), name, preis: Math.round(preis * 100) / 100 });
@@ -223,6 +242,7 @@
       : rest === 0 ? 'Grenze erreicht. Ab jetzt keine mehr.'
       : `Noch ${rest} erlaubt. Jede, die du auslässt, zählt.`;
     $('k-seit').textContent = dauer(seitLetzter());
+    $('k-rekord').textContent = db.log.length < 2 ? '' : seitLetzter() >= rekord() ? 'Das ist dein Rekord' : `Rekord: ${dauer(rekord())}`;
     const std = seitLetzter() / 3600000;
     const i = MEILEN.findIndex(([s]) => std < s);
     $('naechster').hidden = i < 0;
@@ -264,11 +284,11 @@
   });
   $('chips').addEventListener('click', (e) => {
     const b = e.target.closest('[data-a]');
-    if (!b) return;
+    if (!b || $('sheet-ausloeser').classList.contains('zu')) return; // Doppeltippen zählt nur einmal
     zu($('sheet-ausloeser'));
     eintragen(b.dataset.a);
   });
-  $('ausl-ohne').addEventListener('click', () => { zu($('sheet-ausloeser')); eintragen(''); });
+  $('ausl-ohne').addEventListener('click', () => { if ($('sheet-ausloeser').classList.contains('zu')) return; zu($('sheet-ausloeser')); eintragen(''); });
   $('sheet-ausloeser').addEventListener('click', (e) => { if (e.target === $('sheet-ausloeser')) zu($('sheet-ausloeser')); });
   // Einzelnen Eintrag von heute entfernen (falls falsch angetippt)
   $('heute-log').addEventListener('click', (e) => {
@@ -327,6 +347,7 @@
   $('btn-lust').addEventListener('click', lustStart);
   $('lust-zu').addEventListener('click', lustZu);
   $('lust-ok').addEventListener('click', () => {
+    if ($('sheet-lust').classList.contains('zu')) return;
     db.lust++; speichern(); lustZu(); toast('Stark! Das war es wert. 💪'); render();
     // Erfolg sichtbar machen: Ring leuchtet kurz grün auf
     const h = $('hero'); h.classList.remove('stark'); void h.offsetWidth; h.classList.add('stark');
@@ -355,6 +376,14 @@
       const cls = !aktiv ? 'leer' : x.c > x.g ? 'o' : '';
       return `<div class="s"><span>${aktiv ? x.c : ''}</span><i class="${cls}" style="height:${h}%"></i><span>${x.d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2)}</span></div>`;
     }).join('');
+
+    // Letzte 7 Tage gegen die 7 davor, erst sinnvoll ab zwei vollen Wochen
+    const summe = (von) => Array.from({ length: 7 }, (_, i) => anzahl(dkey(addTage(n, -von - i)))).reduce((a, b) => a + b, 0);
+    const jetzt = summe(1);
+    const davor = summe(8);
+    const zeigen = dkey(addTage(n, -14)) >= db.start;
+    $('woche-vergleich').hidden = !zeigen;
+    if (zeigen) $('woche-vergleich').textContent = `Letzte 7 volle Tage: ${jetzt} Zigaretten, die 7 davor: ${davor}. ${jetzt < davor ? `${davor - jetzt} weniger, stark.` : jetzt > davor ? 'Diesmal mehr. Nächste Woche neu.' : 'Gleich geblieben.'}`;
 
     const h = seitLetzter() / 3600000;
     $('meilen').innerHTML = MEILEN.map(([std, name, text]) => `
@@ -422,7 +451,8 @@
   $('p-abbruch').addEventListener('click', () => zu($('sheet-plan')));
   $('form-plan').addEventListener('submit', (e) => {
     e.preventDefault();
-    const zahl = (id, min, max, std) => Math.max(min, Math.min(max, parseInt($(id).value, 10) || std));
+    // 0 ist eine gültige Eingabe (Höchstgrenze 0), nur Leeres bekommt den Standard
+    const zahl = (id, min, max, std) => { const n = parseInt($(id).value, 10); return Math.max(min, Math.min(max, Number.isFinite(n) ? n : std)); };
     const neuLimit = zahl('p-limit', 0, 200, 10);
     const neuAuto = $('p-auto').checked;
     // Start der Automatik: ab heute von der gewählten Grenze aus
@@ -462,7 +492,7 @@
         const d = JSON.parse(reader.result);
         if (!d || !Array.isArray(d.log)) throw new Error('falsch');
         if (!confirm('Die Daten auf diesem Gerät werden durch die Datei ersetzt. Weiter?')) return;
-        db = { ...neu(), ...d, eingerichtet: true };
+        db = saeubern({ ...neu(), ...d, eingerichtet: true });
         speichern();
         toast('Geladen');
         render();
@@ -538,9 +568,11 @@
   else zeigeNeuigkeiten();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   let letzterTag = dkey();
-  setInterval(() => {
-    if (dkey() !== letzterTag) letzterTag = dkey();
+  const nachsehen = () => {
+    if (dkey() !== letzterTag) { letzterTag = dkey(); render(); return; }
     renderHeute();
     renderRisiko();
-  }, 30000);
+  };
+  setInterval(nachsehen, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nachsehen(); });
 })();

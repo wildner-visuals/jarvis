@@ -16,7 +16,6 @@
 <script src="update-sofort.js"></script>
 <script src="zoomsperre.js"></script>
 <script src="gruppe.js" data-modus="konto" data-app="rauchfrei" data-key="rauchfrei.v1" data-name="Rauchfrei"></script>
-  <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="../../zurueck.js" defer></script>
 </head>
 <body>
@@ -54,7 +53,7 @@
     </div>
 
     <div class="kl">
-      <div class="kachel"><b id="k-seit">–</b><span>seit der letzten</span></div>
+      <div class="kachel"><b id="k-seit">–</b><span>seit der letzten</span><span id="k-rekord" class="rekord"></span></div>
       <div class="kachel"><b id="k-heute-geld">–</b><span>heute gespart</span></div>
       <div class="kachel breit"><b id="k-serie">0</b><span>Tage in Folge im Rahmen</span></div>
     </div>
@@ -92,6 +91,7 @@
     <h2 class="sec">Letzte 14 Tage</h2>
     <div id="chart" class="chart"></div>
     <p class="hint">Rot heißt: über deiner Höchstgrenze an dem Tag.</p>
+    <p class="hint" id="woche-vergleich" hidden></p>
 
     <h2 class="sec">Dein Körper erholt sich</h2>
     <div id="meilen" class="kachel" style="padding:6px 14px"></div>
