@@ -88,7 +88,8 @@
       k.videos.slice().sort((a, b) => (b.status === 'sichtprobe') - (a.status === 'sichtprobe') || (b.datum + b.zeit).localeCompare(a.datum + a.zeit)).forEach((v) => {
         const li = el('li');
         const t = el('div', 't');
-        t.append(el('span', 'chip ' + ({ oeffentlich: 'o', unbestaetigt: 'u' }[status(v)] || 'g'), status(v) === 'oeffentlich' ? 'live' : (status(v) === 'unbestaetigt' ? 'nicht bestätigt ' : 'geplant ') + v.zeit), document.createTextNode(v.titel));
+        const st = status(v), wort = st === 'oeffentlich' ? 'live' : st === 'hochgeladen' ? 'hochgeladen' : ((st === 'unbestaetigt' ? 'nicht bestätigt ' : 'geplant ') + (v.zeit || '')).trim();
+        t.append(el('span', 'chip ' + ({ oeffentlich: 'o', unbestaetigt: 'u' }[st] || 'g'), wort), document.createTextNode(v.titel));
         if (v.status === 'sichtprobe') {
           t.firstChild.remove();
           const chip = v.link ? el('a', 'chip s', 'Sichtprobe ›') : el('span', 'chip s', 'Sichtprobe · Link folgt');

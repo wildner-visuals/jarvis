@@ -273,6 +273,8 @@
     // Während des Ziehens nicht scrollen und nicht "zum Aktualisieren ziehen"
     wurzel.addEventListener('touchmove', (e) => { if (zieht) { e.preventDefault(); e.stopPropagation(); } }, { passive: false });
     wurzel.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Kachel nach unten gezogen und losgelassen ist kein „zum Aktualisieren ziehen“
+    wurzel.addEventListener('touchend', (e) => { if (zieht || Date.now() - fertigUm < 400) e.stopPropagation(); });
     // Loslassen nach dem Ziehen soll die App nicht öffnen
     wurzel.addEventListener('click', (e) => { if (Date.now() - fertigUm < 400) e.preventDefault(); }, true);
   }
@@ -574,12 +576,15 @@
     async abgleichen() {
       if (!ich) return ich;
       try {
-        ich.admin = !!(await rpc('ist_pan'));
+        const pan = !!(await rpc('ist_pan'));
+        if (!ich) return ich;   // inzwischen abgemeldet
+        ich.admin = pan;
         merken(schluessel('admin'), ich.admin);
         kacheln();
       } catch (e) { dbFehlt = /404/.test(e.message); }
       await heuteLaden();
       await dashLaden();
+      if (!ich) return ich;
       // Sichtbarkeit und Konten haben eigene Tabellen und hängen nicht an supabase-super-app.sql
       await sichtbarkeitLaden();
       kontenLaden();

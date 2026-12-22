@@ -1,11 +1,11 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v93';
+const CACHE = 'jarvis-v94';
 const FILES = ['passwort-auge.js', 'update-sofort.js', './', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'hub.js', 'heute-apps.js', 'apps/kochbuch/mengen.js', 'zurueck.js', 'app.js', 'zoomsperre.js', 'hintergrund.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   // Symbole der Kacheln, damit das Dashboard auch ohne Netz vollständig ist
   ...['todo', 'habit', 'anouk', 'meinbaby', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag'].map(a => 'apps/' + a + '/icons/icon-192.png'),
   // QR-Codes zum Vorzeigen, auch ohne Netz
-  ...['todo', 'habit', 'anouk', 'meinbaby', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag', 'fuerdich', 'unterstuetzung', 'bucketshot', 'wochenbild', 'levelirl', 'rauchfrei', 'lager', 'lougenuss', 'finanzrechner', 'tagebuch', 'prompter', 'w-lougenuss', 'w-wildner', 'w-fabrik', 'w-eisberg', 'w-arbeitsbuch'].map(a => 'qr/' + a + '.png')];
+  ...['todo', 'habit', 'anouk', 'meinbaby', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag', 'fuerdich', 'unterstuetzung', 'bucketshot', 'wochenbild', 'levelirl', 'rauchfrei', 'lager', 'lougenuss', 'finanzrechner', 'tagebuch', 'prompter', 'kammer', 'arbeitsbuch', 'w-lougenuss', 'w-wildner', 'w-fabrik', 'w-eisberg', 'w-arbeitsbuch'].map(a => 'qr/' + a + '.png')];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -37,7 +37,8 @@ self.addEventListener('fetch', e => {
   // Netz zuerst. Antwortet es nach 2,5 s noch nicht (schwaches Netz), kommt der Stand aus dem Speicher.
   const netz = fetch(e.request, { cache: 'no-cache' })
     .then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      // Ohne „?…“ ablegen, sonst bleibt bei data.json?<Zeit> für immer der älteste Stand der Rückfall
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.search ? url.origin + url.pathname : e.request, copy)); }
       return res;
     });
   const gespeichert = () => caches.match(e.request, { ignoreSearch: true });

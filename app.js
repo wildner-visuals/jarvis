@@ -180,6 +180,7 @@
   let erneuert = null;
   const KEIN_NETZ = 'Keine Verbindung. Du siehst den letzten Stand.';
   function abmelden() {
+    if (timerDaten) { clearInterval(timerDaten); timerDaten = null; }   // sonst räumt der Minuten-Takt die Anmeldeseite leer
     sitzungSpeichern(null);
     symbolZahl(0);
     ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf'].forEach((k) => localStorage.removeItem(k));
@@ -480,7 +481,7 @@
   let wocheTag = 0;
   function zeichneWoche(t) {
     const box = $('termine-woche');
-    const heute = new Date(); heute.setHours(0, 0, 0, 0);
+    const heute = new Date(); heute.setHours(12, 0, 0, 0);   // mittags, damit die Zeitumstellung keinen Tag verschiebt
     const alle = (t.naechste || []).filter((n) => typeof n !== 'string').map((n) => ({ n, z: P.terminZeit(n, new Date()) }));
     const streifen = el('div', { class: 'woche', role: 'group', 'aria-label': 'Sieben Tage ab heute' });
     for (let i = 0; i < 7; i++) {
@@ -534,14 +535,15 @@
     try { d = await (await fetch('kanaele/data.json', { cache: 'no-cache' })).json(); }
     catch (e) { if (!box.firstChild) box.append(leer('Kanal-Zahlen gerade nicht erreichbar.')); return; }
     box.replaceChildren(...d.kanaele.map((k) => {
-      const online = k.videos.filter((v) => v.status !== 'geplant');
-      const geplant = k.videos.filter((v) => v.status === 'geplant').length;
+      // Wie im Kanal-Dashboard: „geplant“ mit vergangener Uhrzeit ist noch nicht bestätigt und zählt nirgends mit
+      const online = k.videos.filter((v) => v.status === 'oeffentlich');
+      const geplant = k.videos.filter((v) => v.status === 'geplant' && new Date(v.datum + 'T' + (v.zeit || '23:59') + ':00') > new Date()).length;
       const wert = (titel, x) => el('div', null, [el('div', { class: 'leise klein', text: titel }), el('b', { text: x })]);
       const block = el('div', { class: 'kanal-block' }, [
         el('h3', { text: k.name }),
         el('div', { class: 'kanal-werte' }, [
           wert('Abos', zahl(k.abos || 0)),
-          wert('Aufrufe', zahl(online.reduce((s, v) => s + (v.aufrufe || 0), 0))),
+          wert('Aufrufe', zahl(k.videos.reduce((s, v) => s + (v.aufrufe || 0), 0))),
           wert('Online', zahl(online.length)),
           wert('Geplant', zahl(geplant)),
           wert('Std. 28 T.', zahl(k.stunden28 || 0))
@@ -741,6 +743,10 @@
 
   function ansichtAnmelden() {
     timerChatStop();
+    // Offene Blätter dürfen nicht über der Anmeldung liegen bleiben
+    ['blatt-hg', 'plus-hg', 'detail-hg', 'karten-hg', 'aktual-wahl'].forEach((id) => { $(id).hidden = true; });
+    document.body.classList.remove('blatt-offen', 'karten-offen');
+    sprechenStop();
     $('app').hidden = true;
     $('login').hidden = false;
     $('login-fehler').textContent = '';
@@ -759,6 +765,8 @@
     ich = await window.JHub.abgleichen();
     if (!ich) return;    // inzwischen abgemeldet
     if (!ich.admin) { aussperren(); return; }
+    // Nach einem Neuladen auf den Einstellungen: Listen auch wirklich füllen
+    if (sessionStorage.getItem('jarvis.tab') === 'einstellungen') window.JHub.einstellungen();
     if (admin) setTimeout(neuigkeitenZeigen, 600);
   }
   // Mac-Bereiche, Suche und Aktualisieren nur für Julius
@@ -822,7 +830,9 @@
     const ende = Date.now() + maxSek * 1000;
     while (Date.now() < ende) {
       await new Promise((r) => setTimeout(r, 3000));
-      const z = await api('jarvis_auftraege?id=eq.' + id + '&select=status,ergebnis');
+      let z;
+      try { z = await api('jarvis_auftraege?id=eq.' + id + '&select=status,ergebnis'); }
+      catch (e) { if (e.netz) continue; throw e; }   // kurzer Netzausfall (z. B. Handy gesperrt): weiter warten
       if (!z[0]) continue;
       if (beiStand && z[0].ergebnis && z[0].ergebnis.schritte) beiStand(z[0].ergebnis);
       if (z[0].status === 'fertig' || z[0].status === 'fehler') return z[0];
@@ -923,6 +933,7 @@
       if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
     } finally { k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
     if (ergebnis && ergebnis.status === 'fertig') setTimeout(verbergeAktualisieren, 6000);
+    if (!ergebnis) verbergeAktualisieren();   // keine Antwort: keine Anzeige, die endlos weiterzählt
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
     if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig · Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
     if (ergebnis && ergebnis.status === 'fehler') return toast('Der Mac konnte nicht aktualisieren. Daten sind vom letzten Stand.', 'fehler');
@@ -1654,7 +1665,7 @@
       localStorage.removeItem(FOKUS_ENDE); fokusTick();
       try { const o = JSON.parse(localStorage.getItem('jarvis.fokusRunden') || '{}'), k = tagKey(new Date()); o[k] = (o[k] || 0) + 1; Object.keys(o).sort().slice(0, -45).forEach((x) => delete o[x]); localStorage.setItem('jarvis.fokusRunden', JSON.stringify(o)); zeichneWocheBilanz(); } catch (e) { /* ohne Zähler */ }
       if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-      toast('Fokus-Runde geschafft. Kurz aufstehen und trinken.', 'gut');
+      toast('Fokus-Runde geschafft. Kurz aufstehen und trinken.', 'ok');
       return;
     }
     const m = Math.floor(rest / 60000), s = Math.floor((rest % 60000) / 1000);

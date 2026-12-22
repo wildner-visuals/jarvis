@@ -1,3 +1,13 @@
+## Stand 22.12.2026: Fehlerrunde Oberfläche (v94)
+- Nach Abmeldung oder abgelaufener Sitzung bleiben keine Blätter über der Anmeldung liegen, und der Minuten-Takt löscht die Fehlermeldung dort nicht mehr. Warum: die Suche lag über dem Anmeldefeld.
+- Neu laden auf „Einstellungen“ zeigte leere Listen; sie werden jetzt gefüllt.
+- Eine Kachel nach unten ziehen lädt nicht mehr neu.
+- „Zahlen“ zählt Kanal-Videos wie das Kanal-Dashboard (online nur bestätigt, geplant nur in der Zukunft). Warum: beide zeigten Verschiedenes.
+- „Aktualisieren“ wartet bei kurzem Netzausfall weiter und lässt ohne Antwort keine endlos zählende Anzeige stehen.
+- Offline-Speicher legt Dateien ohne „?…“ ab. Warum: die Kanal-Seite hätte ohne Netz den ältesten Stand gezeigt.
+- QR-Codes für Kammer und Arbeitsbuch ergänzt (fehlten), Wochenstreifen bei Zeitumstellung richtig, Kanal-Seite kennt „hochgeladen“.
+- Geprüft am Mac mit erfundenen Daten (Datenbank-Attrappe). Nicht geprüft: iPhone, echte Daten, Offline-Speicher im echten Betrieb.
+
 ## Stand 22.12.2026: Kanäle, „noch nicht bestätigt“
 - Geplante Videos, deren Uhrzeit vorbei ist, erscheinen als orange umrandetes Kästchen bzw. „nicht bestätigt“ und zählen nicht mehr als „geplant“. Warum: nach der Uhrzeit sah gelb so aus, als wäre nichts veröffentlicht worden; den Status setzt erst der YouTube-Abgleich. Anzeige nur, data.json bleibt unverändert.
 - Nicht geprüft: iPhone.
