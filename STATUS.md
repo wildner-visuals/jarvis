@@ -1,3 +1,7 @@
+## Stand 22.12.2026: Kanäle, „noch nicht bestätigt“
+- Geplante Videos, deren Uhrzeit vorbei ist, erscheinen als orange umrandetes Kästchen bzw. „nicht bestätigt“ und zählen nicht mehr als „geplant“. Warum: nach der Uhrzeit sah gelb so aus, als wäre nichts veröffentlicht worden; den Status setzt erst der YouTube-Abgleich. Anzeige nur, data.json bleibt unverändert.
+- Nicht geprüft: iPhone.
+
 ## Stand 22.12.2026: Daily Prompter (v93)
 - Neue Kachel, nur für Julius. Warum: Voiceover für den Daily-Vlog direkt aus Jarvis aufnehmen.
 - Nicht geprüft: iPhone (Aufnahme und Senden).

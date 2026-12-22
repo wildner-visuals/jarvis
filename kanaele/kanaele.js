@@ -8,6 +8,8 @@
     if (text !== undefined) e.textContent = text;
     return e;
   }
+  // „geplant“, aber die Uhrzeit ist vorbei: erst der YouTube-Abgleich bestätigt, ob es online ist.
+  const status = (v) => (v.status === 'geplant' && new Date(v.datum + 'T' + (v.zeit || '23:59') + ':00') <= new Date() ? 'unbestaetigt' : v.status);
   // Fortschrittsbalken: startet bei 0 und läuft per CSS-Übergang auf den Wert.
   function balken(label, wert, ziel, farbe) {
     const box = el('div', 'mon');
@@ -44,8 +46,8 @@
           SLOTS.forEach((s) => {
             const treffer = k.videos.filter((v) => v.datum === tag && v.zeit && slot(v.zeit) === s);
             const v = treffer.find((x) => x.status === 'oeffentlich') || treffer.find((x) => x.status === 'geplant') || treffer[0];
-            const b = el('button', 'p ' + (v ? (v.status === 'sichtprobe' ? 'hochgeladen' : v.status) : ''));
-            const info = k.name + ', ' + kurz(t) + ', ' + s + ' Uhr: ' + (v ? v.titel : 'noch offen');
+            const b = el('button', 'p ' + (v ? (v.status === 'sichtprobe' ? 'hochgeladen' : status(v)) : ''));
+            const info = k.name + ', ' + kurz(t) + ', ' + s + ' Uhr: ' + (v ? v.titel + (status(v) === 'unbestaetigt' ? ' (noch nicht bestätigt)' : '') : 'noch offen');
             b.title = info; b.setAttribute('aria-label', info);
             b.addEventListener('click', () => { $('kal-info').textContent = info; });
             td.append(b);
@@ -68,7 +70,7 @@
     const alle = d.kanaele.flatMap((k) => k.videos);
     const sum = alle.reduce((s, v) => s + v.aufrufe, 0);
     const abos = d.kanaele.reduce((s, k) => s + (k.abos || 0), 0);
-    [[zahl(abos), 'Abonnenten gesamt'], [zahl(sum), 'Aufrufe gesamt'], [alle.filter((v) => v.status === 'oeffentlich').length, 'veröffentlicht'], [alle.filter((v) => v.status === 'geplant').length, 'geplant']].forEach(([z, l]) => {
+    [[zahl(abos), 'Abonnenten gesamt'], [zahl(sum), 'Aufrufe gesamt'], [alle.filter((v) => v.status === 'oeffentlich').length, 'veröffentlicht'], [alle.filter((v) => status(v) === 'geplant').length, 'geplant']].forEach(([z, l]) => {
       const k = el('div', 'kachel'); k.append(el('b', '', String(z)), el('span', '', l)); $('summe').append(k);
     });
     const ziele = d.ziele || { abos: 1000, shorts_aufrufe_90t: 10000000 };
@@ -86,7 +88,7 @@
       k.videos.slice().sort((a, b) => (b.status === 'sichtprobe') - (a.status === 'sichtprobe') || (b.datum + b.zeit).localeCompare(a.datum + a.zeit)).forEach((v) => {
         const li = el('li');
         const t = el('div', 't');
-        t.append(el('span', 'chip ' + (v.status === 'oeffentlich' ? 'o' : 'g'), v.status === 'oeffentlich' ? 'live' : 'geplant ' + v.zeit), document.createTextNode(v.titel));
+        t.append(el('span', 'chip ' + ({ oeffentlich: 'o', unbestaetigt: 'u' }[status(v)] || 'g'), status(v) === 'oeffentlich' ? 'live' : (status(v) === 'unbestaetigt' ? 'nicht bestätigt ' : 'geplant ') + v.zeit), document.createTextNode(v.titel));
         if (v.status === 'sichtprobe') {
           t.firstChild.remove();
           const chip = v.link ? el('a', 'chip s', 'Sichtprobe ›') : el('span', 'chip s', 'Sichtprobe · Link folgt');
