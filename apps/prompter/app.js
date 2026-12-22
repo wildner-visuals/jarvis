@@ -55,7 +55,7 @@ function laufText(text) {
 
 const zeig = (html) => { $('di').innerHTML = html; $('d').showModal(); };
 $('hilfe').onclick = () => zeig('<h2>So gehts</h2><ol><li>Skript einfügen. Mit [Kaffee] vor einem Satz wünschst du dir dieses Bild.</li><li>Aufnehmen. Ein Tipp auf den Text hält ihn an. Verspricht man sich, den Satz einfach neu anfangen.</li><li>Stopp, anhören, Senden.</li><li>„In Dateien sichern“ → iCloud Drive → Daily Vlog → Voiceover.</li></ol>');
-$('neu').onclick = () => zeig('<h2>Neu (22.12.2026)</h2><p>Neues Aussehen, Countdown, Querformat.</p><p>Bildwünsche in [Klammern], Sprechzeit und Pegelanzeige.</p>');
+$('neu').onclick = () => zeig('<h2>Neu (22.12.2026)</h2><p>Beim Schreiben schimmert deine Stimme als Wellenform durch. Beim Ablesen bleibt die Fläche ruhig.</p><p>Neues Aussehen, Countdown, Querformat.</p><p>Bildwünsche in [Klammern], Sprechzeit und Pegelanzeige.</p>');
 
 let rec, datei, takt, sperre, uhr, abbruch, pause = false, startet = false;
 // Tipp auf den Text hält den Lauf an und setzt ihn fort

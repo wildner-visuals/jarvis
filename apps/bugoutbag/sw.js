@@ -1,6 +1,6 @@
 // Version erhöhen, wenn sich Dateien ändern
-const VERSION = 'hub-bugoutbag-v46';
-const FILES = ['gruppe.js', 'update-sofort.js', './', 'hilfe.js', 'ziehen.js', 'push.js', 'zoomsperre.js', 'index.html', 'style.css', 'app.js', 'kalender.js', 'news.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'hub-bugoutbag-v47';
+const FILES = ['szene.js', 'gruppe.js', 'update-sofort.js', './', 'hilfe.js', 'ziehen.js', 'push.js', 'zoomsperre.js', 'index.html', 'style.css', 'app.js', 'kalender.js', 'news.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });

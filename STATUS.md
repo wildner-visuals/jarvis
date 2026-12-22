@@ -1,3 +1,7 @@
+## Stand 22.12.2026 abends: Lebende Hintergründe in allen Unter-Apps (v95)
+- Kopien neu geholt, jede App bringt ihr Motiv über `szene.js` mit. Jarvis selbst behält sein HUD. Warum: das HUD kam erst heute und passt.
+- Nicht geprüft: iPhone.
+
 ## Stand 22.12.2026: Fehlerrunde Oberfläche (v94)
 - Nach Abmeldung oder abgelaufener Sitzung bleiben keine Blätter über der Anmeldung liegen, und der Minuten-Takt löscht die Fehlermeldung dort nicht mehr. Warum: die Suche lag über dem Anmeldefeld.
 - Neu laden auf „Einstellungen“ zeigte leere Listen; sie werden jetzt gefüllt.

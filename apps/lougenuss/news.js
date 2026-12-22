@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-mwst';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
+    ['Lebendiger Hintergrund:', 'Im Hintergrund fallen Blüten und Puderzucker.'],
     ['Mehrwertsteuer:', 'Den Satz kannst du jetzt unter „Einstellungen“ wählen, zum Beispiel 7 %.'],
     ['Alte Belege', 'behalten ihren Satz. Der neue gilt für alles, was du ab jetzt anlegst.']
   ];

@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-heute';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const TITLE = 'Neu: Bucket Shot';
   const NEWS = [
+    ['Lebendiger Hintergrund:', 'Im Hintergrund leuchtet jetzt ein Polarlicht, mit etwas Glück siehst du eine Sternschnuppe.'],
     ['Beim Dreh:', 'Läuft dein Projekt, siehst du oben den Drehtag und was dafür noch offen ist. Den gezogenen Shot hakst du direkt ab.'],
     ['Startseite:', 'Was als Nächstes kommt, steht oben, Vergangenes unten.'],
     ['Aufgeräumt:', '„Drehliste teilen“ und „Als Vorlage kopieren“ findest du jetzt unten im Projekt.'],

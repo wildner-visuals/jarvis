@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-abgelaufen';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const TITLE = 'Neu: Bug-Out-Bag';
   const NEWS = [
+    ['Lebendiger Hintergrund:', 'Im Hintergrund bewegen sich Höhenlinien wie auf einer Wanderkarte.'],
     ['Abgelaufen:', 'Du siehst jetzt überall mit ⚠ und in Rot, was zwar noch da, aber abgelaufen ist.'],
     ['Zählt weiter:', 'Deine Mengen ändern sich dadurch nicht.'],
   ];

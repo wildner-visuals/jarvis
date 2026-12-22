@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-kochen';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const TITLE = 'Neu im Kochbuch';
   const NEWS = [
+    ['Lebendiger Hintergrund:', 'Im Hintergrund steigt Dampf auf, dazwischen treiben Kräuterblätter.'],
     ['Beim Kochen:', 'Tipp einen Schritt an und er wird durchgestrichen. Mit „Bildschirm anlassen“ bleibt das Handy hell.'],
     ['Urlaubsliste:', 'Der Knopf „+ Urlaubsliste“ legt jetzt wirklich eine Liste an.'],
     ['Dein Name:', 'Unter „Mehr“ kannst du ihn eintragen. Er steht dann bei deinen Notizen und Fotos.'],

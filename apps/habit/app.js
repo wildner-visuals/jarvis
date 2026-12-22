@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = 'habit-v27-reihe';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
+    'Neu: Im Hintergrund verbinden sich Sterne zu Ketten, so wie deine Tage.',
     'Neu: An jeder Routine siehst du, wie viele Tage in Folge du sie schon schaffst.',
     'Neu: Die Statistik nennt dir deinen stärksten Wochentag.',
     'Behoben: Deine Tagesnotiz wird schon beim Tippen gesichert und doppeltes Speichern legt nichts doppelt an.',

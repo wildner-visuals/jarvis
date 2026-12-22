@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = 'rauchfrei-v22-rekord';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
+    'Neu: Im Hintergrund atmet ein Kreis. 4 Sekunden ein, 6 Sekunden aus, atme einfach mit.',
     'Neu: Du siehst deine längste Pause als Rekord und unter „Fortschritt“ den Vergleich zur Woche davor.',
     'Behoben: Höchstgrenze 0 wird jetzt wirklich als 0 gespeichert.',
     'Genauer: Am ersten Tag zählt nur die Zeit ab deinem Start als gespart.',

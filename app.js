@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-22-prompter';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const NEWS = [
+    ['Lebendige Hintergründe:', 'Jede App hat jetzt ihr eigenes bewegtes Motiv, von Polarlicht bis Papierflieger. Bei „Bewegung reduzieren“ steht es still.'],
     ['Daily Prompter:', 'Neue Kachel im Dashboard: Skript ablesen, Voiceover aufnehmen und an den Schnitt-Automaten senden.'],
     ['Live-Hintergrund:', 'Hinter Jarvis dreht sich jetzt ein HUD mit Ringen, Kern und Datenbalken, am Handy und am Rechner.'],
     ['Am Rechner bildschirmfüllend:', 'Reiter links, Karten in Spalten. Am Handy bleibt alles gleich.'],

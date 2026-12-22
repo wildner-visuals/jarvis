@@ -69,3 +69,5 @@ body[data-z=laeuft] #jarvis-zurueck,body[data-z=countdown] #jarvis-zurueck{displ
   body:has(#jarvis-zurueck) header{padding-left:0}
   body[data-z=laeuft]:has(#jarvis-zurueck),body[data-z=countdown]:has(#jarvis-zurueck){padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important}
 }
+/* Die Wellenform im Hintergrund schimmert nur beim Schreiben durch, beim Ablesen bleibt die Fläche ruhig */
+textarea{background:color-mix(in srgb,var(--karte) 72%,transparent)}

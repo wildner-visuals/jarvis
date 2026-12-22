@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-blaettern';
+  const NEWS_ID = '2026-12-22-hintergrund';
   const TITLE = 'Neu im Tagebuch';
   const NEWS = [
+    ['Lebendiger Hintergrund:', 'Im Hintergrund breitet sich Tinte aus, ab und zu schwebt eine Feder vorbei.'],
     ['Blättern:', 'Unter einem Eintrag kommst du mit „Älter“ und „Neuer“ direkt zum nächsten.'],
     ['Nichts geht verloren:', 'Ein angefangener Eintrag steht oben in der Liste. Beim Bearbeiten fragt die App nach, bevor Änderungen wegfallen.'],
     ['Sicherung:', 'War deine letzte Sicherung vor über 30 Tagen, erinnert dich die App daran.'],
