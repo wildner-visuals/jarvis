@@ -961,15 +961,11 @@ input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18p
   .kacheln, body.dicht .kacheln { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
   body.dicht .kacheln { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 
-  /* Grafik im Hintergrund: große Jarvis-Ringe und feines Raster */
-  body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; width: 110vmin; height: 110vmin; right: -30vmin; bottom: -38vmin; border-radius: 50%; opacity: .22;
-    background:
-      conic-gradient(from 20deg, transparent 0 8%, var(--akzent) 30%, transparent 31% 55%, var(--akzent2) 80%, transparent 81%),
-      conic-gradient(from 200deg, transparent 0 15%, var(--akzent2) 40%, transparent 41% 62%, var(--akzent) 90%, transparent 91%);
-    -webkit-mask: radial-gradient(closest-side, transparent 33%, #000 33.3% 33.9%, transparent 34.2% 47%, #000 47.3% 48.6%, transparent 48.9% 63%, #000 63.2% 63.6%, transparent 63.9% 78%, #000 78.2% 80%, transparent 80.3% 97%, #000 97.2% 97.6%, transparent 98%);
-    mask: radial-gradient(closest-side, transparent 33%, #000 33.3% 33.9%, transparent 34.2% 47%, #000 47.3% 48.6%, transparent 48.9% 63%, #000 63.2% 63.6%, transparent 63.9% 78%, #000 78.2% 80%, transparent 80.3% 97%, #000 97.2% 97.6%, transparent 98%);
-    animation: drehen 90s linear infinite; }
-  html { background-image: linear-gradient(color-mix(in srgb, var(--linie) 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--linie) 35%, transparent) 1px, transparent 1px); background-size: 48px 48px; }
   body { background: radial-gradient(1400px 700px at 60% -10%, var(--glow), transparent 70%); }
 }
-@media (min-width: 1000px) and (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+
+/* ---------- Live-Hintergrund (22.12.2026, hintergrund.js): HUD hinter allem, Karten lassen es durchscheinen ---------- */
+body { isolation: isolate; }
+#hud { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: .6; }
+.karte, .kachel { background-color: color-mix(in srgb, var(--flaeche) 80%, transparent); }
+@media (prefers-color-scheme: light) { #hud { opacity: .35; } }

@@ -90,9 +90,10 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-22-rechner';
+  const NEWS_ID = '2026-12-22-hud';
   const NEWS = [
-    ['Am Rechner bildschirmfüllend:', 'Reiter links, Karten in Spalten, Ringe im Hintergrund. Am Handy bleibt alles gleich.'],
+    ['Live-Hintergrund:', 'Hinter Jarvis dreht sich jetzt ein HUD mit Ringen, Kern und Datenbalken, am Handy und am Rechner.'],
+    ['Am Rechner bildschirmfüllend:', 'Reiter links, Karten in Spalten. Am Handy bleibt alles gleich.'],
     ['Alle Kanäle unter Zahlen:', 'Neben deinem YouTube-Konto stehen dort jetzt Abos, Aufrufe und Videos der anderen Kanäle.'],
     ['Nur noch Pan:', 'Andere Konten kommen nicht mehr in Jarvis, neue Konten lassen sich hier nicht anlegen.'],
     ['Apps sortieren:', 'Im Dashboard neben dem Raster-Knopf: Manuell, Meist genutzt, A–Z oder Z–A. Deine eigene Reihenfolge bleibt gespeichert, bis du in einer anderen Sortierung selbst eine Kachel verschiebst.'],

@@ -1,3 +1,8 @@
+## Stand 22.12.2026: Live-Hintergrund (v91)
+- Neue Datei `hintergrund.js`: eigenes HUD auf Canvas (Ringe, Kern, Suchstrahl, Umlaufbahnen, Sechsecke, Datenbalken, Teilchen), am Handy, am Rechner und auf der Anmeldeseite. Ersetzt die CSS-Ringe am Rechner. Warum: Julius wollte einen Live-Hintergrund wie bei seiner Google-Suche „coole hintergründe live jarvis“; nur der Stil, keine fremden Bilder.
+- Karten und Kacheln leicht durchscheinend, 30 Bilder pro Sekunde, bei „Bewegung reduzieren“ Standbild. Warum: sichtbar, aber lesbar und akkuschonend.
+- Geprüft am Mac: Anmeldeseite und Testseite (375 und 1280 px), keine Konsolenfehler. Nicht geprüft: iPhone, heller Look, angemeldete Ansicht, Akkuverbrauch.
+
 ## Stand 21.12.2026, Verbesserungsdurchgang in 4 Runden (Service Worker v85)
 1. Übersicht: „Noch N offen“ als eigene Marke (vorher Umbruch mit „·“ am Zeilenanfang), „Seit deinem letzten Besuch“ zeigt drei Punkte plus „weitere“, Einstellungs-Karten mit Titel und Hinweis untereinander. Warum: ruhiger, weniger Scrollen.
 2. Klüger: Die Lupe findet Apps und Webseiten und öffnet sie; Termine von heute zeigen „in 2 Std.“. Warum: weniger Tippen, Dringlichkeit auf einen Blick.
