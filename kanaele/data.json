@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-22T20:16+01:00",
+  "stand": "2026-12-22T20:53+01:00",
   "kanaele": [
     {
       "name": "Die Lage in 60 Sekunden",
@@ -33,21 +33,21 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 1
         },
         {
           "titel": "Pflegeheim: Eigenanteil steigt auf 3.361 Euro im Monat",
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 41
         },
         {
           "titel": "EZB-Aufseherin rät: Bargeld für den Notfall",
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 103
+          "aufrufe": 137
         },
         {
           "titel": "Nach Serbien-Explosion: Polen schützt seine TNT-Fabrik",
@@ -61,7 +61,7 @@
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 111
+          "aufrufe": 113
         }
       ],
       "abos": 0,
@@ -99,35 +99,35 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 20
         },
         {
           "titel": "Warum ist Schnee weiß?",
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 68
         },
         {
           "titel": "Warum stellen wir einen Weihnachtsbaum auf?",
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 92
         },
         {
           "titel": "Warum gibt es zu Weihnachten Christstollen?",
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 35
+          "aufrufe": 59
         },
         {
           "titel": "Warum sind Tempo-Taschentücher so gefaltet?",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 69
+          "aufrufe": 139
         }
       ],
       "abos": 0,
@@ -165,35 +165,35 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 89
         },
         {
           "titel": "Katy Karrenbauer: Ich liebe das Leben",
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 61
         },
         {
           "titel": "Lance Henriksen ist gestorben",
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 69
         },
         {
           "titel": "Kate und William: Weihnachtsbaum statt Porträt",
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 89
+          "aufrufe": 91
         },
         {
           "titel": "Jacob Elordi zeigt neuen Vokuhila",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 70
+          "aufrufe": 95
         }
       ],
       "abos": 0,
@@ -231,28 +231,28 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 108
         },
         {
           "titel": "Nachts mit dem Pickup durch die Stadt | GTA 6 mit Kommentar",
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 933
         },
         {
           "titel": "Abendfahrt nach Vice City: Skyline im letzten Licht in GTA 6",
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 883
         },
         {
           "titel": "Schotterweg, Pickup, kein Ziel | GTA 6 mit Kommentar",
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 311
+          "aufrufe": 407
         }
       ],
       "abos": 0,
@@ -290,21 +290,21 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 132
         },
         {
           "titel": "Motorradfahrt Richtung Skyline | Lo-Fi Calm zum Durchatmen",
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 792
         },
         {
           "titel": "Abendfahrt zur Skyline: 29 Sekunden zum Durchatmen",
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 590
         },
         {
           "titel": "Nachtfahrt durch die Stadt | Lo-Fi Calm",
@@ -318,7 +318,7 @@
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 845
+          "aufrufe": 1004
         }
       ],
       "abos": 0,
