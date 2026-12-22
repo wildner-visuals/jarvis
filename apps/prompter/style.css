@@ -60,3 +60,12 @@ audio{height:44px}
 #info .lang{color:var(--rot)}
 #pegel{height:6px;border-radius:3px;background:var(--karte);margin-bottom:10px;overflow:hidden}
 #pegel i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+/* In Jarvis: der Zurück-Knopf (zurueck.js) bekommt links in der Kopfzeile seinen Platz, unter der iPhone-Statusleiste */
+body:has(#jarvis-zurueck){padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important}
+body:has(#jarvis-zurueck) header{padding:0 0 10px 92px;min-height:54px}
+body[data-z=laeuft] #jarvis-zurueck,body[data-z=countdown] #jarvis-zurueck{display:none}
+@media (orientation:landscape) and (max-height:500px){
+  body:has(#jarvis-zurueck){padding-top:calc(env(safe-area-inset-top,0px) + 52px)!important}
+  body:has(#jarvis-zurueck) header{padding-left:0}
+  body[data-z=laeuft]:has(#jarvis-zurueck),body[data-z=countdown]:has(#jarvis-zurueck){padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important}
+}
