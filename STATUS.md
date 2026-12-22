@@ -6,6 +6,12 @@
 - Geprüft: Funktionstest mit erfundenen Daten 22/22, Bilder dunkel, hell, 320 px (headless Chrome). Nicht geprüft: iPhone, echte Daten.
 - Bewusst offen: Dashboard nicht nach Themen gruppiert, weil die Reihenfolge Julius selbst zieht.
 
+## Stand 22.12.2026: Rechner-Ansicht und nur Pan (v88)
+- Ab 1000 px Breite: Reiter links, Heute zweispaltig, Termine/Zahlen/Projekte in Spalten, Ringe und Raster im Hintergrund. Warum: am Rechner sah es wie eine Tablet-App aus. Handy-Ansicht bleibt unverändert.
+- Anmelden kann sich nur noch Pan (Prüfung `ist_pan`), „Konto erstellen“ ist entfernt, andere gemerkte Sitzungen werden abgemeldet. Warum: Jarvis ist Julius' eigenes Cockpit.
+- „Zahlen“ zeigt jetzt auch die anderen Kanäle aus `kanaele/data.json` (Abos, Aufrufe, online, geplant, Stunden). Warum: am Rechner in Ruhe alles groß ansehen; das Kanal-Dashboard bleibt für unterwegs.
+- Bewusst nicht geändert: Registrierung in der Datenbank, weil das User-Cockpit sie braucht. Die Sperre sitzt in der App, die Daten schützt weiter die Datenbank.
+
 ## Stand 22.12.2026: Apps sortieren (v87)
 - Im Dashboard neben dem Raster-Knopf: Manuell, Meist genutzt, A–Z, Z–A. Warum: bei vielen Apps will Julius nicht alles von Hand ordnen. Eigene Reihenfolge bleibt gespeichert, erst Ziehen in einer anderen Sortierung übernimmt diese als neue eigene. Wahl und Nutzungszähler gelten je Gerät. Offen: auf dem iPhone noch nicht geprüft.
 

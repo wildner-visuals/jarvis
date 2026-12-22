@@ -22,20 +22,15 @@
     <div class="login-karte">
       <div class="ringe" aria-hidden="true"><span></span><span></span><span></span></div>
       <h1>Jarvis</h1>
-      <p class="leise" id="login-text">Mit deinem Konto anmelden.</p>
+      <p class="leise" id="login-text">Nur für Pan.</p>
       <form id="login-form" class="block">
         <label class="leise" for="name">E-Mail oder Name</label>
         <input id="name" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         <label class="leise" for="passwort">Passwort</label>
         <input id="passwort" type="password" autocomplete="current-password" required>
-        <div id="neu-felder" class="block" hidden>
-          <label class="leise" for="einladung">Einladungscode</label>
-          <input id="einladung" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEF-GHJ">
-        </div>
         <button type="submit" class="knopf" id="login-knopf">Anmelden</button>
       </form>
       <p class="fehler" id="login-fehler" role="alert"></p>
-      <button type="button" class="knopf zweit" id="login-wechsel">Neu hier? Konto erstellen</button>
     </div>
   </section>
 
@@ -243,6 +238,10 @@
         <h2>YouTube</h2>
         <div id="youtube-zahlen"></div>
         <div id="youtube-balken"></div>
+      </div>
+      <div class="karte">
+        <h2>Weitere Kanäle</h2>
+        <div id="kanal-zahlen"></div>
       </div>
       <div class="karte">
         <h2>Krypto-Testdepot</h2>

@@ -90,8 +90,11 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-22-sortieren';
+  const NEWS_ID = '2026-12-22-rechner';
   const NEWS = [
+    ['Am Rechner bildschirmfüllend:', 'Reiter links, Karten in Spalten, Ringe im Hintergrund. Am Handy bleibt alles gleich.'],
+    ['Alle Kanäle unter Zahlen:', 'Neben deinem YouTube-Konto stehen dort jetzt Abos, Aufrufe und Videos der anderen Kanäle.'],
+    ['Nur noch Pan:', 'Andere Konten kommen nicht mehr in Jarvis, neue Konten lassen sich hier nicht anlegen.'],
     ['Apps sortieren:', 'Im Dashboard neben dem Raster-Knopf: Manuell, Meist genutzt, A–Z oder Z–A. Deine eigene Reihenfolge bleibt gespeichert, bis du in einer anderen Sortierung selbst eine Kachel verschiebst.'],
     ['Suche öffnet Apps:', 'Lupe antippen, „lag“ tippen, Lager öffnen. Bei Terminen von heute steht jetzt, in wie vielen Stunden.'],
     ['Aufgeräumter:', '„Noch offen“ steht unter dem Datum, „Seit deinem letzten Besuch“ zeigt erst drei Punkte, in den Einstellungen sind Kästchen jetzt Schalter.'],
@@ -522,7 +525,34 @@
     }
   }
 
+  // Die anderen YouTube-Kanäle aus dem Kanal-Dashboard (kanaele/data.json)
+  async function zeichneKanaele() {
+    const box = $('kanal-zahlen');
+    let d;
+    try { d = await (await fetch('kanaele/data.json', { cache: 'no-cache' })).json(); }
+    catch (e) { if (!box.firstChild) box.append(leer('Kanal-Zahlen gerade nicht erreichbar.')); return; }
+    box.replaceChildren(...d.kanaele.map((k) => {
+      const online = k.videos.filter((v) => v.status !== 'geplant');
+      const geplant = k.videos.filter((v) => v.status === 'geplant').length;
+      const wert = (titel, x) => el('div', null, [el('div', { class: 'leise klein', text: titel }), el('b', { text: x })]);
+      const block = el('div', { class: 'kanal-block' }, [
+        el('h3', { text: k.name }),
+        el('div', { class: 'kanal-werte' }, [
+          wert('Abos', zahl(k.abos || 0)),
+          wert('Aufrufe', zahl(online.reduce((s, v) => s + (v.aufrufe || 0), 0))),
+          wert('Online', zahl(online.length)),
+          wert('Geplant', zahl(geplant)),
+          wert('Std. 28 T.', zahl(k.stunden28 || 0))
+        ])
+      ]);
+      block.style.borderLeftColor = k.farbe;
+      return block;
+    }), el('p', { class: 'leise klein', text: 'Stand ' + new Date(d.stand).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) }),
+      el('a', { class: 'knopf zweit klein-knopf kanal-link', href: 'kanaele/', text: 'Kanal-Dashboard öffnen' }));
+  }
+
   function zeichneZahlen() {
+    zeichneKanaele();
     const c = w('content') || {};
     const v = c.verlauf || [];
     const summe = v.reduce((s, x) => s + (x.aufrufe || 0), 0);
@@ -720,12 +750,13 @@
     let ich;
     try { ich = window.JHub.anmelden(sitzungLesen().access); }
     catch (e) { abmelden(); ansichtAnmelden(); return; }   // unlesbare Sitzung: neu anmelden
+    if (!ich.admin) { aussperren(); return; }
     rolle(ich.admin);
     if (!navigator.onLine) meldung(KEIN_NETZ);
     tab(ich.admin ? sessionStorage.getItem('jarvis.tab') || 'heute' : 'start');
     ich = await window.JHub.abgleichen();
     if (!ich) return;    // inzwischen abgemeldet
-    if (ich.admin !== admin) { rolle(ich.admin); tab(ich.admin ? 'heute' : 'start'); }
+    if (!ich.admin) { aussperren(); return; }
     if (admin) setTimeout(neuigkeitenZeigen, 600);
   }
   // Mac-Bereiche, Suche und Aktualisieren nur für Julius
@@ -742,44 +773,32 @@
     $('stand').classList.remove('warnung');
   }
 
-  let neuesKonto = false;
-  function loginArt(neu) {
-    neuesKonto = neu;
-    $('neu-felder').hidden = !neu;
-    $('einladung').required = neu;
-    $('login-fehler').textContent = '';
-    $('login-text').textContent = neu ? 'Eigenes Konto mit Einladungscode erstellen.' : 'Mit deinem Konto anmelden.';
-    $('login-knopf').textContent = neu ? 'Konto erstellen' : 'Anmelden';
-    $('login-wechsel').textContent = neu ? 'Ich habe schon ein Konto' : 'Neu hier? Konto erstellen';
-    $('passwort').autocomplete = neu ? 'new-password' : 'current-password';
-    $('passwort').minLength = neu ? 8 : 0;
+  const NUR_PAN = 'Jarvis ist nur für Pan.';
+  function aussperren() { abmelden(); ansichtAnmelden(); $('login-fehler').textContent = NUR_PAN; }
+  // Vor dem Speichern der Anmeldung: nur das Pan-Konto kommt rein
+  async function istPan(token) {
+    const r = await fetch(C.url + '/rest/v1/rpc/ist_pan', { method: 'POST', headers: { apikey: C.key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!r.ok) throw new Error('Konto konnte nicht geprüft werden. Bitte noch einmal.');
+    return (await r.json()) === true;
   }
-  $('login-wechsel').addEventListener('click', () => loginArt(!neuesKonto));
   $('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('login-fehler').textContent = '';
     const eingabe = $('name').value.trim().toLowerCase();
     const konto = eingabe.includes('@') ? eingabe : KONTEN[eingabe];
-    if (!konto) { $('login-fehler').textContent = neuesKonto ? 'Bitte eine E-Mail-Adresse eingeben.' : 'Unbekannter Name. Bitte die E-Mail-Adresse eingeben.'; return; }
+    if (!konto) { $('login-fehler').textContent = 'Unbekannter Name.'; return; }
     try {
       const passwort = $('passwort').value;
-      const d = neuesKonto
-        ? await authRuf('/signup', { email: konto, password: passwort, data: { einladungscode: $('einladung').value.trim() } })
-        : await authRuf('/token?grant_type=password', { email: konto, password: passwort });
+      const d = await authRuf('/token?grant_type=password', { email: konto, password: passwort });
       $('passwort').value = '';
-      if (!d.access_token) {
-        if (!neuesKonto) throw new Error('Keine Sitzung erhalten.');
-        loginArt(false);
-        $('login-fehler').textContent = 'Konto angelegt. Bitte die Mail bestätigen und dann anmelden.';
-        return;
-      }
+      if (!d.access_token) throw new Error('Keine Sitzung erhalten.');
+      if (!(await istPan(d.access_token))) throw new Error(NUR_PAN);
       sitzungSpeichern(d);
-      loginArt(false);
       ansichtApp();
       toast('Angemeldet.', 'ok');
     } catch (err) {
       $('login-fehler').textContent = /invalid login/i.test(err.message) ? 'E-Mail oder Passwort stimmt nicht.'
-        : /signups? not allowed|signup is disabled|signups not allowed/i.test(err.message) ? 'Neue Konten sind noch nicht freigeschaltet.' : err.message;
+        : err.message;
     }
   });
 

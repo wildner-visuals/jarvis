@@ -5,7 +5,7 @@ Startbildschirm für die eigenen Apps, dazu Termine, Zahlen, Ideen, Projekte und
 ## Aufbau
 
 - Reines HTML, CSS und JavaScript, ohne Build und ohne fremde Bibliotheken.
-- Daten und Chat liegen in Supabase. Row Level Security: Die Mac-Daten sieht nur ein Konto, neue Konten (nur mit Einladungscode) sehen nur eigene Daten und die ihrer Gruppen. Einrichtung: `supabase-super-app.sql`.
+- Daten und Chat liegen in Supabase. Row Level Security: Die Mac-Daten sieht nur ein Konto, anmelden kann sich in Jarvis nur dieses Konto. Konten aus den anderen Cockpits sehen in der Datenbank nur eigene Daten und die ihrer Gruppen. Einrichtung: `supabase-super-app.sql`.
 - Anmeldung mit E-Mail und Passwort.
 - `apps/` sind erzeugte Kopien der Apps (`python3 tools/apps-holen.py`), nicht von Hand ändern.
 - Auf dem Mac läuft ein Sync-Programm (nicht Teil dieses Repos). Es lädt die Daten hoch und beantwortet Chat-Nachrichten.
