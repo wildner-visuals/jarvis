@@ -90,8 +90,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-23-anfrage';
   const NEWS = [
+    ['Mac nur auf Anfrage:', 'Frische Daten kommen beim Öffnen und über ↻. Der Chat ist ausgeschaltet, Ideen kommen weiter an.'],
     ['Lebendige Hintergründe:', 'Jede App hat jetzt ihr eigenes bewegtes Motiv, von Polarlicht bis Papierflieger. Bei „Bewegung reduzieren“ steht es still.'],
     ['Daily Prompter:', 'Neue Kachel im Dashboard: Skript ablesen, Voiceover aufnehmen und an den Schnitt-Automaten senden.'],
     ['Live-Hintergrund:', 'Hinter Jarvis dreht sich jetzt ein HUD mit Ringen, Kern und Datenbalken, am Handy und am Rechner.'],
@@ -259,8 +260,8 @@
     const alt = !n || Date.now() - new Date(n).getTime() > 20 * 60 * 1000;
     const stand = n ? new Date(n).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
     const heute = n && new Date(n).toDateString() === new Date().toDateString();
-    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : (alt ? 'Mac sendet nicht · ' : 'Stand ') + (heute ? stand.split(', ')[1] : stand) + vorText(n);
-    $('stand').classList.toggle('warnung', alt);
+    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : 'Stand ' + (heute ? stand.split(', ')[1] : stand) + vorText(n);
+    $('stand').classList.toggle('warnung', !n);
     return stand;
   }
   let gezeichnetTag = '';
@@ -716,6 +717,7 @@
   }
   const reiterStelle = {};   // wo man in jedem Reiter war
   function tab(name) {
+    if (name === 'chat') name = 'heute';   // Chat ist ausgeschaltet
     const vorher = sessionStorage.getItem('jarvis.tab');
     const sichtbar = document.querySelector('[data-ansicht="' + name + '"]');
     const derselbe = vorher === name && sichtbar && !sichtbar.hidden && !!document.querySelector('.tabs button.aktiv[data-tab="' + name + '"]');
@@ -776,7 +778,7 @@
     if (admin) window.JVorne.laden();
     document.querySelector('.tabs').hidden = !admin;
     document.querySelector('.kopf-knoepfe').hidden = !admin;
-    if (admin) { schnellstart(); datenLaden(); timerDatenStart(); return; }
+    if (admin) { schnellstart(); datenLaden(); timerDatenStart(); frischAnfordern(); return; }
     if (timerDaten) clearInterval(timerDaten);
     timerChatStop();
     meldung('');
@@ -839,6 +841,18 @@
       if (z[0].status === 'fertig' || z[0].status === 'fehler') return z[0];
     }
     return null;
+  }
+
+  // Der Mac schickt Daten nur auf Anfrage: beim Öffnen der App höchstens alle 5 Minuten darum bitten
+  let angefragt = 0;
+  async function frischAnfordern() {
+    if (Date.now() - angefragt < 5 * 60 * 1000 || $('neu-laden').disabled) return;
+    angefragt = Date.now();
+    try {
+      const id = await auftragSenden('aktualisieren', { umfang: 'bots' });
+      const e = await auftragAbwarten(id, 90);
+      if (e && e.status === 'fertig') await datenLaden();
+    } catch (err) { angefragt = 0; }   // kein Netz: beim nächsten Öffnen neu versuchen
   }
 
   /* Zeigt, welcher Schritt des Mac-Aktualisierens gerade läuft (○ wartet, ● läuft, ✓ fertig, ✗ Fehler) */
@@ -1410,7 +1424,7 @@
     }
   });
 
-  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) { window.JVorne.laden(); datenLaden(); } }
+  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) { window.JVorne.laden(); datenLaden(); frischAnfordern(); } }
   document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) { if (admin) besuchMerken(); } else zurueckImBild(); } });
   window.addEventListener('online', () => { if (!$('app').hidden) { meldung(''); zurueckImBild(); } });
   // Netz weg: sofort sagen, nicht erst beim nächsten Abgleich
@@ -1689,7 +1703,6 @@
       ['Ich habe Zeit', 'Zwei Vorschläge für jetzt', sym('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'), () => zeitZeigen(Number(lesen('jarvis.zeit', 15)) || 15)],
       ['Alle Sitzungen durchlesen', sitzungenOffen().length + ' offen', sym('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), () => { if (sitzungenOffen().length) kartenStart(); else toast('Keine offenen Sitzungen.', 'info'); }],
       ['Aktualisieren', 'Mac-Stand neu holen', sym('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>'), () => $('neu-laden').click()],
-      ['Zum Chat', 'Jarvis etwas schreiben', sym('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), () => tab('chat')]
     ];
     return [el('div', { class: 'kleinbuchstaben', text: 'Befehle' }), ...liste.map(([t, s, svg, tun]) => {
       const sy = el('span', { class: 'befehl-sym' }); sy.innerHTML = svg;

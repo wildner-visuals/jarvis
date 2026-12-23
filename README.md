@@ -1,6 +1,6 @@
 # Jarvis
 
-Startbildschirm für die eigenen Apps, dazu Termine, Zahlen, Ideen, Projekte und Chat. Als Web-App (PWA) auf dem Handy nutzbar: im Safari „Zum Home-Bildschirm“ hinzufügen.
+Startbildschirm für die eigenen Apps, dazu Termine, Zahlen, Ideen und Projekte. Als Web-App (PWA) auf dem Handy nutzbar: im Safari „Zum Home-Bildschirm“ hinzufügen.
 
 ## Aufbau
 
@@ -8,7 +8,7 @@ Startbildschirm für die eigenen Apps, dazu Termine, Zahlen, Ideen, Projekte und
 - Daten und Chat liegen in Supabase. Row Level Security: Die Mac-Daten sieht nur ein Konto, anmelden kann sich in Jarvis nur dieses Konto. Konten aus den anderen Cockpits sehen in der Datenbank nur eigene Daten und die ihrer Gruppen. Einrichtung: `supabase-super-app.sql`.
 - Anmeldung mit E-Mail und Passwort.
 - `apps/` sind erzeugte Kopien der Apps (`python3 tools/apps-holen.py`), nicht von Hand ändern.
-- Auf dem Mac läuft ein Sync-Programm (nicht Teil dieses Repos). Es lädt die Daten hoch und beantwortet Chat-Nachrichten.
+- Auf dem Mac läuft ein Sync-Programm (nicht Teil dieses Repos). Es lädt die Daten nur auf Anfrage hoch (beim Öffnen der App oder über ↻) und legt Ideen ab. Der Chat ist ausgeschaltet.
 
 ## Lokal ausprobieren
 
