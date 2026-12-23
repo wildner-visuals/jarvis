@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-23T11:34+01:00",
+  "stand": "2026-12-23T17:15+01:00",
   "kanaele": [
     {
       "name": "Die Lage in 60 Sekunden",
@@ -69,6 +69,20 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 114
+        },
+        {
+          "titel": "SpaceX fängt erstmals beide Raketenstufen auf",
+          "datum": "2026-12-24",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Serbien: Studenten nominieren neuen Regierungschef",
+          "datum": "2026-12-24",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -142,6 +156,20 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 165
+        },
+        {
+          "titel": "Warum muss man beim Zwiebelschneiden weinen?",
+          "datum": "2026-12-24",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Warum knacken eigentlich unsere Finger?",
+          "datum": "2026-12-24",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -215,6 +243,20 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 114
+        },
+        {
+          "titel": "Bill Kaulitz spricht über seine Schönheits-OP",
+          "datum": "2026-12-24",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Laura Wontorra hat heimlich geheiratet",
+          "datum": "2026-12-24",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -281,6 +323,20 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 411
+        },
+        {
+          "titel": "Raus aus der Stadt, rauf auf die Landstraße | GTA 6 mit Kommentar",
+          "datum": "2026-12-24",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Nachts unterwegs, die Stadt ist noch wach | GTA 6 mit Kommentar",
+          "datum": "2026-12-24",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -354,6 +410,20 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 1004
+        },
+        {
+          "titel": "Offene Landstraße | Lo-Fi Calm zum Durchatmen",
+          "datum": "2026-12-24",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Nachts auf dem Highway | Lo-Fi Calm zum Durchatmen",
+          "datum": "2026-12-24",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
