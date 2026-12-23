@@ -73,9 +73,8 @@
   async function abgleichen() {
     let tk = await token();
     if (!tk) {
-      const pw = window.prompt('Passwort für das Pan-Konto (nur auf diesem Gerät gespeichert, als Anmeldung):');
-      if (!pw) return 'Abgebrochen.';
-      tk = await anmelden(pw);
+      passwortMaske();   // richtige Anmeldemaske statt Eingabefenster, sonst schlägt kein Passwort-Manager etwas vor
+      return 'Bitte anmelden, dann nochmal abgleichen.';
     }
     const fern = await holen(tk);
     const { liste, anzahl, neu, gleich } = vereinigen(window.arbeitsbuchStand(), fern);
@@ -162,8 +161,11 @@
     box.id = 'anmeldung'; box.style.cssText = BOX;
     box.innerHTML = '<form style="width:100%;max-width:320px">' +
       '<h1 style="font-size:22px;margin:0 0 12px">Arbeitsbuch</h1>' +
-      '<label style="font-size:13px;color:#9aa6b2">Passwort (Pan)</label>' +
-      '<input id="anm-pw" type="password" autocomplete="current-password" required style="' + EING + '">' +
+      // Namensfeld, damit Passwort-Manager den Login erkennen. Kein „Pan“ am Passwortfeld: PAN heißt auch Kartennummer („Karte scannen“).
+      '<label for="anm-name" style="font-size:13px;color:#9aa6b2">Name</label>' +
+      '<input id="anm-name" name="username" type="text" value="pan" readonly autocomplete="username" style="' + EING + '">' +
+      '<label for="anm-pw" style="font-size:13px;color:#9aa6b2">Passwort</label>' +
+      '<input id="anm-pw" name="password" type="password" autocomplete="current-password" required style="' + EING + '">' +
       '<div id="anm-fehler" role="alert" style="color:#ff7a7a;min-height:1.2em;font-size:14px"></div>' +
       '<button type="submit" style="' + GOLD + '">Anmelden</button></form>';
     document.body.appendChild(box);
