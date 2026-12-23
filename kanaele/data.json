@@ -428,6 +428,15 @@
       ],
       "abos": 0,
       "stunden28": 0.2
+    },
+    {
+      "name": "Wie war es wirklich?",
+      "kurz": "Wirklich",
+      "farbe": "#D4A72C",
+      "id": "UCayNIQYO6bz6se1S4i0pb1A",
+      "videos": [],
+      "abos": 0,
+      "stunden28": 0
     }
   ],
   "ziele": {
