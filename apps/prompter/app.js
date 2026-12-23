@@ -53,9 +53,26 @@ function laufText(text) {
   }));
 }
 
+// Angeschlossenes Mikrofon (Funk, USB) vor dem eingebauten nehmen. Ohne Echo- und Rauschfilter:
+// die schalten am iPhone gern auf das eingebaute zurück und klingen schlechter.
+const ROH = { echoCancellation: false, noiseSuppression: false };
+const EINGEBAUT = /iphone|ipad|macbook|built-?in|internal|integriert|eingebaut/i;
+const KEIN_MIK = /virtual|blackhole|aggregate|teams|zoom/i;
+async function mikrofon() {
+  const erst = await navigator.mediaDevices.getUserMedia({ audio: ROH });
+  const name = erst.getAudioTracks()[0].label;
+  if (name && !EINGEBAUT.test(name)) return erst;
+  const alle = await navigator.mediaDevices.enumerateDevices().catch(() => []);
+  const extern = alle.find((g) => g.kind === 'audioinput' && g.deviceId !== 'default' && g.label && !EINGEBAUT.test(g.label) && !KEIN_MIK.test(g.label));
+  if (!extern) return erst;
+  erst.getTracks().forEach((t) => t.stop());
+  return navigator.mediaDevices.getUserMedia({ audio: { ...ROH, deviceId: { exact: extern.deviceId } } })
+    .catch(() => navigator.mediaDevices.getUserMedia({ audio: ROH }));
+}
+
 const zeig = (html) => { $('di').innerHTML = html; $('d').showModal(); };
-$('hilfe').onclick = () => zeig('<h2>So gehts</h2><ol><li>Skript einfügen. Mit [Kaffee] vor einem Satz wünschst du dir dieses Bild.</li><li>Aufnehmen. Ein Tipp auf den Text hält ihn an. Verspricht man sich, den Satz einfach neu anfangen.</li><li>Stopp, anhören, Senden.</li><li>„In Dateien sichern“ → iCloud Drive → Daily Vlog → Voiceover.</li></ol>');
-$('neu').onclick = () => zeig('<h2>Neu (22.12.2026)</h2><p>Beim Schreiben schimmert deine Stimme als Wellenform durch. Beim Ablesen bleibt die Fläche ruhig.</p><p>Neues Aussehen, Countdown, Querformat.</p><p>Bildwünsche in [Klammern], Sprechzeit und Pegelanzeige.</p>');
+$('hilfe').onclick = () => zeig('<h2>So gehts</h2><ol><li>Skript einfügen. Mit [Kaffee] vor einem Satz wünschst du dir dieses Bild.</li><li>Externes Mikrofon vorher anschließen. Sein Name steht beim Aufnehmen unten.</li><li>Aufnehmen. Ein Tipp auf den Text hält ihn an. Verspricht man sich, den Satz einfach neu anfangen.</li><li>Stopp, anhören, Senden.</li><li>„In Dateien sichern“ → iCloud Drive → Daily Vlog → Voiceover.</li></ol>');
+$('neu').onclick = () => zeig('<h2>Neu (24.12.2026)</h2><p>Ein angeschlossenes Mikrofon (Funk oder USB) wird automatisch genommen. Unten steht, welches gerade aufnimmt.</p><h2>22.12.2026</h2><p>Beim Schreiben schimmert deine Stimme als Wellenform durch. Beim Ablesen bleibt die Fläche ruhig.</p><p>Neues Aussehen, Countdown, Querformat.</p><p>Bildwünsche in [Klammern], Sprechzeit und Pegelanzeige.</p>');
 
 let rec, datei, takt, sperre, uhr, abbruch, pause = false, startet = false;
 // Tipp auf den Text hält den Lauf an und setzt ihn fort
@@ -70,6 +87,7 @@ function rollen() {
 }
 
 function fertig(teile, mik) {
+  const mikName = mik.getAudioTracks()[0].label || 'Mikrofon';
   mik.getTracks().forEach((t) => t.stop());
   cancelAnimationFrame(takt);
   clearInterval(uhr);
@@ -84,6 +102,7 @@ function fertig(teile, mik) {
   URL.revokeObjectURL($('hoeren').src);
   $('hoeren').src = URL.createObjectURL(datei[0]);
   $('info').textContent = spitze < 0.08 ? '⚠️ Sehr leise. Näher ans Mikrofon und neu aufnehmen.' : 'Pegel gut. Anhören, dann Senden.';
+  $('info').append(` · 🎙 ${mikName}`);
   zustand('pruefen');
 }
 
@@ -115,10 +134,12 @@ $('auf').onclick = async () => {
   if (startet) return;
   startet = true;
   let mik;
-  try { mik = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  try { mik = await mikrofon(); }
   catch { startet = false; zeig('<h2>Kein Mikrofon</h2><p>Bitte den Zugriff in den Einstellungen erlauben.</p>'); return; }
   const teile = [];
   rec = new MediaRecorder(mik);
+  const mikName = mik.getAudioTracks()[0].label || 'Mikrofon';
+  $('info').textContent = '🎙 ' + mikName;
   rec.ondataavailable = (e) => teile.push(e.data);
   rec.onstop = () => fertig(teile, mik);
   startet = false;
@@ -128,7 +149,11 @@ $('auf').onclick = async () => {
   zustand('laeuft');
   rec.start();
   const start = Date.now();
-  const tick = () => { $('info').innerHTML = `<b>● ${mmss((Date.now() - start) / 1000)}</b>`; };
+  const tick = () => {
+    const b = document.createElement('b');
+    b.textContent = `● ${mmss((Date.now() - start) / 1000)}`;
+    $('info').replaceChildren(b, ` · 🎙 ${mikName}`);
+  };
   tick(); uhr = setInterval(tick, 500);
   rollen();
   sperre = await navigator.wakeLock?.request('screen').catch(() => null);
