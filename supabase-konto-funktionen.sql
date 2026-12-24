@@ -7,9 +7,8 @@ CREATE OR REPLACE FUNCTION public.profil_anlegen()
  SET search_path TO ''
 AS $function$
 declare n text := coalesce(nullif(trim(new.raw_user_meta_data ->> 'benutzername'), ''), split_part(new.email, '@', 1));
-        r text := case split_part(new.email, '@', 1) when 'pan' then 'admin' when 'tinkerbell' then 'partner' else 'user' end;
+        r text := case lower(new.email) when 'pan@haushalt.local' then 'admin' when 'tinkerbell@haushalt.local' then 'partner' else 'user' end;
 begin
-  if new.email like '%@haushalt.local' and r = 'user' then r := 'bestand'; end if;
   insert into public.profile (id, benutzername, email, rolle) values (new.id, n, new.email, r) on conflict do nothing;
   return new;
 end $function$;
@@ -24,8 +23,9 @@ declare uid uuid := gen_random_uuid(); n text := trim(coalesce(p_benutzername,''
 begin
   if n !~ '^[A-Za-z0-9_.-]{3,20}$' then raise exception 'Benutzername: 3 bis 20 Zeichen (Buchstaben, Zahlen, _ . -)'; end if;
   if m !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or char_length(m) > 120 then raise exception 'E-Mail ungültig'; end if;
+  if m like '%@haushalt.local' then raise exception 'E-Mail ungültig'; end if;
   if p_passwort is null or char_length(p_passwort) < 8 or char_length(p_passwort) > 72 then raise exception 'Passwort: 8 bis 72 Zeichen'; end if;
-  if (select count(*) from public.profile where rolle = 'user' and angelegt > now() - interval '1 hour') >= 20 then
+  if (select count(*) from public.profile where angelegt > now() - interval '1 hour') >= 20 then
     raise exception 'Gerade zu viele neue Konten. Bitte später noch einmal.';
   end if;
   if exists (select 1 from auth.users where lower(email) = m) or exists (select 1 from public.profile where lower(benutzername) = lower(n)) then
