@@ -1,3 +1,9 @@
+## Stand 24.12.2026: Abgleich ohne Überschreiben (v98)
+- „Heute“ gleicht jetzt auch To-Do, Habit, Rauchfrei und Vergissmeinnicht mit der Gruppe ab. Warum: Haken von „Heute“ verschwanden beim Öffnen der App.
+- Alle zwölf Gruppen-Apps und Jarvis holen vor dem Speichern den Gruppenstand und führen zusammen (Block „Zusammenführen“ in `gruppe.js` und `heute-apps.js`, nur gemeinsam ändern). Warum: das zuletzt speichernde Gerät überschrieb die anderen.
+- Arbeitsbuch: Sperre nach fünf falschen Codes bleibt bis zum richtigen Passwort. Warum: Neuladen hob sie auf.
+- Offen: Schutz gilt erst, wenn alle Geräte die neue Fassung haben. Haken aus Jarvis ändern die „Heute“-Einträge im Cockpit der Partnerin erst, wenn die App selbst wieder speichert. Nicht am iPhone und nicht mit der echten Datenbank geprüft.
+
 ## Stand 22.12.2026 abends: Lebende Hintergründe in allen Unter-Apps (v95)
 - Kopien neu geholt, jede App bringt ihr Motiv über `szene.js` mit. Jarvis selbst behält sein HUD. Warum: das HUD kam erst heute und passt.
 - Nicht geprüft: iPhone.

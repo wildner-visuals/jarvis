@@ -107,7 +107,8 @@
      Der Code wird nur als Hash (PBKDF2 mit Salt) auf diesem Gerät gespeichert, nie im Klartext und nie in der Cloud.
      Face ID/Touch ID läuft über WebAuthn (Plattform-Authenticator) als reine Entsperr-Abfrage auf dem Gerät.
      Voraussetzung: einmal mit dem Pan-Passwort angemeldet. Nach 5 falschen Codes ist wieder das Passwort nötig. */
-  const PK = 'arbeitsbuch-code', FK = 'arbeitsbuch-faceid', ZK = 'arbeitsbuch-code-fehler';
+  const PK = 'arbeitsbuch-code', FK = 'arbeitsbuch-faceid', ZK = 'arbeitsbuch-code-fehler', CODE_MAX = 5;
+  const codeFehler = () => parseInt(lsGet(ZK), 10) || 0;
   const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
   const unhex = (h) => new Uint8Array(h.match(/../g).map((x) => parseInt(x, 16)));
   async function hashen(code, saltHex) {
@@ -210,10 +211,10 @@
       eingabe += w; zeigen();
       if (eingabe.length < 4) return;
       sperre = true;
+      const n = codeFehler() + 1; lsSet(ZK, String(n));   // vor der Prüfung zählen, sonst spart Neuladen währenddessen den Fehlversuch
       if (await codePruefen(eingabe)) { lsDel(ZK); auf(); return; }
-      const n = (parseInt(lsGet(ZK), 10) || 0) + 1; lsSet(ZK, String(n));
       eingabe = ''; zeigen(); sperre = false;
-      if (n >= 5) { lsDel(ZK); box.remove(); passwortMaske(); return; }
+      if (n >= CODE_MAX) { box.remove(); passwortMaske(); return; }   // Zähler bleibt stehen, bis das Passwort stimmt
       fehler.textContent = 'Code stimmt nicht (' + n + ' von 5).';
     }
     box.querySelector('#pk-pw').addEventListener('click', () => { box.remove(); passwortMaske(); });
@@ -222,8 +223,8 @@
     if (fb) { fb.addEventListener('click', face); face(); }
   }
 
-  /* Beim Öffnen: mit Code (und Sitzung vorhanden) nur Code/Face ID, sonst Passwort */
-  function sperre() { (codeGesetzt() && sitzung()) ? codeMaske() : passwortMaske(); }
+  /* Beim Öffnen: mit Code (und Sitzung vorhanden) nur Code/Face ID, sonst Passwort. Nach 5 falschen Codes hilft auch Neuladen nicht. */
+  function sperre() { (codeGesetzt() && sitzung() && codeFehler() < CODE_MAX) ? codeMaske() : passwortMaske(); }
   sperre();
 
   // Löschungen von anderen Geräten ankommen lassen: beim Öffnen, Zurückkehren und wenn wieder Netz da ist (nur angemeldet)

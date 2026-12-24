@@ -92,6 +92,7 @@ function komprimieren(file, maxSeite, qualitaet) {
 
 /* ---------- Navigation ---------- */
 let tab = 'geraete';
+window.gruppeBeschaeftigt = () => !!view;   // offenes Rezept nicht durch einen Abgleich schließen (gruppe.js)
 let view = null;          /* null = Reiter-Ansicht, sonst {name, id, geraet, importId} */
 let stapel = [];          /* Verlauf für Zurück */
 let suche = '';

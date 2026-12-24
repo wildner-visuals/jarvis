@@ -72,25 +72,124 @@
     return { bereit, holen, merken };
   }
 
-  // Gruppen-Apps (Haus-Cockpit, Finanzrechner): Gruppe mit Code, wie gruppe.js in den Apps. Der Gerätespeicher gehört
-  // Jarvis und der App-Kopie gemeinsam; die aktive Gruppe steht unter gruppe.<App>.aktiv.
+  // ---- Zusammenführen: Anfang (gleicher Block in gruppe.js aller Gruppen-Apps und in Jarvis/heute-apps.js, nur gemeinsam ändern) ----
+  // Drei Stände: basis = zuletzt gemeinsamer Stand, lokal = dieses Gerät, fern = Gruppe. Jede Seite behält ihre Änderungen, auch Löschungen.
+  // Haben beide dasselbe Feld geändert, gilt dieses Gerät; gelöscht gegen geändert: das Geänderte bleibt.
+  // Lange Texte (Fotos) werden beim Vergleich durch einen Prüfwert ersetzt, damit die gemerkte Basis klein bleibt.
+  const pruefwert = (t) => {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    return '\u0001' + t.length + '.' + (a >>> 0).toString(36) + '.' + (b >>> 0).toString(36);
+  };
+  const zerlegen = (roh, lang) => {
+    if (roh == null) return undefined;
+    try { return JSON.parse(roh, (k, v) => { if (typeof v !== 'string' || v.length <= 300) return v; const p = pruefwert(v); lang.set(p, v); return p; }); } catch (e) { return undefined; }
+  };
+  const mischen = (basis, lokal, fern) => {
+    if (lokal === fern) return lokal;
+    const lang = new Map(), texte = new WeakMap();
+    const obj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+    const S = (v) => { // Text zum Vergleichen, unabhängig von der Reihenfolge der Felder
+      if (v === undefined) return '';
+      if (v === null || typeof v !== 'object') return JSON.stringify(v);
+      let t = texte.get(v);
+      if (!t) { t = Array.isArray(v) ? '[' + v.map(S).join() + ']' : '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + S(v[k])).join() + '}'; texte.set(v, t); }
+      return t;
+    };
+    const eins = (b, l, f) => {
+      const sb = S(b), sl = S(l), sf = S(f);
+      if (sl === sf || sf === sb) return l;
+      if (sl === sb) return f;
+      if (l === undefined) return f;
+      if (f === undefined) return l;
+      if (Array.isArray(l) && Array.isArray(f)) return listen(Array.isArray(b) ? b : [], l, f);
+      if (obj(l) && obj(f)) {
+        const alt = obj(b) ? b : {}, neu = {};
+        new Set([...Object.keys(f), ...Object.keys(l)]).forEach((k) => { const v = eins(alt[k], l[k], f[k]); if (v !== undefined) neu[k] = v; });
+        return neu;
+      }
+      if (b === undefined && typeof l === 'boolean' && typeof f === 'boolean') return l || f; // auf beiden neu: Haken bleibt
+      return l;
+    };
+    const listen = (b, l, f) => {
+      // Einträge erkennen: am ersten Feld, das in allen drei Listen eindeutig ist, sonst am ganzen Inhalt
+      const alle = [b, l, f];
+      const feld = alle.every((a) => a.every(obj)) && ['id', 't', 'verfall', 'name'].find((n) => alle.every((a) => a.every((x) => x[n] != null) && new Set(a.map((x) => String(x[n]))).size === a.length));
+      const karte = (a) => {
+        const zahl = {}, m = new Map();
+        a.forEach((x) => { const s = feld ? String(x[feld]) : S(x); if (!feld) zahl[s] = (zahl[s] || 0) + 1; m.set(feld ? s : s + '#' + zahl[s], x); });
+        return m;
+      };
+      const mb = karte(b), ml = karte(l), mf = karte(f);
+      const kl = [...ml.keys()], kf = [...mf.keys()], kb = [...mb.keys()];
+      // Reihenfolge: die eigene, wenn hier umsortiert wurde, sonst die der Gruppe; Neues der anderen Seite hinter seinen Vorgänger
+      const umsortiert = kl.filter((k) => mb.has(k)).join('\n') !== kb.filter((k) => ml.has(k)).join('\n');
+      const [haupt, neben] = umsortiert ? [kl, kf] : [kf, kl];
+      const folge = haupt.slice(), drin = new Set(haupt);
+      neben.forEach((k, i) => { if (!drin.has(k)) { folge.splice(i ? folge.indexOf(neben[i - 1]) + 1 : 0, 0, k); drin.add(k); } });
+      return folge.map((k) => eins(mb.get(k), ml.get(k), mf.get(k))).filter((x) => x !== undefined);
+    };
+    const b = zerlegen(basis, lang), l = zerlegen(lokal, lang), f = zerlegen(fern, lang);
+    if (l === undefined) return fern;
+    if (f === undefined) return lokal;
+    const sb = S(b), sl = S(l), sf = S(f);
+    if (sl === sf || sf === sb) return lokal;
+    if (sl === sb) return fern;
+    return JSON.stringify(eins(b, l, f), (k, v) => (typeof v === 'string' && lang.has(v) ? lang.get(v) : v));
+  };
+  const klein = (roh) => { const v = zerlegen(roh, new Map()); return v === undefined ? roh : JSON.stringify(v); };
+  // ---- Zusammenführen: Ende ----
+
+  // Gruppen-Apps: Gruppe mit Code, wie gruppe.js in den Apps. Der Gerätespeicher gehört Jarvis und der App-Kopie gemeinsam;
+  // die aktive Gruppe steht unter gruppe.<App>.aktiv, der letzte gemeinsame Stand unter gruppe.<App>.basis und
+  // das letzte eigene Speichern unter gruppe.<App>.sendung (Erklärung in gruppe.js).
   function gruppenApp(app, key) {
-    const AKTIV = 'gruppe.' + app + '.aktiv', OFFEN = 'gruppe.' + app + '.offen';
+    const AKTIV = 'gruppe.' + app + '.aktiv', OFFEN = 'gruppe.' + app + '.offen', BASIS = 'gruppe.' + app + '.basis', SENDUNG = 'gruppe.' + app + '.sendung';
     const code = () => localStorage.getItem(AKTIV);
     const bereit = () => !!(code() && localStorage.getItem(key) != null);
-    async function senden(c) {
-      const raw = localStorage.getItem(key);
-      await rpc('grp_speichern', { p_code: c, p_app: app, p_data: { roh: raw } });
-      if (localStorage.getItem(key) === raw) localStorage.setItem(OFFEN, '0');
-    }
-    async function holen() {
+    const basisVon = (c) => { const v = localStorage.getItem(BASIS); return v && v.startsWith(c + '|') ? v.slice(c.length + 1) : null; };
+    const basisSetzen = (c, roh, sendung) => {
+      try {
+        if (sendung) localStorage.setItem(SENDUNG, JSON.stringify(sendung)); else localStorage.removeItem(SENDUNG);
+        localStorage.setItem(BASIS, c + '|' + klein(roh));
+      } catch (e) { localStorage.removeItem(BASIS); localStorage.removeItem(SENDUNG); }
+    };
+    // Ist der Speicher voll, geben die gemerkten Basis-Stände Platz frei: die Daten selbst gehen vor
+    const ablegen = (roh) => {
+      try { localStorage.setItem(key, roh); }
+      catch (e) { Object.keys(localStorage).filter((x) => /^gruppe\..+\.(basis|sendung)$/.test(x)).forEach((x) => localStorage.removeItem(x)); localStorage.setItem(key, roh); }
+    };
+    // Immer erst den Stand der Gruppe holen, zusammenführen, dann senden. Warum: sonst überschreibt Jarvis die Einträge anderer Geräte.
+    async function abgleich(versuch) {
       const c = code(); if (!c || localStorage.getItem(key) == null) return;
-      if (localStorage.getItem(OFFEN) === '1') return senden(c);
+      const marke = () => localStorage.getItem(BASIS) + '\n' + localStorage.getItem(SENDUNG);
+      const vorher = marke();
       const z = await rpc('grp_lesen', { p_code: c, p_app: app });
-      const roh = z && z[0] && z[0].data && typeof z[0].data.roh === 'string' ? z[0].data.roh : null;
-      if (roh != null && localStorage.getItem(OFFEN) !== '1' && localStorage.getItem(key) !== roh) localStorage.setItem(key, roh);
+      if (code() !== c || localStorage.getItem(key) == null) return;
+      // Die App in einem anderen Tab war schneller: der geholte Stand kann veraltet sein, also neu holen
+      if (marke() !== vorher) { if (versuch >= 3) throw new Error('belegt'); return abgleich(versuch + 1); }
+      const daten = (z && z[0] && z[0].data) || {}, fern = typeof daten.roh === 'string' ? daten.roh : null;
+      const spur = Array.isArray(daten.spur) ? daten.spur : [];
+      const lokal = localStorage.getItem(key);
+      // Eigenes letztes Speichern steht nicht in der Spur: nicht angekommen oder im selben Augenblick überschrieben, dann gilt der Stand davor
+      const s = L(SENDUNG), alt = s && s.code === c && !spur.includes(s.id) ? s : null;
+      if (localStorage.getItem(OFFEN) !== '1' && !alt) {
+        if (fern != null) { if (lokal !== fern) ablegen(fern); basisSetzen(c, fern); }
+        return;
+      }
+      const roh = fern == null ? lokal : mischen(alt ? alt.vor : basisVon(c), lokal, fern);
+      if (roh !== lokal) ablegen(roh);
+      const id = Math.random().toString(36).slice(2, 10);
+      basisSetzen(c, roh, { code: c, id, vor: fern == null ? null : klein(fern) });
+      localStorage.setItem(OFFEN, '1');
+      const stand = marke();
+      await rpc('grp_speichern', { p_code: c, p_app: app, p_data: { roh, spur: spur.concat(id).slice(-200) } });
+      if (code() === c && marke() === stand && localStorage.getItem(key) === roh) localStorage.setItem(OFFEN, '0');
     }
-    const merken = () => localStorage.setItem(OFFEN, '1');
+    // Nacheinander: zwei überlappende Abgleiche würden sich gegenseitig alte Stände unterschieben
+    let reiheApp = Promise.resolve();
+    const holen = () => { const p = reiheApp.then(() => abgleich(0)); reiheApp = p.catch(() => {}); return p; };
+    const merken = () => { if (code()) localStorage.setItem(OFFEN, '1'); };
     return { bereit, holen, merken };
   }
 
@@ -121,6 +220,11 @@
   const haus = gruppenApp('haus-cockpit', 'haus-cockpit-v1');
   const anouk = kontoApp('anouk', 'anouk-v1');
   const finanz = gruppenApp('finanzrechner', 'finanzrechner.v1');
+  // Auch diese vier gehören zu einer Gruppe. Ohne Abgleich hier holt die App beim Öffnen den alten Stand, und der Haken von „Heute“ ist weg.
+  const todo = gruppenApp('todo', 'ziele.v1');
+  const habit = gruppenApp('habit', 'habit.v1');
+  const rauchfrei = gruppenApp('rauchfrei', 'rauchfrei.v1');
+  const vergiss = gruppenApp('vergissmeinnicht', 'vergissmeinnicht.v1');
   const unter = kontoApp('unterstuetzung', 'unterstuetzung-v1');
   const lougenuss = kontoApp('lougenuss', 'lougenuss-cockpit-v1');
 
@@ -208,25 +312,29 @@
     if (/^mt/.test(r)) return d.getDate() === Math.min(Number(r.slice(2)), new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate());
     return true;
   }
-  function routinen() {
-    const db = L(TODO); if (!db || !Array.isArray(db.routinen)) return;
+  function routinenIn(db) {
     let neu = false;
+    if (!db || !Array.isArray(db.routinen)) return neu;
     db.routinen.forEach((r) => {
       const p = PERIODE[r.bereich]();
       if (r.zuletzt === p || (r.bereich === 'tag' && !faellig(r.regel))) return;
-      const z = { id: uid(), text: r.text, bereich: r.bereich, periode: p, erledigt: false, erstellt: Date.now() + db.ziele.length, routine: r.id };
+      const fest = 'r-' + r.id + '-' + p;   // feste ID wie in der App: zwei Geräte legen dasselbe Ziel an, nicht zwei
+      const z = { id: db.ziele.some((x) => x.id === fest) ? uid() : fest, text: r.text, bereich: r.bereich, periode: p, erledigt: false, erstellt: Date.now() + db.ziele.length, routine: r.id };
       if (r.bereich === 'tag' && r.dauer) z.dauer = r.dauer;
       if (r.uhr) z.uhr = r.uhr;
       db.ziele.push(z); r.zuletzt = p; neu = true;
     });
-    if (neu) S(TODO, db);
+    return neu;
   }
+  function routinen() { const db = L(TODO); if (routinenIn(db)) S(TODO, db); }
+  // Der frisch geholte Stand der Gruppe kennt die Wiederholungen von heute vielleicht noch nicht: vor der Änderung anlegen
+  const todoAendern = (tun, standard) => aendern(todo, TODO, (d) => { routinenIn(d); return tun(d); }, standard);
 
   const KARTEN = {
     todo: {
       teile: () => [{ id: 'tag', name: 'Heute' }, { id: 'woche', name: 'Woche' }, { id: 'monat', name: 'Monat' }, { id: 'paar', name: 'Paar' }],
       start: ['woche', 'monat', 'paar'],
-      sync: (an) => (an('paar') ? [paar] : []),
+      sync: (an) => (an('paar') ? [todo, paar] : [todo]),
       zeichne(an) {
         routinen();
         const db = L(TODO) || todoLeer();
@@ -239,7 +347,7 @@
             .sort((x, y) => (x.erledigt - y.erledigt) || (x.erstellt - y.erstellt));
           const offen = alle.filter((z) => !z.erledigt).length;
           stand.push(titel.replace('Diese ', '').replace('Dieser ', '') + ' ' + (alle.length - offen) + '/' + alle.length);
-          inhalt.push(zwischen(titel), ...kurzListe('todo-' + b, alle.map((z) => haken(z.text, z.erledigt, (neu) => aendern(null, TODO, (d) => {
+          inhalt.push(zwischen(titel), ...kurzListe('todo-' + b, alle.map((z) => haken(z.text, z.erledigt, (neu) => todoAendern((d) => {
             const x = d.ziele.find((y) => y.id === z.id); if (!x) return false;
             x.erledigt = neu;
             if (b === 'tag') {
@@ -248,7 +356,7 @@
               if (neu || d.ziele.some((y) => y.bereich === 'tag' && y.periode === p && y.erledigt)) tage.add(p); else tage.delete(p);
               d.tage = [...tage].sort().slice(-400);
             }
-          }), z.uhr || ''))), eingabe('todo-' + b, ph, (text) => aendern(null, TODO, (d) => {
+          }), z.uhr || ''))), eingabe('todo-' + b, ph, (text) => todoAendern((d) => {
             d.ziele.push({ id: uid(), text: text.slice(0, 200), bereich: b, periode: PERIODE[b](), erledigt: false, erstellt: Date.now() });
           }, todoLeer)));
         });
@@ -274,6 +382,7 @@
 
     habit: {
       teile: () => ((L('habit.v1') || {}).routines || []).map((r) => ({ id: r.id, name: (r.emoji ? r.emoji + ' ' : '') + r.name })),
+      sync: () => [habit],
       zeichne(an) {
         const db = L('habit.v1');
         if (!db || !(db.routines || []).length) return { kurz: 'Noch keine Routinen', inhalt: [hinweis('Im Habit-Tracker Routinen anlegen, dann kannst du sie hier abhaken.')] };
@@ -282,7 +391,7 @@
         const wtag = (vomKey(k).getDay() + 6) % 7;
         if (db.ruhe && db.ruhe[k]) return { kurz: 'Ruhetag', inhalt: [hinweis('Heute ist Ruhetag. Genieß ihn.')] };
         const rs = db.routines.filter((r) => an(r.id) && (!Array.isArray(r.tage) || r.tage.includes(wtag)));
-        const setze = (id, v) => aendern(null, 'habit.v1', (d) => {
+        const setze = (id, v) => aendern(habit, 'habit.v1', (d) => {
           d.log[k] = d.log[k] || {};
           if (v(d.log[k][id] || 0) > 0) d.log[k][id] = v(d.log[k][id] || 0); else delete d.log[k][id];
         });
@@ -366,11 +475,12 @@
         const d = L('vergissmeinnicht.v1') || {};
         return [...(d.trips || []).filter((t) => t.to >= tagKey()).map((t) => ({ id: t.id, name: '🧳 ' + t.place })), ...(d.lists || []).map((l) => ({ id: l.id, name: (l.icon || '📋') + ' ' + l.name }))];
       },
+      sync: () => [vergiss],
       zeichne(an) {
         const d = L('vergissmeinnicht.v1') || {};
         const inhalt = [];
         let offen = 0;
-        const hake = (art, gid, iid, tun) => aendern(null, 'vergissmeinnicht.v1', (x) => {
+        const hake = (art, gid, iid, tun) => aendern(vergiss, 'vergissmeinnicht.v1', (x) => {
           const i = ((x[art].find((g) => g.id === gid) || {}).items || []).find((y) => y.id === iid);
           if (!i) return false; tun(i);
         });
@@ -416,6 +526,7 @@
     },
 
     rauchfrei: {
+      sync: () => [rauchfrei],
       zeichne() {
         const db = L('rauchfrei.v1');
         if (!db || !db.eingerichtet) return erstOeffnen('Rauchfrei');
@@ -424,8 +535,8 @@
         const grenze = db.auto ? Math.max(0, db.limit - stufen * db.schritt) : db.limit;
         const plus = knopf('knopf zweit vk-breit', '+ 1 Zigarette eintragen', () => {
           const t = Date.now();
-          aendern(null, 'rauchfrei.v1', (d) => { d.log.push({ t, g: '' }); });
-          H.toast('Eingetragen.', 'info', { text: 'Rückgängig', tun: () => aendern(null, 'rauchfrei.v1', (d) => { d.log = d.log.filter((e) => e.t !== t); }) });
+          aendern(rauchfrei, 'rauchfrei.v1', (d) => { d.log.push({ t, g: '' }); });
+          H.toast('Eingetragen.', 'info', { text: 'Rückgängig', tun: () => aendern(rauchfrei, 'rauchfrei.v1', (d) => { d.log = d.log.filter((e) => e.t !== t); }) });
         });
         return { kurz: c + ' von höchstens ' + grenze, art: c > grenze ? 'schlecht' : '', inhalt: [info('Heute geraucht', c + ' / ' + grenze, c > grenze ? 'schlecht' : ''), plus] };
       }
