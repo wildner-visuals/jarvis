@@ -3,6 +3,7 @@
 
   const C = window.JC_CONFIG;
   const SITZUNG = 'jarvis.sitzung.v1';
+  const BEANTWORTET = 'jarvis.beantwortet';   // IDs schon geklickter Fragen, bis der Mac sie aus den Daten nimmt
   const $ = (id) => document.getElementById(id);
   const P = window.JPlus;
   let daten = {};        // key -> { wert, stand }
@@ -81,6 +82,7 @@
     ['Herunterziehen:', 'ganz oben nach unten ziehen lädt den neuesten Stand. Ein zweiter Tipp auf den aktiven Reiter springt nach oben.'],
     ['Kopieren:', 'lange auf eine Idee oder Chat-Nachricht drücken.'],
     ['Zahl am App-Symbol:', 'heute und überfällig. Braucht erlaubte Benachrichtigungen.'],
+    ['Fragen an dich:', 'Ja/Nein-Fragen deiner Claude-Sitzungen. Die Antwort geht über den Mac an die Sitzung.'],
     ['Jetzt zählt:', 'zeigt den wichtigsten offenen Punkt. „Später“ blendet ihn bis morgen aus.'],
     ['Ringe:', 'außen der Tag mit deinen Terminen, in der Mitte das 5-Stunden-Limit, innen das Wochenlimit. Antippen erklärt sie.'],
     ['Ideen:', 'einsprechen oder tippen. Der Mac legt sie im Ideen-Eingang ab, umgesetzt wird nichts von allein.'],
@@ -90,8 +92,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-23-anfrage';
+  const NEWS_ID = '2026-12-24-fragen';
   const NEWS = [
+    ['Fragen an dich:', 'Wenn eine Claude-Sitzung etwas wissen will, steht es oben auf Heute. Aufklappen, Ja oder Nein tippen, fertig.'],
     ['Mac nur auf Anfrage:', 'Frische Daten kommen beim Öffnen und über ↻. Der Chat ist ausgeschaltet, Ideen kommen weiter an.'],
     ['Lebendige Hintergründe:', 'Jede App hat jetzt ihr eigenes bewegtes Motiv, von Polarlicht bis Papierflieger. Bei „Bewegung reduzieren“ steht es still.'],
     ['Daily Prompter:', 'Neue Kachel im Dashboard: Skript ablesen, Voiceover aufnehmen und an den Schnitt-Automaten senden.'],
@@ -272,12 +275,48 @@
     gezeichnet = true;
     gezeichnetTag = new Date().toDateString();
     gruss();
-    zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
+    zeichneFragen(); zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
   }
   // Letzten Stand sofort zeigen, das Netz liefert danach nach
   function schnellstart() {
     try { daten = JSON.parse(localStorage.getItem('jarvis.daten') || '{}') || {}; } catch (e) { daten = {}; }
     if (Object.keys(daten).length) { standZeigen(); allesZeichnen(); }
+  }
+
+  /* ---------- Fragen der Claude-Sitzungen (nur Julius): Ja oder Nein, die Antwort geht als Auftrag an den Mac ---------- */
+  function zeichneFragen() {
+    const weg = lesen(BEANTWORTET, []);
+    const roh = w('fragen');
+    const offen = admin && Array.isArray(roh) ? roh.filter((f) => f && f.id && f.text && !weg.includes(f.id)) : [];
+    $('fragen-box').hidden = !offen.length;
+    $('fragen-titel').textContent = 'Fragen an dich (' + offen.length + ')';
+    $('fragen-kurz').textContent = offen.length ? offen[0].text : '';
+    $('fragen-inhalt').replaceChildren(...offen.map((f) => {
+      const knopf = (wort, klasse) => {
+        const b = el('button', { type: 'button', class: 'knopf' + klasse, text: wort, 'aria-label': wort + ': ' + f.text });
+        b.addEventListener('click', () => frageBeantworten(f, wort));
+        return b;
+      };
+      return el('div', { class: 'frage' }, [
+        el('p', { text: f.text }),
+        el('div', { class: 'leise klein', text: [f.von, f.zeit].filter(Boolean).join(' · ') }),
+        el('div', { class: 'frage-knoepfe' }, [knopf('Ja', ''), knopf('Nein', ' zweit')])
+      ]);
+    }));
+  }
+  async function frageBeantworten(f, wort) {
+    merken(BEANTWORTET, [...lesen(BEANTWORTET, []), f.id].slice(-100));
+    zeichneFragen();
+    const zurueck = (text) => { merken(BEANTWORTET, lesen(BEANTWORTET, []).filter((x) => x !== f.id)); zeichneFragen(); toast(text, 'fehler'); };
+    let id;
+    try { id = await auftragSenden('bots', { aktion: 'antwort', id: f.id, antwort: wort.toLowerCase() }); }
+    catch (e) { zurueck('Nicht gesendet, die Frage steht noch da. ' + (e.message || '')); return; }
+    toast('„' + wort + '“ gesendet.', 'ok');
+    try {
+      const z = await auftragAbwarten(id, 60);
+      if (!z) toast('Gesendet. Der Mac holt die Antwort, sobald er wach ist.', 'info');
+      else if (z.status === 'fehler') zurueck('Der Mac hat die Antwort nicht angenommen, die Frage steht wieder da.');
+    } catch (e) { /* abgemeldet: die Antwort liegt schon beim Auftrag */ }
   }
 
   /* ---------- Ansichten ---------- */

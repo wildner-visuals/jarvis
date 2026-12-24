@@ -130,6 +130,14 @@
 
     <section class="ansicht" data-ansicht="heute" hidden>
       <h1 id="gruss" class="gruss"></h1>
+      <div class="faecher" id="fragen-box" hidden>
+        <details class="fach" id="fragen-karte" data-fach="fragen">
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span class="fach-text"><b id="fragen-titel">Fragen an dich</b><small id="fragen-kurz"></small></span></summary>
+          <div class="fach-inhalt">
+            <div id="fragen-inhalt"></div>
+          </div>
+        </details>
+      </div>
       <div class="karte jetzt" id="jetzt-karte">
         <button type="button" class="reaktor" id="reaktor" aria-label="Ringe erklären"></button>
         <div id="jetzt-inhalt" class="jetzt-inhalt"><span class="skelett kurz"></span><span class="skelett"></span></div>

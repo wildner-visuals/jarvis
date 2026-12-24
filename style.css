@@ -969,3 +969,11 @@ body { isolation: isolate; }
 #hud { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: .6; }
 .karte, .kachel { background-color: color-mix(in srgb, var(--flaeche) 80%, transparent); }
 @media (prefers-color-scheme: light) { #hud { opacity: .35; } }
+
+/* Fragen an dich: Ja/Nein direkt auf Heute */
+#fragen-karte { --f: var(--akzent); }
+.frage { padding: 10px 0; border-bottom: 1px solid var(--linie); }
+.frage:last-child { border-bottom: 0; }
+.frage p { margin: 0 0 4px; font-size: 15px; }
+.frage-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.frage-knoepfe .knopf { min-height: 48px; margin: 0; }

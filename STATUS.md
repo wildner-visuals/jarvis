@@ -1,3 +1,10 @@
+## Stand 24.12.2026: Fragen an dich (v104)
+- Auf „Heute“ oben ein Fach „Fragen an dich (N)“ mit Ja und Nein, nur für Pan, unsichtbar ohne offene Frage. Warum: Julius hat nur eine Zigarettenlänge und will Sitzungen mit einem Tipp antworten.
+- Fragen stellt eine Sitzung mit `Jarvis-Cockpit/fragen.py stellen "Frage?" --von "Sitzungstitel" --warten` (im Hintergrund; endet mit der Antwort). Nachlesen: `fragen.py antworten`, zurücknehmen: `fragen.py zurueckziehen ID`.
+- Keine Datenbank-Änderung: Fragen liegen in `jarvis_daten` (Schlüssel `fragen`, nur Pan liest), die Antwort geht als Auftrag `bots` mit `aktion: antwort`. Nie ins Repo.
+- Offen: Mac-Dienst einmal neu starten (`launchctl kickstart -k gui/$(id -u)/de.julius.jarvis-sync`), vorher nimmt er Antworten nicht an. Keine Push-Meldung bei neuer Frage; offene App zeigt sie innerhalb einer Minute. Nicht geprüft: iPhone, Klick gegen die echte Datenbank.
+- Geprüft: Chrome in Handybreite, Datenbank nachgebaut, echter Code von Skript und Dienst (Ja und Nein kommen an, ohne Admin unsichtbar).
+
 ## Stand 24.12.2026: Roblox-Seite (v103)
 - Neu `roblox/` mit aktiv, Besuchen, Favoriten, Likes je Map; Kachel „Roblox“ und Knopf unter „Zahlen“. Warum: Julius will sehen, ob jemand seine Maps spielt.
 - Zahlen holt `Jarvis-Cockpit/roblox_sync.py` bei „Alles aktualisieren“ (mit dem Kanal-Schritt). Nur öffentliche Zahlen. Warum: Jarvis liegt öffentlich im Netz, Einnahmen und Wiederkehrer gehören nicht hinein.
