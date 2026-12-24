@@ -1,3 +1,8 @@
+## Stand 25.12.2026, Kanal-Dashboard vollständig
+- Geplantes und Veröffentlichtes aus YouTube Studio neu eingelesen (Lage, Warum, Promi, CTW, Lo-Fi, Blockfunk), Blockfunk und Wildner Visuals ergänzt, je Kanal „Geplant bis …“. Warum: Julius will sehen, wie weit vorgeplant ist.
+- `kanaele_sync.py` vergleicht zuerst die Video-ID. Warum: viele Lo-Fi-Titel beginnen gleich, der Titelvergleich hätte sie verwechselt.
+- Offen: Wildner Visuals liegt in einem anderen Google-Konto; Geplantes dort (25.12.–29.01., 19:00) stammt aus der Notiz vom 23.12., Titel fehlen.
+
 ## Stand 24.12.2026: Fragen an dich (v104)
 - Auf „Heute“ oben ein Fach „Fragen an dich (N)“ mit Ja und Nein, nur für Pan, unsichtbar ohne offene Frage. Warum: Julius hat nur eine Zigarettenlänge und will Sitzungen mit einem Tipp antworten.
 - Fragen stellt eine Sitzung mit `Jarvis-Cockpit/fragen.py stellen "Frage?" --von "Sitzungstitel" --warten` (im Hintergrund; endet mit der Antwort). Nachlesen: `fragen.py antworten`, zurücknehmen: `fragen.py zurueckziehen ID`.

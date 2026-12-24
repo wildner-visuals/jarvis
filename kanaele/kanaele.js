@@ -83,7 +83,11 @@
       const links = el('div'); links.append(el('h2', '', k.name));
       const gesamt = k.videos.reduce((s, v) => s + v.aufrufe, 0);
       kopf.append(links, el('div', 'z', zahl(gesamt)));
-      box.append(kopf, el('div', 'klein', (k.abos || 0) + ' Abonnenten · ' + k.videos.length + ' Videos · Aufrufe gesamt'));
+      box.append(kopf, el('div', 'klein', (k.abos == null ? 'Abos unbekannt' : k.abos + ' Abonnenten') + ' · ' + k.videos.length + ' Videos · Aufrufe gesamt'));
+      const offen = k.videos.filter((v) => status(v) === 'geplant').map((v) => v.datum).sort();
+      const ende = offen.length ? 'Geplant bis ' + new Date(offen[offen.length - 1] + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + ' (' + offen.length + ' Videos)' : 'Nichts geplant';
+      box.append(el('b', 'klein', ende));
+      if (k.hinweis) box.append(el('div', 'klein', k.hinweis));
       const ul = el('ul');
       k.videos.slice().sort((a, b) => (b.status === 'sichtprobe') - (a.status === 'sichtprobe') || (b.datum + b.zeit).localeCompare(a.datum + a.zeit)).forEach((v) => {
         const li = el('li');
@@ -101,7 +105,7 @@
         ul.append(li);
       });
       box.append(ul);
-      box.append(balken('Abonnenten', k.abos || 0, ziele.abos, k.farbe));
+      if (k.abos != null) box.append(balken('Abonnenten', k.abos || 0, ziele.abos, k.farbe));
       box.append(balken('Shorts-Aufrufe (Ziel 10 Mio.)', gesamt, ziele.shorts_aufrufe_90t, k.farbe));
       $('liste').append(box);
     });
