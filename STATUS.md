@@ -1,3 +1,9 @@
+## Stand 24.12.2026: Restliche Fehler (v101)
+- Zahlen beide Geräte gleichzeitig auf dasselbe Sparziel ein (Finanzrechner) oder zählen „Lust überstanden“ (Rauchfrei), gelten jetzt beide. Warum: bisher blieb nur die Änderung eines Geräts. Folge: Tippen beide denselben Sparstand von Hand neu ein, zählt der Unterschied doppelt.
+- Vorräte (Bug-Out-Bag) werden bewusst nicht addiert. Warum: Dort wird ein gezählter Bestand eingetragen, kein Zugang.
+- Prompter-Kopie: Offline-Speicher nur noch aus der aktuellen Fassung.
+- Geprüft: zwei nachgebaute Geräte mit nachgebautem Server. Nicht geprüft: iPhone, echte Datenbank.
+
 ## Stand 24.12.2026: Abgleich ohne Überschreiben (v98)
 - „Heute“ gleicht jetzt auch To-Do, Habit, Rauchfrei und Vergissmeinnicht mit der Gruppe ab. Warum: Haken von „Heute“ verschwanden beim Öffnen der App.
 - Alle zwölf Gruppen-Apps und Jarvis holen vor dem Speichern den Gruppenstand und führen zusammen (Block „Zusammenführen“ in `gruppe.js` und `heute-apps.js`, nur gemeinsam ändern). Warum: das zuletzt speichernde Gerät überschrieb die anderen.

@@ -1,5 +1,5 @@
 /* Service Worker: macht die App offline nutzbar. Bei Änderungen an Dateien VERSION erhöhen. */
-const VERSION = 'v79';
+const VERSION = 'v80';
 const CACHE = 'hub-kochbuch-' + VERSION;
 const FILES = ['szene.js', 'update-sofort.js', './', 'index.html', 'style.css', 'gruppe.js', 'ideen.js', 'ideen-rezepte-airfryer.js', 'ideen-rezepte-pfanne.js', 'ideen-rezepte-topf.js', 'ideen-rezepte-backofen.js', 'ideen-rezepte-milch.js', 'ideen-rezepte-duerr.js', 'ideen-rezepte-mixer.js', 'mengen.js', 'rezepte-db.js', 'woche.js', 'einkauf.js', 'app.js', 'hilfe.js', 'news.js', 'kopf.svg', 'zoomsperre.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
