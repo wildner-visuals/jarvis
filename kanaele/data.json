@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T19:00+01:00",
+ "stand": "2026-12-24T22:50+01:00",
  "kanaele": [
   {
    "name": "Die Lage in 60 Sekunden",
@@ -418,6 +418,20 @@
     {
      "titel": "Nachts unterwegs, die Stadt ist noch wach | GTA 6 mit Kommentar",
      "datum": "2026-12-24",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Papaplatte beim Memory: Wo war nochmal der Fisch?",
+     "datum": "2026-12-26",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Papaplatte sagt Tschüss, dann wird der Raid abgebrochen",
+     "datum": "2026-12-26",
      "zeit": "19:30",
      "status": "geplant",
      "aufrufe": 0
