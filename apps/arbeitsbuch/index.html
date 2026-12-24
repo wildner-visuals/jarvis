@@ -434,6 +434,7 @@ $('f-eintrag').onsubmit = ev => {
     return;
   }
   eintraege = neu;
+  if (window.ArbeitsCloud) ArbeitsCloud.spaeter();
   if (typ === 'buch') ansichtTag = e.datum; // zeigt den Tag, an den der Eintrag gehört
   formularLeeren();
   alleZeichnen();
@@ -457,6 +458,7 @@ document.querySelectorAll('[data-diktat]').forEach(btn => btn.onclick = () => {
   r.onresult = e => {
     const t = e.results[0][0].transcript;
     ziel.value = ziel.value ? ziel.value.trimEnd() + ' ' + t : t;
+    ziel.dispatchEvent(new Event('input', { bubbles: true }));   // auch in den Entwurf
   };
   r.onend = r.onerror = () => btn.classList.remove('aktiv');
   r.start();

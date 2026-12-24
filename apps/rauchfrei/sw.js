@@ -1,5 +1,5 @@
 // Version erhöhen, wenn sich Dateien ändern
-const VERSION = 'hub-rauchfrei-v25';
+const VERSION = 'hub-rauchfrei-v26';
 const FILES = ['szene.js', 'gruppe.js', 'update-sofort.js', './', 'hilfe.js', 'pushplatz.js', 'ziehen.js', 'index.html', 'style.css', 'app.js', 'push.js', 'kalender.js', 'zoomsperre.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

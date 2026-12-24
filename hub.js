@@ -290,7 +290,8 @@
       kacheln();
     } catch (e) { /* ohne Tabelle: alte Regel */ }
   }
-  const sichtStandard = (a) => ({ app_id: a.id, jarvis: !a.nur, lu_cockpit: true, user_cockpit: true });
+  // Ohne Zeile in der Datenbank gilt für Jarvis dasselbe wie in meine(), sonst verschwindet die App beim Speichern
+  const sichtStandard = (a) => ({ app_id: a.id, jarvis: !a.nur || ich.admin, lu_cockpit: true, user_cockpit: true });
   // Änderungen sammeln und erst mit „Speichern“ in die Datenbank schreiben (gilt dann für alle Cockpits)
   let ENTWURF = {};
   const entwurfZahl = () => Object.keys(ENTWURF).length;

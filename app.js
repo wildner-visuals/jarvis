@@ -84,7 +84,7 @@
     ['Jetzt zählt:', 'zeigt den wichtigsten offenen Punkt. „Später“ blendet ihn bis morgen aus.'],
     ['Ringe:', 'außen der Tag mit deinen Terminen, in der Mitte das 5-Stunden-Limit, innen das Wochenlimit. Antippen erklärt sie.'],
     ['Ideen:', 'einsprechen oder tippen. Der Mac legt sie im Ideen-Eingang ab, umgesetzt wird nichts von allein.'],
-    ['Suche (Lupe oben):', 'findet Termine, Projekte, Ideen, Sitzungen und Chat.'],
+    ['Suche (Lupe oben):', 'findet Termine, Projekte, Ideen und Sitzungen.'],
     ['Aktualisieren (Pfeil oben):', 'bittet den Mac, frische Daten zu holen. Das dauert ein paar Minuten, solange der Mac wach ist.'],
     ['Wächter:', '„ausblenden“ versteckt eine Meldung auf diesem Gerät. Direkt danach kannst du es rückgängig machen.'],
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
@@ -112,7 +112,7 @@
     ['Zuletzt genutzt:', 'Im Dashboard stehen deine vier letzten Apps ganz oben. Mit dem Raster-Knopf wechselst du zu kleinen Kacheln, vier pro Zeile.'],
     ['Diese Woche:', 'Bei Termine zeigt ein Streifen die nächsten sieben Tage mit Punkten, Antippen zeigt die Termine des Tages.'],
     ['Kontingent-Verlauf:', 'Unter Claude-Kontingent zeichnet Jarvis eine Linie der letzten 24 Stunden (sammelt ab jetzt, solange Jarvis offen ist).'],
-    ['Befehle in der Suche:', 'Die Lupe zeigt bei leerem Feld Schnellbefehle: Idee einsprechen, Ich habe Zeit, Sitzungen durchlesen, Aktualisieren, Chat.'],
+    ['Befehle in der Suche:', 'Die Lupe zeigt bei leerem Feld Schnellbefehle: Idee einsprechen, Ich habe Zeit, Sitzungen durchlesen, Aktualisieren.'],
     ['Meine Apps auf Heute:', 'Habits abhaken, To-Dos (Heute, Woche, Monat, Paar) und Einkaufsliste direkt auf der Heute-Seite. Alles landet sofort in der App.'],
     ['Du bestimmst:', 'ganz unten „Heute anpassen“. Apps ein- und ausschalten, Teile und Listen wählen, Reihenfolge ändern.'],
     ['Heute ist kompakter:', 'Jeder Bereich ist eine Zeile mit Kurzstand. Antippen klappt ihn auf, und er bleibt so.'],
@@ -475,7 +475,11 @@
   }
   function naechsterTermin(t) {
     const box = $('naechster-termin');
-    const x = (t.naechste || []).filter((n) => typeof n !== 'string').map((n) => [n, P.terminZeit(n, new Date()).tage]).filter(([, tage]) => tage !== null && tage >= 0).sort((a, b) => a[1] - b[1])[0];
+    const jetzt = new Date(), min = jetzt.getHours() * 60 + jetzt.getMinutes();
+    // Heute schon vorbei zählt nicht; Termine ohne Uhrzeit kommen am Tag zuletzt
+    const x = (t.naechste || []).filter((n) => typeof n !== 'string').map((n) => { const z = P.terminZeit(n, jetzt); return [n, z.tage, z.min]; })
+      .filter(([, tage, um]) => tage !== null && (tage > 0 || (tage === 0 && (um === null || um >= min))))
+      .sort((a, b) => a[1] - b[1] || (a[2] ?? 1440) - (b[2] ?? 1440))[0];
     box.hidden = !x;
     if (x) box.replaceChildren(el('span', { class: 'leise klein', text: 'Nächster Termin' }), el('span', { text: feld(x[0], ['titel', 'text', 'name', 'was']) + ' · ' + P.tageText(x[1]) }));
   }
@@ -947,7 +951,7 @@
       r = await datenLaden();
       if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
     } finally { k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
-    if (ergebnis && ergebnis.status === 'fertig') setTimeout(verbergeAktualisieren, 6000);
+    if (ergebnis) setTimeout(verbergeAktualisieren, 6000);   // auch bei „fehler“, sonst zählt die Anzeige weiter
     if (!ergebnis) verbergeAktualisieren();   // keine Antwort: keine Anzeige, die endlos weiterzählt
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
     if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig · Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
@@ -1694,7 +1698,7 @@
   });
   fokusTick();
 
-  /* Suche über Termine, Projekte, Ideen, Sitzungen und Chat */
+  /* Suche über Termine, Projekte, Ideen und Sitzungen. Ohne Chat, weil der Reiter ausgeschaltet ist */
   /* Befehle: Schnellzugriff, solange das Suchfeld leer ist */
   function befehle() {
     const sym = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
@@ -1711,12 +1715,12 @@
       return b;
     })];
   }
-  async function sucheZeigen() {
+  function sucheZeigen() {
     const feldSuche = el('input', { type: 'search', id: 'suche-feld', placeholder: 'App, Termin, Projekt, Idee …', 'aria-label': 'Suchen', autocomplete: 'off', enterkeyhint: 'search' });
     const treffer = el('div', { class: 'treffer', 'aria-live': 'polite' });
     const zeigen = () => {
-      const liste = P.suchen(P.verzeichnis(w, sitzungenOffen(), chatZeilen), feldSuche.value);
-      if (!feldSuche.value.trim()) return treffer.replaceChildren(...befehle(), leer('Oder tippen: durchsucht Apps, Termine, Projekte, Ideen, Sitzungen und Chat.'));
+      const liste = P.suchen(P.verzeichnis(w, sitzungenOffen(), []), feldSuche.value);
+      if (!feldSuche.value.trim()) return treffer.replaceChildren(...befehle(), leer('Oder tippen: durchsucht Apps, Termine, Projekte, Ideen und Sitzungen.'));
       // Apps und Webseiten direkt öffnen: die Kacheln im Dashboard sind die Liste (nur was sichtbar geschaltet ist)
       const apps = P.suchen([...document.querySelectorAll('#dash-gruppen .kachel')].map((k) => ({ titel: k.textContent, k })), feldSuche.value).slice(0, 6).map((x) => {
         const b = el('button', { class: 'treffer-zeile', type: 'button' }, [el('span', { text: x.titel }), el('span', { class: 'sub', text: 'Öffnen ›' })]);
@@ -1724,7 +1728,7 @@
         return b;
       });
       if (!liste.length && !apps.length) return treffer.replaceChildren(leer('Nichts gefunden. Versuch ein kürzeres Wort.'));
-      treffer.replaceChildren(...(apps.length ? [el('div', { class: 'kleinbuchstaben', text: 'Apps' }), ...apps] : []), ...['Termine', 'Projekte', 'Ideen', 'Sitzungen', 'Chat'].flatMap((art) => {
+      treffer.replaceChildren(...(apps.length ? [el('div', { class: 'kleinbuchstaben', text: 'Apps' }), ...apps] : []), ...['Termine', 'Projekte', 'Ideen', 'Sitzungen'].flatMap((art) => {
         const t = liste.filter((x) => x.art === art);
         return t.length ? [el('div', { class: 'kleinbuchstaben', text: art + ' (' + t.length + ')' }), ...t.slice(0, 8).map((x) => {
           const b = el('button', { class: 'treffer-zeile', type: 'button' }, [el('span', { text: x.titel }), el('span', { class: 'sub', text: x.sub })]);
@@ -1737,7 +1741,6 @@
     plusZeigen('Suchen', [feldSuche, treffer]);
     zeigen();
     feldSuche.focus();
-    if (!chatZeilen.length) { await chatLaden(); if (feldSuche.isConnected && feldSuche.value) zeigen(); }
   }
   $('suche-knopf').addEventListener('click', sucheZeigen);
 

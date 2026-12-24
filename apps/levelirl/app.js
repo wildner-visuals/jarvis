@@ -329,11 +329,12 @@
     $('f-min').addEventListener('input', (e) => { form.min = Number(e.target.value); });
   }
 
-  function addEntries(entries) {
+  // start = Beginn der laufenden Session: Beenden zwei Geräte dieselbe, hat sie dieselbe Kennung und zählt nach dem Abgleich nur einmal
+  function addEntries(entries, start) {
     for (const e of entries) {
       const room = 1440 - L.minutesOn(S, e.date);
       if (room <= 0) continue;
-      S.sessions.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), date: e.date, min: Math.min(room, e.min), dev: e.dev });
+      S.sessions.push({ id: start ? start + '-' + e.date : Date.now() + '-' + Math.random().toString(36).slice(2, 7), date: e.date, min: Math.min(room, e.min), dev: e.dev });
       delete S.zero[e.date];
     }
   }
@@ -347,7 +348,7 @@
   function finishTimer(minutes) {
     if (!S.timer) return;
     const { start, dev } = S.timer;
-    commit(() => { addEntries(L.splitSession(start, start + minutes * 60000, dev)); S.timer = null; }, 'Session gespeichert.');
+    commit(() => { addEntries(L.splitSession(start, start + minutes * 60000, dev), start); S.timer = null; }, 'Session gespeichert.');
   }
 
   // ---- Eltern-Bereich -------------------------------------------------
@@ -625,7 +626,9 @@
 
   // Automatische Aktualisierung: neue Version suchen und nach Übernahme einmal neu laden
   if ('serviceWorker' in navigator) {
-    const had = !!navigator.serviceWorker.controller;
+    // Beim ersten Öffnen aus Jarvis steuert dessen Service Worker die Seite, das ist kein Update dieser App
+    const steuert = navigator.serviceWorker.controller;
+    const had = !!steuert && steuert.scriptURL === new URL('sw.js', document.baseURI).href;
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
     navigator.serviceWorker.register('sw.js').then((reg) => {

@@ -61,18 +61,19 @@
     const m = { kommunikation: 'werkzeug', 'erste-hilfe': 'medizin' }[kat] || kat;
     return GRUPPEN.some((g) => g.id === m) ? m : 'werkzeug';
   };
-  const charge = (menge, verfall) => ((Number(menge) > 0 || verfall) ? [{ menge: Number(menge) || 0, verfall: verfall || '' }] : []);
+  const charge = (menge, verfall) => ((Number(menge) > 0 || verfall) ? [{ id: 'c0', menge: Number(menge) || 0, verfall: verfall || '' }] : []);
 
   const grenze = (n, min, max, sonst) => Math.min(max, Math.max(min, parseInt(n, 10) || sonst));
   function planVon(p) { return { personen: grenze(p && p.personen, 1, 20, 1), tage: grenze(p && p.tage, 1, 60, 10) }; }
   const runden = (n) => Math.round(n * 10) / 10;
   const zahl = (n) => runden(n).toLocaleString('de-DE');
 
+  // Jede Charge hat eine Kennung (alte: nach Platz). Warum: Ändern zwei Geräte dieselbe Charge, stand sie nach dem Abgleich sonst doppelt da
   // Einträge aus alten Ständen oder Sicherungen geradeziehen, damit Sortieren und Anzeige nicht abbrechen
   function heil(items) {
     return items.filter((i) => i && typeof i === 'object').map((i) => ({
       ...i, id: String(i.id || neueId()).replace(/[^\w-]/g, ''), name: String(i.name || 'Ohne Namen'), gruppe: gruppeVon(i.gruppe), soll: Math.max(0, Number(i.soll) || 0),
-      chargen: (Array.isArray(i.chargen) ? i.chargen : []).filter((c) => c && typeof c === 'object').map((c) => ({ menge: Math.max(0, Number(c.menge) || 0), verfall: /^\d{4}-\d{2}-\d{2}$/.test(c.verfall) ? c.verfall : '' })),
+      chargen: (Array.isArray(i.chargen) ? i.chargen : []).filter((c) => c && typeof c === 'object').map((c, n) => ({ id: String(c.id || 'c' + n), menge: Math.max(0, Number(c.menge) || 0), verfall: /^\d{4}-\d{2}-\d{2}$/.test(c.verfall) ? c.verfall : '' })),
     }));
   }
   function laden() {
@@ -333,7 +334,7 @@
   }
 
   // ---------- Formular (Produkt und Chargen) ----------
-  const chargenZeile = (c = { menge: '', verfall: '' }) => `<div class="charge">
+  const chargenZeile = (c = { menge: '', verfall: '' }) => `<div class="charge" data-id="${esc(c.id || neueId())}">
       <input name="cm" type="number" min="0" step="any" inputmode="decimal" value="${esc(c.menge)}" aria-label="Menge">
       <input name="cv" type="date" value="${esc(c.verfall)}" aria-label="Ablaufdatum">
       <button type="button" class="weg" data-act="cdel" aria-label="Charge entfernen">×</button>${istAlt(c) && Number(c.menge) > 0 ? '<span class="alt">⚠ vorhanden, abgelaufen</span>' : ''}
@@ -396,6 +397,7 @@
       const name = String(f.get('name')).trim();
       if (!name) return;
       const chargenNeu = [...form.querySelectorAll('.charge')].map((z) => ({
+        id: z.dataset.id,
         menge: Math.max(0, runden(parseFloat(z.querySelector('[name="cm"]').value) || 0)),
         verfall: z.querySelector('[name="cv"]').value || '',
       })).filter((c) => c.menge > 0 || c.verfall);

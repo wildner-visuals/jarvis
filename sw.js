@@ -1,11 +1,11 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v99';
+const CACHE = 'jarvis-v100';
 const FILES = ['passwort-auge.js', 'update-sofort.js', './', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'hub.js', 'heute-apps.js', 'apps/kochbuch/mengen.js', 'zurueck.js', 'app.js', 'zoomsperre.js', 'hintergrund.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   // Symbole der Kacheln, damit das Dashboard auch ohne Netz vollständig ist
   ...['todo', 'habit', 'anouk', 'meinbaby', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag'].map(a => 'apps/' + a + '/icons/icon-192.png'),
   // QR-Codes zum Vorzeigen, auch ohne Netz
-  ...['todo', 'habit', 'anouk', 'meinbaby', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag', 'fuerdich', 'unterstuetzung', 'bucketshot', 'wochenbild', 'levelirl', 'rauchfrei', 'lager', 'lougenuss', 'finanzrechner', 'tagebuch', 'prompter', 'kammer', 'arbeitsbuch', 'w-lougenuss', 'w-wildner', 'w-fabrik', 'w-eisberg', 'w-arbeitsbuch'].map(a => 'qr/' + a + '.png')];
+  ...['todo', 'habit', 'anouk', 'meinbaby', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag', 'fuerdich', 'unterstuetzung', 'bucketshot', 'wochenbild', 'levelirl', 'rauchfrei', 'lager', 'lougenuss', 'finanzrechner', 'tagebuch', 'prompter', 'kammer', 'arbeitsbuch', 'w-lougenuss', 'w-wildner', 'w-fabrik', 'w-eisberg', 'w-arbeitsbuch', 'w-cockpit-tinkerbell', 'w-cockpit-gast', 'w-kanaele', 'w-lds'].map(a => 'qr/' + a + '.png')];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

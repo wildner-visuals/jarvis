@@ -66,12 +66,13 @@
       const m = meta(key);
       // Eigene Änderung offen: nur senden, wenn die Cloud seitdem unverändert ist. Sonst fragt die App beim Öffnen.
       if (m.dirty) { if (!z || z.updated_at === m.at) await senden(s); return; }
-      if (z && !leer(z.data) && z.updated_at !== m.at) { S(key, z.data); S(key + '.sync', { at: z.updated_at, dirty: false }); }
+      if (z && !leer(z.data) && z.updated_at !== m.at && S(key, z.data)) S(key + '.sync', { at: z.updated_at, dirty: false });   // passt er nicht in den Speicher, bleibt alles, wie es ist
     }
     const merken = () => S(key + '.sync', Object.assign(meta(key), { dirty: true }));
     return { bereit, holen, merken };
   }
 
+  const schreib = (k, v) => localStorage.setItem(k, v);
   // ---- Zusammenführen: Anfang (gleicher Block in gruppe.js aller Gruppen-Apps und in Jarvis/heute-apps.js, nur gemeinsam ändern) ----
   // Drei Stände: basis = zuletzt gemeinsamer Stand, lokal = dieses Gerät, fern = Gruppe. Jede Seite behält ihre Änderungen, auch Löschungen.
   // Haben beide dasselbe Feld geändert, gilt dieses Gerät; gelöscht gegen geändert: das Geänderte bleibt.
@@ -85,10 +86,9 @@
     if (roh == null) return undefined;
     try { return JSON.parse(roh, (k, v) => { if (typeof v !== 'string' || v.length <= 300) return v; const p = pruefwert(v); lang.set(p, v); return p; }); } catch (e) { return undefined; }
   };
+  const obj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
   const mischen = (basis, lokal, fern) => {
-    if (lokal === fern) return lokal;
     const lang = new Map(), texte = new WeakMap();
-    const obj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
     const S = (v) => { // Text zum Vergleichen, unabhängig von der Reihenfolge der Felder
       if (v === undefined) return '';
       if (v === null || typeof v !== 'object') return JSON.stringify(v);
@@ -96,22 +96,34 @@
       if (!t) { t = Array.isArray(v) ? '[' + v.map(S).join() + ']' : '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + S(v[k])).join() + '}'; texte.set(v, t); }
       return t;
     };
-    const eins = (b, l, f) => {
+    // Habit-Zähler (log/<Tag>/<Routine>, mehr als ein Haken): Beide Seiten haben gezählt, also zählen beide Änderungen
+    let zaehlt = null;
+    const zaehler = (p) => zaehlt && (p === '' || p === '/log' || /^\/log\/[^/]+$/.test(p) || (/^\/log\/[^/]+\/[^/]+$/.test(p) && zaehlt.has(p.split('/')[3])));
+    const eins = (b, l, f, p) => {
       const sb = S(b), sl = S(l), sf = S(f);
-      if (sl === sf || sf === sb) return l;
+      if (sf === sb) return l;
+      if (sl === sf && !zaehler(p)) return l;
       if (sl === sb) return f;
+      if (zaehler(p) && [b, l, f].every((x) => x === undefined || typeof x === 'number')) return Math.max(0, (l || 0) + (f || 0) - (b || 0)) || undefined;
       if (l === undefined) return f;
       if (f === undefined) return l;
-      if (Array.isArray(l) && Array.isArray(f)) return listen(Array.isArray(b) ? b : [], l, f);
+      // Feste Plätze (Finanzrechner: Name 1 und Name 2) einzeln vergleichen
+      if (/\/names$/.test(p) && [b, l, f].every((x) => Array.isArray(x) && x.length === l.length)) return l.map((x, i) => eins(b[i], x, f[i], p + '/' + i));
+      if (Array.isArray(l) && Array.isArray(f)) return listen(Array.isArray(b) ? b : [], l, f, p);
       if (obj(l) && obj(f)) {
+        // Zwei verschiedene Dinge am selben Platz (z. B. Tagesaufgabe): nicht mischen. Der neuere Tag gilt, dann das Erledigte, dann dieses Gerät
+        if (l.id != null && f.id != null && l.id !== f.id) {
+          if (typeof l.date === 'string' && typeof f.date === 'string' && l.date !== f.date) return l.date > f.date ? l : f;
+          return f.done && !l.done ? f : l;
+        }
         const alt = obj(b) ? b : {}, neu = {};
-        new Set([...Object.keys(f), ...Object.keys(l)]).forEach((k) => { const v = eins(alt[k], l[k], f[k]); if (v !== undefined) neu[k] = v; });
+        new Set([...Object.keys(f), ...Object.keys(l)]).forEach((k) => { const v = eins(alt[k], l[k], f[k], p + '/' + k); if (v !== undefined) neu[k] = v; });
         return neu;
       }
       if (b === undefined && typeof l === 'boolean' && typeof f === 'boolean') return l || f; // auf beiden neu: Haken bleibt
       return l;
     };
-    const listen = (b, l, f) => {
+    const listen = (b, l, f, p) => {
       // Einträge erkennen: am ersten Feld, das in allen drei Listen eindeutig ist, sonst am ganzen Inhalt
       const alle = [b, l, f];
       const feld = alle.every((a) => a.every(obj)) && ['id', 't', 'verfall', 'name'].find((n) => alle.every((a) => a.every((x) => x[n] != null) && new Set(a.map((x) => String(x[n]))).size === a.length));
@@ -127,70 +139,146 @@
       const [haupt, neben] = umsortiert ? [kl, kf] : [kf, kl];
       const folge = haupt.slice(), drin = new Set(haupt);
       neben.forEach((k, i) => { if (!drin.has(k)) { folge.splice(i ? folge.indexOf(neben[i - 1]) + 1 : 0, 0, k); drin.add(k); } });
-      return folge.map((k) => eins(mb.get(k), ml.get(k), mf.get(k))).filter((x) => x !== undefined);
+      return folge.map((k) => eins(mb.get(k), ml.get(k), mf.get(k), p + '/*')).filter((x) => x !== undefined);
     };
     const b = zerlegen(basis, lang), l = zerlegen(lokal, lang), f = zerlegen(fern, lang);
     if (l === undefined) return fern;
     if (f === undefined) return lokal;
+    if (b !== undefined && obj(l.log) && Array.isArray(l.routines)) zaehlt = new Set(l.routines.filter((r) => obj(r) && (r.limit || r.ziel > 1)).map((r) => String(r.id)));
     const sb = S(b), sl = S(l), sf = S(f);
-    if (sl === sf || sf === sb) return lokal;
+    if (sf === sb || (sl === sf && !zaehlt)) return lokal;
     if (sl === sb) return fern;
-    return JSON.stringify(eins(b, l, f), (k, v) => (typeof v === 'string' && lang.has(v) ? lang.get(v) : v));
+    return JSON.stringify(eins(b, l, f, ''), (k, v) => (typeof v === 'string' && lang.has(v) ? lang.get(v) : v));
   };
   const klein = (roh) => { const v = zerlegen(roh, new Map()); return v === undefined ? roh : JSON.stringify(v); };
+  // ---- Verlauf ----
+  // Verlauf = die letzten Stände dieses Geräts je App (gruppe.<App>.verlauf), jeder mit Kennung. Die Gruppe führt mit, welche Kennungen
+  // in ihrem Stand stecken: „spur“ = die letzten 200, „uhr“ = je Gerät die jüngste (reicht beliebig weit zurück).
+  // Basis zum Zusammenführen ist der jüngste eigene Stand, den die Gruppe kennt. Warum mehrere: Ein hängendes Gerät kann auch
+  // mehrere Speicherungen von hier überschreiben. Fehlt der Gruppe die jüngste eigene Kennung, wird neu zusammengeführt und gesendet.
+  const fernVon = (z) => {
+    const d = (z && z[0] && z[0].data) || {};
+    return { roh: typeof d.roh === 'string' ? d.roh : null, spur: Array.isArray(d.spur) ? d.spur : [], uhr: obj(d.uhr) ? d.uhr : {} };
+  };
+  const kennt = (d, id) => { // Kennung = Gerät.Zeit; ohne Kennung (alter Stand) gilt er als bekannt
+    if (!id || d.spur.includes(id)) return true;
+    if (d.spur.length < 200) return false;
+    const [wer, zeit] = id.split('.');
+    return !zeit || (d.uhr[wer] || 0) >= parseInt(zeit, 36);
+  };
+  const basisAus = (v, d) => { for (let i = v.e.length - 1; i >= 0; i--) if (kennt(d, v.e[i].id)) return JSON.stringify(v.e[i].s); return null; };
+  const ueberholt = (v, d) => { const e = v.e.filter((x) => x.eigen).pop(); return !!e && !kennt(d, e.id); };
+  const anhaengen = (v, id, eigen, roh) => {
+    const s = zerlegen(roh, new Map()); if (s === undefined) return;
+    const n = v.e.length - 1, i = id ? v.e.findIndex((x) => x.id === id) : n >= 0 && !v.e[n].id ? n : -1;
+    if (i < 0) v.e.push({ id: id || null, eigen: eigen ? 1 : 0, t: Date.now(), s: s });
+    else { v.e[i].s = s; if (!eigen) v.e[i].da = 1; }
+  };
+  // Jüngster Stand, der sicher in der Gruppe war. Er wird nie weggeräumt. Warum: Kommen mehrere Speicherungen hintereinander nicht an,
+  // bliebe sonst keine Basis übrig und Gelöschtes käme zurück.
+  const sicher = (e) => { for (let i = e.length - 1; i > 0; i--) if (!e[i].eigen || e[i].da) return i; return 0; };
+  const gesehen = (v, d) => { anhaengen(v, d.spur[d.spur.length - 1], false, d.roh); v.spur = d.spur; v.uhr = d.uhr; };
+  // Neuer eigener Stand: enthält alles, was Gruppe und Gerät kannten. teil = 'a' (App) oder 'j' (Jarvis), beide teilen sich den Speicher
+  const eigenerStand = (v, d, teil, roh) => {
+    if (d.roh != null) anhaengen(v, d.spur[d.spur.length - 1], false, d.roh);
+    let geraet = localStorage.getItem('gruppe.geraet');
+    if (!geraet) { geraet = Math.random().toString(36).slice(2, 8); try { schreib('gruppe.geraet', geraet); } catch (e) {} }
+    const wer = geraet + teil, uhr = Object.assign({}, v.uhr);
+    Object.keys(d.uhr).forEach((k) => { uhr[k] = Math.max(uhr[k] || 0, d.uhr[k]); });
+    uhr[wer] = Math.max(Date.now(), (uhr[wer] || 0) + 1);
+    const id = wer + '.' + uhr[wer].toString(36);
+    v.uhr = Object.fromEntries(Object.entries(uhr).sort((a, b) => b[1] - a[1]).slice(0, 60));
+    v.spur = [...new Set([...v.spur.filter((x) => !d.spur.includes(x)), ...d.spur])].concat(id).slice(-200);
+    anhaengen(v, id, true, roh);
+  };
+  const verlaufLesen = (app, code) => {
+    const hol = (k) => { try { return JSON.parse(localStorage.getItem('gruppe.' + app + k)); } catch (e) { return null; } };
+    let v = hol('.verlauf');
+    if (!v || v.code !== code || !Array.isArray(v.e)) v = { code: code, spur: [], uhr: {}, e: [] };
+    // Form vom 24.12.2026 (basis und sendung) übernehmen
+    const alt = localStorage.getItem('gruppe.' + app + '.basis'), s = hol('.sendung');
+    if (alt && alt.startsWith(code + '|')) {
+      const eigen = s && s.code === code ? s : null;
+      if (eigen && eigen.vor) { v.e.push({ id: null, eigen: 0, t: Date.now(), s: zerlegen(eigen.vor, new Map()) }); }
+      v.e.push({ id: eigen ? eigen.id : null, eigen: eigen ? 1 : 0, t: Date.now(), s: zerlegen(alt.slice(code.length + 1), new Map()) });
+      if (eigen) v.spur = v.spur.concat(eigen.id);
+      v.e = v.e.filter((x) => x.s !== undefined);
+    }
+    return v;
+  };
+  // Speicher voll: stufenweise Platz schaffen. Der Verlauf einer App mit ungesendeten Änderungen wird nie ganz gelöscht (außer der
+  // eigene als letztes Mittel, die Daten selbst gehen vor). Warum: Ohne Basis käme Gelöschtes zurück.
+  const raeumen = (stufe, app) => Object.keys(localStorage).forEach((k) => {
+    const m = /^gruppe\.(.+)\.(verlauf|basis|sendung)$/.exec(k); if (!m) return;
+    if (stufe > 0 && m[1] !== app && localStorage.getItem('gruppe.' + m[1] + '.offen') !== '1') return localStorage.removeItem(k);
+    if (stufe === 3 && m[1] === app) return localStorage.removeItem(k);
+    if (m[2] !== 'verlauf') return;
+    try {
+      const v = JSON.parse(localStorage.getItem(k));
+      const n = v.e.length - 1, i = sicher(v.e);
+      if (n > (stufe < 2 ? 1 : 0)) { v.e = stufe < 2 ? [v.e[i < n ? i : 0], v.e[n]] : [v.e[i]]; schreib(k, JSON.stringify(v)); }
+    } catch (e) { /* bleibt, wie er ist */ }
+  });
+  const ablegen = (app, k, wert, stufen) => {
+    for (let i = 0; i < (stufen || 4); i++) { try { return schreib(k, wert); } catch (e) { raeumen(i, app); } }
+    schreib(k, wert);
+  };
+  const verlaufSetzen = (app, v) => { // false = kein Platz, dann bleibt der ältere Verlauf stehen (auch er ist eine richtige Basis)
+    while (v.e.length > 2 && sicher(v.e) > 0 && Date.now() - v.e[1].t > 900000) v.e.shift();
+    while (v.e.length > 8 || (v.e.length > 2 && JSON.stringify(v).length > 150000)) v.e.splice(sicher(v.e) !== 1 ? 1 : v.e.length > 3 ? 2 : 0, 1);
+    try { ablegen(app, 'gruppe.' + app + '.verlauf', JSON.stringify(v), 2); } catch (e) { return false; }
+    ['.basis', '.sendung'].forEach((x) => localStorage.removeItem('gruppe.' + app + x));
+    return true;
+  };
+  const verlaufWeg = (app) => ['.verlauf', '.basis', '.sendung'].forEach((x) => localStorage.removeItem('gruppe.' + app + x));
+  // Vor der ersten Änderung ohne Verlauf (z. B. Start ohne Netz): Der unveränderte Stand auf dem Gerät ist der der Gruppe
+  const vorAenderung = (app, code, roh) => {
+    if (!code || roh == null || localStorage.getItem('gruppe.' + app + '.offen') === '1') return;
+    const v = verlaufLesen(app, code);
+    if (!v.e.length) { anhaengen(v, null, false, roh); verlaufSetzen(app, v); }
+  };
   // ---- Zusammenführen: Ende ----
 
   // Gruppen-Apps: Gruppe mit Code, wie gruppe.js in den Apps. Der Gerätespeicher gehört Jarvis und der App-Kopie gemeinsam;
-  // die aktive Gruppe steht unter gruppe.<App>.aktiv, der letzte gemeinsame Stand unter gruppe.<App>.basis und
-  // das letzte eigene Speichern unter gruppe.<App>.sendung (Erklärung in gruppe.js).
+  // die aktive Gruppe steht unter gruppe.<App>.aktiv, die letzten Stände unter gruppe.<App>.verlauf (Erklärung oben).
   function gruppenApp(app, key) {
-    const AKTIV = 'gruppe.' + app + '.aktiv', OFFEN = 'gruppe.' + app + '.offen', BASIS = 'gruppe.' + app + '.basis', SENDUNG = 'gruppe.' + app + '.sendung';
+    const AKTIV = 'gruppe.' + app + '.aktiv', OFFEN = 'gruppe.' + app + '.offen';
     const code = () => localStorage.getItem(AKTIV);
     const bereit = () => !!(code() && localStorage.getItem(key) != null);
-    const basisVon = (c) => { const v = localStorage.getItem(BASIS); return v && v.startsWith(c + '|') ? v.slice(c.length + 1) : null; };
-    const basisSetzen = (c, roh, sendung) => {
-      try {
-        if (sendung) localStorage.setItem(SENDUNG, JSON.stringify(sendung)); else localStorage.removeItem(SENDUNG);
-        localStorage.setItem(BASIS, c + '|' + klein(roh));
-      } catch (e) { localStorage.removeItem(BASIS); localStorage.removeItem(SENDUNG); }
-    };
-    // Ist der Speicher voll, geben die gemerkten Basis-Stände Platz frei: die Daten selbst gehen vor
-    const ablegen = (roh) => {
-      try { localStorage.setItem(key, roh); }
-      catch (e) { Object.keys(localStorage).filter((x) => /^gruppe\..+\.(basis|sendung)$/.test(x)).forEach((x) => localStorage.removeItem(x)); localStorage.setItem(key, roh); }
-    };
     // Immer erst den Stand der Gruppe holen, zusammenführen, dann senden. Warum: sonst überschreibt Jarvis die Einträge anderer Geräte.
     async function abgleich(versuch) {
       const c = code(); if (!c || localStorage.getItem(key) == null) return;
-      const marke = () => localStorage.getItem(BASIS) + '\n' + localStorage.getItem(SENDUNG);
+      const marke = () => ['.verlauf', '.basis', '.sendung'].map((x) => localStorage.getItem('gruppe.' + app + x)).join('\n');
       const vorher = marke();
       const z = await rpc('grp_lesen', { p_code: c, p_app: app });
       if (code() !== c || localStorage.getItem(key) == null) return;
       // Die App in einem anderen Tab war schneller: der geholte Stand kann veraltet sein, also neu holen
       if (marke() !== vorher) { if (versuch >= 3) throw new Error('belegt'); return abgleich(versuch + 1); }
-      const daten = (z && z[0] && z[0].data) || {}, fern = typeof daten.roh === 'string' ? daten.roh : null;
-      const spur = Array.isArray(daten.spur) ? daten.spur : [];
-      const lokal = localStorage.getItem(key);
-      // Eigenes letztes Speichern steht nicht in der Spur: nicht angekommen oder im selben Augenblick überschrieben, dann gilt der Stand davor
-      const s = L(SENDUNG), alt = s && s.code === c && !spur.includes(s.id) ? s : null;
-      if (localStorage.getItem(OFFEN) !== '1' && !alt) {
-        if (fern != null) { if (lokal !== fern) ablegen(fern); basisSetzen(c, fern); }
+      const fern = fernVon(z), lokal = localStorage.getItem(key), v = verlaufLesen(app, c);
+      if (localStorage.getItem(OFFEN) !== '1' && !ueberholt(v, fern)) {
+        if (fern.roh == null) return;
+        if (lokal !== fern.roh) ablegen(app, key, fern.roh);
+        gesehen(v, fern);
+        if (!verlaufSetzen(app, v)) verlaufWeg(app);
         return;
       }
-      const roh = fern == null ? lokal : mischen(alt ? alt.vor : basisVon(c), lokal, fern);
-      if (roh !== lokal) ablegen(roh);
-      const id = Math.random().toString(36).slice(2, 10);
-      basisSetzen(c, roh, { code: c, id, vor: fern == null ? null : klein(fern) });
-      localStorage.setItem(OFFEN, '1');
+      const roh = fern.roh == null ? lokal : mischen(basisAus(v, fern), lokal, fern.roh);
+      if (roh !== lokal) ablegen(app, key, roh);
+      eigenerStand(v, fern, 'j', roh);
+      const gemerkt = verlaufSetzen(app, v);
+      ablegen(app, OFFEN, '1');
       const stand = marke();
-      await rpc('grp_speichern', { p_code: c, p_app: app, p_data: { roh, spur: spur.concat(id).slice(-200) } });
-      if (code() === c && marke() === stand && localStorage.getItem(key) === roh) localStorage.setItem(OFFEN, '0');
+      await rpc('grp_speichern', { p_code: c, p_app: app, p_data: { roh, spur: v.spur, uhr: v.uhr } });
+      if (code() !== c || marke() !== stand) return;
+      if (!gemerkt) verlaufWeg(app);
+      if (localStorage.getItem(key) === roh) localStorage.setItem(OFFEN, '0');
     }
     // Nacheinander: zwei überlappende Abgleiche würden sich gegenseitig alte Stände unterschieben
     let reiheApp = Promise.resolve();
     const holen = () => { const p = reiheApp.then(() => abgleich(0)); reiheApp = p.catch(() => {}); return p; };
+    const vorher = () => vorAenderung(app, code(), localStorage.getItem(key));
     const merken = () => { if (code()) localStorage.setItem(OFFEN, '1'); };
-    return { bereit, holen, merken };
+    return { bereit, holen, merken, vorher };
   }
 
   // Kochbuch: allgemeiner Gruppenschutz wie Haus-Cockpit und Finanzrechner
@@ -200,10 +288,20 @@
   const paar = (() => {
     const key = 'ziele.partner.v1';
     async function senden() {
-      const g = L(key), gesendet = JSON.stringify(g.ziele);
+      let g = L(key);
+      // Erst nachsehen und zusammenführen, wie partner.js in der App. Warum: td_push ersetzt die ganze Liste
+      const da = await rpc('td_pull', { p_id: g.id, p_code: g.code });
+      if (da.error) throw new Error(da.error);
+      const id = g.id; g = L(key); if (!g || g.id !== id) return;
+      if (da.updated_at !== g.at && da.data && Array.isArray(da.data.ziele)) {
+        g.ziele = JSON.parse(mischen(g.basis ? '{"ziele":' + g.basis + '}' : null, JSON.stringify({ ziele: g.ziele }), JSON.stringify({ ziele: da.data.ziele }))).ziele;
+        g.basis = JSON.stringify(da.data.ziele); g.at = da.updated_at; S(key, g);
+      }
+      const gesendet = JSON.stringify(g.ziele);
       const r = await rpc('td_push', { p_id: g.id, p_code: g.code, p_data: { ziele: g.ziele } });
       if (r.error) throw new Error(r.error);
-      const jetzt = L(key); jetzt.at = r.updated_at; jetzt.dirty = JSON.stringify(jetzt.ziele) !== gesendet; S(key, jetzt);
+      const jetzt = L(key); if (!jetzt || jetzt.id !== id) return;
+      jetzt.at = r.updated_at; jetzt.basis = gesendet; jetzt.dirty = JSON.stringify(jetzt.ziele) !== gesendet; S(key, jetzt);
     }
     async function holen() {
       const g = L(key); if (!g) return;
@@ -211,7 +309,7 @@
       const r = await rpc('td_pull', { p_id: g.id, p_code: g.code });
       const jetzt = L(key);
       if (r.error || !jetzt || jetzt.dirty || !r.data || !r.data.ziele || r.updated_at === jetzt.at) return;
-      jetzt.ziele = r.data.ziele; jetzt.at = r.updated_at; if (r.name) jetzt.name = r.name; S(key, jetzt);
+      jetzt.ziele = r.data.ziele; jetzt.basis = JSON.stringify(r.data.ziele); jetzt.at = r.updated_at; if (r.name) jetzt.name = r.name; S(key, jetzt);
     }
     const merken = () => { const g = L(key); g.dirty = true; S(key, g); };
     return { bereit: () => !!L(key), holen, merken };
@@ -259,6 +357,7 @@
       if (a) await frisch(a);
       const d = L(key) || (standard && standard());
       if (!d || tun(d) === false) return zeichnen();
+      if (a && a.vorher) a.vorher();
       if (!S(key, d)) return;
       if (a) a.merken();
       zeichnen();
@@ -319,7 +418,8 @@
       const p = PERIODE[r.bereich]();
       if (r.zuletzt === p || (r.bereich === 'tag' && !faellig(r.regel))) return;
       const fest = 'r-' + r.id + '-' + p;   // feste ID wie in der App: zwei Geräte legen dasselbe Ziel an, nicht zwei
-      const z = { id: db.ziele.some((x) => x.id === fest) ? uid() : fest, text: r.text, bereich: r.bereich, periode: p, erledigt: false, erstellt: Date.now() + db.ziele.length, routine: r.id };
+      if (db.ziele.some((x) => x.id === fest) || (db.weg || []).includes(fest)) { r.zuletzt = p; neu = true; return; }   // schon da oder schon gelöscht
+      const z = { id: fest, text: r.text, bereich: r.bereich, periode: p, erledigt: false, erstellt: Date.now() + db.ziele.length, routine: r.id };
       if (r.bereich === 'tag' && r.dauer) z.dauer = r.dauer;
       if (r.uhr) z.uhr = r.uhr;
       db.ziele.push(z); r.zuletzt = p; neu = true;
@@ -343,7 +443,7 @@
           if (!an(b)) return;
           const p = PERIODE[b]();
           // Wer „Offenes mitnehmen“ eingeschaltet hat, sieht Liegengebliebenes auch hier
-          const alle = db.ziele.filter((z) => z.bereich === b && (z.periode === p || (b === 'tag' && db.autoMorgen && !z.routine && !z.erledigt && z.periode < p)))
+          const alle = db.ziele.filter((z) => !(db.weg || []).includes(z.id) && z.bereich === b && (z.periode === p || (b === 'tag' && db.autoMorgen && !z.routine && !z.erledigt && z.periode < p)))
             .sort((x, y) => (x.erledigt - y.erledigt) || (x.erstellt - y.erstellt));
           const offen = alle.filter((z) => !z.erledigt).length;
           stand.push(titel.replace('Diese ', '').replace('Dieser ', '') + ' ' + (alle.length - offen) + '/' + alle.length);
@@ -369,9 +469,9 @@
             const platz = (z) => (z.bereich && z.periode === PERIODE[z.bereich]() ? { tag: 'Heute', woche: 'Woche', monat: 'Monat' }[z.bereich] : 'Pool');
             const liste = (g.ziele || []).filter((z) => !(z.erledigt && z.bereich && z.periode !== PERIODE[z.bereich]())).sort((x, y) => (x.erledigt - y.erledigt) || (x.erstellt - y.erstellt));
             stand.push('Paar ' + liste.filter((z) => !z.erledigt).length + ' offen');
-            inhalt.push(...kurzListe('todo-paar', liste.map((z) => haken(z.text, !!z.erledigt, (neu) => aendern(paar, 'ziele.partner.v1', (d) => {
+            inhalt.push(...kurzListe('todo-paar', liste.map((z) => haken(z.text, !!z.erledigt, (neu) => aendern(paar, 'ziele.partner.v1', (d) => { if (!d.dirty && !d.basis) d.basis = JSON.stringify(d.ziele);
               const x = d.ziele.find((y) => y.id === z.id); if (!x) return false; x.erledigt = neu;
-            }), platz(z)))), eingabe('todo-paar', 'Neues gemeinsames Ziel', (text) => aendern(paar, 'ziele.partner.v1', (d) => {
+            }), platz(z)))), eingabe('todo-paar', 'Neues gemeinsames Ziel', (text) => aendern(paar, 'ziele.partner.v1', (d) => { if (!d.dirty && !d.basis) d.basis = JSON.stringify(d.ziele);
               d.ziele.push({ id: uid(), text: text.slice(0, 200), bereich: null, periode: null, erledigt: false, erstellt: Date.now() });
             })));
           }
