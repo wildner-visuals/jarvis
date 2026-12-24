@@ -1,56 +1,183 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const bau = (tag, klasse, text) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (text) e.textContent = text; return e; };
+let aktiv = null;   // Text aus der Liste; null = eigenes Skript
+
 for (const id of ['text', 'tempo', 'groesse']) {
   const el = $(id);
   el.value = localStorage.getItem(id) ?? el.value;
   el.addEventListener('input', () => { localStorage.setItem(id, el.value); anzeige(); if (id === 'text') schaetzen(); });
 }
+$('folgt').checked = localStorage.getItem('prompter.folgt') !== 'nein';
+$('folgt').onchange = () => localStorage.setItem('prompter.folgt', $('folgt').checked ? 'ja' : 'nein');
 function anzeige() {
   // important: die Zoomsperre setzt Eingabefelder sonst auf 16px
   for (const el of [$('text'), $('lauf')]) el.style.setProperty('font-size', $('groesse').value + 'px', 'important');
 }
 anzeige();
 
+const skript = () => aktiv ? aktiv.szenen.map((s) => s.text).join('\n\n') : $('text').value;
 // Sprechzeit: etwa 2,5 Wörter je Sekunde, [Bildwünsche] zählen nicht
+const woerter = (t) => t.replace(/\[[^\]]*\]/g, ' ').split(/\s+/).filter(Boolean).length;
 function schaetzen() {
-  const n = $('text').value.replace(/\[[^\]]*\]/g, ' ').split(/\s+/).filter(Boolean).length;
-  const s = Math.round(n / 2.5);
+  if (document.body.dataset.z === 'liste') { $('info').textContent = ''; return; }
+  const n = woerter(skript()), s = Math.round(n / 2.5);
   $('info').innerHTML = n ? `<span${s > 60 ? ' class="lang"' : ''}>${n} Wörter · ca. ${mmss(s)}${s > 60 ? ' · länger als ein Short' : ''}</span>` : 'Tipp: [Kaffee] vor einem Satz wünscht dieses Bild.';
 }
 
-// Pegel: zeigt, ob das Mikrofon dich hört
-let audio, pegelTakt, spitze = 0;
+/* ---------- Liste ---------- */
+const STATUS = { offen: 'Nicht eingesprochen', eingesprochen: 'Eingesprochen', erledigt: 'Erledigt' };
+const ZEICHEN = { offen: '', eingesprochen: '🎙', erledigt: '✓' };
+const WEITER = { offen: 'eingesprochen', eingesprochen: 'erledigt', erledigt: 'offen' };
+const STAND = { gesendet: 'Unterwegs zum Mac', laeuft: 'Dein Mac baut das Video', fertig: 'Video mit deiner Stimme ist fertig', fehler: 'Hat nicht geklappt' };
+let texte = [], lage = null, erledigtOffen = false;
+try { texte = JSON.parse(localStorage.getItem('prompter.texte') || '[]'); } catch { /* unlesbar: neu laden */ }
+
+function zeile(t) {
+  const li = bau('li', 'eintrag ' + t.status), haken = bau('button', 'haken', ZEICHEN[t.status]), auf = bau('button', 'oeffnen');
+  haken.setAttribute('aria-label', `${STATUS[t.status]}. Antippen für: ${STATUS[WEITER[t.status]]}`);
+  haken.onclick = () => abhaken(t);
+  const sek = Math.round(woerter(t.szenen.map((s) => s.text).join(' ')) / 2.5);
+  auf.append(bau('b', '', t.titel), bau('small', '', [t.kanal, 'ca. ' + mmss(sek), t.hinweis].filter(Boolean).join(' · ')), bau('small', 'status', STATUS[t.status]));
+  if (t.verarbeitung) auf.append(bau('small', 'stand ' + t.verarbeitung, STAND[t.verarbeitung] + (t.meldung ? ': ' + t.meldung : '')));
+  auf.onclick = () => oeffnen(t);
+  li.append(haken, auf);
+  return li;
+}
+function karte(titel, text, ...mehr) {
+  const k = bau('div', 'karte');
+  k.append(bau('h2', '', titel), bau('p', '', text), ...mehr);
+  return k;
+}
+function anmeldung() {
+  const f = bau('form', 'karte'), name = bau('input'), pw = bau('input'), los = bau('button', 'gold', 'Anmelden'), m = bau('p', 'rot');
+  Object.assign(name, { placeholder: 'Name', autocomplete: 'username', autocapitalize: 'none', required: true });
+  Object.assign(pw, { placeholder: 'Passwort', type: 'password', autocomplete: 'current-password', required: true });
+  name.setAttribute('aria-label', 'Name'); pw.setAttribute('aria-label', 'Passwort');
+  f.append(bau('h2', '', 'Anmelden'), bau('p', '', 'Mit demselben Namen und Passwort wie in Jarvis. Danach siehst du deine Texte.'), name, pw, m, los);
+  f.onsubmit = async (e) => {
+    e.preventDefault(); los.disabled = true; m.textContent = '';
+    try { await Daten.anmelden(name.value, pw.value); lage = null; await laden(); }
+    catch (x) { m.textContent = x.art === 'anmelden' ? 'Name oder Passwort stimmt nicht.' : x.message; }
+    los.disabled = false;
+  };
+  return f;
+}
+function zeichnen() {
+  const box = $('liste'), teile = [];
+  if (lage?.art === 'anmelden') { if (!box.querySelector('form')) box.replaceChildren(anmeldung()); return; }
+  if (lage?.art === 'einrichten') teile.push(karte('Datenbank noch nicht eingerichtet', 'Es fehlt noch ein Schritt am Mac: Die Datei supabase-prompter.sql einmal in Supabase einfügen und ausführen. Danach erscheinen hier die Texte. Dein eigenes Skript kannst du unten schon aufnehmen.'));
+  else if (lage) teile.push(bau('p', 'hinweis', lage.message + (texte.length ? ' Du siehst den letzten Stand.' : '')));
+  const gruppe = (s) => texte.filter((t) => t.status === s);
+  for (const [s, titel] of [['offen', 'Zum Einsprechen'], ['eingesprochen', 'Eingesprochen']]) {
+    const g = gruppe(s);
+    if (!g.length) continue;
+    const ul = bau('ul'); ul.append(...g.map(zeile));
+    teile.push(bau('h2', '', `${titel} (${g.length})`), ul);
+  }
+  const fertig = gruppe('erledigt');
+  if (fertig.length) {
+    const d = bau('details'), ul = bau('ul');
+    d.open = erledigtOffen; d.ontoggle = () => { erledigtOffen = d.open; };
+    ul.append(...fertig.map(zeile)); d.append(bau('summary', '', `Erledigt (${fertig.length})`), ul);
+    teile.push(d);
+  }
+  if (!lage && !gruppe('offen').length) teile.unshift(karte('Nichts offen', 'Gerade gibt es keinen Text zum Einsprechen. Neue Texte erscheinen hier von selbst.'));
+  box.replaceChildren(...teile);
+}
+async function laden() {
+  try {
+    texte = await Daten.texte(); lage = null;
+    localStorage.setItem('prompter.texte', JSON.stringify(texte));
+  } catch (e) { lage = e; }
+  if (document.body.dataset.z === 'liste') zeichnen();
+}
+async function abhaken(t) {
+  const alt = t.status;
+  t.status = WEITER[alt]; zeichnen();
+  try { await Daten.status(t.id, t.status); lage = null; } catch (e) { t.status = alt; lage = e; zeichnen(); }
+}
+function oeffnen(t) {
+  aktiv = t; laufText(skript()); $('lauf').scrollTop = 0;
+  zustand('bereit'); schaetzen();
+}
+$('frei').onclick = () => { aktiv = null; zustand('bereit'); schaetzen(); };
+$('zurliste').onclick = () => {
+  if (document.body.dataset.z === 'pruefen' && !gesichert && !confirm('Die Aufnahme ist noch nicht gesendet. Trotzdem verwerfen?')) return;
+  testEnde(); $('hoeren').pause(); aktiv = null; zustand('liste'); zeichnen(); laden();
+};
+// Stand der Verarbeitung nachladen, solange die Liste offen ist
+const auffrischen = () => { if (!document.hidden && document.body.dataset.z === 'liste' && lage?.art !== 'anmelden') laden(); };
+setInterval(auffrischen, 30000);
+document.addEventListener('visibilitychange', auffrischen);
+
+/* ---------- Wellenform ---------- */
+// Zeigt die letzten Sekunden als Balken. Rot = übersteuert, blass = Stille.
+let audio, pegelTakt, spitze = 0, laut = 0, zuletztLaut = 0, jeLaut = false;
 function pegelStart(mik) {
   audio = new (window.AudioContext || window.webkitAudioContext)();
-  const an = audio.createAnalyser(), werte = new Uint8Array(an.fftSize);
+  audio.resume?.();
+  const an = audio.createAnalyser(); an.fftSize = 2048;
+  const werte = new Uint8Array(an.fftSize), balken = [], c = $('welle'), g = c.getContext('2d');
   audio.createMediaStreamSource(mik).connect(an);
-  spitze = 0;
-  $('pegel').hidden = false;
-  const f = () => {
-    an.getByteTimeDomainData(werte);
-    const laut = werte.reduce((m, v) => Math.max(m, Math.abs(v - 128)), 0) / 128;
-    if (document.body.dataset.z === 'laeuft') spitze = Math.max(spitze, laut);
-    $('pegel').firstChild.style.transform = `scaleX(${Math.min(1, laut * 1.6)})`;
+  spitze = laut = 0; jeLaut = false; zuletztLaut = performance.now();
+  let boden = 0.02, naechster = 0;
+  $('ton').hidden = false;
+  const farbe = (n) => getComputedStyle(document.documentElement).getPropertyValue(n);
+  const gold = farbe('--gold'), rot = farbe('--rot'), leise = farbe('--leise');
+  const f = (t) => {
     pegelTakt = requestAnimationFrame(f);
+    an.getByteTimeDomainData(werte);
+    laut = Math.max(laut, werte.reduce((m, v) => Math.max(m, Math.abs(v - 128)), 0) / 128);
+    if (t < naechster) return;
+    naechster = t + 40;
+    // Grundrauschen lernt langsam nach oben und schnell nach unten, Sprache liegt deutlich darüber
+    boden = laut < boden ? laut * 0.3 + boden * 0.7 : Math.min(boden * 1.004 + 0.00002, 0.1);
+    const spricht = laut > Math.max(0.03, boden * 3);
+    if (spricht) { zuletztLaut = t; jeLaut = true; }
+    if (document.body.dataset.z === 'laeuft') spitze = Math.max(spitze, laut);
+    const b = c.clientWidth, h = c.clientHeight, dpr = Math.min(devicePixelRatio || 1, 3);
+    if (c.width !== Math.round(b * dpr)) { c.width = Math.round(b * dpr); c.height = Math.round(h * dpr); }
+    balken.push([laut, spricht]); while (balken.length > b / 5) balken.shift();
+    laut = 0;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, b, h);
+    balken.forEach(([l, s], i) => {
+      const hoch = Math.max(2, Math.min(1, Math.sqrt(l) * 1.1) * h);
+      g.fillStyle = l > 0.97 ? rot : s ? gold : leise;
+      g.fillRect(b - (balken.length - i) * 5, (h - hoch) / 2, 3, hoch);
+    });
   };
-  f();
+  pegelTakt = requestAnimationFrame(f);
 }
 function pegelEnde() {
   cancelAnimationFrame(pegelTakt);
-  audio?.close();
-  $('pegel').hidden = true;
+  audio?.close(); audio = null;
+  $('ton').hidden = true;
 }
+
+/* ---------- Mikrofontest: zeigt Name und Ausschlag, nimmt nichts auf ---------- */
+let test = null, testet = false;
+function testEnde() {
+  if (!test) return;
+  test.getTracks().forEach((t) => t.stop()); test = null;
+  pegelEnde(); $('mik').setAttribute('aria-pressed', 'false');
+}
+$('mik').onclick = async () => {
+  if (test) { testEnde(); return; }
+  if (testet || startet) return;
+  testet = true;
+  try { test = await mikrofon(); } catch { keinMikrofon(); }
+  testet = false;
+  if (!test) return;
+  $('tonname').textContent = `Test: ${mikName(test)}. Sprich etwas, es wird nichts aufgenommen.`;
+  $('mik').setAttribute('aria-pressed', 'true');
+  pegelStart(test);
+};
 
 // Bildwünsche im laufenden Text golden und klein
 function laufText(text) {
-  $('lauf').replaceChildren(...text.split(/(\[[^\]]*\])/).map((t) => {
-    if (!t.startsWith('[')) return document.createTextNode(t);
-    const s = document.createElement('span');
-    s.className = 'wunsch';
-    s.textContent = '▣ ' + t.slice(1, -1) + ' ';
-    return s;
-  }));
+  $('lauf').replaceChildren(...text.split(/(\[[^\]]*\])/).map((t) => t.startsWith('[') ? bau('span', 'wunsch', '▣ ' + t.slice(1, -1) + ' ') : document.createTextNode(t)));
 }
 
 // Angeschlossenes Mikrofon (Funk, USB) vor dem eingebauten nehmen. Ohne Echo- und Rauschfilter:
@@ -58,6 +185,7 @@ function laufText(text) {
 const ROH = { echoCancellation: false, noiseSuppression: false };
 const EINGEBAUT = /iphone|ipad|macbook|built-?in|internal|integriert|eingebaut/i;
 const KEIN_MIK = /virtual|blackhole|aggregate|teams|zoom/i;
+const mikName = (m) => m.getAudioTracks()[0].label || 'Mikrofon';
 async function mikrofon() {
   const erst = await navigator.mediaDevices.getUserMedia({ audio: ROH });
   const name = erst.getAudioTracks()[0].label;
@@ -71,23 +199,29 @@ async function mikrofon() {
 }
 
 const zeig = (html) => { $('di').innerHTML = html; $('d').showModal(); };
-$('hilfe').onclick = () => zeig('<h2>So gehts</h2><ol><li>Skript einfügen. Mit [Kaffee] vor einem Satz wünschst du dir dieses Bild.</li><li>Externes Mikrofon vorher anschließen. Sein Name steht beim Aufnehmen unten.</li><li>Aufnehmen. Ein Tipp auf den Text hält ihn an. Verspricht man sich, den Satz einfach neu anfangen.</li><li>Stopp, anhören, Senden.</li><li>„In Dateien sichern“ → iCloud Drive → Daily Vlog → Voiceover.</li></ol>');
-$('neu').onclick = () => zeig('<h2>Neu (24.12.2026)</h2><p>Ein angeschlossenes Mikrofon (Funk oder USB) wird automatisch genommen. Unten steht, welches gerade aufnimmt.</p><h2>22.12.2026</h2><p>Beim Schreiben schimmert deine Stimme als Wellenform durch. Beim Ablesen bleibt die Fläche ruhig.</p><p>Neues Aussehen, Countdown, Querformat.</p><p>Bildwünsche in [Klammern], Sprechzeit und Pegelanzeige.</p>');
+const keinMikrofon = () => zeig('<h2>Kein Mikrofon</h2><p>Bitte den Zugriff in den Einstellungen erlauben.</p>');
+$('hilfe').onclick = () => zeig('<h2>So gehts</h2><ol><li>In der Liste stehen die Texte, die du einsprechen sollst. Der Kreis links hakt ab: nicht eingesprochen, eingesprochen, erledigt.</li><li>Externes Mikrofon anschließen und auf 🎙 tippen. Du siehst seinen Namen und deinen Ausschlag, aufgenommen wird dabei nichts.</li><li>Text antippen, dann Aufnehmen. Der Text läuft weiter, solange du sprichst. Ein Tipp auf den Text hält ihn an.</li><li>Versprochen? Den ganzen Satz einfach noch einmal sagen, die letzte Fassung zählt.</li><li>Stopp, anhören, „Aufnahme senden“. Dein Mac baut das Video mit deiner Stimme. Schickst du nichts, bleibt die Fassung mit Thorsten.</li></ol><h2>Eigenes Skript</h2><p>Unten in der Liste. Mit [Kaffee] vor einem Satz wünschst du dir dieses Bild. Teilen, „In Dateien sichern“, dann iCloud Drive → Daily Vlog → Voiceover.</p>');
+$('neu').onclick = () => zeig('<h2>Neu (24.12.2026)</h2><p>Die App öffnet jetzt mit einer Liste deiner Texte zum Abhaken.</p><p>Mit 🎙 testest du das Mikrofon. Beim Test und beim Sprechen siehst du deine Stimme als Wellenform.</p><p>Der Text wartet, wenn du eine Pause machst (abschaltbar).</p><p>„Aufnahme senden“ schickt deine Stimme an den Mac, der sie in das Video einbaut.</p><p>Ein angeschlossenes Mikrofon (Funk oder USB) wird automatisch genommen.</p><h2>22.12.2026</h2><p>Neues Aussehen, Countdown, Querformat, Bildwünsche in [Klammern] und Sprechzeit.</p>');
 
-let rec, datei, takt, sperre, uhr, abbruch, pause = false, startet = false;
+/* ---------- Aufnahme ---------- */
+let rec, datei, takt, sperre, uhr, abbruch, pause = false, startet = false, gesichert = true, mikro = '';
 // Tipp auf den Text hält den Lauf an und setzt ihn fort
-$('lauf').onclick = () => { pause = !pause; };
+$('lauf').onclick = () => { if (document.body.dataset.z === 'laeuft') pause = !pause; };
 function rollen() {
-  const box = $('lauf');
-  let alt = performance.now(), pos = 0;
+  const box = $('lauf'), start = performance.now();
+  let alt = start, pos = 0;
   box.scrollTop = 0;
   pause = false;
-  const f = (t) => { if (!pause) pos += $('tempo').value * (t - alt) / 1000; alt = t; box.scrollTop = pos; takt = requestAnimationFrame(f); };
+  const f = (t) => {
+    // Wartet bei Sprechpausen. Hört die App nach 5 Sekunden noch gar nichts, läuft der Text trotzdem.
+    const wartet = $('folgt').checked && (jeLaut ? t - zuletztLaut > 900 : t - start < 5000);
+    if (!pause && !wartet) pos += $('tempo').value * Math.max(0, t - alt) / 1000;
+    alt = t; box.scrollTop = pos; takt = requestAnimationFrame(f);
+  };
   takt = requestAnimationFrame(f);
 }
 
 function fertig(teile, mik) {
-  const mikName = mik.getAudioTracks()[0].label || 'Mikrofon';
   mik.getTracks().forEach((t) => t.stop());
   cancelAnimationFrame(takt);
   clearInterval(uhr);
@@ -97,12 +231,13 @@ function fertig(teile, mik) {
   const name = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
   datei = [
     new File(teile, name + (typ.includes('mp4') ? '.m4a' : '.webm'), { type: typ }),
-    new File([$('text').value], name + '.txt', { type: 'text/plain' }),
+    new File([skript()], name + '.txt', { type: 'text/plain' }),
   ];
+  gesichert = false;
   URL.revokeObjectURL($('hoeren').src);
   $('hoeren').src = URL.createObjectURL(datei[0]);
-  $('info').textContent = spitze < 0.08 ? '⚠️ Sehr leise. Näher ans Mikrofon und neu aufnehmen.' : 'Pegel gut. Anhören, dann Senden.';
-  $('info').append(` · 🎙 ${mikName}`);
+  $('info').textContent = spitze < 0.08 ? '⚠️ Sehr leise. Näher ans Mikrofon und neu aufnehmen.' : spitze > 0.98 ? '⚠️ Übersteuert. Etwas weiter weg und neu aufnehmen.' : 'Pegel gut. Anhören, dann senden.';
+  $('info').append(` · 🎙 ${mikro}`);
   zustand('pruefen');
 }
 
@@ -117,52 +252,73 @@ async function countdown() {
   return true;
 }
 
-// bereit | countdown | laeuft | pruefen
+// liste | bereit | countdown | laeuft | pruefen
 function zustand(z) {
   document.body.dataset.z = z;
-  const vorn = z === 'laeuft' || z === 'countdown';
-  $('text').hidden = vorn;
-  $('lauf').hidden = $('marke').hidden = !vorn;
+  const vorn = z === 'laeuft' || z === 'countdown', liste = z === 'liste';
+  $('liste').hidden = $('frei').hidden = !liste;
+  $('text').hidden = vorn || liste || !!aktiv;
+  $('lauf').hidden = liste || !(vorn || aktiv);
+  $('marke').hidden = !vorn;
   $('zahl').hidden = z !== 'countdown';
+  $('regler').hidden = $('auf').hidden = liste;
+  $('folgen').hidden = z !== 'bereit';
+  $('zurliste').hidden = liste || vorn;
   $('hoeren').hidden = $('teilen').hidden = z !== 'pruefen';
-  $('auf').querySelector('span').textContent = { bereit: 'Aufnehmen', countdown: 'Abbrechen', laeuft: 'Stopp', pruefen: 'Neu aufnehmen' }[z];
+  $('senden').hidden = z !== 'pruefen' || !aktiv;
+  $('auf').querySelector('span').textContent = { bereit: 'Aufnehmen', countdown: 'Abbrechen', laeuft: 'Stopp', pruefen: 'Neu' }[z] || '';
 }
 
 $('auf').onclick = async () => {
   if (rec?.state === 'recording') { rec.stop(); return; }
   if (document.body.dataset.z === 'countdown') { abbruch = true; return; }
-  if (startet) return;
+  if (startet || testet) return;
   startet = true;
+  testEnde();
   let mik;
-  try { mik = await mikrofon(); }
-  catch { startet = false; zeig('<h2>Kein Mikrofon</h2><p>Bitte den Zugriff in den Einstellungen erlauben.</p>'); return; }
+  try { mik = await mikrofon(); } catch { startet = false; keinMikrofon(); return; }
   const teile = [];
-  rec = new MediaRecorder(mik);
-  const mikName = mik.getAudioTracks()[0].label || 'Mikrofon';
-  $('info').textContent = '🎙 ' + mikName;
+  rec = new MediaRecorder(mik, { audioBitsPerSecond: 128000 });
+  mikro = mikName(mik);
+  $('tonname').textContent = 'Aufnahme mit: ' + mikro;
   rec.ondataavailable = (e) => teile.push(e.data);
   rec.onstop = () => fertig(teile, mik);
   startet = false;
-  laufText($('text').value);
+  laufText(skript());
+  $('lauf').scrollTop = 0;
   pegelStart(mik);
-  if (!await countdown()) { mik.getTracks().forEach((t) => t.stop()); pegelEnde(); schaetzen(); zustand('bereit'); return; }
+  if (!await countdown()) { mik.getTracks().forEach((t) => t.stop()); pegelEnde(); zustand('bereit'); schaetzen(); return; }
   zustand('laeuft');
   rec.start();
   const start = Date.now();
-  const tick = () => {
-    const b = document.createElement('b');
-    b.textContent = `● ${mmss((Date.now() - start) / 1000)}`;
-    $('info').replaceChildren(b, ` · 🎙 ${mikName}`);
-  };
+  const tick = () => $('info').replaceChildren(bau('b', '', `● ${mmss((Date.now() - start) / 1000)}`), aktiv ? aktiv.titel : '');
   tick(); uhr = setInterval(tick, 500);
   rollen();
   sperre = await navigator.wakeLock?.request('screen').catch(() => null);
 };
 
-$('teilen').onclick = async () => {
-  if (navigator.canShare?.({ files: datei })) { await navigator.share({ files: datei }).catch(() => {}); return; }
-  for (const f of datei) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); }
+$('senden').onclick = async () => {
+  const knopf = $('senden'), t = aktiv;
+  knopf.disabled = $('auf').disabled = $('zurliste').disabled = true;
+  knopf.textContent = 'Wird gesendet …';
+  try {
+    await Daten.senden(t.id, datei[0], mikro);
+    gesichert = true;
+    Object.assign(t, { status: 'eingesprochen', verarbeitung: 'gesendet', meldung: '' });
+    $('hoeren').pause(); aktiv = null; zustand('liste'); zeichnen(); laden();
+    zeig('<h2>Gesendet</h2><p>Dein Mac holt die Aufnahme und baut sie in das Video ein. Den Stand siehst du in der Liste.</p>');
+  } catch (e) {
+    $('info').textContent = `⚠️ Nicht gesendet: ${e.message} Die Aufnahme ist noch da. Nochmal senden oder teilen.`;
+  }
+  knopf.disabled = $('auf').disabled = $('zurliste').disabled = false;
+  knopf.textContent = 'Aufnahme senden';
 };
-zustand('bereit');
-schaetzen();
+$('teilen').onclick = async () => {
+  if (navigator.canShare?.({ files: datei })) { await navigator.share({ files: datei }).then(() => { gesichert = true; }, () => {}); return; }
+  for (const f of datei) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); }
+  gesichert = true;
+};
+zustand('liste');
+zeichnen();
+laden();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

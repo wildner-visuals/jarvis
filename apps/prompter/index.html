@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self' https://xgutbeabqmyvmvlgqlwu.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Daily Prompter</title>
 <link rel="apple-touch-icon" href="icon.png">
@@ -10,33 +10,44 @@
 <link rel="stylesheet" href="style.css">
 <script src="../../zurueck.js" defer></script>
 </head>
-<body>
+<body data-z="liste">
 <header>
+  <button id="zurliste">‹ Texte</button>
   <h1>Daily <span>Prompter</span></h1>
+  <button id="mik" class="rund" aria-label="Mikrofon testen" aria-pressed="false">🎙</button>
   <button id="neu" class="rund" aria-label="Neuigkeiten">✦</button>
   <button id="hilfe" class="rund" aria-label="Hilfe">?</button>
 </header>
 <main>
+  <section id="liste" aria-live="polite"></section>
   <textarea id="text" aria-label="Skript" placeholder="Dein Skript für heute …&#10;&#10;[Kaffee] Der Morgen startet ruhig."></textarea>
   <div id="lauf" hidden></div>
   <div id="marke" hidden></div>
   <div id="zahl" hidden></div>
 </main>
+<div id="ton" hidden>
+  <canvas id="welle" aria-hidden="true"></canvas>
+  <p id="tonname"></p>
+</div>
 <p id="info"></p>
 <footer>
-  <div id="pegel" hidden title="Mikrofon-Pegel"><i></i></div>
   <div id="regler">
     <label>Tempo<input id="tempo" type="range" min="10" max="120" value="35"></label>
     <label>Schrift<input id="groesse" type="range" min="20" max="52" value="30"></label>
   </div>
+  <label id="folgen"><input id="folgt" type="checkbox" checked>Text wartet, wenn ich nicht spreche</label>
   <audio id="hoeren" controls hidden></audio>
   <div id="knoepfe">
     <button id="auf"><i></i><span>Aufnehmen</span></button>
-    <button id="teilen" hidden>Senden ↑</button>
+    <button id="senden" hidden>Aufnahme senden</button>
+    <button id="teilen" hidden>Teilen</button>
+    <button id="frei">Eigenes Skript aufnehmen</button>
   </div>
 </footer>
 <dialog id="d"><div id="di"></div><form method="dialog"><button>Verstanden</button></form></dialog>
 <script src="zoomsperre.js"></script>
+<script src="config.js"></script>
+<script src="daten.js"></script>
 <script src="app.js"></script>
 <script src="szene.js" data-szene="stimme" data-farben="--gold,--rot" defer></script>
 </body>

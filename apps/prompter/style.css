@@ -58,8 +58,6 @@ audio{height:44px}
 /* Bildwünsche, Sprechzeit, Pegel */
 #lauf .wunsch{color:var(--gold);font-size:.6em;font-weight:700;opacity:.85}
 #info .lang{color:var(--rot)}
-#pegel{height:6px;border-radius:3px;background:var(--karte);margin-bottom:10px;overflow:hidden}
-#pegel i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
 /* In Jarvis: der Zurück-Knopf (zurueck.js) bekommt links in der Kopfzeile seinen Platz, unter der iPhone-Statusleiste */
 body:has(#jarvis-zurueck){padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important}
 body:has(#jarvis-zurueck) header{padding:0 0 10px 92px;min-height:54px}
@@ -67,7 +65,61 @@ body[data-z=laeuft] #jarvis-zurueck,body[data-z=countdown] #jarvis-zurueck{displ
 @media (orientation:landscape) and (max-height:500px){
   body:has(#jarvis-zurueck){padding-top:calc(env(safe-area-inset-top,0px) + 52px)!important}
   body:has(#jarvis-zurueck) header{padding-left:0}
+  #welle{height:40px}
+  #folgen{font-size:12px}
   body[data-z=laeuft]:has(#jarvis-zurueck),body[data-z=countdown]:has(#jarvis-zurueck){padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important}
 }
 /* Die Wellenform im Hintergrund schimmert nur beim Schreiben durch, beim Ablesen bleibt die Fläche ruhig */
 textarea{background:color-mix(in srgb,var(--karte) 72%,transparent)}
+
+/* Liste der Texte zum Einsprechen */
+#liste{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:12px}
+#liste h2,#liste summary{font-size:14px;color:var(--leise);font-weight:600;margin:16px 4px 8px}
+#liste summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+#liste summary::before{content:"›";font-size:20px;line-height:1;transition:transform .15s}
+#liste details[open] summary::before{transform:rotate(90deg)}
+#liste ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.eintrag{display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--karte) 90%,transparent);border:1px solid var(--rand);border-radius:20px;padding:6px 8px}
+.haken{flex:0 0 44px;height:44px;padding:0;border-radius:50%;background:none;border:0;display:grid;place-items:center;font-size:15px;position:relative;isolation:isolate}
+.haken::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid var(--leise);z-index:-1}
+.eingesprochen .haken::before{border-color:var(--gold)}
+.erledigt .haken{color:#1b1400;font-weight:800}
+.erledigt .haken::before{border-color:var(--gold);background:var(--gold)}
+.oeffnen{flex:1;min-width:0;background:none;border:0;text-align:left;padding:8px 6px;display:grid;gap:3px}
+.oeffnen b{line-height:1.3;overflow-wrap:anywhere}
+.oeffnen small{color:var(--leise);font-size:13px;overflow-wrap:anywhere}
+.oeffnen .status{color:var(--text)}
+.eingesprochen .status,.oeffnen .stand.fertig{color:var(--gold)}
+.oeffnen .stand.fehler,.rot{color:#ff8478}
+.erledigt b{color:var(--leise)}
+.karte{background:var(--karte);border:1px solid var(--rand);border-radius:20px;padding:18px;margin-top:10px;display:grid;gap:10px}
+#liste .karte h2{margin:0;font-size:18px;color:var(--text)}
+.karte p,.hinweis{margin:0;color:var(--leise);font-size:15px}
+.karte .rot{color:#ff8478}
+.karte input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--rand);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.gold,#senden{background:var(--gold);border-color:var(--gold);color:#1b1400;font-weight:700}
+#frei{flex:1;border-radius:999px;min-height:52px}
+body[data-z=liste] #info{display:none}
+#zurliste{padding:0 14px;border-radius:999px;margin-right:auto}
+body:not([data-z=liste]) h1{display:none}
+#mik[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--karte))}
+/* Wellenform */
+#ton{margin-top:10px}
+#welle{display:block;width:100%;height:56px;background:var(--karte);border:1px solid var(--rand);border-radius:14px}
+#tonname{margin:6px 4px 0;font-size:13px;color:var(--leise);overflow-wrap:anywhere}
+#folgen{margin-bottom:12px;min-height:32px;flex:none}
+#folgen input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+button:disabled{opacity:.55}
+/* Text aus der Liste vor der Aufnahme: ganz lesbar und von Hand scrollbar */
+body[data-z=bereit] #lauf,body[data-z=pruefen] #lauf{overflow-y:auto;padding:18px;-webkit-mask-image:none;mask-image:none}
+/* Mit „Aufnahme senden“ ist Teilen nur der Notweg */
+#senden{border-radius:999px;min-height:58px;flex:1;padding:12px 6px;white-space:nowrap}
+#senden:not([hidden])~#teilen{flex:0 0 auto!important;font-size:15px!important;background:var(--karte);border-color:var(--rand);color:var(--text);font-weight:600;padding:12px}
+body[data-z=pruefen] #auf{padding:12px 14px;gap:8px}
+@media (orientation:landscape) and (max-height:500px){
+  main{grid-row:1/5}
+  body{grid-template-rows:auto 1fr auto auto}
+  #ton{grid-column:2;grid-row:2;align-self:end}
+  #info{grid-row:3}
+  footer{grid-row:4}
+}
