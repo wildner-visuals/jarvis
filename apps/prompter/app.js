@@ -65,7 +65,8 @@ function buendeln(liste) {
     e.status = e.teile.some((t) => t.status === 'offen' || t.verarbeitung === 'fehler') ? 'offen' : e.teile.every((t) => t.status === 'erledigt') ? 'erledigt' : 'eingesprochen';
     e.li = () => langeFolge(e);
   }
-  return aus;
+  // Shorts haben einen Termin und stehen oben, lange Folgen darunter der Reihe nach
+  return aus.sort((a, b) => (a.folge || '').localeCompare(b.folge || ''));
 }
 function langeFolge({ folge, teile, status }) {
   const li = bau('li', 'folge ' + status), d = bau('details'), kopf = bau('summary'), ul = bau('ul');
