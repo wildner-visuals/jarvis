@@ -1,0 +1,35 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>LDS neu gedacht</title>
+<body style="font:17px system-ui;display:grid;place-items:center;min-height:90vh;margin:0">
+<form style="display:grid;gap:12px;width:min(300px,85vw)"><h1 style="font-size:22px;margin:0">LDS neu gedacht</h1>
+<input name="name" placeholder="Name" autocomplete="username" autocapitalize="none" required style="font:inherit;padding:12px">
+<input name="passwort" type="password" placeholder="Passwort" autocomplete="current-password" required style="font:inherit;padding:12px">
+<button style="font:inherit;padding:12px">Anmelden</button><p id="m" style="margin:0"></p></form>
+<script>
+const URL_DB = 'https://xgutbeabqmyvmvlgqlwu.supabase.co', KEY = 'sb_publishable_AJ5SF86hpWuw_oCHhPSEuA_ah-OVcik';
+const f = document.querySelector('form'), m = document.querySelector('#m');
+async function zeigen(token) {
+  const r = await fetch(URL_DB + '/rest/v1/lds_karte?select=html&id=eq.1', { headers: { apikey: KEY, Authorization: 'Bearer ' + token } });
+  if (!r.ok) return false;
+  const z = await r.json();
+  if (!z.length) return false;
+  let html = z[0].html;
+  if (location.pathname.startsWith('/jarvis/')) html = html.replace('<div id="titel">', '<a href="/jarvis/" style="position:fixed;z-index:1500;left:12px;bottom:calc(env(safe-area-inset-bottom) + 24px);background:#111;color:#fff;border-radius:24px;padding:11px 18px;text-decoration:none">← Jarvis</a><div id="titel">');
+  document.open(); document.write(html); document.close();
+  return true;
+}
+// Schon in Jarvis angemeldet: dieselbe Anmeldung mitnutzen (nur lesen, nie erneuern).
+try {
+  const s = JSON.parse(localStorage.getItem('jarvis.sitzung.v1'));
+  if (s && s.ablauf - Date.now() > 30000) zeigen(s.access).catch(() => {});
+} catch {}
+f.onsubmit = async e => {
+  e.preventDefault();
+  if (f.elements.name.value.trim().toLowerCase() !== 'pan') return m.textContent = 'Unbekannter Name.';
+  m.textContent = 'Einen Moment …';
+  try {
+    const a = await fetch(URL_DB + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'pan@haushalt.local', password: f.elements.passwort.value }) });
+    if (!a.ok) return m.textContent = 'Name oder Passwort stimmt nicht.';
+    if (!await zeigen((await a.json()).access_token)) m.textContent = 'Die Karte ist noch nicht hochgeladen.';
+  } catch { m.textContent = 'Keine Verbindung.'; }
+};
+</script></body></html>

@@ -35,7 +35,9 @@
     { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' },
     { id: 'w-cockpit-tinkerbell', name: 'Lou\'s Cockpit', farbe: '#e6b8ff', repo: 'cockpit-tinkerbell' },
     { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' },
-    { id: 'w-kanaele', name: 'Kanäle', farbe: '#ff6b6b', repo: 'jarvis/kanaele' }
+    { id: 'w-kanaele', name: 'Kanäle', farbe: '#ff6b6b', repo: 'jarvis/kanaele' },
+    // Kopie von Apps/LDS-Websites/docs/index.html: liegt in Jarvis, damit die Anmeldung mitgilt
+    { id: 'w-lds', name: 'LDS neu gedacht', farbe: '#e8b04b', repo: 'jarvis/lds' }
   ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch', 'prompter': 'daily-prompter' };
