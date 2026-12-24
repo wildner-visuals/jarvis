@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T17:30+01:00",
+ "stand": "2026-12-24T19:00+01:00",
  "kanaele": [
   {
    "name": "Die Lage in 60 Sekunden",
@@ -7,6 +7,20 @@
    "farbe": "#2E86E0",
    "id": "UC2PjpN10UNRIk8LEJ-JqUjQ",
    "videos": [
+    {
+     "titel": "Gericht verbietet Meta den Verkauf von KI-Brillen",
+     "datum": "2026-12-25",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "USA und China verlängern die Zollpause um sechs Monate",
+     "datum": "2026-12-25",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
     {
      "titel": "OpenAI-Chef Altman will US-Behörde für KI-Grenzen",
      "datum": "2026-12-25",
@@ -102,6 +116,20 @@
    "id": "UCiVtyrJJgm6_LareA0_EQYA",
    "videos": [
     {
+     "titel": "Warum ist das Meer salzig?",
+     "datum": "2026-12-25",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Warum bekommen wir Schluckauf?",
+     "datum": "2026-12-25",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
      "titel": "Warum ist der Himmel blau?",
      "datum": "2026-12-25",
      "zeit": "08:30",
@@ -195,6 +223,20 @@
    "farbe": "#E0245E",
    "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
    "videos": [
+    {
+     "titel": "Johannes B. Kerner wird Opa",
+     "datum": "2026-12-25",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Thomas Gottschalk meldet sich mit Weihnachtsgruß",
+     "datum": "2026-12-25",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
     {
      "titel": "Dieter Bohlen ist zum zweiten Mal Opa",
      "datum": "2026-12-25",
@@ -369,6 +411,20 @@
    "farbe": "#2FB5A0",
    "id": "UCyUeqiHk8wtM9l3taf0iGPA",
    "videos": [
+    {
+     "titel": "Quiet Streets | Calm Lo-Fi to Breathe",
+     "datum": "2026-12-25",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Green Highway | Calm Lo-Fi to Breathe",
+     "datum": "2026-12-25",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
     {
      "titel": "Golden Cruise | Calm Lo-Fi to Breathe",
      "datum": "2026-12-25",
