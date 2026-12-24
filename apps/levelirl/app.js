@@ -570,8 +570,8 @@
         else { await navigator.clipboard.writeText(text); closeSheet(); toast('Kopiert – füg es in den Chat ein.'); }
       } catch (e) { if (e.name !== 'AbortError') toast('Teilen ging nicht – Text bitte selbst kopieren.'); }
     },
-    reset: () => openSheet('<h3>Wirklich alles löschen?</h3><p>Level, Quests, Spielzeiten, Belohnungen und Eltern-PIN sind dann weg. Das lässt sich nicht rückgängig machen.</p><button class="btn danger" data-act="resetNow">Ja, alles löschen</button><button class="btn ghost" data-act="close">Abbrechen</button>'),
-    resetNow: () => { localStorage.removeItem(STORE); S = blank(); closeSheet(); startOnboarding(0); }
+    reset: () => openSheet('<h3>Wirklich alles löschen?</h3><p>Level, Quests, Spielzeiten, Belohnungen und Eltern-PIN sind dann weg. Die Gruppe verlässt du dabei. Gelöscht wird nur auf diesem Gerät, die anderen behalten alles. Das lässt sich nicht rückgängig machen.</p><button class="btn danger" data-act="resetNow">Ja, alles löschen</button><button class="btn ghost" data-act="close">Abbrechen</button>'),
+    resetNow: () => { window.gruppeVergessen?.(); localStorage.removeItem(STORE); S = blank(); closeSheet(); startOnboarding(0); }
   };
 
   document.addEventListener('click', (e) => {

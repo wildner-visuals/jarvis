@@ -704,7 +704,7 @@ document.addEventListener('click', ev => {
     case 'export': exportData(); break;
     case 'csv': exportCsv(); break;
     case 'import': importData(); break;
-    case 'wipe': confirmDialog('ALLE Einträge, Buchungen und Sparziele auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden.', 'Alles löschen', () => { state = cleanState({ settings: state.settings, messages: state.messages, notes: state.notes, seen: state.seen }); save(); render(); toast('Alle Daten gelöscht'); }); break;
+    case 'wipe': confirmDialog('ALLE Einträge, Buchungen und Sparziele auf diesem Gerät löschen? Die Gruppe verlässt du dabei. Gelöscht wird nur auf diesem Gerät, die anderen behalten alles. Das kann nicht rückgängig gemacht werden.', 'Alles löschen', () => { window.gruppeVergessen?.(); localStorage.removeItem(KEY); state = cleanState({ settings: state.settings, messages: state.messages, notes: state.notes, seen: state.seen }); save(); render(); toast('Alle Daten gelöscht'); }); break;
   }
 });
 document.addEventListener('submit', ev => {
