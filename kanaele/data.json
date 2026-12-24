@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T00:40+01:00",
+  "stand": "2026-12-25T00:53+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -304,7 +304,7 @@
           "datum": "2026-12-24",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 355
+          "aufrufe": 365
         },
         {
           "id": "fjJKM6XxqNM",
@@ -748,7 +748,7 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 92
+          "aufrufe": 93
         },
         {
           "id": "wUHNyIGZxaQ",
@@ -1584,7 +1584,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 938
+          "aufrufe": 943
         },
         {
           "id": "yAZn_tygpwo",
