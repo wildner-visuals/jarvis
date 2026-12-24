@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T22:50+01:00",
+ "stand": "2026-12-24T23:56+01:00",
  "kanaele": [
   {
    "name": "Die Lage in 60 Sekunden",
@@ -440,6 +440,34 @@
      "titel": "Papaplatte sagt Tschüss, dann wird der Raid abgebrochen",
      "datum": "2026-12-26",
      "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Plätzchen backen, aber wo ist der Teig?",
+     "datum": "2026-12-27",
+     "zeit": "08:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Tor direkt nach dem Anstoß",
+     "datum": "2026-12-27",
+     "zeit": "13:00",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Was war das für ein Ball?",
+     "datum": "2026-12-27",
+     "zeit": "19:30",
+     "status": "geplant",
+     "aufrufe": 0
+    },
+    {
+     "titel": "Jetzt ist er richtig warm",
+     "datum": "2026-12-28",
+     "zeit": "08:30",
      "status": "geplant",
      "aufrufe": 0
     }
