@@ -144,7 +144,7 @@
     blatt('Neu in Jarvis', NEWS.slice(0, 6), () => localStorage.setItem('jarvis.news', NEWS_ID));
   }
   function verborgeneLesen() { try { return JSON.parse(localStorage.getItem('jarvis.verborgen') || '[]'); } catch (e) { return []; } }
-  function verborgeneSpeichern(liste) { localStorage.setItem('jarvis.verborgen', JSON.stringify(liste)); }
+  function verborgeneSpeichern(liste) { localStorage.setItem('jarvis.verborgen', JSON.stringify(liste)); zeichneJetzt(); }
 
   /* ---------- Anmeldung (Name und Passwort, wie bei den Familien-Apps) ---------- */
   const KONTEN = { pan: 'pan@haushalt.local' };
@@ -193,7 +193,7 @@
   // Eigene Konto-Daten lesen (ohne body) oder ergänzen (mit body): gleicht Gruppen zwischen Geräten ab
   async function konto(body) {
     const t = await gueltigesToken();
-    if (!t) throw new Error('Bitte neu anmelden.');
+    if (!t) { ansichtAnmelden(); throw new Error('Bitte neu anmelden.'); }
     const r = await fetch(C.url + '/auth/v1/user', {
       method: body ? 'PUT' : 'GET',
       headers: { apikey: C.key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
@@ -227,6 +227,7 @@
     try {
       // Nach dem ersten Laden nur holen, was der Mac seitdem neu geschickt hat
       const zeilen = await api('jarvis_daten?select=key,wert,stand' + (vollGeladen ? '&stand=gt.' + encodeURIComponent(letzterStand) : ''));
+      if (!sitzungLesen()) return null;   // inzwischen abgemeldet: nichts mehr auf dem Gerät ablegen
       if (!vollGeladen) daten = {};
       vollGeladen = zeilen.length > 0 || vollGeladen;
       zeilen.forEach((z) => { daten[z.key] = z; });
@@ -238,7 +239,9 @@
       const stand = standZeigen();
       meldung('');
       // Neuer Tag: auch ohne neue Daten alles neu rechnen (heute, morgen, Gruß)
-      if (zeilen.length || !gezeichnet || gezeichnetTag !== new Date().toDateString()) allesZeichnen(); else zeichneJetzt();
+      const neuerTag = gezeichnet && gezeichnetTag !== new Date().toDateString();
+      if (zeilen.length || !gezeichnet || neuerTag) allesZeichnen(); else zeichneJetzt();
+      if (neuerTag) { window.JHub.heuteLaden(); window.JVorne.laden(); }   // sonst landet ein Haken auf den Karten noch beim Vortag
       besuchPruefen();
       ideenNachsenden();
       return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
@@ -303,7 +306,7 @@
   function kvMerken(ko) {
     const rest = (re) => { const f = (ko.fenster || []).find((x) => re.test(x.label)); return f ? Math.max(0, 100 - f.verbraucht) : null; };
     let l = []; try { l = JSON.parse(localStorage.getItem(KV) || '[]'); } catch (e) { l = []; }
-    const jetzt = Date.now();
+    const jetzt = ko.stand ? ko.stand * 1000 : Date.now();   // Messzeit vom Mac: der Stand kann Stunden alt sein
     if (l.length && jetzt - l[l.length - 1][0] < 900000) return;
     l.push([jetzt, rest(/stunden/i), rest(/woche/i)]);
     l = l.filter((p) => p[0] > jetzt - 7 * 86400000).slice(-700);
@@ -522,7 +525,7 @@
       const minVon = (x) => (typeof x === 'string' ? 0 : (P.terminZeit(x, new Date()).min ?? 1440));
       [...liste].sort((a, c) => (tageVon(a) ?? 9999) - (tageVon(c) ?? 9999) || minVon(a) - minVon(c)).forEach((x) => {
         const g = tageVon(x);
-        const neu = id !== 'termine-naechste' || g === null ? '' : g <= 0 ? 'Heute' : g <= 7 ? 'Nächste 7 Tage' : 'Später';
+        const neu = id !== 'termine-naechste' || g === null ? '' : g < 0 ? 'Vorbei' : g === 0 ? 'Heute' : g <= 7 ? 'Nächste 7 Tage' : 'Später';
         if (neu && neu !== gruppe) box.append(el('div', { class: 'kleinbuchstaben gruppe', text: neu }));
         gruppe = neu;
         const titel = typeof x === 'string' ? x : feld(x, ['titel', 'text', 'name', 'was']);
@@ -815,7 +818,7 @@
       toast('Angemeldet.', 'ok');
     } catch (err) {
       $('login-fehler').textContent = /invalid login/i.test(err.message) ? 'E-Mail oder Passwort stimmt nicht.'
-        : err.message;
+        : err instanceof TypeError ? 'Keine Verbindung. Bitte noch einmal versuchen.' : err.message;
     }
   });
 
@@ -1058,7 +1061,7 @@
     return k;
   }
   function zeichneBots() {
-    botsGeladenUm = Date.now();
+    botsGeladenUm = Date.parse((daten.bots || {}).stand) || Date.now();   // Laufzeiten gelten für den Moment, in dem der Mac gemessen hat
     const b = w('bots');
     const liste = b && Array.isArray(b.bots) ? b.bots : null;
     const hatSitzungen = !!(b && Array.isArray(b.sitzungen));
@@ -1141,7 +1144,8 @@
     const heute = new Date().toDateString();
     const lokal = erlLesen();
     const karte = new Map();
-    ((b && b.heute_erledigt && b.heute_erledigt.liste) || []).forEach((x) => { if (!(lokal[x.id] && lokal[x.id].weg)) karte.set(x.id, { id: x.id, titel: x.titel, zeit: x.zeit }); });
+    // Der Mac-Stand kann von gestern sein, dann ist sein „heute“ gestern
+    ((b && b.heute_erledigt && b.heute_erledigt.liste) || []).forEach((x) => { if (new Date(x.zeit).toDateString() === heute && !(lokal[x.id] && lokal[x.id].weg)) karte.set(x.id, { id: x.id, titel: x.titel, zeit: x.zeit }); });
     for (const id in lokal) if (!lokal[id].weg && new Date(lokal[id].zeit).toDateString() === heute) karte.set(id, { id: id, titel: lokal[id].titel, zeit: new Date(lokal[id].zeit).toISOString() });
     return [...karte.values()].sort((a, c) => String(c.zeit).localeCompare(String(a.zeit)));
   }
@@ -1227,6 +1231,8 @@
     const e = erlLesen();
     e[s.id] = Object.assign({}, e[s.id] || { zeit: Date.now(), titel: s.titel || '' }, { weg: true, zeit: Date.now() });
     erlSpeichern(e);
+    const o = bilanzLesen(), k = tagKey(new Date());   // zählt auch in „Meine Woche“ nicht mehr
+    if (o[k]) { o[k]--; try { localStorage.setItem(BILANZ, JSON.stringify(o)); } catch (err) { /* voll: nur keine Bilanz */ } }
     zeichneBots(); zeichneJetzt();
     sendeErledigt('rueckgaengig', s);
   }
@@ -1257,7 +1263,7 @@
   function sprich(text) {
     if (!text) return toast('Nichts zum Vorlesen.', 'warn');
     if (!('speechSynthesis' in window)) return toast('Vorlesen wird auf diesem Gerät nicht unterstützt.', 'fehler');
-    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return toast('Vorlesen gestoppt.', 'info'); }
+    if (speechSynthesis.speaking) { sprechenStop(); return toast('Vorlesen gestoppt.', 'info'); }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'de-DE';
     u.onend = () => { toast('Vorlesen beendet.', 'info'); if ($('karten-hg').hidden) wachBleiben(false); };
@@ -1508,7 +1514,7 @@
     return s && s.tag === heute ? s.ids : [];
   }
   function punkteOffen() {
-    const weg = spaeterLesen();
+    const weg = [...spaeterLesen(), ...verborgeneLesen().map((t) => 'waechter:' + t)];   // ausgeblendete Meldungen auch hier nicht zeigen
     return P.offenePunkte(w, sitzungenOffen(), new Date()).filter((x) => !weg.includes(x.id));
   }
   function zeichneJetzt() {
@@ -1682,7 +1688,7 @@
     if (!ende) { clearInterval(fokusTakt); fokusTakt = 0; t.textContent = 'Fokus 25 Min'; k.classList.remove('laeuft'); document.title = TITEL0; return; }
     if (rest <= 0) {
       localStorage.removeItem(FOKUS_ENDE); fokusTick();
-      try { const o = JSON.parse(localStorage.getItem('jarvis.fokusRunden') || '{}'), k = tagKey(new Date()); o[k] = (o[k] || 0) + 1; Object.keys(o).sort().slice(0, -45).forEach((x) => delete o[x]); localStorage.setItem('jarvis.fokusRunden', JSON.stringify(o)); zeichneWocheBilanz(); } catch (e) { /* ohne Zähler */ }
+      try { const o = JSON.parse(localStorage.getItem('jarvis.fokusRunden') || '{}'), k = tagKey(new Date(ende)); o[k] = (o[k] || 0) + 1; Object.keys(o).sort().slice(0, -45).forEach((x) => delete o[x]); localStorage.setItem('jarvis.fokusRunden', JSON.stringify(o)); zeichneWocheBilanz(); } catch (e) { /* ohne Zähler */ }
       if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
       toast('Fokus-Runde geschafft. Kurz aufstehen und trinken.', 'ok');
       return;
@@ -1722,7 +1728,7 @@
       const liste = P.suchen(P.verzeichnis(w, sitzungenOffen(), []), feldSuche.value);
       if (!feldSuche.value.trim()) return treffer.replaceChildren(...befehle(), leer('Oder tippen: durchsucht Apps, Termine, Projekte, Ideen und Sitzungen.'));
       // Apps und Webseiten direkt öffnen: die Kacheln im Dashboard sind die Liste (nur was sichtbar geschaltet ist)
-      const apps = P.suchen([...document.querySelectorAll('#dash-gruppen .kachel')].map((k) => ({ titel: k.textContent, k })), feldSuche.value).slice(0, 6).map((x) => {
+      const apps = P.suchen([...document.querySelectorAll('#dash-gruppen .kachel')].map((k) => ({ titel: k.querySelector('span').textContent, k })), feldSuche.value).slice(0, 6).map((x) => {
         const b = el('button', { class: 'treffer-zeile', type: 'button' }, [el('span', { text: x.titel }), el('span', { class: 'sub', text: 'Öffnen ›' })]);
         b.addEventListener('click', () => { plusZu(); x.k.click(); });
         return b;

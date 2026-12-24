@@ -33,7 +33,7 @@ function geburtSetzen() { GEBURT = state.geburt ? new Date(state.geburt + 'T00:0
 geburtSetzen();
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch (e) { toast('Speicher ist voll.'); }
+  catch (e) { setTimeout(() => toast('Nicht gespeichert: Der Speicher ist voll.'), 0); }   // nach der Erfolgsmeldung, sonst überdeckt sie die Warnung
   if (window.Cloud) Cloud.queuePush();
 }
 function popupLesen() { try { return JSON.parse(localStorage.getItem(POPUP_KEY)) || {}; } catch (e) { return {}; } }
@@ -94,6 +94,8 @@ function aktuellesMonat() {
   const t = heute(), grenze = new Date(t.getFullYear(), t.getMonth() - 1, t.getDate());
   return monatsListe().find(m => m.d >= grenze && !monatErledigt(m)) || null;
 }
+/* Nächste Frist, die noch kommt. Ein verpasster Vormonat darf die Warnung für den neuen Monat nicht verdecken. */
+const naechsteFrist = () => monatsListe().find(m => m.d >= heute() && !monatErledigt(m)) || null;
 
 /* ---------- Toast & Sheet ---------- */
 let toastTimer = null;
@@ -174,8 +176,8 @@ function ideeDatumKarte(i) {
 function vorwarnungen() {
   const t = heute(), tage = state.vorwarnTage, out = [];
   ideenMitDatum().forEach(i => { const l = tageBis(new Date(i.bis + 'T00:00')); if (l >= 0 && l <= tage) out.push({ typ: 'idee', idee: i, left: l }); });
-  const m = aktuellesMonat();
-  if (m && !monatErledigt(m)) {
+  const m = naechsteFrist();
+  if (m) {
     const left = tageBis(m.d);
     if (left >= 0 && left <= tage) out.push({ typ: 'monat', m, left });
   }
@@ -283,7 +285,7 @@ function renderHome() {
 
   /* Hinweis: Frist morgen oder heute, unabhängig von der Vorwarnung */
   const hinweise = [];
-  const mFrist = aktuellesMonat();
+  const mFrist = naechsteFrist();
   if (mFrist && !monatErledigt(mFrist) && tageBis(mFrist.d) >= 0 && tageBis(mFrist.d) <= 1)
     hinweise.push('Monatsvideo ' + (tageBis(mFrist.d) === 0 ? 'heute' : 'morgen') + ' fällig (bis ' + kurzDatum(mFrist.d) + ').');
   const soFrist = sonntagVon(t);

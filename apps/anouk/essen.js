@@ -115,11 +115,11 @@ function essenHinweise(schnitt, bereich) {
   const out = [];
   const warnungen = [];
   const letzte = essenTage(3).flatMap(d => essenTag(d));
-  if (letzte.some(e => e.posten.some(p => p.name === 'Honig')) && bereich !== null && bereich <= 1) warnungen.push('Honig ist erst ab einem Jahr geeignet. Bitte nicht geben.');
-  if (letzte.some(e => e.posten.some(p => p.name === 'Vollmilch (Kuhmilch)')) && bereich !== null && bereich <= 1) warnungen.push('Kuhmilch als Getränk ist erst ab einem Jahr gedacht. Als Zutat im Brei ist sie in Ordnung.');
+  if (letzte.some(e => e.posten.some(p => p.name.toLowerCase() === 'honig')) && bereich !== null && bereich <= 1) warnungen.push('Honig ist erst ab einem Jahr geeignet. Bitte nicht geben.');
+  if (letzte.some(e => e.posten.some(p => p.name.toLowerCase() === 'vollmilch (kuhmilch)')) && bereich !== null && bereich <= 1) warnungen.push('Kuhmilch als Getränk ist erst ab einem Jahr gedacht. Als Zutat im Brei ist sie in Ordnung.');
   if (bereich === 0) out.push('Unter vier Monaten ist meist nur Milch Thema. Die Zielwerte sind dann nur eingeschränkt aussagekräftig.');
   if (bereich === 1 || bereich === 0) out.push('Muttermilch wird nicht gerechnet, weil die Menge unbekannt ist. Eisen und Calcium aus Muttermilch fehlen in der Schätzung.');
-  if (schnitt && bereich !== 0) {
+  if (schnitt && ZIEL[bereich] && bereich !== 0) {   // ab 4 Jahren gibt es keine Richtwerte
     // [Index in werte, Index in ZIEL]: Eisen, Calcium, Vitamin C, Zink
     const nutz = [[2, 0], [3, 1], [4, 2], [5, 3]];
     nutz.forEach(([w, z]) => {
@@ -234,6 +234,8 @@ function essenSheet(id) {
       $('#esPlus').onclick = () => { $('#esPosten').insertAdjacentHTML('beforeend', postenZeile(null)); essenVorschau(); };
       essenVorschau();
       $('#esOk').onclick = () => {
+        const ohne = [...document.querySelectorAll('#sheetBody .posten')].find(z => z.querySelector('.pn').value.trim() && !(parseFloat(z.querySelector('.pg').value.replace(',', '.')) > 0));
+        if (ohne) { toast('Bei „' + ohne.querySelector('.pn').value.trim() + '“ fehlt die Menge in Gramm.'); ohne.querySelector('.pg').focus(); return; }   // sonst fiele die Zeile still weg
         const posten = [...document.querySelectorAll('#sheetBody .posten')].map(z => ({ name: z.querySelector('.pn').value.trim(), g: parseFloat(z.querySelector('.pg').value.replace(',', '.')) || 0 })).filter(p => p.name && p.g > 0);
         const datum = $('#esDatum').value;
         if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) { toast('Bitte ein Datum eingeben.'); return; }

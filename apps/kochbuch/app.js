@@ -43,7 +43,7 @@ function heil(d) {
 
 function speichern() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
-  catch (e) { toast('Speicher ist voll. Bitte Fotos oder Screenshots entfernen.'); return; }
+  catch (e) { setTimeout(() => toast('Nicht gespeichert: Der Speicher ist voll. Bitte Fotos oder Screenshots entfernen.'), 0); }   // nach der Erfolgsmeldung, sonst überdeckt sie die Warnung
 }
 
 let toastT;
@@ -135,7 +135,11 @@ const nachTitel = (a, b) => a.titel.localeCompare(b.titel, 'de');
 function gehe(v) { if (view) stapel.push(view); view = v; richtung = 'vor'; window.scrollTo(0, 0); render(); }
 function zurueck() { view = stapel.pop() || null; richtung = 'zurueck'; window.scrollTo(0, 0); render(); }
 
+/* Angefangener Text bleibt stehen, wenn dieselbe Ansicht neu gezeichnet wird (z. B. Portionen, Mahlzeit, Abhaken) */
+const TIPPFELDER = '#neue-notiz, #plan-frei, #heute-vorrat-in, [id^="ek-in-"], [id^="ek-menge-"]';
+let gezeichnet = null;
 function render() {
+  const hier = view || tab, getippt = gezeichnet === hier ? [...document.querySelectorAll(TIPPFELDER)].filter(x => x.value).map(x => [x.id, x.value]) : [];
   if (wach && !(view && view.name === 'rezept')) wachSchalten(false);
   /* Urlaubsgruppe: nur Einkauf (ihre Liste) und Mehr (Gruppen zum Wechseln) */
   const urlaubModus = S.modus === 'urlaub';
@@ -149,6 +153,8 @@ function render() {
   document.querySelector('.top').classList.toggle('leise', !!(view && view.name === 'rezept'));
   const el = document.getElementById('view');
   el.innerHTML = html;
+  gezeichnet = view || tab;
+  getippt.forEach(([id, wert]) => { const x = document.getElementById(id); if (x) x.value = wert; });
   el.classList.remove('enter', 'vor', 'zurueck', 'tab');
   if (richtung) {
     [...el.children].forEach((c, i) => c.style.setProperty('--i', i));
@@ -525,6 +531,7 @@ document.addEventListener('click', e => {
       const r = rezept(id); const txt = (document.getElementById('neue-notiz').value || '').trim();
       if (!r || !txt) break;
       r.notizen.push({ id: uid(), text: txt, von: autorName(), at: jetzt() });
+      document.getElementById('neue-notiz').value = '';
       speichern(); render();
       const neu = [...document.querySelectorAll('.notiz')].pop(); if (neu) neu.classList.add('frisch');
       toast('✓ Notiz gespeichert'); break;

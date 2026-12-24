@@ -115,7 +115,7 @@
   let ob = null, draft = null;
   const hours = (v) => L.fmt(v * 60);
   const STEPS = [
-    { icon: '🎮', title: 'Dein echtes Leben ist das beste Game', text: 'Erstell deinen Charakter. Dauert eine Minute. Alles bleibt auf deinem Gerät. Tipp: Leg die Seite vorher auf den Home-Bildschirm.', key: 'name', type: 'name' },
+    { icon: '🎮', title: 'Dein echtes Leben ist das beste Game', text: 'Erstell deinen Charakter. Dauert eine Minute. Tipp: Leg die Seite vorher auf den Home-Bildschirm.', key: 'name', type: 'name' },
     { icon: '😴', title: 'Wie lange schläfst du im Schnitt?', text: 'Stunden pro Nacht.', key: 'sleep', type: 'range', min: 4, max: 12, step: .5, label: hours },
     { icon: '🏫', title: 'An wie vielen Tagen hast du Schule oder Ausbildung?', text: 'Tage pro Woche, ab Montag gezählt.', key: 'schoolDays', type: 'range', min: 0, max: 6, step: 1, label: (v) => v + (v === 1 ? ' Tag' : ' Tage') },
     { icon: '⏱️', title: 'Wie lange bist du dort an so einem Tag?', text: 'Unterricht oder Arbeit inklusive Pausen.', key: 'school', type: 'range', min: 0, max: 11, step: .5, label: hours },
@@ -291,11 +291,11 @@
     const p = S.profile;
     return `${header()}
       <div class="card"><h2>Eltern-Bereich</h2>${wartendeQuests()}<p class="muted small">${S.parent ? 'Hier bestätigen deine Eltern Quests und legen Belohnungen an. Mit ihrer PIN.' : 'XP gibt es erst, wenn deine Eltern bestätigen. Gib ihnen für die PIN kurz dein Handy.'}</p><br><button class="btn" data-act="parent">🔒 ${S.parent ? 'Öffnen' : 'Eltern-PIN einrichten'}</button></div>
-      <div class="card"><h2>Mit den Eltern teilen</h2><p class="muted small">Nur wenn du willst. Du siehst vorher genau, was rausgeht. Von allein wird nichts gesendet.</p><br><button class="btn ghost" data-act="report">📤 Wochenbericht ansehen</button></div>
+      <div class="card"><h2>Mit den Eltern teilen</h2><p class="muted small">Nur wenn du willst. Du siehst vorher genau, was rausgeht. Von allein wird kein Bericht verschickt.</p><br><button class="btn ghost" data-act="report">📤 Wochenbericht ansehen</button></div>
       <div class="card"><h2>Dein Charakter</h2><div class="ziele"><div><span class="muted small">Mo bis Fr</span><strong>${L.fmt(p.goal * 60)}</strong></div><div><span class="muted small">Sa und So</span><strong>${L.fmt((p.goalWE ?? p.goal) * 60)}</strong></div></div><button class="btn ghost" data-act="goals">🎯 Zeitziele ändern</button><button class="btn ghost" data-act="editAll">Alle Angaben ändern</button></div>
       <div class="card"><h2>Spielzeit nachschauen</h2><p class="small"><b>iPhone:</b> Einstellungen → Bildschirmzeit.<br><b>Android:</b> Einstellungen → Digitales Wohlbefinden.<br><b>PlayStation / Xbox:</b> Die App kann das nicht auslesen – nutz den Timer beim Start der Konsole.</p></div>
       <div class="card"><h2>Als App installieren</h2><p class="muted small">Am besten zuerst installieren und dann einrichten.</p><p class="small"><b>iPhone:</b> in Safari auf Teilen → „Zum Home-Bildschirm“.<br><b>Android:</b> Menü ⋮ → „App installieren“.</p></div>
-      <div class="card"><h2>Deine Daten</h2><p class="muted small">Alles liegt nur auf diesem Gerät. Kein Konto, kein Server.</p><button class="link" data-act="reset">Alles löschen …</button></div>`;
+      <div class="card"><h2>Deine Daten</h2><p class="muted small">Deine Daten liegen auf diesem Gerät und in deiner Gruppe im Internet. Wer den Gruppencode hat, kann sie sehen.</p><button class="link" data-act="reset">Alles löschen …</button></div>`;
   }
 
   function reportText() {
@@ -630,7 +630,9 @@
     const steuert = navigator.serviceWorker.controller;
     const had = !!steuert && steuert.scriptURL === new URL('sw.js', document.baseURI).href;
     let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+    // Nicht mitten in einem offenen Fenster oder der Einrichtung, sonst ist das Getippte weg
+    const neuLaden = () => { if ($('sheet').hidden && ob === null) location.reload(); else setTimeout(neuLaden, 1000); };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; neuLaden(); } });
     navigator.serviceWorker.register('sw.js').then((reg) => {
       reg.update();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update(); });

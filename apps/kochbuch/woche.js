@@ -268,7 +268,7 @@ document.addEventListener('click', e => {
       if (!l) { l = { id: uid(), name: 'Wocheneinkauf', typ: 'einkauf', punkte: [] }; S.einkauf.unshift(l); }
       ekWocheWeg(l, tag);
       const gekauft = new Set(l.punkte.filter(p => p.an && ekZeilen(p).some(z => z.woche === tag)).map(p => String(p.name || p.text).toLowerCase()));
-      const schonDa = new Set(l.punkte.filter(p => !p.an).flatMap(p => ekZeilen(p)).map(z => z.rid).filter(Boolean));
+      const schonDa = new Set(l.punkte.filter(p => !p.an).flatMap(p => ekZeilen(p)).filter(z => !z.woche).map(z => z.rid).filter(Boolean));
       const anL = new Set([...an].map(x => x.toLowerCase()));
       const eintraege = wochenEintraege(tag).filter(e => !schonDa.has(e.rid) && anL.has(zutatName(String(e.zeile).trim()).toLowerCase()) && !gekauft.has(zutatName(String(e.zeile).trim()).toLowerCase()));
       const namen = new Set(eintraege.map(e => zutatName(String(e.zeile).trim()).toLowerCase()));

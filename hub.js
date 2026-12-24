@@ -43,7 +43,7 @@
   const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch', 'prompter': 'daily-prompter' };
   const adresse = (a) => 'https://wildner-visuals.github.io/' + (a.repo || WEB[a.id]) + '/';
   // Sichtbarkeit aus der Datenbank (Tabelle app_sichtbarkeit, nur Julius ändert sie). Ohne Eintrag gilt die alte Regel mit „nur“.
-  let SICHT = {};
+  let SICHT = {}, sichtDa = false;   // sichtDa: Stand aus der Datenbank ist da
   const meine = () => APPS.filter((a) => (SICHT[a.id] ? SICHT[a.id].jarvis : (!a.nur || ich.admin)));
   const meineSeiten = () => (ich.admin ? SEITEN : []);
   const HERKUNFT = Object.assign({ jarvis: 'Jarvis' }, ...APPS.map((a) => ({ [a.id]: a.name })));
@@ -287,7 +287,9 @@
     try {
       const zeilen = await H.api('app_sichtbarkeit?select=app_id,jarvis,lu_cockpit,user_cockpit');
       SICHT = Object.fromEntries(zeilen.map((z) => [z.app_id, z]));
+      sichtDa = true;
       kacheln();
+      sichtbarkeitZeichnen();
     } catch (e) { /* ohne Tabelle: alte Regel */ }
   }
   // Ohne Zeile in der Datenbank gilt für Jarvis dasselbe wie in meine(), sonst verschwindet die App beim Speichern
@@ -306,8 +308,8 @@
     const k = $('sicht-speichern'); k.disabled = true; k.textContent = 'Speichere …';
     try {
       await H.api('app_sichtbarkeit?on_conflict=app_id', { methode: 'POST', kopf: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: zeilen });
-      zeilen.forEach((z) => { SICHT[z.app_id] = z; });
-      ENTWURF = {};
+      // Was während des Speicherns umgeschaltet wurde, bleibt als offene Änderung stehen
+      zeilen.forEach((z) => { SICHT[z.app_id] = z; if (ENTWURF[z.app_id] === z) delete ENTWURF[z.app_id]; });
       kacheln(); kontenZeichnen();
       H.toast('Sichtbarkeit gespeichert. Gilt jetzt in allen Cockpits.', 'ok');
     } catch (e) { H.toast('Sichtbarkeit nicht gespeichert. Bitte erneut auf Speichern tippen.', 'warn'); }
@@ -323,6 +325,8 @@
   function sichtbarkeitZeichnen() {
     if (!ich || !ich.admin) { $('sicht-karte').hidden = true; return; }
     $('sicht-karte').hidden = false;
+    // Ohne den echten Stand stünden hier Annahmen, und Speichern würde die anderen Schalter damit überschreiben
+    if (!sichtDa) { $('sichtbarkeit').replaceChildren(H.el('p', { class: 'leise', text: 'Stand wird geladen. Ohne Netz geht das Ändern nicht.' })); return sichtKnopf(); }
     const feld = sichtReiter, info = SICHT_FELDER.find((f) => f[0] === feld);
     const reiter = H.el('div', { class: 'sicht-reiter', role: 'tablist' }, SICHT_FELDER.map(([f, kurz]) => {
       const n = APPS.filter((a) => sichtWert(a, f)).length;
@@ -602,7 +606,7 @@
       return ich;
     },
     heuteLaden() { if (ich) { heuteLaden(); dashLaden(); } },
-    einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); sichtbarkeitZeichnen(); kontenLaden(); gruppenLaden(); },
+    einstellungen() { if (!ich) return; $('konto-mail').textContent = ich.email; auswahlZeichnen(); sichtbarkeitZeichnen(); if (!sichtDa) sichtbarkeitLaden(); kontenLaden(); gruppenLaden(); },
     abmelden() { ich = null; KONTEN = []; FREIGABEN = {}; $('konten-liste').replaceChildren(); $('konten-karte').hidden = true; $('konten-knopf').hidden = true; $('kacheln').replaceChildren(); $('webseiten').replaceChildren(); $('eigene-gruppen').replaceChildren(); $('vorne').replaceChildren(); $('heute-eintraege').replaceChildren(); $('gruppen-liste').replaceChildren(); $('auswahl').replaceChildren(); }
   };
 })();

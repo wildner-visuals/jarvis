@@ -62,7 +62,8 @@
 
   // Liest eine Sicherungsdatei. Wirft einen Fehler, wenn es keine Tagebuch-Sicherung ist.
   const parseBackup = (text) => {
-    const d = JSON.parse(text);
+    let d = null;
+    try { d = JSON.parse(text); } catch (e) { /* unten kommt die verständliche Meldung */ }
     if (!d || d.app !== 'Tagebuch' || !Array.isArray(d.entries)) {
       throw new Error('Das ist keine Tagebuch-Sicherung.');
     }

@@ -38,7 +38,8 @@
   });
   const draftLoad = () => { try { return JSON.parse(localStorage.getItem(DRAFT)); } catch (e) { return null; } };
   const draftSave = () => { try { localStorage.setItem(DRAFT, JSON.stringify(Object.assign({}, form, { bild: undefined }))); } catch (e) { /* ohne Entwurf weiter */ } };
-  const draftClear = () => { try { localStorage.removeItem(DRAFT); } catch (e) { /* egal */ } };
+  let geparkt = null;   // angefangener neuer Eintrag samt Foto, solange ein anderer bearbeitet wird
+  const draftClear = () => { geparkt = null; try { localStorage.removeItem(DRAFT); } catch (e) { /* egal */ } };
 
   /* ---------- Zustand ---------- */
   let view = { page: 'list' };   // list | detail | write | settings | print
@@ -55,7 +56,7 @@
   };
   const darfWeg = () => !ungesichert() || confirm('Deine Änderungen sind noch nicht gespeichert. Trotzdem verlassen?');
   const hatInhalt = (f) => !!(f && (String(f.title || '').trim() || String(f.text || '').trim() || f.mood || f.bild));
-  const entwurfOffen = () => { const d = (form && !form.id) ? form : draftLoad(); return d && !d.id && hatInhalt(d) ? d : null; };
+  const entwurfOffen = () => { const d = (form && !form.id) ? form : geparkt || draftLoad(); return d && !d.id && hatInhalt(d) ? d : null; };
 
   let toastTimer;
   // Meldung unten, optional mit Knopf (z. B. „Rückgängig“)
@@ -267,7 +268,7 @@
     for (let i = 6; i >= 0; i--) {
       const d = new Date(heute + 'T12:00:00'); d.setDate(d.getDate() - i);
       const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      const e = data.entries.find((x) => x.date === k);
+      const e = data.entries.filter((x) => x.date === k && x.mood).pop();   // zweiter Eintrag am Tag: die Stimmung zählt trotzdem
       tage.push(`<span class="wt" title="${esc(datumKopf(k))}">${e && e.mood ? esc(e.mood) : '·'}</span>`);
     }
     return `<div class="card wochen-stimmung" aria-label="Stimmung der letzten 7 Tage">${tage.join('')}</div>`;
@@ -385,6 +386,7 @@
       case 'bearbeiten': {
         const e = data.entries.find((x) => x.id === id);
         if (!e) return;
+        if (form && !form.id) geparkt = form;
         form = { id: e.id, date: e.date, title: e.title, text: e.text, mood: e.mood, fotoDa: !!e.foto };
         return go('write');
       }
@@ -522,9 +524,10 @@
         delete e.bild;
         if (bild) { try { await F.setze(e.id, bild); e.foto = true; } catch (err) { /* Eintrag auch ohne Foto behalten */ } }
       }
+      const vorher = data.entries, nameVorher = data.settings.name;
       data.entries = zusammen;
       if (!data.settings.name && back.name) data.settings.name = back.name;
-      save();
+      if (!save()) { data.entries = vorher; data.settings.name = nameVorher; return; }   // passt nicht in den Speicher: nicht als übernommen melden
       toast(`${neu} ${neu === 1 ? 'Eintrag' : 'Einträge'} übernommen`);
       render();
     } catch (e) {
@@ -537,7 +540,12 @@
   // neuer Tag: Frage des Tages, Serie und Rückblick neu zeichnen
   let gezeigtAm = L.today();
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && gezeigtAm !== L.today() && view.page === 'list') { gezeigtAm = L.today(); render(); }
+    if (document.visibilityState !== 'visible' || gezeigtAm === L.today()) return;
+    const alt = gezeigtAm;
+    gezeigtAm = L.today();
+    // Über Nacht offenes leeres Formular: Datum mitnehmen, sonst landet der Eintrag beim Vortag
+    if (view.page === 'write' && form && !form.id && form.date === alt && !hatInhalt(form)) { form.date = gezeigtAm; render(); }
+    else if (view.page === 'list') render();
   });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

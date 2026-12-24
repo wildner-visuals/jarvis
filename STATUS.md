@@ -1,3 +1,10 @@
+## Stand 24.12.2026: Vierte Fehlerrunde, nur Hub (v102)
+- Zählung und Verlauf richten sich nach der Messzeit vom Mac. Warum: Seit der Mac nur auf Anfrage sendet, ist der Stand oft alt, und Gestriges zählte als heute.
+- Sichtbarkeit der Apps: Schalter erst, wenn der echte Stand geladen ist; Umschalten während des Speicherns bleibt offen. Warum: Einstellungen für Lu und User konnten überschrieben werden oder verloren gehen.
+- Foto-Challenge-Karte sendet nur neu Gezähltes. Warum: Ein Gerät mit altem Stand überschrieb den neueren der Gruppe.
+- Kleineres: Suchtitel, ausgeblendete Wächter-Meldungen, Abmelden, Vorlesen, Tageswechsel, Fokus-Tag, Rückgängig, Meldung ohne Netz.
+- Geprüft: im Browser am Mac mit nachgebautem Server, alte Fassung fällt durch, neue besteht. Nicht geprüft: iPhone, echte Datenbank.
+
 ## Stand 24.12.2026: Restliche Fehler (v101)
 - Zahlen beide Geräte gleichzeitig auf dasselbe Sparziel ein (Finanzrechner) oder zählen „Lust überstanden“ (Rauchfrei), gelten jetzt beide. Warum: bisher blieb nur die Änderung eines Geräts. Folge: Tippen beide denselben Sparstand von Hand neu ein, zählt der Unterschied doppelt.
 - Vorräte (Bug-Out-Bag) werden bewusst nicht addiert. Warum: Dort wird ein gezählter Bestand eingetragen, kein Zugang.

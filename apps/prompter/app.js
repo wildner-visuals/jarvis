@@ -309,6 +309,8 @@ $('auf').onclick = async () => {
   if (document.body.dataset.z === 'countdown') { abbruch = true; return; }
   if (startet || testet) return;
   startet = true;
+  const vorher = document.body.dataset.z;
+  $('hoeren').pause();   // sonst läuft die alte Aufnahme in die neue hinein
   testEnde();
   let mik;
   try { mik = await mikrofon(); } catch { startet = false; keinMikrofon(); return; }
@@ -323,7 +325,7 @@ $('auf').onclick = async () => {
   laufText(skript());
   $('lauf').scrollTop = 0;
   pegelStart(mik);
-  if (!await countdown()) { mik.getTracks().forEach((t) => t.stop()); pegelEnde(); zustand('bereit'); schaetzen(); return; }
+  if (!await countdown()) { mik.getTracks().forEach((t) => t.stop()); pegelEnde(); zustand(vorher); schaetzen(); return; }   // „Neu“ abgebrochen: die alte Aufnahme bleibt
   zustand('laeuft');
   rec.start();
   const start = Date.now();
@@ -340,10 +342,11 @@ $('senden').onclick = async () => {
   try {
     await Daten.senden(t.id, datei[0], mikro);
     gesichert = true;
-    Object.assign(t, { status: 'eingesprochen', verarbeitung: 'gesendet', meldung: '' });
+    // Die Liste kann inzwischen neu geladen sein, dann steht der Text dort als eigener Eintrag
+    for (const x of [t, ...texte.filter((x) => x.id === t.id)]) Object.assign(x, { status: 'eingesprochen', verarbeitung: 'gesendet', meldung: '' });
     $('hoeren').pause();
     // Lange Folge: gleich weiter mit dem nächsten Teil, der noch fehlt
-    const rest = istTeil(t) ? texte.filter((x) => folgeVon(x) === folgeVon(t) && x.status === 'offen').sort((a, b) => teilNr(a) - teilNr(b)) : [];
+    const rest = istTeil(t) ? texte.filter((x) => folgeVon(x) === folgeVon(t) && (x.status === 'offen' || x.verarbeitung === 'fehler')).sort((a, b) => teilNr(a) - teilNr(b)) : [];
     const weiter = rest.find((x) => teilNr(x) > teilNr(t)) || rest[0];
     if (weiter) { oeffnen(weiter); $('info').textContent = `✓ Teil ${teilNr(t)} gesendet. Weiter mit ${kurz(weiter)}`; }
     else { aktiv = null; zustand('liste'); zeichnen(); laden(); }

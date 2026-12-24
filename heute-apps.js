@@ -342,9 +342,15 @@
     holen: async () => {
       const c = wbGruppe(); const raw = localStorage.getItem(WB_KEY);
       if (!c || raw == null) return;
-      await rpc('grp_speichern', { p_code: c, p_app: 'wochenbild', p_data: { roh: raw } });
       const z = await rpc('grp_lesen', { p_code: c, p_app: 'wochenbild' });
-      const roh = z && z[0] && z[0].data && typeof z[0].data.roh === 'string' ? z[0].data.roh : null;
+      let roh = z && z[0] && z[0].data && typeof z[0].data.roh === 'string' ? z[0].data.roh : null;
+      // Nur senden, was die Foto-Challenge hier neu gezählt hat. Warum: sonst überschreibt ein Gerät mit altem Stand den neueren der Gruppe
+      const woche = (t) => { try { return JSON.parse(t).woche; } catch (e) { return -1; } };
+      if (raw !== roh && localStorage.getItem(WB_KEY + '.gesendet') !== c + '|' + raw && !(woche(roh) > woche(raw))) {
+        await rpc('grp_speichern', { p_code: c, p_app: 'wochenbild', p_data: { roh: raw } });
+        roh = raw;
+      }
+      if (raw === roh) S(WB_KEY + '.gesendet', c + '|' + raw);
       try { KARTEN.wochenbild.stand = roh ? JSON.parse(roh) : null; } catch (e) { KARTEN.wochenbild.stand = null; }
     },
     merken: () => {}

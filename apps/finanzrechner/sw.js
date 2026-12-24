@@ -1,5 +1,5 @@
 // Offline-first: alle App-Dateien werden beim Installieren zwischengespeichert.
-const CACHE = 'hub-finanzrechner-v55';
+const CACHE = 'hub-finanzrechner-v56';
 const FILES = ['szene.js', 'passwort-auge.js', './', 'hilfe.js', 'ziehen.js', 'push.js', 'zoomsperre.js', 'index.html', 'news.js', 'style.css', 'kopf.svg', 'app.js', 'gruppe.js', 'ich.js', 'receipt.js', 'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // Große Zusatzdateien (vendor/) zuerst aus dem Speicher, alles andere zuerst aus dem Netz.
-  const store = (res) => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; };
+  const store = (res) => { if (!res.ok) return res; const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; };
   if (req.url.includes('/vendor/')) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(store)));
   } else {

@@ -388,7 +388,8 @@
   };
   // Aus Gesprochenem einzelne Shots machen: Trennung bei Komma, Punkt, „nächster Shot“, „und dann“
   const zerlegen = (t) => t.split(/[,;\n]|\.(?:\s|$)|\b(?:nächster|neuer|weiterer)\s+(?:shot|schott|clip)\b:?|\b(?:und dann|und danach|außerdem)\b/i)
-    .map((s) => s.trim().replace(/^(?:und|dann|noch|ich (?:will|brauche|möchte)|ein(?:e|en)?\s+shot\s+(?:von|vom))\s+/i, '').replace(/[.!?]+$/, '')).filter((s) => s.length > 1).map((s) => s[0].toUpperCase() + s.slice(1));
+    .map((s) => s.trim().replace(/^(?:und|dann|noch|ich (?:will|brauche|möchte)|ein(?:e|en)?\s+shot\s+(?:von|vom))\s+/i, '').replace(/[.!?]+$/, '')).filter((s) => s.length > 1).map((s) => s[0].toUpperCase() + s.slice(1))
+    .filter((s, i, l) => l.findIndex((x) => x.toLowerCase() === s.toLowerCase()) === i); // zweimal gesagt = ein Shot
   function sprachDialog(p) {
     const ta = h('textarea', { placeholder: 'z. B. Glühwein dampft im Gegenlicht, nächster Shot Füße im Schnee, nächster Shot Drohne über dem Markt', 'aria-label': 'Gesprochener Text', oninput: () => vorschau() });
     const liste = h('div', { class: 'erkannt' });

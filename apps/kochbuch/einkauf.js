@@ -30,7 +30,7 @@ const kindMonate = p => {
   if (h.getDate() < g.getDate()) m--;
   return Math.max(0, m);
 };
-const kindAlter = m => m < 24 ? m + ' Monate' : Math.floor(m / 12) + ' Jahre';
+const kindAlter = m => m < 24 ? m + (m === 1 ? ' Monat' : ' Monate') : Math.floor(m / 12) + ' Jahre';
 const isoLokal = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const kindGrenzen = () => { const h = new Date(); return { max: isoLokal(h), min: isoLokal(new Date(h.getFullYear() - 18, h.getMonth(), h.getDate())) }; };
 const ekIstUrlaub = l => l.typ === 'urlaub';
@@ -272,7 +272,9 @@ document.addEventListener('click', e => {
         const m = parseFloat((document.getElementById('ek-menge-' + lid)?.value || '').replace(',', '.'));
         if (m > 0) punkt.menge = m;
       }
-      l.punkte.push(punkt); speichern(); render();
+      l.punkte.push(punkt); speichern();
+      ['ek-in-', 'ek-menge-'].forEach(k => { const x = document.getElementById(k + lid); if (x) x.value = ''; });
+      render();
       document.getElementById('ek-in-' + lid)?.focus();
       break;
     }
@@ -319,7 +321,7 @@ document.addEventListener('click', e => {
       const el = document.getElementById('heute-vorrat-in');
       const n = (el?.value || '').trim();
       if (!n) break;
-      vorratAdd(n); speichern(); render(); break;
+      vorratAdd(n); speichern(); el.value = ''; render(); break;
     }
     case 'heute-vorrat-loeschen': {
       const w = t.dataset.wert;

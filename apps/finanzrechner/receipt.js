@@ -20,7 +20,7 @@ function loadScript(src) {
     if (document.querySelector('script[data-lib="' + src + '"]')) return resolve();
     const s = document.createElement('script');
     s.src = src; s.dataset.lib = src; s.onload = resolve;
-    s.onerror = () => reject(new Error('Bibliothek konnte nicht geladen werden'));
+    s.onerror = () => { s.remove(); reject(new Error('Bibliothek konnte nicht geladen werden')); };   // Rest entfernen, sonst scheitert jeder neue Versuch
     document.head.appendChild(s);
   });
 }
@@ -111,15 +111,20 @@ function pickReceipt() {
   inp.onchange = () => { if (inp.files[0]) startReceipt(inp.files[0]); };
   inp.click();
 }
+let belegLauf = 0;
 async function startReceipt(file) {
   if (file.size > 25e6) return toast('Datei zu groß (max. 25 MB).');
   openDialog('<h2>Beleg wird gelesen …</h2><p class="mute" id="rprog">Bitte warten – das passiert nur auf diesem Gerät.</p>');
+  // Fenster inzwischen geschlossen oder etwas anderes offen: Ergebnis nicht darüberlegen, sonst sind Eingaben weg
+  const lauf = ++belegLauf, weg = () => lauf !== belegLauf || !dlg.open || !$('#rprog');
   try {
     const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
     const text = isPdf ? await pdfToText(file) : await ocr(file);
     if (!text || text.replace(/\s/g, '').length < 5) throw new Error('Kein Text erkannt');
+    if (weg()) return;
     receiptDialog(parseReceipt(text), text, file.name);
   } catch (e) {
+    if (weg()) return;
     openDialog(`<h2>Beleg nicht lesbar</h2><p>${esc(e.message || 'Unbekannter Fehler')}. Du kannst die Buchung auch von Hand anlegen.</p><div class="actions"><button class="btn primary" data-act="newtx">Von Hand buchen</button><button class="btn" data-act="close">Schließen</button></div>`);
   }
 }
@@ -155,9 +160,12 @@ document.addEventListener('submit', ev => {
   const shop = $('#r-shop').value.trim(), person = $('#r-person').value, category = $('#r-cat').value;
   if (document.querySelector('input[name=rkind]:checked').value === 'recurring') {
     const e = cleanEntry({ id: uid(), person, name: shop || 'Wiederkehrende Ausgabe', amount, type: category === 'Abos' ? 'abo' : 'fix', category, interval: $('#r-interval').value, from: date.slice(0, 7), to: '', note: 'aus Beleg' });
+    if (!e) return toast('Der Betrag ist zu groß.');
     state.entries.push(e); ui.tab = 'entries'; toast('Im Plan angelegt – neu berechnet');
   } else {
-    state.txs.push(cleanTx({ id: uid(), date, amount, kind: 'expense', person, shop, category, budgetId: $('#r-budget').value, note: 'aus Beleg' }));
+    const t = cleanTx({ id: uid(), date, amount, kind: 'expense', person, shop, category, budgetId: $('#r-budget').value, note: 'aus Beleg' });
+    if (!t) return toast('Bitte Betrag und Datum prüfen.');
+    state.txs.push(t);
     ui.tab = 'tx'; toast('Gebucht – neu berechnet');
   }
   ui.month = date.slice(0, 7); save(); closeDialog(); render();

@@ -106,7 +106,7 @@ function load() {
   return cleanState({});
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; window.Cloud && Cloud.queuePush(); } catch (e) { storageOk = false; toast('Speichern nicht möglich – bitte Backup exportieren!'); }
+  try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; window.Cloud && Cloud.queuePush(); } catch (e) { storageOk = false; setTimeout(() => toast('Speichern nicht möglich – bitte Backup exportieren!'), 0); }   // nach der Erfolgsmeldung
 }
 let state = load();
 const ui = { tab: 'overview', month: nowMonth(), filter: 'all', search: '', cal: 'abo', calDay: 0, calMonth: '' };
@@ -425,7 +425,7 @@ const NUM = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 function calcLine(line) {
   let s = String(line).trim();
   if (!s) return null;
-  s = s.replace(/\.(?=\d{3}(?!\d))/g, '').replace(/,/g, '.');
+  s = s.replace(/\d+(?:\.\d{3})+(?!\d)/g, x => /^0+\./.test(x) ? x : x.replace(/\./g, '')).replace(/,/g, '.');   // „0.125“ ist kein Tausender
   if (!/^[\d\s+\-*/().]+$/.test(s) || !/[+\-*/]/.test(s.replace(/^\s*-/, ''))) return null;
   const v = rechne(s);
   return v !== null && isFinite(v) ? v : null;
@@ -541,9 +541,11 @@ function txForm(id) {
   <div class="actions"><button class="btn primary" type="submit">Speichern</button><button class="btn" type="button" data-act="close">Abbrechen</button>${t ? `<button class="btn danger" type="button" data-act="deltx" data-id="${esc(t.id)}">Löschen</button>` : ''}</div>
   <input type="hidden" id="t-id" value="${t ? esc(t.id) : ''}"></form>`);
 }
-function refreshBudgetSelect(prefix) {
+function refreshBudgetSelect(prefix, nurDatum) {
   const date = $('#' + prefix + '-date').value || todayStr(), sel = $('#' + prefix + '-budget');
-  sel.innerHTML = budgetOptions(date.slice(0, 7), pickBudget($('#' + prefix + '-cat').value, $('#' + prefix + '-person').value, date.slice(0, 7)));
+  const wahl = sel.value, da = budgetsFor(date.slice(0, 7)).map(e => e.id);
+  if (nurDatum && [...sel.options].map(o => o.value).join() === ['', ...da].join()) return;   // gleiche Budgets: eigene Wahl behalten
+  sel.innerHTML = budgetOptions(date.slice(0, 7), nurDatum && da.includes(wahl) ? wahl : pickBudget($('#' + prefix + '-cat').value, $('#' + prefix + '-person').value, date.slice(0, 7)));
 }
 function submitTx() {
   const amount = parseAmount($('#t-amount').value);
@@ -552,6 +554,7 @@ function submitTx() {
   if (!DATE_RE.test(date)) return toast('Bitte ein Datum wählen.');
   const id = $('#t-id').value, kind = $('#t-kind').value;
   const t = cleanTx({ id: id || uid(), date, amount, kind, person: $('#t-person').value, shop: $('#t-shop').value.trim(), category: $('#t-cat').value, budgetId: kind === 'expense' ? $('#t-budget').value : '', note: $('#t-note').value.trim() });
+  if (!t) return toast('Bitte Betrag und Datum prüfen.');   // sonst stünde ein leerer Eintrag in den Daten und die App bliebe stehen
   const i = state.txs.findIndex(x => x.id === id);
   if (i >= 0) state.txs[i] = t; else state.txs.push(t);
   ui.month = date.slice(0, 7); save(); closeDialog(); render(); toast('Gebucht – neu berechnet');
@@ -571,7 +574,7 @@ function noteForm(id, prefill) {
   if (!n) return;
   openDialog(`<h2>${id ? 'Notiz bearbeiten' : 'Neue Notiz'}</h2><form id="nf" autocomplete="off">
   <label for="n-title">Titel</label><input id="n-title" maxlength="80" value="${esc(n.title)}" placeholder="z. B. Kredit-Vergleich">
-  <label for="nbody">Rechenweg (pro Zeile, z. B. 1200*0,3)</label><textarea id="nbody" rows="6">${esc(n.body)}</textarea>
+  <label for="nbody">Rechenweg (pro Zeile, z. B. 1200*0,3)</label><textarea id="nbody" rows="6" maxlength="5000">${esc(n.body)}</textarea>
   <div class="calc" id="nprev">${calcHtml(n.body)}</div>
   <label class="check"><input type="checkbox" id="n-shared" ${n.shared ? 'checked' : ''}> Mit dem anderen Konto teilen</label>
   <div class="actions"><button class="btn primary" type="submit">Speichern</button><button class="btn" type="button" data-act="close">Abbrechen</button>${id ? `<button class="btn danger" type="button" data-act="notedel" data-id="${esc(id)}">Löschen</button>` : ''}</div>
@@ -605,6 +608,7 @@ function submitEntry() {
   if (type === 'sparen') cat = 'Sparen'; else if (type === 'abo' && cat === 'Sonstiges') cat = 'Abos'; else if (type === 'rate' && cat === 'Sonstiges') cat = 'Kredite & Raten';
   const id = $('#f-id').value;
   const e = cleanEntry({ id: id || uid(), person: $('#f-person').value, name: $('#f-name').value.trim(), amount, type, category: cat, interval: $('#f-interval').value, from, to, note: $('#f-note').value.trim(), day: FIXED_TYPES.includes(type) ? Number(tagText) : 0, dueMonth: $('#f-interval').value === 'monthly' ? 0 : Number($('#f-due').value) });
+  if (!e) return toast('Der Betrag ist zu groß.');
   const i = state.entries.findIndex(x => x.id === id);
   if (i >= 0) state.entries[i] = e; else state.entries.push(e);
   save(); closeDialog(); render(); toast('Gespeichert');
@@ -723,7 +727,7 @@ document.addEventListener('change', ev => {
     return;
   }
   const m = /^([tr])-(cat|person|date)$/.exec(t.id || '');
-  if (m && dlg.open) { refreshBudgetSelect(m[1]); return; }
+  if (m && dlg.open) { refreshBudgetSelect(m[1], m[2] === 'date'); return; }
   if (ui.tab !== 'settings' || dlg.open) return;
   if (t.id === 'n1' || t.id === 'n2') { state.settings.names[t.id === 'n1' ? 0 : 1] = t.value.trim().slice(0, 20) || (t.id === 'n1' ? 'Pan' : 'Tinkerbell'); save(); render(); }
   else if (t.name === 'mode') { state.settings.mode = t.value; save(); toast('Aufteilung gespeichert'); }
@@ -746,6 +750,14 @@ new MutationObserver(parkPush).observe(document.body, { childList: true, subtree
 
 /* ---------- Start ---------- */
 render();
+// Bleibt die App über den Monatswechsel offen, sonst stünden neue Buchungen auf dem 1. des alten Monats
+let standTag = todayStr();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || standTag === todayStr()) return;
+  if (ui.month === standTag.slice(0, 7)) ui.month = nowMonth();
+  standTag = todayStr();
+  if (!dlg.open && !['settings', 'msgs', 'notes'].includes(ui.tab)) render();   // dort könnte gerade etwas getippt sein
+});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 // Automatische Aktualisierung: beim Öffnen nach einer neuen Version suchen; wird sie übernommen, einmal neu laden.
 if ('serviceWorker' in navigator) {
