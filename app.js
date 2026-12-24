@@ -561,7 +561,8 @@
       block.style.borderLeftColor = k.farbe;
       return block;
     }), el('p', { class: 'leise klein', text: 'Stand ' + new Date(d.stand).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) }),
-      el('a', { class: 'knopf zweit klein-knopf kanal-link', href: 'kanaele/', text: 'Kanal-Dashboard öffnen' }));
+      el('a', { class: 'knopf zweit klein-knopf kanal-link', href: 'kanaele/', text: 'Kanal-Dashboard öffnen' }),
+      el('a', { class: 'knopf zweit klein-knopf kanal-link', href: 'roblox/', text: 'Roblox-Maps öffnen' }));
   }
 
   function zeichneZahlen() {

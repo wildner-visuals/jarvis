@@ -1,0 +1,66 @@
+{
+  "stand": "2026-12-24T20:36+01:00",
+  "maps": [
+    {
+      "name": "Haustier-Farm",
+      "universe": 10792495381,
+      "place": 94704487420341,
+      "farbe": "#3ddc97",
+      "aktiv": 0,
+      "besuche": 0,
+      "favoriten": 0,
+      "likes": 0
+    },
+    {
+      "name": "Pausenkönige",
+      "universe": 10792559446,
+      "place": 118474623834129,
+      "farbe": "#ffc857",
+      "aktiv": 0,
+      "besuche": 0,
+      "favoriten": 0,
+      "likes": 0
+    },
+    {
+      "name": "Catwalk",
+      "universe": 10792872044,
+      "place": 115219661213985,
+      "farbe": "#ff7ab6",
+      "aktiv": 0,
+      "besuche": 0,
+      "favoriten": 0,
+      "likes": 0
+    },
+    {
+      "name": "Ladenschluss",
+      "universe": 10792869450,
+      "place": 103199989960076,
+      "farbe": "#7cc4ff",
+      "aktiv": 0,
+      "besuche": 0,
+      "favoriten": 0,
+      "likes": 0
+    },
+    {
+      "name": "Pixelpalast",
+      "universe": 10792912022,
+      "place": 102371303925092,
+      "farbe": "#b48cff",
+      "aktiv": 0,
+      "besuche": 0,
+      "favoriten": 0,
+      "likes": 0
+    },
+    {
+      "name": "Festivalwiese",
+      "universe": 10793843314,
+      "place": 136861032557874,
+      "farbe": "#ff8a4c",
+      "privat": true,
+      "aktiv": 0,
+      "besuche": 0,
+      "favoriten": 0,
+      "likes": 0
+    }
+  ]
+}

@@ -1,3 +1,8 @@
+## Stand 24.12.2026: Roblox-Seite (v103)
+- Neu `roblox/` mit aktiv, Besuchen, Favoriten, Likes je Map; Kachel „Roblox“ und Knopf unter „Zahlen“. Warum: Julius will sehen, ob jemand seine Maps spielt.
+- Zahlen holt `Jarvis-Cockpit/roblox_sync.py` bei „Alles aktualisieren“ (mit dem Kanal-Schritt). Nur öffentliche Zahlen. Warum: Jarvis liegt öffentlich im Netz, Einnahmen und Wiederkehrer gehören nicht hinein.
+- Offen: `privat` der Festivalwiese in `roblox/data.json` nach dem Veröffentlichen entfernen; neue Maps dort eintragen. Nicht geprüft: iPhone, Lauf über den Mac-Dienst.
+
 ## Stand 24.12.2026: „Der Mac konnte nicht aktualisieren“ (Mac-Dienst)
 - `Jarvis-Cockpit/jarvis_sync.py`: Läuft schon eine Aktualisierung, bleibt ein neuer Auftrag „offen“ und kommt danach dran. Warum: Die App stößt beim Öffnen selbst eine an; ein Druck auf den Knopf in dieser Zeit wurde abgelehnt.
 - Geprüft: nachgebaute Aufträge (alte Fassung fällt durch), danach echter „Alles“-Lauf vom Handy, Exit 0.

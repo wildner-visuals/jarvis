@@ -36,6 +36,7 @@
     { id: 'w-cockpit-tinkerbell', name: 'Lou\'s Cockpit', farbe: '#e6b8ff', repo: 'cockpit-tinkerbell' },
     { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' },
     { id: 'w-kanaele', name: 'Kanäle', farbe: '#ff6b6b', repo: 'jarvis/kanaele' },
+    { id: 'w-roblox', name: 'Roblox', farbe: '#7cc4ff', repo: 'jarvis/roblox' },
     // Kopie von Apps/LDS-Websites/docs/index.html: liegt in Jarvis, damit die Anmeldung mitgilt
     { id: 'w-lds', name: 'LDS neu gedacht', farbe: '#e8b04b', repo: 'jarvis/lds' }
   ];
