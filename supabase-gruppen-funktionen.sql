@@ -42,6 +42,9 @@ begin
   if p_name is null or char_length(trim(p_name)) = 0 or char_length(p_name) > 40 then
     raise exception 'Ungültiger Gruppenname';
   end if;
+  if (select count(*) from public.gruppen x where x.erstellt_am > now() - interval '1 hour') >= 30 then
+    raise exception 'Gerade zu viele neue Gruppen. Bitte später noch einmal.';
+  end if;
   insert into public.gruppen (name, code) values (trim(p_name), public.grp_code_neu()) returning * into g;
   return query select g.id, g.name, g.code;
 end $function$;
@@ -78,6 +81,7 @@ CREATE OR REPLACE FUNCTION public.grp_speichern(p_code text, p_app text, p_data 
 AS $function$
 declare gid uuid; jetzt timestamptz := now();
 begin
+  if octet_length(p_data::text) > 5 * 1024 * 1024 then raise exception 'Daten zu groß (höchstens 5 MB)'; end if;
   select g.id into gid from public.gruppen g where g.code = upper(trim(p_code));
   if gid is null then raise exception 'Gruppencode unbekannt'; end if;
   if not public.konto_app_erlaubt(gid, p_app) then raise exception 'App nicht freigeschaltet'; end if;
