@@ -1,3 +1,8 @@
+## Stand 24.12.2026: „Der Mac konnte nicht aktualisieren“ (Mac-Dienst)
+- `Jarvis-Cockpit/jarvis_sync.py`: Läuft schon eine Aktualisierung, bleibt ein neuer Auftrag „offen“ und kommt danach dran. Warum: Die App stößt beim Öffnen selbst eine an; ein Druck auf den Knopf in dieser Zeit wurde abgelehnt.
+- Geprüft: nachgebaute Aufträge (alte Fassung fällt durch), danach echter „Alles“-Lauf vom Handy, Exit 0.
+- Offen: YouTube-Feed antwortete am 24.12. um 04:40 mit 503, deshalb blieben YouTube-Zahlen und Kanal-Dashboard alt. Mehrere Aufträge bei ausgeschaltetem Mac laufen jetzt nacheinander statt nur einer.
+
 ## Stand 24.12.2026: Vierte Fehlerrunde, nur Hub (v102)
 - Zählung und Verlauf richten sich nach der Messzeit vom Mac. Warum: Seit der Mac nur auf Anfrage sendet, ist der Stand oft alt, und Gestriges zählte als heute.
 - Sichtbarkeit der Apps: Schalter erst, wenn der echte Stand geladen ist; Umschalten während des Speicherns bleibt offen. Warum: Einstellungen für Lu und User konnten überschrieben werden oder verloren gehen.
