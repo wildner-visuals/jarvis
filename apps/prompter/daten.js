@@ -43,10 +43,10 @@ const Daten = (() => {
       const n = name.trim().toLowerCase();
       merken(await auth('/token?grant_type=password', { email: KONTEN[n] || n, password: passwort }));
     },
-    texte: () => api('prompter_texte?select=id,titel,kanal,hinweis,szenen,status,verarbeitung,meldung,erstellt&order=erstellt.desc&limit=40'),
+    texte: () => api('prompter_texte?select=id,titel,kanal,hinweis,szenen,status,verarbeitung,meldung,erstellt&order=erstellt.desc&limit=150'),
     status: (id, status) => api('prompter_texte?id=eq.' + encodeURIComponent(id), 'PATCH', { status }),
     async senden(id, datei, mikrofon) {
-      if (datei.size > 10e6) throw fehler('gross', 'Die Aufnahme ist größer als 10 MB. Bitte kürzer aufnehmen.');
+      if (datei.size > 10e6) throw fehler('gross', 'Die Aufnahme ist größer als 10 MB. Bitte in kürzeren Stücken aufnehmen.');
       const url = await new Promise((gut, schlecht) => { const l = new FileReader(); l.onload = () => gut(l.result); l.onerror = schlecht; l.readAsDataURL(datei); });
       await api('prompter_aufnahmen', 'POST', { text_id: id, typ: datei.type, mikrofon: mikrofon.slice(0, 200), daten: url.slice(url.indexOf(',') + 1) });
     },
