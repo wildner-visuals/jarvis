@@ -93,8 +93,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-24-fragen';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const NEWS = [
+    ['Feinschliff:', 'Hilfe öffnet oben, lange Namen passen, Kanäle und LDS haben einen Rückweg, und beim Anmelden siehst du, dass etwas passiert.'],
     ['Fragen an dich:', 'Wenn eine Claude-Sitzung etwas wissen will, steht es oben auf Heute. Aufklappen, Ja oder Nein tippen, fertig.'],
     ['Mac nur auf Anfrage:', 'Frische Daten kommen beim Öffnen und über ↻. Der Chat ist ausgeschaltet, Ideen kommen weiter an.'],
     ['Lebendige Hintergründe:', 'Jede App hat jetzt ihr eigenes bewegtes Motiv, von Polarlicht bis Papierflieger. Bei „Bewegung reduzieren“ steht es still.'],
