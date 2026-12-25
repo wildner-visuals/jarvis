@@ -948,8 +948,10 @@ input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18p
 .kanal-block { border-left: 4px solid var(--linie); padding: 2px 0 2px 10px; margin-bottom: 14px; }
 .kanal-block h3 { margin: 0 0 4px; font-size: 15px; }
 .kanal-werte { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-.kanal-werte { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
-.kanal-werte > div:last-child { white-space: nowrap; }
+@media (min-width: 361px) {   /* auf sehr schmalen Handys wäre für die anderen Werte zu wenig Platz */
+  .kanal-werte { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+  .kanal-werte > div:last-child { white-space: nowrap; }
+}
 .kanal-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 
 /* ---------- Rechner (22.12.2026): ganzer Bildschirm, Reiter links. Handy bleibt unberührt ---------- */
