@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T00:53+01:00",
+  "stand": "2026-12-25T06:27+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -537,6 +537,13 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 114
+        },
+        {
+          "titel": "36 Milliarden für den Gauloises-Konzern",
+          "datum": "2026-12-26",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -659,6 +666,13 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 168
+        },
+        {
+          "titel": "Machen nasse Haare wirklich krank?",
+          "datum": "2026-12-26",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -781,6 +795,13 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 131
+        },
+        {
+          "titel": "Bruce Willis: Der Satz, der ihn berühmt machte",
+          "datum": "2026-12-26",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 1,
