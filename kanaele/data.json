@@ -417,6 +417,92 @@
           "zeit": "19:00",
           "status": "oeffentlich",
           "aufrufe": 1199
+        },
+        {
+          "titel": "Segelboot im Abendlicht: mein Foto erwacht",
+          "datum": "2026-12-26",
+          "zeit": "12:00",
+          "status": "sichtprobe",
+          "aufrufe": 0,
+          "link": "https://youtube.com/shorts/ozzZ-3LgTmg",
+          "grund": "Neues Format „Foto erwacht“, 12 Stück vom 26.12. bis 06.01. um 12:00 Uhr."
+        },
+        {
+          "titel": "Tor zum Meer: mein Foto erwacht",
+          "datum": "2026-12-27",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Meeresbecken von oben: mein Foto erwacht",
+          "datum": "2026-12-28",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Über den Wolken: mein Foto erwacht",
+          "datum": "2026-12-29",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Berg im Nebel: mein Foto erwacht",
+          "datum": "2026-12-30",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sternenhimmel am See: mein Foto erwacht",
+          "datum": "2026-12-31",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Oberbaumbrücke bei Nacht: mein Foto erwacht",
+          "datum": "2027-01-01",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Leuchtende Serpentine: mein Foto erwacht",
+          "datum": "2027-01-02",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Wiesen unterm Wolkenhimmel: mein Foto erwacht",
+          "datum": "2027-01-03",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Fähre im Abendlicht: mein Foto erwacht",
+          "datum": "2027-01-04",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Leuchtturm unter Wolken: mein Foto erwacht",
+          "datum": "2027-01-05",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Radfahrer am See: mein Foto erwacht",
+          "datum": "2027-01-06",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ]
     },
