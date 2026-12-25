@@ -591,6 +591,9 @@ body.blatt-offen { overflow: hidden; }
 .kacheln:empty::after { content: 'Kachel hierher ziehen'; grid-column: 1 / -1; font-size: 13px; opacity: .6; }
 .kacheln.ziel { outline: 2px dashed var(--akzent); outline-offset: 6px; border-radius: 14px; }
 .gruppe-knoepfe { display: flex; gap: 6px; }
+#eigene-gruppen .apps-kopf { flex-wrap: wrap; }
+#eigene-gruppen .apps-kopf h2 { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+#eigene-gruppen .gruppe-knoepfe { margin-left: auto; }
 /* Dashboard-Aktionen: zwei gleich breite Knöpfe, Kontoverwaltung volle Breite darunter */
 .dash-aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
 .dash-aktionen .breit { grid-column: 1 / -1; }
