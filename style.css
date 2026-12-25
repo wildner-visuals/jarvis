@@ -532,6 +532,8 @@ body.blatt-offen { overflow: hidden; }
 .app-zeile .schalter { border-bottom: 0; }
 .adresse { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .adresse a { color: var(--leise); font-size: 13px; overflow-wrap: anywhere; user-select: all; }
+.adresse a { min-width: 0; }
+.adresse .klein-knopf { flex: none; }
 
 .aktual-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .aktual-stand .aktual-kopf h3 { margin: 0; }
