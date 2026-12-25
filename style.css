@@ -98,6 +98,7 @@ input:focus, textarea:focus { outline: 2px solid var(--akzent2); outline-offset:
 .stufe.ok { background: var(--gut); }
 .stufe.warnung { background: var(--warn); }
 .stufe.fehler { background: var(--schlecht); }
+.stufe.fehler { min-height: 0; }   /* sonst gilt auch die Höhe von .fehler (Anmeldung) und der Punkt wird lang */
 .kennzahl { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; letter-spacing: -.3px; }
 .raster { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .raster > div { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 12px; }
