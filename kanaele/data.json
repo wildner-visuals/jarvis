@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T06:27+01:00",
+  "stand": "2026-12-25T08:02+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -427,6 +427,20 @@
       "id": "UC2PjpN10UNRIk8LEJ-JqUjQ",
       "videos": [
         {
+          "titel": "Mindestlohn 2027: Was heißt das für dich?",
+          "datum": "2026-12-26",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "ISS: Notreparatur an Heiligabend nicht fertig",
+          "datum": "2026-12-26",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "1q2wDeqZBi4",
           "titel": "Gericht verbietet Meta den Verkauf von KI-Brillen",
           "datum": "2026-12-25",
@@ -556,6 +570,20 @@
       "id": "UCiVtyrJJgm6_LareA0_EQYA",
       "videos": [
         {
+          "titel": "Ratespiel: Warum funkt es im Winter?",
+          "datum": "2026-12-26",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Warum schläft dein Fuß ein?",
+          "datum": "2026-12-26",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "cCGrZd-W0Po",
           "titel": "Warum ist das Meer salzig?",
           "datum": "2026-12-25",
@@ -684,6 +712,20 @@
       "farbe": "#E0245E",
       "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
       "videos": [
+        {
+          "titel": "Prinz Harry: England ist wieder sein Wohnsitz",
+          "datum": "2026-12-26",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Bon Jovi ist zurück: Welchen Song willst du hören?",
+          "datum": "2026-12-26",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "nPLnfjJirSc",
           "titel": "Johannes B. Kerner wird Opa",
