@@ -844,6 +844,10 @@ details.einklapp[open] > summary { margin-bottom: 8px; }
 .konto-reiter button b { font-size: 15px; }
 .konto-reiter button small { font-size: 11px; }
 .konto-reiter button.aktiv { background: var(--flaeche); color: var(--text); box-shadow: 0 1px 6px #0004; }
+.konto-reiter button { max-width: 80%; grid-template-columns: minmax(0, 1fr); }
+.konto-reiter button b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sicht-kopf > span { min-width: 0; overflow-wrap: anywhere; }
+.sicht-kopf .klein-knopf { flex: none; }
 
 /* ---------- Optik-Runde 1 (19. Dezember 2026): Heute ---------- */
 /* Begrüßung: kleines Wort, großes Datum */
