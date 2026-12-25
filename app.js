@@ -267,7 +267,7 @@
     const alt = !n || Date.now() - new Date(n).getTime() > 20 * 60 * 1000;
     const stand = n ? new Date(n).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
     const heute = n && new Date(n).toDateString() === new Date().toDateString();
-    $('stand').textContent = !n ? 'Noch keine Daten vom Mac' : 'Stand ' + (heute ? stand.split(', ')[1] : stand) + vorText(n);
+    $('stand').textContent = !n ? 'Noch keine Mac-Daten' : 'Stand ' + (heute ? stand.split(', ')[1] : stand) + vorText(n);
     $('stand').classList.toggle('warnung', !n);
     return stand;
   }
