@@ -4,11 +4,11 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = '2026-12-25-verlauf';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
-    'Behoben: Unter „Fortschritt“ passen jetzt alle 14 Tage in das Diagramm.',
-    'Behoben: Einträge ohne Auslöser sind in der Liste nicht mehr so hoch.',
+    'Behoben: Hohe Balken im 14-Tage-Diagramm sind richtig abgestuft.',
+    'Behoben: Lange Gründe bleiben in der Karte.',
   ];
   const AUSLOESER = ['Stress', 'Kaffee', 'Pause', 'Langeweile', 'Alkohol', 'Nach dem Essen', 'Gesellschaft', 'Gewohnheit'];
   const TIPPS = [

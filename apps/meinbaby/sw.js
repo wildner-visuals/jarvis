@@ -1,5 +1,5 @@
 /* Service Worker: macht die App offline nutzbar. Bei Änderungen an Dateien VERSION erhöhen. */
-const VERSION = 'v15';
+const VERSION = 'v16';
 const CACHE = 'hub-meinbaby-' + VERSION;
 const FILES = ['szene.js', 'passwort-auge.js', 'update-sofort.js', './', 'index.html', 'style.css', 'kopf.svg', 'gruppe.js', 'app.js', 'wachsen.js', 'essen.js', 'kalender.js', 'news.js', 'hilfe.js', 'ziehen.js', 'zoomsperre.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

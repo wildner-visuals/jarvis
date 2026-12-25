@@ -1,13 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const TITLE = 'Neu im Kochbuch';
   const NEWS = [
-    ['Lebendiger Hintergrund:', 'Im Hintergrund steigt Dampf auf, dazwischen treiben Kräuterblätter.'],
-    ['Beim Kochen:', 'Tipp einen Schritt an und er wird durchgestrichen. Mit „Bildschirm anlassen“ bleibt das Handy hell.'],
-    ['Urlaubsliste:', 'Der Knopf „+ Urlaubsliste“ legt jetzt wirklich eine Liste an.'],
-    ['Dein Name:', 'Unter „Mehr“ kannst du ihn eintragen. Er steht dann bei deinen Notizen und Fotos.'],
+    ['Urlaubsliste:', 'Wieder lesbar, auch im Dunkeln.'],
+    ['Einplanen:', 'Die Felder für Zutaten stehen ordentlich untereinander.'],
+    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
   ];
   const KEY = 'kochbuch.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

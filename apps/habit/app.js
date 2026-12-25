@@ -4,13 +4,11 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
-    'Neu: Im Hintergrund verbinden sich Sterne zu Ketten, so wie deine Tage.',
-    'Neu: An jeder Routine siehst du, wie viele Tage in Folge du sie schon schaffst.',
-    'Neu: Die Statistik nennt dir deinen stärksten Wochentag.',
-    'Behoben: Deine Tagesnotiz wird schon beim Tippen gesichert und doppeltes Speichern legt nichts doppelt an.',
+    ['Statistik:', 'Die Balken der Wochentage sind wieder zu sehen.'],
+    ['Bearbeiten:', 'Dein eigenes Symbol steht in der Auswahl.'],
   ];
   const FARBEN = ['#5ef2c2', '#8f7bff', '#b8ec7c', '#7aa2ff', '#38d6ff', '#c49bff'];
   // Frühere Farben (Rosa, Gelb, Orange) auf die neue Palette umstellen, eins zu eins

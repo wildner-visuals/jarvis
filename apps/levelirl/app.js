@@ -3,12 +3,10 @@
   const L = window.Logic;
   const STORE = 'levelirl.v1';
   // Bei jeder spürbaren Änderung Kennung und Punkte ersetzen (und VERSION in sw.js erhöhen)
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const NEWS = [
-    ['Lebendiger Hintergrund:', 'Im Hintergrund steigen Pixel und Level-Pfeile auf.'],
-    ['Ziel erreicht:', 'Läuft dein Timer und du kommst an dein Tagesziel, bekommst du Bescheid.'],
-    ['Deine Woche:', 'Unter Stats siehst du, an wie vielen Tagen du im Ziel warst.'],
-    ['Behoben:', 'Doppeltes Tippen trägt Spielzeit nicht mehr doppelt ein.'],
+    ['Belohnungen:', 'Löschen lässt sich rückgängig machen.'],
+    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
   ];
 
   const $ = (id) => document.getElementById(id);

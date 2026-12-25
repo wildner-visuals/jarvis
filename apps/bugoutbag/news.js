@@ -1,12 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const TITLE = 'Neu: Bug-Out-Bag';
   const NEWS = [
-    ['Lebendiger Hintergrund:', 'Im Hintergrund bewegen sich Höhenlinien wie auf einer Wanderkarte.'],
-    ['Abgelaufen:', 'Du siehst jetzt überall mit ⚠ und in Rot, was zwar noch da, aber abgelaufen ist.'],
-    ['Zählt weiter:', 'Deine Mengen ändern sich dadurch nicht.'],
+    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
+    ['Menge:', 'Die Anzahl steht immer in einer Zeile.'],
   ];
   const KEY = 'bugoutbag.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

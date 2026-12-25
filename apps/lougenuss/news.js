@@ -1,12 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
-    ['Lebendiger Hintergrund:', 'Im Hintergrund fallen Blüten und Puderzucker.'],
-    ['Mehrwertsteuer:', 'Den Satz kannst du jetzt unter „Einstellungen“ wählen, zum Beispiel 7 %.'],
-    ['Alte Belege', 'behalten ihren Satz. Der neue gilt für alles, was du ab jetzt anlegst.']
+    ['Rechnung:', 'Passt aufs Handy, und der Support-Knopf wird nicht mitgedruckt.'],
+    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
   ];
   const KEY = 'lougenuss-cockpit.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

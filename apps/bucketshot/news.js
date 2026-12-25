@@ -1,14 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const TITLE = 'Neu: Bucket Shot';
   const NEWS = [
-    ['Lebendiger Hintergrund:', 'Im Hintergrund leuchtet jetzt ein Polarlicht, mit etwas Glück siehst du eine Sternschnuppe.'],
-    ['Beim Dreh:', 'Läuft dein Projekt, siehst du oben den Drehtag und was dafür noch offen ist. Den gezogenen Shot hakst du direkt ab.'],
-    ['Startseite:', 'Was als Nächstes kommt, steht oben, Vergangenes unten.'],
-    ['Aufgeräumt:', '„Drehliste teilen“ und „Als Vorlage kopieren“ findest du jetzt unten im Projekt.'],
-    ['Behoben:', 'Nichts wird mehr doppelt angelegt, und die Vorlage nimmt deine Fotos mit.'],
+    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
+    ['Meldung:', 'Sie verdeckt Speichern nicht mehr.'],
+    ['Sicherung:', 'Standard-Shots kommen beim Einspielen richtig zurück.'],
   ];
   const KEY = 'bucketshot.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

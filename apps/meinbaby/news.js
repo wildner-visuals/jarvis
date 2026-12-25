@@ -1,13 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-feinschliff';
   const TITLE = 'Neu in Mein Baby';
   const NEWS = [
-    ['Lebendiger Hintergrund:', 'Im Hintergrund steigen kleine Luftballons auf.'],
-    ['Schneller beim Essen:', 'Öffne eine Mahlzeit und tippe auf „Heute nochmal so gegessen“. Die Mahlzeit ist nach Uhrzeit schon vorausgewählt.'],
-    ['Alles wiederfinden:', 'Auf der Startseite kannst du alle Erinnerungen aufklappen, im Kalender den Rückblick antippen und zu heute zurückspringen.'],
-    ['Fehler behoben:', 'Die Haken-Kästchen bei den Ideen sind wieder sichtbar, und Lebenstag und Monatstag zählen jetzt richtig.'],
+    ['Essen:', 'Die Schätzung zeigt jetzt Kacheln und Balken, mit Komma in den Zahlen.'],
+    ['Ohne Geburtstag:', 'Der Start sagt jetzt, was noch fehlt.'],
+    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
   ];
   const KEY = 'meinbaby.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }
