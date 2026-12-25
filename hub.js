@@ -188,6 +188,7 @@
     const q = $('app-suche').value.trim().toLowerCase();
     document.querySelectorAll('#dash-gruppen .kachel').forEach((k) => { k.hidden = !!q && !k.dataset.name.includes(q); });
     document.querySelectorAll('#dash-gruppen .gruppe').forEach((s) => { s.classList.toggle('ohne-treffer', !!q && !s.querySelector('.kachel:not([hidden])')); });
+    $('suche-leer').hidden = !q || !!document.querySelector('#dash-gruppen .kachel:not([hidden])');
   }
 
   /* ---------- Teilen: Link senden oder QR-Code zeigen ---------- */
