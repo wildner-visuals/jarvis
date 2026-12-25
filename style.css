@@ -283,6 +283,7 @@ button:active:not(:disabled) { transform: scale(.96); }
 @keyframes karte-rein { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @keyframes karte-links { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
 .detail-knoepfe:has(#detail-erledigt[hidden]) { grid-template-columns: 1fr; }
+#detail-erledigt { grid-column: 1 / -1; }
 
 /* ---------- Runde 1 (15.12.2026): Typografie und Abstände ---------- */
 .titel { font-size: 19px; }
