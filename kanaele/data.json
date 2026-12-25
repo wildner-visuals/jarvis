@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T15:13+01:00",
+  "stand": "2026-12-25T16:35+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -454,7 +454,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 206
+          "aufrufe": 259
         },
         {
           "id": "Nx-4CrpY1Yg",
@@ -462,7 +462,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 279
+          "aufrufe": 276
         },
         {
           "id": "qB5YS_5XkCA",
@@ -470,7 +470,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 352
+          "aufrufe": 347
         },
         {
           "id": "z4JFElYvWx4",
@@ -486,7 +486,7 @@
           "datum": "2026-12-24",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 494
+          "aufrufe": 487
         },
         {
           "id": "OGm2MJRgzY4",
@@ -494,7 +494,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 41
+          "aufrufe": 42
         },
         {
           "id": "73DUP2jIyyI",
@@ -502,7 +502,7 @@
           "datum": "2026-12-23",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 548
+          "aufrufe": 549
         },
         {
           "id": "9sTMIDpcbLQ",
@@ -510,7 +510,7 @@
           "datum": "2026-12-23",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 462
+          "aufrufe": 472
         },
         {
           "id": "tl-zgo1Wa00",
@@ -518,7 +518,7 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 20
+          "aufrufe": 19
         },
         {
           "id": "uNtU6s9oOI4",
@@ -526,7 +526,7 @@
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 41
+          "aufrufe": 39
         },
         {
           "id": "jL6HK8zdnig",
@@ -618,7 +618,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 23
+          "aufrufe": 32
         },
         {
           "id": "MM5Gn7X59c0",
@@ -626,7 +626,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 44
         },
         {
           "id": "kanfNXWYX7U",
@@ -634,7 +634,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 63
+          "aufrufe": 69
         },
         {
           "id": "juUr7g3J7XU",
@@ -642,7 +642,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 59
+          "aufrufe": 61
         },
         {
           "id": "yoNtMPG0pKI",
@@ -650,7 +650,7 @@
           "datum": "2026-12-24",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 41
+          "aufrufe": 42
         },
         {
           "id": "SntSllylGQM",
@@ -658,7 +658,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 47
+          "aufrufe": 44
         },
         {
           "id": "io_HSbFSFrM",
@@ -666,7 +666,7 @@
           "datum": "2026-12-23",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 63
+          "aufrufe": 47
         },
         {
           "id": "wMhpXhHzkwY",
@@ -674,7 +674,7 @@
           "datum": "2026-12-23",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 32
+          "aufrufe": 23
         },
         {
           "id": "iPdkdN10vEw",
@@ -682,7 +682,7 @@
           "datum": "2026-12-22",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 50
+          "aufrufe": 45
         },
         {
           "id": "ww4e6gGkE6A",
@@ -690,7 +690,7 @@
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 76
+          "aufrufe": 77
         },
         {
           "id": "hA6Fzl1jDpA",
@@ -698,7 +698,7 @@
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 124
+          "aufrufe": 125
         },
         {
           "id": "ha9DLO68WAI",
@@ -706,7 +706,7 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 62
         },
         {
           "id": "F1eq8zPwyr8",
@@ -714,7 +714,7 @@
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 168
+          "aufrufe": 169
         },
         {
           "titel": "Machen nasse Haare wirklich krank?",
@@ -793,7 +793,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 103
+          "aufrufe": 96
         },
         {
           "id": "_T0_gg6q8gU",
@@ -801,7 +801,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 172
+          "aufrufe": 171
         },
         {
           "id": "3n1gjgBHtIg",
@@ -809,7 +809,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 57
+          "aufrufe": 74
         },
         {
           "id": "Zq6MX0s7o48",
@@ -825,7 +825,7 @@
           "datum": "2026-12-24",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 93
+          "aufrufe": 96
         },
         {
           "id": "ZGMXsThIbJk",
@@ -833,7 +833,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 112
+          "aufrufe": 108
         },
         {
           "id": "okUGjZAWM5I",
@@ -865,7 +865,7 @@
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 70
+          "aufrufe": 71
         },
         {
           "id": "68GntMCvrWo",
@@ -1689,7 +1689,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 187
+          "aufrufe": 175
         },
         {
           "id": "JeEwSzCO7rY",
@@ -1697,7 +1697,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 85
+          "aufrufe": 80
         },
         {
           "id": "UIDJVtSs1x0",
@@ -1705,7 +1705,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 157
+          "aufrufe": 189
         },
         {
           "id": "8n1CdpmWVWA",
