@@ -69,11 +69,12 @@
     const hg = $('blatt-hg');
     const herkunft = document.activeElement;
     hg.hidden = false;
+    hg.firstElementChild.scrollTop = 0;   // immer oben anfangen
     hintergrundSperren();
     const zu = () => { hg.hidden = true; hintergrundSperren(); fokusZurueck(herkunft); if (nachZu) nachZu(); };
     $('blatt-zu').onclick = zu;
     hg.onclick = (e) => { if (e.target === hg) zu(); };
-    $('blatt-zu').focus();
+    $('blatt-zu').focus({ preventScroll: true });   // sonst springt das Blatt ans Ende
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
