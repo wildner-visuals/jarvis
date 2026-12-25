@@ -845,9 +845,12 @@
   $('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('login-fehler').textContent = '';
+    const absenden = $('login-knopf');
+    if (absenden.disabled) return;
     const eingabe = $('name').value.trim().toLowerCase();
     const konto = eingabe.includes('@') ? eingabe : KONTEN[eingabe];
     if (!konto) { $('login-fehler').textContent = 'Unbekannter Name.'; return; }
+    absenden.disabled = true; absenden.textContent = 'Anmelden …';
     try {
       const passwort = $('passwort').value;
       const d = await authRuf('/token?grant_type=password', { email: konto, password: passwort });
@@ -860,7 +863,7 @@
     } catch (err) {
       $('login-fehler').textContent = /invalid login/i.test(err.message) ? 'E-Mail oder Passwort stimmt nicht.'
         : err instanceof TypeError ? 'Keine Verbindung. Bitte noch einmal versuchen.' : err.message;
-    }
+    } finally { absenden.disabled = false; absenden.textContent = 'Anmelden'; }
   });
 
   function abmeldenFragen() { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); }
