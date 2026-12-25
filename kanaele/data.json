@@ -701,6 +701,30 @@
           "zeit": "08:30",
           "status": "geplant",
           "aufrufe": 0
+        },
+        {
+          "id": "xAuMfva69yU",
+          "titel": "Geht die meiste Wärme über den Kopf weg?",
+          "datum": "2026-12-27",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "jm06Lbe2Kcg",
+          "titel": "Warum knurrt dein Magen?",
+          "datum": "2026-12-27",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "kqZ2hBPoGSs",
+          "titel": "Ratespiel: Warum rauscht die Muschel?",
+          "datum": "2026-12-27",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
