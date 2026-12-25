@@ -952,6 +952,7 @@ input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18p
   .kanal-werte { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
   .kanal-werte > div:last-child { white-space: nowrap; }
 }
+@media (max-width: 360px) { .kanal-werte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* fünf Spalten zerreißen dort die Zahlen */
 .kanal-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 
 /* ---------- Rechner (22.12.2026): ganzer Bildschirm, Reiter links. Handy bleibt unberührt ---------- */
