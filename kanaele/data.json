@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T14:50+01:00",
+  "stand": "2026-12-25T15:13+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -558,6 +558,27 @@
           "zeit": "08:30",
           "status": "geplant",
           "aufrufe": 0
+        },
+        {
+          "titel": "Darwins große Reise beginnt: Plymouth, 1831",
+          "datum": "2026-12-27",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "1968: Drei Männer kommen vom Mond zurück",
+          "datum": "2026-12-27",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Wer wacht über das Weltgeld? Seit 1945 diese zwei",
+          "datum": "2026-12-27",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -874,6 +895,27 @@
           "titel": "Bruce Willis: Der Satz, der ihn berühmt machte",
           "datum": "2026-12-26",
           "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Marlene Dietrich wäre 125: Alles begann 1901",
+          "datum": "2026-12-27",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Nie erwachsen: 1904 kommt Peter Pan auf die Bühne",
+          "datum": "2026-12-27",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "1932: Ein Showpalast mitten in der Krise",
+          "datum": "2026-12-27",
+          "zeit": "19:30",
           "status": "geplant",
           "aufrufe": 0
         }
