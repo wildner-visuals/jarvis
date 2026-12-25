@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T08:02+01:00",
+  "stand": "2026-12-25T14:50+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -453,16 +453,16 @@
           "titel": "USA und China verlängern die Zollpause um sechs Monate",
           "datum": "2026-12-25",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 206
         },
         {
           "id": "Nx-4CrpY1Yg",
           "titel": "OpenAI-Chef Altman will US-Behörde für KI-Grenzen",
           "datum": "2026-12-25",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 279
         },
         {
           "id": "qB5YS_5XkCA",
@@ -470,7 +470,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 282
+          "aufrufe": 352
         },
         {
           "id": "z4JFElYvWx4",
@@ -486,7 +486,7 @@
           "datum": "2026-12-24",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 482
+          "aufrufe": 494
         },
         {
           "id": "OGm2MJRgzY4",
@@ -561,7 +561,7 @@
         }
       ],
       "abos": 0,
-      "stunden28": 0.1
+      "stunden28": 4.7
     },
     {
       "name": "Warum eigentlich?",
@@ -596,15 +596,15 @@
           "titel": "Warum bekommen wir Schluckauf?",
           "datum": "2026-12-25",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 23
         },
         {
           "id": "MM5Gn7X59c0",
           "titel": "Warum ist der Himmel blau?",
           "datum": "2026-12-25",
           "zeit": "08:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -613,7 +613,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 69
+          "aufrufe": 63
         },
         {
           "id": "juUr7g3J7XU",
@@ -621,7 +621,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 59
         },
         {
           "id": "yoNtMPG0pKI",
@@ -637,7 +637,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 43
+          "aufrufe": 47
         },
         {
           "id": "io_HSbFSFrM",
@@ -645,7 +645,7 @@
           "datum": "2026-12-23",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 46
+          "aufrufe": 63
         },
         {
           "id": "wMhpXhHzkwY",
@@ -725,10 +725,18 @@
           "zeit": "19:30",
           "status": "geplant",
           "aufrufe": 0
-        }, {"id": "aEQPBz9xM4E", "titel": "Darf man Pilze wirklich nicht aufwärmen?", "datum": "2026-12-28", "zeit": "08:30", "status": "geplant", "aufrufe": 0}
+        },
+        {
+          "id": "aEQPBz9xM4E",
+          "titel": "Darf man Pilze wirklich nicht aufwärmen?",
+          "datum": "2026-12-28",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        }
       ],
       "abos": 0,
-      "stunden28": 0.0
+      "stunden28": 0.5
     },
     {
       "name": "Promi-Kurier",
@@ -763,16 +771,16 @@
           "titel": "Thomas Gottschalk meldet sich mit Weihnachtsgruß",
           "datum": "2026-12-25",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 103
         },
         {
           "id": "_T0_gg6q8gU",
           "titel": "Dieter Bohlen ist zum zweiten Mal Opa",
           "datum": "2026-12-25",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 172
         },
         {
           "id": "3n1gjgBHtIg",
@@ -804,7 +812,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 103
+          "aufrufe": 112
         },
         {
           "id": "okUGjZAWM5I",
@@ -870,8 +878,8 @@
           "aufrufe": 0
         }
       ],
-      "abos": 1,
-      "stunden28": 0.0
+      "abos": 2,
+      "stunden28": 0.8
     },
     {
       "name": "Clip the World",
@@ -1638,16 +1646,16 @@
           "titel": "Green Highway | Calm Lo-Fi to Breathe",
           "datum": "2026-12-25",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 187
         },
         {
           "id": "JeEwSzCO7rY",
           "titel": "Golden Cruise | Calm Lo-Fi to Breathe",
           "datum": "2026-12-25",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 85
         },
         {
           "id": "UIDJVtSs1x0",
@@ -1655,7 +1663,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 53
+          "aufrufe": 157
         },
         {
           "id": "8n1CdpmWVWA",
@@ -1671,7 +1679,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 943
+          "aufrufe": 945
         },
         {
           "id": "yAZn_tygpwo",
@@ -1727,7 +1735,7 @@
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 955
+          "aufrufe": 275
         },
         {
           "id": "SNSGZQwmavE",
@@ -1744,10 +1752,31 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 1005
+        },
+        {
+          "titel": "Down by the Lake | Calm Lo-Fi to Breathe",
+          "datum": "2026-12-26",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Cruising in a Yellow Classic | Calm Lo-Fi to Breathe",
+          "datum": "2026-12-26",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Coastal City at Golden Hour | Calm Lo-Fi to Breathe",
+          "datum": "2026-12-26",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 1,
-      "stunden28": 0.2
+      "stunden28": 8.7
     },
     {
       "name": "Wie war es wirklich?",
