@@ -544,7 +544,7 @@
       b.addEventListener('click', () => { wocheTag = i; zeichneWoche(t); });
       streifen.append(b);
     }
-    const tag = alle.filter((a) => a.z.tage === wocheTag).sort((a, c) => (a.z.min ?? 0) - (c.z.min ?? 0));
+    const tag = alle.filter((a) => a.z.tage === wocheTag).sort((a, c) => (a.z.min ?? 1440) - (c.z.min ?? 1440));
     const d0 = new Date(heute.getTime() + wocheTag * 86400000);
     const kopf = wocheTag === 0 ? 'Heute' : wocheTag === 1 ? 'Morgen' : d0.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
     box.replaceChildren(streifen, el('div', { class: 'woche-liste' }, tag.length
