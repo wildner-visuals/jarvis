@@ -170,7 +170,7 @@ main{padding:0 16px}
 .chart .s{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:12px;color:var(--muted)}
 .chart .s i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--accent);min-height:3px}
 .chart .s i.o{background:#ff4d5e}
-.chart .s i.leer{background:rgba(255,255,255,.12)}
+.chart .s i.leer{padding:0;background:rgba(255,255,255,.12)}
 .ms{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .ms:last-child{border:0}
 .ms .pkt{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:14px}
@@ -228,7 +228,7 @@ main{padding:0 16px}
 .log-zeit{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
 .log-zeit::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--gold);vertical-align:middle}
 .log-zeile .log-grund{justify-self:start;padding:4px 10px;border-radius:999px;background:rgba(169,188,255,.13);color:#c3d0ff;font-size:14px}
-.log-zeile .log-grund.leer{background:rgba(255,255,255,.06);color:var(--muted)}
+.log-zeile .log-grund.leer{padding:4px 10px;background:rgba(255,255,255,.06);color:var(--muted)}
 .kachel b,.hero-mitte b,.zeit{font-variant-numeric:tabular-nums}
 
 /* Riskante Uhrzeiten und Belohnungen */
@@ -284,3 +284,6 @@ button:active:not(:disabled) { scale: .97; }
 
 .kachel .rekord{display:block;font-size:12px;color:var(--accent)}
 .kachel .rekord:empty{display:none}
+
+/* Hinter der Uhr bleibt es ruhig, wenn beim Scrollen Inhalt darunter durchläuft (nur als App vom Home-Bildschirm sichtbar) */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(var(--bg) 60%,transparent);z-index:40;pointer-events:none}

@@ -318,3 +318,6 @@ button:active:not(:disabled) { scale: .97; }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
 
 .folge{color:var(--gold);white-space:nowrap;font-weight:700}
+
+/* Hinter der Uhr bleibt es ruhig, wenn beim Scrollen Inhalt darunter durchläuft (nur als App vom Home-Bildschirm sichtbar) */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(var(--bg) 60%,transparent);z-index:40;pointer-events:none}

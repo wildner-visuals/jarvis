@@ -98,7 +98,7 @@ details.jahr summary::-webkit-details-marker{display:none}
 
 /* Tabbar & FAB */
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe);z-index:20}
-.tabbar button{flex:1;max-width:120px;min-height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11px}
+.tabbar button{flex:1;min-width:0;padding:0;max-width:120px;min-height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11px}
 .tabbar button .ti svg{width:24px;height:24px;display:block}
 .tabbar button.on{color:var(--accent)}
 .tabbar button.on .ti svg{stroke-width:2.2}
@@ -171,7 +171,7 @@ details.jahr summary::-webkit-details-marker{display:none}
 @media(prefers-color-scheme:dark){.pill.warn{background:color-mix(in srgb,var(--red) 18%,transparent)}.banner{background:var(--gold-bg);color:#d3e2f8}}
 
 /* Tabbar: aktiver Reiter mit Hintergrund-Pille */
-.tabbar .ti{display:grid;place-items:center;padding:4px 16px;border-radius:999px;transition:background-color .25s ease-out,transform .15s ease-out}
+.tabbar .ti{display:grid;place-items:center;padding:4px 12px;border-radius:999px;transition:background-color .25s ease-out,transform .15s ease-out}
 .tabbar button.on .ti{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .tabbar button:active .ti{transform:scale(.9)}
 

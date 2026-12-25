@@ -4,13 +4,11 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = '2026-12-22-hintergrund';
+  const NEWS_ID = '2026-12-25-verlauf';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
-    'Neu: Im Hintergrund atmet ein Kreis. 4 Sekunden ein, 6 Sekunden aus, atme einfach mit.',
-    'Neu: Du siehst deine längste Pause als Rekord und unter „Fortschritt“ den Vergleich zur Woche davor.',
-    'Behoben: Höchstgrenze 0 wird jetzt wirklich als 0 gespeichert.',
-    'Genauer: Am ersten Tag zählt nur die Zeit ab deinem Start als gespart.',
+    'Behoben: Unter „Fortschritt“ passen jetzt alle 14 Tage in das Diagramm.',
+    'Behoben: Einträge ohne Auslöser sind in der Liste nicht mehr so hoch.',
   ];
   const AUSLOESER = ['Stress', 'Kaffee', 'Pause', 'Langeweile', 'Alkohol', 'Nach dem Essen', 'Gesellschaft', 'Gewohnheit'];
   const TIPPS = [
