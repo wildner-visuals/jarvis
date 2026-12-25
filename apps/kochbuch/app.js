@@ -35,7 +35,22 @@ function laden() {
 }
 let S = laden();
 /* Rezepte aus alten Ständen oder Backups können Listen vermissen; ohne sie bliebe die Seite leer */
+/* Nummern und Tage landen ungeschützt im HTML: Zeichen, die daraus ausbrechen könnten, fliegen raus (echte Werte haben keine) */
+function idsHeil(o) {
+  const rein = v => typeof v === 'string' ? v.replace(/["'<>&`]/g, '') : v;
+  if (!o || typeof o !== 'object') return;
+  for (const k in o) {
+    if (k === 'id' || k === 'rid') o[k] = rein(o[k]);
+    else if (k === 'geraete' && Array.isArray(o[k])) o[k] = o[k].map(v => (idsHeil(v), rein(v)));
+    else idsHeil(o[k]);
+  }
+}
 function heil(d) {
+  idsHeil(d);
+  if (d.woche && typeof d.woche === 'object') Object.keys(d.woche).forEach(tag => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(tag)) { delete d.woche[tag]; return; }
+    (Array.isArray(d.woche[tag]) ? d.woche[tag] : []).forEach(x => { if (x && typeof x.portionen === 'string') x.portionen = x.portionen.replace(/["'<>&`]/g, ''); });
+  });
   d.rezepte = d.rezepte.filter(r => r && typeof r === 'object');
   d.rezepte.forEach(r => { r.titel = String(r.titel || 'Ohne Namen'); ['geraete', 'notizen', 'fotos'].forEach(k => { if (!Array.isArray(r[k])) r[k] = []; }); });
   return d;
@@ -417,7 +432,7 @@ function formSenden(f) {
 /* ---------- Einfügen (Screenshots) ---------- */
 function importListe() {
   const karten = S.importe.map(im => `<div class="card import">
-    <div class="thumbs">${im.bilder.map(b => `<img src="${b}" alt="Screenshot">`).join('')}</div>
+    <div class="thumbs">${im.bilder.map(b => `<img src="${esc(b)}" alt="Screenshot">`).join('')}</div>
     <p class="hinweis">${multi(im.bilder.length, 'Bild', 'Bilder')} · ${datum(im.at)}</p>
     <div class="knopfreihe">
       <button class="primary" data-act="import-uebertragen" data-id="${im.id}">Übertragen</button>

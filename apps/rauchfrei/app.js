@@ -373,7 +373,7 @@
       const aktiv = x.k >= db.start;
       const h = aktiv ? Math.max(3, (x.c / max) * 100) : 3;
       const cls = !aktiv ? 'leer' : x.c > x.g ? 'o' : '';
-      return `<div class="s"><span>${aktiv ? x.c : ''}</span><i class="${cls}" style="height:${h}%"></i><span>${x.d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2)}</span></div>`;
+      return `<div class="s"><span>${aktiv ? x.c : ''}</span><i class="${cls}" style="height:calc((100% - 44px) * ${h / 100})"></i><span>${x.d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2)}</span></div>`;
     }).join('');
 
     // Letzte 7 Tage gegen die 7 davor, erst sinnvoll ab zwei vollen Wochen

@@ -43,7 +43,7 @@ function planNeuAnsicht(v) {
     return { titel: 'Wann kochen?', html: `${kopf}<p class="meta"><strong>${esc(r.titel)}</strong>${portion[r.id] ? ' · ' + zahlText(portion[r.id], '') + ' ' + esc(portionenZahl(r.portionen) ? portionenWort(r.portionen) || 'Portionen' : '× Menge') : ''}</p>${mahl}
       <ul class="liste">${tage.map((t, i) => `<li><button data-act="plan-setzen" data-tag="${t}" data-id="${r.id}"><span class="rtitel">${i === 0 ? 'Heute' : i === 1 ? 'Morgen' : esc(tagText(t, { weekday: 'long' }))}</span><span class="rsub">${esc(tagText(t, { day: 'numeric', month: 'long' }))}${planTag(t).length ? ' · schon geplant: ' + esc(planTag(t).map(planTitel).join(', ')) : ''}</span></button></li>`).join('')}</ul>` };
   }
-  return { titel: tagText(v.tag, { weekday: 'long', day: 'numeric', month: 'long' }), html: `${kopf}${mahl}
+  return { titel: tagText(v.tag, { weekday: 'long', day: 'numeric', month: 'long' }).replace('. ', '.\u00a0'), html: `${kopf}${mahl}
     <div class="ekadd"><input id="plan-frei" type="text" maxlength="80" placeholder="Ohne Rezept, z. B. Reste" autocomplete="off" enterkeyhint="done"><button class="ghost klein" data-act="plan-frei" data-tag="${v.tag}">Eintragen</button></div>
     <h3 class="abschnitt">Aus deinen Rezepten</h3>
     <input class="suche" type="search" placeholder="Rezept, Zutat oder Gericht suchen" value="${esc(planSuche)}" data-plan-suche>

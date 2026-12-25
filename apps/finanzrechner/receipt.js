@@ -11,7 +11,7 @@ const CAT_RULES = [
   [/miete|nebenkosten|hausverwaltung|vermieter|hornbach|obi\b|bauhaus|ikea/i, 'Wohnen'],
   [/netflix|spotify|disney|paramount|audible|prime|abo\b|abonnement|youtube/i, 'Abos'],
   [/darlehen|kredit|rate\b|ratenzahlung|paypal/i, 'Kredite & Raten'],
-  [/restaurant|café|cafe|kino|mcdonald|burger|subway|starbucks|bar\b|pizza|döner|eintritt|freizeit|spiel/i, 'Freizeit']
+  [/restaurant|café|cafe|kino|mcdonald|burger|subway|starbucks|cocktail|biergarten|kneipe|shisha|pizza|döner|eintritt|freizeit|spiel/i, 'Freizeit']
 ];
 
 /* ---------- Bibliotheken laden ---------- */

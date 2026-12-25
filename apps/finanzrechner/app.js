@@ -21,6 +21,7 @@ const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 const nowMonth = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 const shiftMonth = (m, delta) => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo - 1 + delta, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 const monthName = m => { const [y, mo] = m.split('-').map(Number); return new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(new Date(y, mo - 1, 1)); };
+const monthKurz = m => { const [y, mo] = m.split('-').map(Number); return new Intl.DateTimeFormat('de-DE', { month: 'short', year: 'numeric' }).format(new Date(y, mo - 1, 1)); };
 const monthShort = (y, i) => new Intl.DateTimeFormat('de-DE', { month: 'short' }).format(new Date(y, i, 1));
 // „1.234“ ohne Komma ist auf Deutsch eintausendzweihundertvierunddreißig, nicht 1,23
 const parseAmount = s => { const str = String(s).trim().replace(/[\s€]/g, ''); const n = Number(str.includes(',') || /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(str) ? str.replace(/\./g, '').replace(',', '.') : str); return str !== '' && isFinite(n) ? n : NaN; };
@@ -183,6 +184,8 @@ let toastT;
 // Hinweis unten; mit undo gibt es einen Knopf „Rückgängig“ (bleibt dann länger stehen)
 function toast(msg, undo) {
   const t = $('#toast'); t.textContent = msg;
+  // Ein offenes Fenster liegt über der ganzen Seite: dann gehört der Hinweis in das Fenster, sonst sieht man ihn nicht
+  const ort = $('#dlg').open ? $('#dlg') : document.body; if (t.parentElement !== ort) ort.append(t);
   if (undo) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Rückgängig';
     b.addEventListener('click', () => { clearTimeout(toastT); t.classList.remove('show'); undo(); }, { once: true });
@@ -212,7 +215,7 @@ function donut(cats) {
 
 /* ---------- Ansichten ---------- */
 function viewOverview() {
-  if (!state.entries.length) return emptyState();
+  if (!state.entries.length && !state.txs.length) return emptyState();
   const m = ui.month, c = calcMonth(m);
   const [n1, n2] = names().map(esc);
   const days = state.lastBackup ? (Date.now() - Date.parse(state.lastBackup)) / 864e5 : Infinity;
@@ -274,7 +277,7 @@ function viewEntries() {
     items.sort((a, b) => (a.type === 'income' ? 0 : 1) - (b.type === 'income' ? 0 : 1) || a.name.localeCompare(b.name, 'de'));
     h += `<div class="card"><h2>${esc(personLabel(p))}</h2>` + items.map(e => {
       const on = active(e, ui.month), v = signed(e);
-      const meta = [TYPES[e.type], e.type === 'income' ? '' : e.category, e.interval !== 'monthly' ? INTERVALS[e.interval][0] + ' ' + fmt(e.amount) : '', e.from || e.to ? (e.from || '…') + ' bis ' + (e.to || 'offen') : '', e.note].filter(Boolean).join(' · ');
+      const meta = [TYPES[e.type], e.type === 'income' ? '' : e.category, e.interval !== 'monthly' ? INTERVALS[e.interval][0] + ' ' + fmt(e.amount) : '', e.from && e.to ? monthKurz(e.from) + ' bis ' + monthKurz(e.to) : e.from ? 'ab ' + monthKurz(e.from) : e.to ? 'bis ' + monthKurz(e.to) : '', e.note].filter(Boolean).join(' · ');
       return `<button class="item ${on ? '' : 'off'}" data-act="edit" data-id="${esc(e.id)}"><span class="t"><b>${esc(e.name || '(ohne Namen)')}</b><span class="tag">${esc(meta)}</span></span><span class="amt ${signCls(v)}">${fmt(v)}</span></button>`;
     }).join('') + '</div>';
   }
@@ -484,7 +487,7 @@ function render() {
   }
 }
 const dlg = $('#dlg');
-function openDialog(html) { dlg.innerHTML = '<div class="dlg">' + html + '</div>'; if (!dlg.open) dlg.showModal(); }
+function openDialog(html) { if (dlg.contains($('#toast'))) document.body.append($('#toast')); dlg.innerHTML = '<div class="dlg">' + html + '</div>'; if (!dlg.open) dlg.showModal(); }
 function closeDialog() { if (dlg.open) dlg.close(); }
 
 /* ---------- Dialoge ---------- */
@@ -733,6 +736,7 @@ document.addEventListener('change', ev => {
   else if (t.name === 'mode') { state.settings.mode = t.value; save(); toast('Aufteilung gespeichert'); }
   else if (t.id === 'pct') { const v = Number(String(t.value).replace(',', '.')); state.settings.p1pct = isFinite(v) ? Math.min(100, Math.max(0, Math.round(v))) : 50; save(); render(); }
 });
+dlg.addEventListener('close', () => { if (!dlg.open && dlg.contains($('#toast'))) document.body.append($('#toast')); });
 dlg.addEventListener('click', ev => { if (ev.target === dlg) closeDialog(); });
 
 /* ---------- Push-Knopf (push.js) ---------- */

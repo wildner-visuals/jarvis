@@ -55,7 +55,7 @@ h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: 
 #toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 92px); transform: translate(-50%, 12px); opacity: 0; background: var(--fg); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-size: .92rem; font-weight: 600; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .2s ease-out, transform .25s var(--ease); }
 #toast.an { opacity: 1; transform: translate(-50%, 0); }
 .kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.kopf .name { min-width: 0; }
+.kopf .name { min-width: 0; overflow-wrap: anywhere; }
 .meta { margin-top: 4px; font-size: .85rem; }
 .zaehler { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .zaehler button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
@@ -77,6 +77,7 @@ main { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
 .unten button { flex: 1; min-height: 48px; padding: 0 12px; transition: background-color .2s, color .2s, transform .15s var(--ease); border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-weight: 700; font-size: 1rem; font-family: inherit; cursor: pointer; }
 .unten button.aktiv { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .ist { text-align: right; white-space: nowrap; }
+.kopf > .muted { flex: none; white-space: nowrap; }
 .ist strong { font-size: 1.1rem; }
 .ist.mangel strong { color: var(--rot); }
 .chargenliste { font-size: .85rem; color: var(--muted); margin-top: 2px; }

@@ -305,7 +305,7 @@ function renderHome() {
     else { pill = 'noch ' + left + (left === 1 ? ' Tag' : ' Tage'); klasse = left <= state.vorwarnTage ? 's-soon' : ''; }
     h += karteAbhaken({ typ: 'monat', klasse: klasse, ok, label: 'Monatsvideo', titel: 'Monatsvideo aufnehmen', untertitel: unter, pill, pillKlasse: ok ? 'ok' : (klasse === 's-over' ? 'warn' : '') });
   } else {
-    h += '<p class="hint">Alle Monatsvideos bis hierher sind abgehakt.</p>';
+    h += '<p class="hint">' + (GEBURT ? 'Alle Monatsvideos bis hierher sind abgehakt.' : 'Mit dem Geburtstag unter Mehr erscheint hier das Monatsvideo.') + '</p>';
   }
 
   /* Gesichts-Foto */
@@ -422,7 +422,7 @@ function renderKalender() {
   const rueck = monatsListe().filter(x => x.d <= t).reverse().slice(0, 12);
   h += rueck.length ? rueck.map(x => {
     const ok = monatErledigt(x), v = state.monate[monatKey(x.d)];
-    return '<div class="card' + (ok ? ' done' : '') + '" data-tag="' + iso(x.d) + '"><div class="cbody"><div class="ct">Monat ' + x.n + ' · ' + kurzDatum(x.d) + ' ' + x.d.getFullYear() + '</div>' +
+    return '<div class="card' + (ok ? ' done' : '') + '" data-tag="' + iso(x.d) + '"><div class="cbody"><div class="ct">Monat ' + x.n + ' · ' + kurzDatum(x.d) + x.d.getFullYear() + '</div>' +
       '<div class="cm">' + (ok ? 'Video gemacht' + (v && v.datum ? ' am ' + esc(deDate(v.datum)) : '') : 'Video fehlt') + '</div></div>' +
       '<span class="pill ' + (ok ? 'ok' : '') + '">' + (ok ? 'gemacht' : 'offen') + '</span></div>';
   }).join('') : '<p class="hint">Mit dem Geburtstag unter Mehr erscheint hier der Rückblick.</p>';

@@ -145,6 +145,8 @@ dialog[open]::backdrop{animation:fr-fade .2s ease-out}
 /* Hinweis unten: gleitet herein, mit „Rückgängig“ */
 #toast{display:flex;align-items:center;gap:12px;border-radius:16px;padding:10px 14px;transform:translate(-50%,10px);transition:opacity .2s ease-out,transform .24s cubic-bezier(.2,.8,.25,1);width:max-content;max-width:calc(100vw - 32px)}
 #toast.show{transform:translate(-50%,0);pointer-events:auto}
+/* Im offenen Fenster steht der Hinweis oben, damit er die Knöpfe unten nicht verdeckt */
+dialog #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
 #toast button{flex:none;border:0;background:none;color:#7fe3d3;font:700 14px/1 inherit;font-family:inherit;min-height:40px;padding:0 4px;cursor:pointer}
 @media (prefers-reduced-motion: reduce){#view.intro>*,#view.intro .donut circle,#view.intro svg rect,dialog[open],dialog[open]::backdrop{animation:none!important}.spin{animation-duration:2s!important;animation-iteration-count:infinite!important}}
 
@@ -170,6 +172,7 @@ body>[data-push-knopf]{display:none!important}
 .linkbtn{border:0;background:none;color:var(--neg);font:inherit;font-size:12px;padding:4px 0}
 .calc{font-variant-numeric:tabular-nums;font-size:15px;margin-top:8px}
 .cl{padding:2px 0}
+.bubble,.cl{overflow-wrap:anywhere}
 .cres{color:var(--pos);font-weight:600}
 .check{display:flex;gap:8px;align-items:center;margin-top:10px}
 .check input{width:auto;min-height:auto}

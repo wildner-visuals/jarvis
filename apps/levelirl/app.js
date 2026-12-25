@@ -488,7 +488,13 @@
       if (!(cost >= 1 && cost <= 99)) return toast('Kosten zwischen 1 und 99 Punkten.');
       parentChange(() => { S.rewards.push({ id: 'r' + Date.now(), title, cost }); });
     },
-    rewardDel: (id) => parentChange(() => { S.rewards = S.rewards.filter((r) => r.id !== id); }),
+    rewardDel: (id) => {
+      const i = S.rewards.findIndex((r) => r.id === id);
+      if (i < 0 || !unlocked) return closeSheet();
+      const weg = S.rewards[i];
+      parentChange(() => { S.rewards.splice(i, 1); });
+      toast('Belohnung entfernt.', () => { S.rewards.splice(Math.min(i, S.rewards.length), 0, weg); save(); render(false); if (unlocked) parentSheet(); });
+    },
     redeem: (id) => parentChange(() => {
       const r = S.rewards.find((x) => x.id === id);
       if (r && !r.redeemed && L.balance(S) >= r.cost) { r.redeemed = today(); confetti(160); sound([523, 659, 784, 1046]); toast('Eingelöst 🎉'); }

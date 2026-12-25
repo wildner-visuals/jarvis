@@ -314,7 +314,7 @@
       const zahlen = tage.map((k) => db.ziele.filter((z) => z.bereich === 'tag' && z.periode === k && z.erledigt).length);
       const max = Math.max(1, ...zahlen);
       const namen = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-      wochen.innerHTML = tage.map((k, i) => `<div><i style="height:${Math.round((zahlen[i] / max) * 100)}%"></i><span>${namen[new Date(k + 'T12:00').getDay()]}${zahlen[i] ? ' · ' + zahlen[i] : ''}</span></div>`).join('');
+      wochen.innerHTML = tage.map((k, i) => `<div><i style="height:calc((100% - 20px) * ${zahlen[i] / max})"></i><span>${namen[new Date(k + 'T12:00').getDay()]}${zahlen[i] ? ' · ' + zahlen[i] : ''}</span></div>`).join('');
       wochen.hidden = zahlen.every((x) => x === 0);
       // Erinnerung ab 17 Uhr: offene Tagesziele
       const offenHeute = db.ziele.filter((z) => z.bereich === 'tag' && z.periode === dkey() && !z.erledigt).length;
@@ -509,6 +509,7 @@
     const z = db.ziele.find((x) => x.id === id);
     const neu = el.textContent.replace(/\s+/g, ' ').trim().slice(0, 200);
     if (!z) return;
+    const vorher = z.text;
     if (neu && neu !== z.text) {
       z.text = neu;
       const r = db.routinen.find((x) => x.id === z.routine);
@@ -516,7 +517,11 @@
       speichern();
       toast('Ziel geändert');
     }
-    render();
+    // Nur den Text setzen, nicht neu zeichnen: sonst ginge das Antippen verloren, das das Feld gerade verlassen hat
+    el.textContent = z.text;
+    // Vorlese-Beschriftungen der Knöpfe in dieser Zeile mit anpassen
+    el.closest('[data-id]').querySelectorAll('[aria-label]').forEach((b) => b.setAttribute('aria-label', b.getAttribute('aria-label').replace(': ' + vorher, () => ': ' + z.text)));
+    if (z.routine) { const t = $('routinen-liste').querySelector(`[data-rid="${CSS.escape(z.routine)}"] .text`); if (t) t.textContent = z.text; }
   });
 
   /* ---------- Ziel einstellen: Uhrzeit, Wiederholung, Kalender ---------- */

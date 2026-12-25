@@ -205,6 +205,7 @@ input[type=range]::-moz-range-track { height: 10px; border-radius: 99px; backgro
 input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 6px solid var(--violet); }
 ::placeholder { color: #9d97c4; opacity: 1; }
 .quick .chip { padding: 10px 8px; white-space: nowrap; }
+@media (max-width: 340px) { .quick { grid-template-columns: 1fr; } } /* sehr schmale Handys: zweiter Knopf in die nächste Zeile */
 
 /* ---------- Feinschliff 21.12. ---------- */
 h1, h2, h3 { text-wrap: balance; }
@@ -221,3 +222,10 @@ button:active:not(:disabled) { scale: .97; }
 
 /* Hinter der Uhr bleibt es ruhig, wenn beim Scrollen Inhalt darunter durchläuft (nur als App vom Home-Bildschirm sichtbar) */
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(var(--bg) 60%,transparent);z-index:40;pointer-events:none}
+
+/* Lange Woerter ohne Leerzeichen umbrechen statt ueber Knoepfe und Seitenrand zu laufen */
+.quest > div, .entry > span:first-child, .reward b { min-width: 0; overflow-wrap: anywhere; }
+.reward .row > .small { flex: none; white-space: nowrap; }
+
+/* Lange Namen umbrechen, damit der Rang daneben lesbar bleibt */
+header .rank { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; margin-bottom: 2px; }

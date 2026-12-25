@@ -820,13 +820,14 @@
   });
 
   let formEmoji = EMOJIS[0];
+  let formEigen = null; // Symbol der bearbeiteten Routine, falls es nicht in der Auswahl steht (z. B. aus den Vorschlägen)
   let formFarbe = FARBEN[0];
   let formTage = [0, 1, 2, 3, 4, 5, 6];
   let formId = null;
 
   function bauFormAuswahl() {
-    $('f-emojis').innerHTML = EMOJIS.map((e) =>
-      `<button type="button" data-emo="${e}" aria-pressed="${e === formEmoji}">${e}</button>`).join('');
+    $('f-emojis').innerHTML = (formEigen ? [formEigen, ...EMOJIS] : EMOJIS).map((e) =>
+      `<button type="button" data-emo="${esc(e)}" aria-pressed="${e === formEmoji}">${esc(e)}</button>`).join('');
     $('f-farben').innerHTML = FARBEN.map((c) =>
       `<button type="button" data-farbe="${c}" style="--c:${c}" aria-pressed="${c === formFarbe}" aria-label="Farbe ${c}"></button>`).join('');
   }
@@ -854,6 +855,7 @@
   function oeffneForm(r) {
     formId = r ? r.id : null;
     formEmoji = r ? r.emoji : EMOJIS[db.routines.length % EMOJIS.length];
+    formEigen = r && r.emoji && !EMOJIS.includes(r.emoji) ? r.emoji : null;
     formFarbe = r ? r.farbe : FARBEN[db.routines.length % FARBEN.length];
     $('form-titel').textContent = r ? 'Routine bearbeiten' : 'Neue Routine';
     $('f-name').value = r ? r.name : '';

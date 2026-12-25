@@ -591,7 +591,12 @@
     liste.forEach((q) => {
       if (!q || !q.name) return;
       let p = db.projekte.find((e) => e.name.toLowerCase() === String(q.name).toLowerCase());
-      if (!p) { p = { id: id(), name: String(q.name), ort: '', von: '', bis: '', mit: '', infos: '', shots: [] }; neuS += ergaenzeStandard(p); db.projekte.push(p); neuP++; }
+      if (!p) {
+        p = { id: id(), name: String(q.name), ort: '', von: '', bis: '', mit: '', infos: '', shots: [] };
+        // Ein Backup (Projekt mit Nummer) bringt seine Shots selbst mit: sonst wären abgehakte Standard-Shots wieder offen
+        if (!(q.id && Array.isArray(q.shots))) neuS += ergaenzeStandard(p);
+        db.projekte.push(p); neuP++;
+      }
       ['ort', 'von', 'bis', 'mit', 'art'].forEach((k) => { if (q[k]) p[k] = String(q[k]); });
       // Derselbe Text wird beim erneuten Import nicht noch einmal angehängt
       if (q.infos && !(p.infos || '').includes(String(q.infos))) p.infos = p.infos ? p.infos + '\n\n' + q.infos : String(q.infos);

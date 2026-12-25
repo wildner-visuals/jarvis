@@ -359,3 +359,24 @@ button:active:not(:disabled) { scale: .97; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* Lange Namen umbrechen statt die Seite breiter zu machen; Beträge bleiben ganz */
+.top h1, #subtitle, #view { overflow-wrap: anywhere; }
+.brand h1 { min-width: 0; }
+.kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zahlung { grid-template-columns: minmax(0, 1fr) auto; }
+.zeile-l > span:first-child { min-width: 0; }
+.zeile-l > span:last-child { overflow-wrap: break-word; max-width: 70%; }
+.zahlung b, .btab td:not(:first-child), .btab th:not(:first-child), .chip, .fchip { overflow-wrap: normal; }
+.zliste li { grid-template-columns: minmax(78px, auto) minmax(0, 1fr); }
+/* Rechnungsbogen auf dem Handy: Bezeichnung behält Platz, Beträge bleiben im Bild */
+@media screen and (max-width: 420px) { .btab thead th:first-child { width: 36%; } .blatt { padding: 22px 14px; } .btab { font-size: 13px; } .btab th, .btab td { padding: 8px 3px; } .btab tfoot th { font-size: 14px; } }
+.blatt .bkopf h3 { overflow-wrap: normal; }
+@media screen and (max-width: 360px) { .blatt { padding: 18px 9px; } .btab { font-size: 11.5px; } .btab th, .btab td { padding: 7px 2px; } .btab tfoot th { font-size: 13px; } .zeile-l.gross { flex-wrap: wrap; } .zeile-l.gross > span:last-child { margin-left: auto; max-width: 100%; } }
+
+/* × in Listen und Stunden: kleiner Knopf rechts, nicht über die ganze Zeile */
+.liste .lrow .x { width: 44px; flex: 0 0 44px; padding: 0; align-items: center; justify-content: center; }
+.zeile-l > span.std { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex: none; }
+
+/* Der Support-Knopf gehört nicht auf den Ausdruck */
+@media print { .hh-btn, .hh-back { display: none !important; } }

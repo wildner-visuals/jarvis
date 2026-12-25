@@ -141,14 +141,15 @@ const ESSEN_TIPP = [
   'Zink: Fleisch, Ei, Haferflocken, Hülsenfrüchte.'
 ];
 
+const essenZahl = x => String(Math.round(x * 10) / 10).replace('.', ',');
 function essenSumme(werte) {
-  return NAEHR.map((n, i) => '<span class="sub">' + n + ' ' + (i === 0 ? Math.round(werte[i]) : (Math.round(werte[i] * 10) / 10)) + (i === 0 ? ' kcal' : ' ' + (i === 1 ? 'g' : 'mg')) + '</span>').join(' ');
+  return NAEHR.map((n, i) => '<span class="sub">' + (i === 0 ? 'Energie' : n) + ' ' + (i === 0 ? Math.round(werte[i]) : essenZahl(werte[i])) + (i === 0 ? ' kcal' : ' ' + (i === 1 ? 'g' : 'mg')) + '</span>').join(' ');
 }
 const eintragZeile = e => {
   const w = essenWerte(e.posten).werte;
   return '<div class="card" data-essen="' + esc(e.id) + '"><div class="cbody"><div class="ct">' + esc(e.zeit || '') + ' · ' + esc(e.mahlzeit) + '</div>' +
-    '<div class="cm">' + e.posten.map(p => esc(p.name) + ' ' + Number(p.g) + ' g').join(', ') + '</div>' +
-    '<div class="cm">' + Math.round(w[0]) + ' kcal' + (w[2] ? ' · Eisen ca. ' + (Math.round(w[2] * 10) / 10) + ' mg' : '') + '</div></div></div>';
+    '<div class="cm">' + e.posten.map(p => esc(p.name) + ' ' + essenZahl(Number(p.g)) + ' g').join(', ') + '</div>' +
+    '<div class="cm">' + Math.round(w[0]) + ' kcal' + (w[2] ? ' · Eisen ca. ' + essenZahl(w[2]) + ' mg' : '') + '</div></div></div>';
 };
 
 function renderEssen() {
@@ -194,14 +195,14 @@ function renderEssen() {
 
 function postenZeile(p) {
   return '<div class="zeile posten"><input list="lmListe" class="pn" placeholder="Lebensmittel" value="' + esc(p ? p.name : '') + '">' +
-    '<input class="pg" type="text" inputmode="decimal" placeholder="g" style="flex:0 0 80px" value="' + esc(p ? p.g : '') + '">' +
+    '<input class="pg" type="text" inputmode="decimal" placeholder="g" style="flex:0 0 80px" value="' + esc(p ? String(p.g).replace('.', ',') : '') + '">' +
     '<button type="button" class="btn small pw" aria-label="Zeile entfernen" style="flex:0 0 44px">×</button></div>';
 }
 function essenVorschau() {
   const posten = [...document.querySelectorAll('#sheetBody .posten')].map(z => ({ name: z.querySelector('.pn').value.trim(), g: parseFloat(z.querySelector('.pg').value.replace(',', '.')) || 0 })).filter(p => p.name && p.g > 0);
   const w = essenWerte(posten);
   const unbekannt = w.unbekannt.length ? ' Nicht erfasst, zählt mit 0: ' + w.unbekannt.join(', ') + '.' : '';
-  $('#esVorschau').textContent = posten.length ? 'Schätzung: ' + Math.round(w.werte[0]) + ' kcal, Eisen ca. ' + (Math.round(w.werte[2] * 10) / 10) + ' mg, Calcium ca. ' + Math.round(w.werte[3]) + ' mg.' + unbekannt : 'Noch keine Mengen eingetragen.';
+  $('#esVorschau').textContent = posten.length ? 'Schätzung: ' + Math.round(w.werte[0]) + ' kcal, Eisen ca. ' + essenZahl(w.werte[2]) + ' mg, Calcium ca. ' + Math.round(w.werte[3]) + ' mg.' + unbekannt : 'Noch keine Mengen eingetragen.';
 }
 
 function essenSheet(id) {

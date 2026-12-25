@@ -437,7 +437,7 @@ function projektAnsicht(v) {
       ${p.positionen && p.positionen.length ? p.positionen.map(pos => `<div class="zeile-l"><span>${esc(pos.name)} <small>${fmtN(pos.menge)} ${esc(pos.einheit || '')} à ${eur(pos.preis)}</small></span><span>${eur(betrag(pos))}</span></div>`).join('') : '<p class="hinweis">Noch keine Zutaten eingetragen.</p>'}
       <button class="ghost" data-act="form" data-n="projektForm" data-id="${p.id}">Zutaten bearbeiten</button></section>
     <section class="card"><h3>Stunden</h3>
-      ${stunden.length ? stunden.map(s => `<div class="zeile-l"><span>${datumDE(s.datum)} · ${esc(s.text || '')}</span><span>${fmtN(s.stunden)} Std.
+      ${stunden.length ? stunden.map(s => `<div class="zeile-l"><span>${datumDE(s.datum)} · ${esc(s.text || '')}</span><span class="std">${fmtN(s.stunden)} Std.
         <button class="x" data-act="stunde-loeschen" data-id="${s.id}" aria-label="Löschen">×</button></span></div>`).join('') : '<p class="hinweis">Noch keine Stunden.</p>'}</section>
     <section class="card"><h3>Planer</h3>
       ${plan.length ? plan.map(t => planerZeile(t, false)).join('') : '<p class="hinweis">Noch keine Termine. Zum Beispiel: Zwischenböden, Deko, Aufbau, Lieferung.</p>'}</section>
@@ -719,6 +719,8 @@ async function formSenden(f) {
     if (werte.nr && S.dokumente.some(d => d.id !== id && d.nr === werte.nr) && !confirm(`Die Nummer ${werte.nr} gibt es schon. Trotzdem speichern?`)) return;
     if (!werte.nr) werte.nr = naechsteNr(werte.art);
     if (werte.status === 'bezahlt' && !werte.bezahltAm) werte.bezahltAm = heute();
+    // Von „Bezahlt“ zurück auf „Offen“: altes Zahlungsdatum entfernen, sonst steht es weiter in der CSV-Datei
+    if (werte.status === 'offen' && id && D(id) && D(id).status === 'bezahlt') werte.bezahltAm = '';
     if (werte.art === 'angebot') delete werte.zahlungsziel;
   }
   if (kind === 'anfragen' && !id && !werte.status) werte.status = 'neu';

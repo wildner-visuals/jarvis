@@ -33,6 +33,9 @@ body[data-z=laeuft] header,body[data-z=countdown] header,body[data-z=laeuft] #re
 #marke{position:absolute;left:8px;top:calc(30% + 4px);border:9px solid transparent;border-left-color:var(--gold);pointer-events:none}
 #zahl{position:absolute;inset:0;display:grid;place-items:center;font-size:140px;font-weight:800;color:var(--gold);background:#0b0b0ed9;border-radius:20px}
 #info b{color:var(--rot);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Beim Aufnehmen bleibt die Zeile mit dem Titel einzeilig, der Platz gehört dem Text */
+body[data-z=laeuft] #info{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-z=laeuft] #info b{margin-right:8px}
 body[data-z=laeuft] #auf,body[data-z=countdown] #auf{background:var(--karte);border-color:var(--rot)}
 body[data-z=laeuft] #auf i,body[data-z=countdown] #auf i{background:var(--rot);border-radius:4px}
 /* Prüfen: Senden ist die Hauptaktion */
@@ -100,7 +103,7 @@ textarea{background:color-mix(in srgb,var(--karte) 72%,transparent)}
 .gold,#senden{background:var(--gold);border-color:var(--gold);color:#1b1400;font-weight:700}
 #frei{flex:1;border-radius:999px;min-height:52px}
 body[data-z=liste] #info{display:none}
-#zurliste{padding:0 14px;border-radius:999px;margin-right:auto}
+#zurliste{padding:0 14px;border-radius:999px;margin-right:auto;white-space:nowrap}
 body:not([data-z=liste]) h1{display:none}
 #mik[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--karte))}
 /* Lange Folge: Kopf zum Aufklappen, darunter die Teile */

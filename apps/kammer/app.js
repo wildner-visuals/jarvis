@@ -107,6 +107,7 @@ let gruppe = localStorage.getItem('kammer.gruppe');
 if (!GRUPPEN.includes(gruppe)) gruppe = null;
 let doc = { produkte: {}, ereignisse: {} };
 let bonEntwurf = [];
+const bons = {};   // Prüfliste je Gruppe, damit ein Bon nicht in der falschen Gruppe landet
 let undoFn = null;
 const KEY = (g) => 'kammer.v1.g' + g;
 
@@ -191,7 +192,8 @@ function produktSicht() {
 
 // Haltbarkeit: rot = bis morgen oder abgelaufen, gelb = innerhalb der Warnfrist, grün = genug Zeit, grau = leer
 const warntage = () => { const w = parseInt(localStorage.getItem('kammer.warntage'), 10); return [1, 3, 5, 7].includes(w) ? w : 3; };
-function kurzDatum(iso) { const [y, m, d] = iso.split('-'); return +y === new Date().getFullYear() ? `${+d}.${+m}.` : `${m}/${y}`; }
+// Nahe Termine mit Tag zeigen, auch über den Jahreswechsel („bis 4.1.“ statt „bis 01/2027“)
+function kurzDatum(iso) { const [y, m, d] = iso.split('-'); const t = tageBis(iso); return (+y === new Date().getFullYear() || (t >= 0 && t <= 90)) ? `${+d}.${+m}.` : `${m}/${y}`; }
 function pilleText(t, iso, kurz) {
   if (t < 0) return 'abgelaufen';
   if (t === 0) return kurz ? 'heute' : 'läuft heute ab';
@@ -259,7 +261,7 @@ function renderBestand() {
     ? `<button type="button" class="band${w.some((x) => x.t <= 1) ? '' : ' gelb'}" data-filter="bald">${ico('warn')}<span>${w.length} ${w.length === 1 ? 'Eintrag läuft' : 'Einträge laufen'} bald ab<small>${esc(w.slice(0, 3).map((x) => x.name).join(', '))}</small></span></button>` : '';
   const karte = (z) => `<button type="button" class="produkt ${z.a.stufe}${z.bestand === 0 && !z.benutzt.length ? ' leer-bestand' : ''}" data-produkt="${esc(z.p.id)}">
       <span class="symbol">${symbolFuer(z.p)}</span>
-      <span><span class="name">${esc(z.p.name)}</span><span class="meta"><span class="pille ${z.a.stufe}">${esc(z.a.pille)}</span>${z.benutzt.length ? `<span>${z.benutzt.length} angebrochen</span>` : ''}</span></span>
+      <span><span class="name">${esc(z.p.name)}</span><span class="meta"><span class="pille ${z.a.stufe}">${esc(z.a.pille)}</span>${z.benutzt.length ? `<span>${z.benutzt.length} in Benutzung</span>` : ''}</span></span>
       <span class="zahl">${z.bestand}</span></button>`;
   const nach = filterBestand === 'leer' && leer.length ? '<button type="button" class="ghost-breit" data-nachkauf style="margin:0 0 12px">Als Einkaufsliste teilen</button>' : '';
   $('bestand').innerHTML = band + nach + (liste.length
@@ -300,7 +302,8 @@ function tagName(ms) {
   const diff = Math.round((Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) - Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / TAG);
   if (diff === 0) return 'Heute';
   if (diff === 1) return 'Gestern';
-  return ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+  const jahr = d.getFullYear() === h.getFullYear() ? '' : d.getFullYear();
+  return ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + jahr;
 }
 const EREIGNIS_ICON = { eingang: 'plus', entnommen: 'raus', geoeffnet: 'offen', verbraucht: 'haken', korrektur: 'korr' };
 
@@ -425,7 +428,11 @@ function korrigiere(chargeId, delta, pid) {
   if (delta < 0 && (!c || c.rest <= 0)) return;
   ereignis('korrektur', { produktId: pid, chargeId, delta });
   speichern(); renderAlles();
-  if (c) blattProdukt(pid);
+  if (!c) return;
+  // Schon Getipptes im Blatt (Name, Tage) beim Neuzeichnen behalten
+  const merk = ['p-name', 'p-offen'].map((id) => [id, $(id) && $(id).value !== $(id).defaultValue ? $(id).value : null]);
+  blattProdukt(pid);
+  merk.forEach(([id, v]) => { if (v !== null && $(id)) $(id).value = v; });
 }
 
 // ---- Blatt (Dialog) ----------------------------------------------------
@@ -457,7 +464,7 @@ function blattProdukt(pid) {
   const z = produktSicht().zeilen.find((x) => x.p.id === pid);
   const chargen = z ? z.chargen.filter((c) => c.rest !== 0) : [];
   oeffneBlatt(`<h2>${esc(p.name)}</h2>
-    <p class="hint">${esc(p.kategorie)} · Bestand ${z ? z.bestand : 0} · angebrochen ${z ? z.benutzt.length : 0}</p>
+    <p class="hint">${esc(p.kategorie)} · Bestand ${z ? z.bestand : 0} · in Benutzung ${z ? z.benutzt.length : 0}</p>
     <h3>Im Bestand (mit „−1“ und „+1“ korrigieren)</h3>
     ${chargen.length ? chargen.map((c) => `<div class="charge">
         <span><strong>${c.rest} ×</strong><br><span class="klein">haltbar bis ${deutsch(c.mhd)} · eingetragen ${fmtKurz(c.zeit)}</span></span>
@@ -577,7 +584,14 @@ function renderBonPruefung() {
     </div>`);
 }
 
-function renderVorschau(text) { zeigePruefung(`<p class="hint">${text}</p>`); }
+// Zeigt nur den Bon der gewählten Gruppe; die anderen bleiben liegen
+function bonZeigen() {
+  const b = bons[gruppe];
+  bonEntwurf = (b && b.zeilen) || [];
+  if (!b) $('pruefung').hidden = true;
+  else if (b.zeilen) renderBonPruefung();
+  else zeigePruefung(`<p class="hint">${b.hinweis}</p>`);
+}
 
 // ---- Gemeinsamer Stand (Supabase) -------------------------------------
 let abgleichTimer = null, laeuft = false;
@@ -726,6 +740,7 @@ function verdrahte() {
     undoFn = null; $('toast').hidden = true;   // „Rückgängig“ gehört noch zur alten Gruppe
     doc = ladeDoc();
     zeige('kammer');
+    bonZeigen();
     abgleichen();
     erinnerungAmTag();
   }));
@@ -826,16 +841,19 @@ function verdrahte() {
   $('foto-bon').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = '';
     if (!f) return;
-    zeigePruefung(`<p class="hint">Ich lese den Bon … <span id="ocr-stand">0</span> %</p>`);
+    const g = gruppe;   // der Bon gehört zu dieser Gruppe, auch wenn beim Lesen gewechselt wird
+    const bon = bons[g] = { hinweis: 'Ich lese den Bon … <span id="ocr-stand">0</span> %' };
+    bonZeigen();
+    const fertig = () => { if (bons[g] === bon && gruppe === g) bonZeigen(); };
     try {
-      const text = await liesText(f, (p) => { const el = $('ocr-stand'); if (el) el.textContent = p; });
+      const text = await liesText(f, (p) => { const el = $('ocr-stand'); if (el && bons[gruppe] === bon) el.textContent = p; });
       const zeilen = bonZeilenErkennen(text);
-      if (!zeilen.length) { renderVorschau('Ich habe auf dem Bon keine Produkte gefunden. Bitte von Hand eintragen oder ein schärferes Foto machen.'); return; }
-      bonEntwurf = zeilen.map((z) => ({ ...z, mhd: addTageIso(heuteIso(), richtwert(z.name).mhdTage), an: true }));
-      renderBonPruefung();
+      if (!zeilen.length) bon.hinweis = 'Ich habe auf dem Bon keine Produkte gefunden. Bitte von Hand eintragen oder ein schärferes Foto machen.';
+      else bon.zeilen = zeilen.map((z) => ({ ...z, mhd: addTageIso(heuteIso(), richtwert(z.name).mhdTage), an: true }));
     } catch (err) {
-      renderVorschau(`Der Bon konnte nicht gelesen werden (${esc(err.message)}). Bitte von Hand eintragen.`);
+      bon.hinweis = `Der Bon konnte nicht gelesen werden (${esc(err.message)}). Bitte von Hand eintragen.`;
     }
+    fertig();
   });
   $('pruefung').addEventListener('change', (e) => {
     const t = e.target;
@@ -852,18 +870,18 @@ function verdrahte() {
     if (t.id === 'bon-ok') {
       const ausgewaehlt = bonEntwurf.filter((r) => r.an && (r.name || '').trim());
       const n = einbuchen(ausgewaehlt);
-      bonEntwurf = [];
-      $('pruefung').hidden = true;
+      delete bons[gruppe]; bonZeigen();
       toast(`${n} ${n === 1 ? 'Produkt' : 'Produkte'} eingetragen`);
       return;
     }
-    if (t.id === 'bon-abbruch') { bonEntwurf = []; $('pruefung').hidden = true; }
+    if (t.id === 'bon-abbruch') { delete bons[gruppe]; bonZeigen(); }
   });
   // Zeile entfernen
   $('pruefung').addEventListener('click', (e) => {
     const t = e.target.closest('[data-bon-weg]'); if (!t) return;
     bonEntwurf.splice(+t.dataset.bonWeg, 1);
-    if (bonEntwurf.length) renderBonPruefung(); else { $('pruefung').hidden = true; }
+    if (!bonEntwurf.length) delete bons[gruppe];
+    bonZeigen();
   });
 
   // Mehr

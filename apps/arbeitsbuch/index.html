@@ -43,7 +43,10 @@
   .text { white-space:pre-wrap; line-height:1.4; }
   .klein { font-size:13px; color:var(--muted); }
   .leer { color:var(--muted); text-align:center; padding:16px 0; }
-  .summe { display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--hell); }
+  /* Lange Wörter und Links umbrechen, sonst wird die ganze Seite breiter als das Handy */
+  .eintrag, .leer, .summe span { overflow-wrap:anywhere; }
+  .summe { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid var(--hell); }
+  .summe span:last-child { max-width:60%; text-align:right; }
   .summe:first-of-type { border-top:none; }
   #sichern-panel[hidden] { display:none; }
   .fotos { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
@@ -308,7 +311,7 @@ function typWaehlen(neuerTyp) {
   document.querySelectorAll('.typen button').forEach(b => b.classList.toggle('aktiv', b.dataset.typ === typ));
   document.querySelectorAll('.feldgruppe').forEach(g => g.hidden = g.dataset.gruppe !== typ);
   $('verbrauch-karte').hidden = false;
-  if (typ === 'buch' && !bearbeitetId) $('b-datum').value = ansichtTag;
+  if (typ === 'buch' && !bearbeitetId && !$('b-datum').value) $('b-datum').value = ansichtTag; // ein gewähltes Datum bleibt beim Reiterwechsel
 }
 document.querySelectorAll('.typen button').forEach(b => b.onclick = () => {
   if (bearbeitetId) return; // beim Ändern bleibt der Typ des Eintrags
@@ -369,21 +372,26 @@ function entwurfLaden() {
   let d; try { d = JSON.parse(localStorage.getItem(ENTWURF)); } catch (e) {}
   if (!d || !FELDER[d.typ]) return;
   typWaehlen(d.typ);
-  Object.entries(d.werte || {}).forEach(([id, v]) => { if ($(id) && v) $(id).value = v; });
+  // Das Datum des Schwarzen Buchs nur zurückholen, wenn am Buch gearbeitet wurde, sonst käme ein altes „heute“ wieder
+  const buch = d.typ === 'buch' || Object.values(FELDER.buch).some(id => d.werte && d.werte[id]);
+  Object.entries(d.werte || {}).forEach(([id, v]) => { if ($(id) && v && (buch || id !== 'b-datum')) $(id).value = v; });
 }
 $('f-eintrag').addEventListener('input', entwurfSichern);
 
-function formularLeeren() {
+// nurTyp: nur die Felder dieses Typs leeren (nach dem Speichern), sonst alle
+function formularLeeren(nurTyp) {
   const warAenderung = !!bearbeitetId;
   bearbeitetId = null;
+  const gezielt = !warAenderung && typeof nurTyp === 'string';
   if (!warAenderung) try { localStorage.removeItem(ENTWURF); } catch (e) {}
-  Object.values(FELDER).forEach(f => Object.values(f).forEach(id => $(id).value = ''));
-  fotosAktuell = [];
-  $('b-datum').value = ansichtTag;
+  (gezielt ? [FELDER[nurTyp]] : Object.values(FELDER)).forEach(f => Object.values(f).forEach(id => $(id).value = ''));
+  if (!gezielt || nurTyp === 'buch') fotosAktuell = [];
+  if (!gezielt || nurTyp === 'buch') $('b-datum').value = ansichtTag; // sonst bleibt das Datum des angefangenen Buch-Eintrags
   fotoVorschau();
   $('speichern-knopf').textContent = 'Speichern';
   $('abbrechen-knopf').hidden = true;
   if (warAenderung) entwurfLaden();
+  else if (gezielt) entwurfSichern(); // Angefangenes aus den anderen Reitern bleibt Entwurf
 }
 function formularFuellen(e) {
   bearbeitetId = e.id;
@@ -436,7 +444,7 @@ $('f-eintrag').onsubmit = ev => {
   eintraege = neu;
   if (window.ArbeitsCloud) ArbeitsCloud.spaeter();
   if (typ === 'buch') ansichtTag = e.datum; // zeigt den Tag, an den der Eintrag gehört
-  formularLeeren();
+  formularLeeren(typ);
   alleZeichnen();
   zuletztGespeichert = Date.now();
   kurzText($('speichern-knopf'), 'Gespeichert ✓');
@@ -472,7 +480,7 @@ function eintragHtml(e) {
   if (e.typ === 'aktivitaet') {
     inhalt = `<div class="kopf"><span>${e.von ? esc(e.von) + (e.bis ? '–' + esc(e.bis) : '') : ''}</span></div><div class="text">${esc(e.text)}</div>`;
   } else if (e.typ === 'verbrauch') {
-    inhalt = `<div><strong>${esc(e.produkt)}</strong>: ${esc(e.menge)} ${esc(e.einheit)}</div>${e.notiz ? `<div class="klein">${esc(e.notiz)}</div>` : ''}`;
+    inhalt = `<div><strong>${esc(e.produkt)}</strong>: ${esc(typeof e.menge === 'number' ? e.menge.toLocaleString('de-DE', { maximumFractionDigits: 6 }) : e.menge)} ${esc(e.einheit)}</div>${e.notiz ? `<div class="klein">${esc(e.notiz)}</div>` : ''}`;
   } else {
     const fotos = e.fotos?.length ? `<div class="fotos">${e.fotos.map(src => `<img class="mini" src="${esc(src)}" alt="Foto">`).join('')}</div>` : '';
     inhalt = `<div class="kopf"><span>${e.uhrzeit ? esc(e.uhrzeit) + ' Uhr' : ''}</span></div><div class="text">${esc(e.fakten)}</div>${e.zeugen ? `<div class="klein">Zeugen: ${esc(e.zeugen)}</div>` : ''}${e.bezug ? `<div class="klein">Bezug: ${esc(e.bezug)}</div>` : ''}${fotos}`;
@@ -494,15 +502,24 @@ function heuteZeichnen() {
     ? liste.map(eintragHtml).join('')
     : `<div class="leer">${istHeute ? 'Heute' : 'An diesem Tag'} noch nichts eingetragen.</div>`;
 }
+// Das Datum im Schwarzen Buch geht mit dem angezeigten Tag mit, solange es nicht selbst geändert wurde
+function buchDatumMitnehmen(alterTag) {
+  if (!bearbeitetId && $('b-datum').value === alterTag) $('b-datum').value = ansichtTag;
+}
 function tagVerschieben(tage) {
+  const vorher = ansichtTag;
   const d = new Date(ansichtTag + 'T12:00:00');
   d.setDate(d.getDate() + tage);
   ansichtTag = d.toLocaleDateString('sv-SE');
+  buchDatumMitnehmen(vorher);
   heuteZeichnen();
+  verlaufZeichnen();
 }
 function tagWaehlen(iso) {
   if (!iso) return;
+  const vorher = ansichtTag;
   ansichtTag = iso;
+  buchDatumMitnehmen(vorher);
   heuteZeichnen();
   verlaufZeichnen();
 }
@@ -677,7 +694,7 @@ let letzterHeute = heute();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   // Stand die Ansicht auf dem alten „heute“ und ist der Tag inzwischen gewechselt, auf den neuen Tag springen
-  if (ansichtTag === letzterHeute) ansichtTag = heute();
+  if (ansichtTag === letzterHeute) { ansichtTag = heute(); buchDatumMitnehmen(letzterHeute); }
   letzterHeute = heute();
   alleZeichnen();
 });

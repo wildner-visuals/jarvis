@@ -26,7 +26,7 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
 
 /* Startkarte */
 .hero{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
-.hero .big{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.hero .big{font-size:34px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 .hero .small{color:var(--muted);font-size:14px;margin-top:2px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
 .tile{border-radius:18px;padding:12px 8px;text-align:center;background:var(--card);box-shadow:var(--shadow)}
@@ -86,6 +86,8 @@ details.jahr summary::-webkit-details-marker{display:none}
 .themen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .themen span{background:var(--bg);border-radius:14px;padding:6px 8px 6px 12px;font-size:14px}
 .themen button{color:var(--muted);margin-left:6px;font-size:16px}
+/* Lange Themennamen ohne Leerzeichen bleiben in der Karte */
+.themen span{max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center}
 
 /* Sheet */
 #sheet{position:fixed;inset:0;z-index:50;display:none}
@@ -266,3 +268,12 @@ button:active:not(:disabled) { scale: .97; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (hover: hover) { button:hover:not(:disabled) { filter: brightness(1.07); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* Essen: Balken, Nährwerte und Warnung */
+.balken{display:grid;grid-template-columns:76px 1fr 46px;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+.balken>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.panel .sub{display:inline-block;margin:4px 2px 0 0;padding:4px 10px;border-radius:10px;background:var(--bg);color:var(--text);white-space:nowrap}
+.panel.warnung{border-left:5px solid var(--red)}
+.panel.warnung p{margin:0;color:var(--text)}

@@ -230,6 +230,7 @@ select{width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px
 .wochentage .wz span{color:var(--muted)}
 .wochentage .wz b{text-align:right;font-family:var(--display)}
 .wochentage .bar{margin:0}
+.wochentage .bar i{background:linear-gradient(90deg,var(--accent),#38d6ff)}
 .routinen-stat{display:grid;gap:10px}
 .rs{position:relative;padding:14px;border-radius:18px;background:var(--raised);border:1px solid var(--line);overflow:hidden}
 .rs-kopf{display:flex;align-items:center;gap:10px}

@@ -510,9 +510,15 @@
     if (e.target.id === 'suche') { suche = e.target.value; document.getElementById('produktliste').innerHTML = produktListe(); }
   });
   app.addEventListener('change', (e) => {
-    if (e.target.id === 'import' && e.target.files[0]) importieren(e.target.files[0]);
+    if (e.target.id === 'import' && e.target.files[0]) { importieren(e.target.files[0]); e.target.value = ''; }   // sonst lässt sich dieselbe Datei nicht noch einmal wählen
   });
 
   render();
+  // Über Nacht offen: Ablaufdaten neu bewerten (nicht, während ein Formular offen ist)
+  let standTag = isoVon(new Date());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || standTag === isoVon(new Date()) || document.querySelector('.overlay')) return;
+    standTag = isoVon(new Date()); render();
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
