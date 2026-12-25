@@ -63,7 +63,7 @@ input::placeholder, textarea::placeholder { color: #7d84b3; }
 .shot .meta { font-size: .82rem; color: var(--muted); margin-top: 2px; }
 .eigen { display: inline-block; font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--raised); color: var(--accent); margin-left: 6px; vertical-align: 1px; }
 .infos { white-space: pre-wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-top: 14px; }
-.overlay { position: fixed; inset: 0; z-index: 15; background: rgba(4,5,15,.65); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; animation: einblenden .2s ease-out; }
+.overlay { position: fixed; inset: 0; z-index: 46; background: rgba(4,5,15,.65); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; animation: einblenden .2s ease-out; }
 .sheet { width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 8px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgba(0,0,0,.45); animation: hoch .28s var(--ease); }
 .overlay.zu { animation: ausblenden .2s ease-in forwards; }
 .overlay.zu .sheet { animation: runter .2s ease-in forwards; }
@@ -82,7 +82,7 @@ input::placeholder, textarea::placeholder { color: #7d84b3; }
 .sheet .idee { display: flex; flex-wrap: wrap; align-items: center; color: var(--fg); margin: 0; padding: 12px 0; min-height: 48px; border-top: 1px solid var(--line); cursor: pointer; }
 .sheet .idee input { accent-color: var(--accent); min-height: 0; width: 20px !important; height: 20px; }
 .sheet .idee small { flex-basis: 100%; padding-left: 26px; margin-top: 3px; font-size: .82rem; }
-#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); transform: translate(-50%, 16px); opacity: 0; background: var(--fg); color: var(--bg); padding: 8px 8px 8px 16px; min-height: 44px; border-radius: 14px; font-size: .92rem; font-weight: 600; z-index: 40; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: opacity .2s ease-out, transform .25s var(--ease); }
+#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); transform: translate(-50%, 16px); opacity: 0; background: var(--fg); color: var(--bg); padding: 8px 8px 8px 16px; min-height: 44px; border-radius: 14px; font-size: .92rem; font-weight: 600; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: opacity .2s ease-out, transform .25s var(--ease); }
 #toast span { padding-right: 8px; }
 #toast.an { opacity: 1; transform: translate(-50%, 0); }
 .toast-knopf { border: 0; background: var(--bg); color: var(--accent); font-family: inherit; font-weight: 700; font-size: .9rem; padding: 0 14px; min-height: 36px; border-radius: 10px; cursor: pointer; }

@@ -415,7 +415,7 @@ function renderKalender() {
     h += '<button class="tag-zelle' + (istHeute ? ' heute' : '') + '" data-tag="' + k + '"><span>' + day + '</span><span class="marks">' + marks + '</span></button>';
   }
   h += '</div>';
-  h += '<p class="legende"><i class="mk mv ok"></i> Monatsvideo gemacht <i class="mk mv"></i> offen · <i class="mk wo ok"></i> Foto gemacht <i class="mk wo over"></i> fehlt · <i class="mk erin"></i> Erinnerung · <i class="mk arzt"></i> Vorsorge · <i class="mk idee"></i> Idee</p>';
+  h += '<p class="legende"><span><i class="mk mv ok"></i> Monatsvideo gemacht</span> <span><i class="mk mv"></i> offen</span> <span><i class="mk wo ok"></i> Foto gemacht</span> <span><i class="mk wo over"></i> fehlt</span> <span><i class="mk erin"></i> Erinnerung</span> <span><i class="mk arzt"></i> Vorsorge</span> <span><i class="mk idee"></i> Idee</span></p>';
 
   /* Rückblick: die letzten 12 Monate mit Stand des Monatsvideos (nur Haken, keine Medien) */
   h += '<div class="sec">Rückblick</div>';

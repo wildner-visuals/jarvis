@@ -211,6 +211,7 @@ body>[data-push-knopf]{display:none!important}
 .actions>.btn:last-child:nth-child(odd),.actions>span{grid-column:1/-1}
 .actions>span~.btn.btn:last-child:nth-child(odd){grid-column:auto}
 .actions>span{justify-self:start}
+.empty .actions{grid-template-columns:1fr}
 /* Auswahl als Felder */
 .radio label{flex:1 1 auto;justify-content:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
 .radio label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}

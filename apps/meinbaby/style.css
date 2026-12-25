@@ -138,6 +138,7 @@ details.jahr summary::-webkit-details-marker{display:none}
 .mk.erin{background:var(--gold);border-color:var(--gold)}
 .legende{font-size:12px;color:var(--muted);margin:10px 4px;line-height:2}
 .legende .mk{margin:0 3px 0 6px;vertical-align:middle}
+.legende span{display:inline-block;white-space:nowrap;margin-right:4px}
 
 /* Feinschliff: sichtbarer Fokus für Tastatur, ruhige Bewegung bei reduzierter Bewegung */
 :focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}

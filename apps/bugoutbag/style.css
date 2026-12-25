@@ -38,7 +38,7 @@ h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: 
 .status.abgelaufen { color: var(--rot); font-weight: 700; }
 .eintrag.abgelaufen { box-shadow: inset 4px 0 0 var(--rot); }
 .eintrag.bald { box-shadow: inset 4px 0 0 var(--warn); }
-.overlay { position: fixed; inset: 0; z-index: 15; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: flex; align-items: flex-end; justify-content: center; animation: einblenden .2s ease-out; }
+.overlay { position: fixed; inset: 0; z-index: 46; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: flex; align-items: flex-end; justify-content: center; animation: einblenden .2s ease-out; }
 .sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 8px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgba(0,0,0,.3); animation: hoch .28s var(--ease); }
 .overlay.zu { animation: ausblenden .2s ease-in forwards; }
 .overlay.zu .sheet { animation: runter .2s ease-in forwards; }
@@ -52,7 +52,7 @@ h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: 
 .sheet input, .sheet select, .sheet textarea { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; transition: border-color .2s, box-shadow .2s; }
 .sheet input:focus, .sheet select:focus, .sheet textarea:focus, .charge input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .sheet textarea { min-height: 70px; }
-#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 92px); transform: translate(-50%, 12px); opacity: 0; background: var(--fg); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-size: .92rem; font-weight: 600; z-index: 20; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .2s ease-out, transform .25s var(--ease); }
+#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 92px); transform: translate(-50%, 12px); opacity: 0; background: var(--fg); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-size: .92rem; font-weight: 600; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .2s ease-out, transform .25s var(--ease); }
 #toast.an { opacity: 1; transform: translate(-50%, 0); }
 .kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .kopf .name { min-width: 0; }
