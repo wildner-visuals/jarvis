@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-25T16:35+01:00",
+  "stand": "2026-12-26T10:26+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -776,8 +776,8 @@
           "titel": "Gericht verbietet Meta den Verkauf von KI-Brillen",
           "datum": "2026-12-25",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 439
         },
         {
           "id": "eqtq5qf63xY",
@@ -785,7 +785,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 259
+          "aufrufe": 320
         },
         {
           "id": "Nx-4CrpY1Yg",
@@ -793,7 +793,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 276
+          "aufrufe": 298
         },
         {
           "id": "qB5YS_5XkCA",
@@ -801,7 +801,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 347
+          "aufrufe": 349
         },
         {
           "id": "z4JFElYvWx4",
@@ -809,7 +809,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 83
+          "aufrufe": 84
         },
         {
           "id": "ftoWFmM1Gdo",
@@ -817,7 +817,7 @@
           "datum": "2026-12-24",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 487
+          "aufrufe": 490
         },
         {
           "id": "OGm2MJRgzY4",
@@ -873,7 +873,7 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 174
+          "aufrufe": 176
         },
         {
           "id": "l6SiEmjl9bk",
@@ -887,8 +887,8 @@
           "titel": "36 Milliarden für den Gauloises-Konzern",
           "datum": "2026-12-26",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 99
         },
         {
           "titel": "Darwins große Reise beginnt: Plymouth, 1831",
@@ -940,8 +940,8 @@
           "titel": "Warum ist das Meer salzig?",
           "datum": "2026-12-25",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 86
         },
         {
           "id": "Rlk3unkUuxk",
@@ -949,7 +949,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 32
+          "aufrufe": 35
         },
         {
           "id": "MM5Gn7X59c0",
@@ -957,7 +957,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 44
+          "aufrufe": 57
         },
         {
           "id": "kanfNXWYX7U",
@@ -965,7 +965,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 69
+          "aufrufe": 62
         },
         {
           "id": "juUr7g3J7XU",
@@ -973,7 +973,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 59
         },
         {
           "id": "yoNtMPG0pKI",
@@ -1051,8 +1051,8 @@
           "titel": "Machen nasse Haare wirklich krank?",
           "datum": "2026-12-26",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 113
         },
         {
           "id": "xAuMfva69yU",
@@ -1115,8 +1115,8 @@
           "titel": "Johannes B. Kerner wird Opa",
           "datum": "2026-12-25",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 39
         },
         {
           "id": "SOmYFhdDU1Q",
@@ -1124,7 +1124,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 96
+          "aufrufe": 102
         },
         {
           "id": "_T0_gg6q8gU",
@@ -1132,7 +1132,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 171
+          "aufrufe": 175
         },
         {
           "id": "3n1gjgBHtIg",
@@ -1140,7 +1140,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 74
+          "aufrufe": 80
         },
         {
           "id": "Zq6MX0s7o48",
@@ -1148,7 +1148,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 78
         },
         {
           "id": "7zO_GRyp3nY",
@@ -1226,8 +1226,8 @@
           "titel": "Bruce Willis: Der Satz, der ihn berühmt machte",
           "datum": "2026-12-26",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 128
         },
         {
           "titel": "Marlene Dietrich wäre 125: Alles begann 1901",
@@ -2003,16 +2003,16 @@
           "titel": "Quiet Streets | Calm Lo-Fi to Breathe",
           "datum": "2026-12-25",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 79
         },
         {
           "id": "M_8zoFPBdVM",
           "titel": "Rainy Plant Café 🌧️ Reading while it rains · Full hour January 1",
           "datum": "2026-12-25",
           "zeit": "18:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 96
         },
         {
           "id": "ZgpCq_Bfa2Y",
@@ -2028,7 +2028,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 80
+          "aufrufe": 82
         },
         {
           "id": "UIDJVtSs1x0",
@@ -2036,7 +2036,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 189
+          "aufrufe": 238
         },
         {
           "id": "8n1CdpmWVWA",
@@ -2052,7 +2052,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 945
+          "aufrufe": 1039
         },
         {
           "id": "yAZn_tygpwo",
@@ -2060,7 +2060,7 @@
           "datum": "2026-12-24",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 110
+          "aufrufe": 111
         },
         {
           "id": "RxEwwIgENuw",
@@ -2068,7 +2068,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 151
+          "aufrufe": 154
         },
         {
           "id": "F2ioHnlHqD0",
@@ -2076,7 +2076,7 @@
           "datum": "2026-12-23",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 87
+          "aufrufe": 88
         },
         {
           "id": "WUDvWbYWQ3U",
@@ -2084,7 +2084,7 @@
           "datum": "2026-12-23",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 415
+          "aufrufe": 416
         },
         {
           "id": "109d7CSIvjo",
@@ -2100,7 +2100,7 @@
           "datum": "2026-12-22",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1028
+          "aufrufe": 1029
         },
         {
           "id": "QzXvJ38l1JI",
@@ -2108,7 +2108,7 @@
           "datum": "2026-12-22",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 275
+          "aufrufe": 955
         },
         {
           "id": "SNSGZQwmavE",
@@ -2130,8 +2130,8 @@
           "titel": "Down by the Lake | Calm Lo-Fi to Breathe",
           "datum": "2026-12-26",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 105
         },
         {
           "titel": "Cruising in a Yellow Classic | Calm Lo-Fi to Breathe",
@@ -2148,7 +2148,7 @@
           "aufrufe": 0
         }
       ],
-      "abos": 1,
+      "abos": 0,
       "stunden28": 8.7
     },
     {
