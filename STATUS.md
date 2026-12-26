@@ -1,3 +1,7 @@
+## Stand 26.12.2026: Kontingent-Verlauf (v106)
+- Die 24-Stunden-Linie kommt jetzt vom Mac (`jarvis_sync.py`, `verlauf.json`) statt vom Handy. Warum: Das Handy sammelte nur bei offener App, Punkte mit mehr als 1 Std. Abstand blieben unsichtbar, die Linie war fast leer. Die Prozentzahlen waren richtig.
+- Verlauf einmalig aus `jarvis-sync.log` aufgefüllt. Offen: nicht am iPhone geprüft.
+
 ## Stand 25.12.2026, Kanal-Dashboard vollständig
 - Geplantes und Veröffentlichtes aus YouTube Studio neu eingelesen (Lage, Warum, Promi, CTW, Lo-Fi, Blockfunk), Blockfunk und Wildner Visuals ergänzt, je Kanal „Geplant bis …“. Warum: Julius will sehen, wie weit vorgeplant ist.
 - `kanaele_sync.py` vergleicht zuerst die Video-ID. Warum: viele Lo-Fi-Titel beginnen gleich, der Titelvergleich hätte sie verwechselt.

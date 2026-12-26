@@ -116,7 +116,7 @@
     ['Tageszeit:', 'Der Schein oben im dunklen Look wechselt leise zwischen Morgen, Abend und Nacht.'],
     ['Zuletzt genutzt:', 'Im Dashboard stehen deine vier letzten Apps ganz oben. Mit dem Raster-Knopf wechselst du zu kleinen Kacheln, vier pro Zeile.'],
     ['Diese Woche:', 'Bei Termine zeigt ein Streifen die nächsten sieben Tage mit Punkten, Antippen zeigt die Termine des Tages.'],
-    ['Kontingent-Verlauf:', 'Unter Claude-Kontingent zeichnet Jarvis eine Linie der letzten 24 Stunden (sammelt ab jetzt, solange Jarvis offen ist).'],
+    ['Kontingent-Verlauf:', 'Unter Claude-Kontingent zeichnet Jarvis eine Linie der letzten 24 Stunden (gemessen vom Mac).'],
     ['Befehle in der Suche:', 'Die Lupe zeigt bei leerem Feld Schnellbefehle: Idee einsprechen, Ich habe Zeit, Sitzungen durchlesen, Aktualisieren.'],
     ['Meine Apps auf Heute:', 'Habits abhaken, To-Dos (Heute, Woche, Monat, Paar) und Einkaufsliste direkt auf der Heute-Seite. Alles landet sofort in der App.'],
     ['Du bestimmst:', 'ganz unten „Heute anpassen“. Apps ein- und ausschalten, Teile und Listen wählen, Reihenfolge ändern.'],
@@ -341,26 +341,16 @@
     });
   });
 
-  /* Kontingent-Verlauf: alle 15 Minuten ein Messpunkt, 7 Tage lang, nur auf diesem Gerät.
-     Gemessen wird nur, solange Jarvis offen ist; Lücken bleiben Lücken. */
-  const KV = 'jarvis.kv';
-  function kvMerken(ko) {
-    const rest = (re) => { const f = (ko.fenster || []).find((x) => re.test(x.label)); return f ? Math.max(0, 100 - f.verbraucht) : null; };
-    let l = []; try { l = JSON.parse(localStorage.getItem(KV) || '[]'); } catch (e) { l = []; }
-    const jetzt = ko.stand ? ko.stand * 1000 : Date.now();   // Messzeit vom Mac: der Stand kann Stunden alt sein
-    if (l.length && jetzt - l[l.length - 1][0] < 900000) return;
-    l.push([jetzt, rest(/stunden/i), rest(/woche/i)]);
-    l = l.filter((p) => p[0] > jetzt - 7 * 86400000).slice(-700);
-    try { localStorage.setItem(KV, JSON.stringify(l)); } catch (e) { /* voll: nur kein Verlauf */ }
-  }
-  function kvLinie() {
-    let l = []; try { l = JSON.parse(localStorage.getItem(KV) || '[]'); } catch (e) { l = []; }
-    const von = Date.now() - 24 * 3600000, p = l.filter((x) => x[0] >= von && x[1] !== null);
-    if (p.length < 3) return el('p', { class: 'leise klein', text: 'Verlauf: wird ab jetzt auf diesem Gerät gesammelt (alle 15 Minuten, solange Jarvis offen ist).' });
+  /* Kontingent-Verlauf: die Messpunkte kommen vom Mac ([Zeit in s, Rest 5 Std., Rest Woche]).
+     Schläft der Mac, bleibt eine Lücke. */
+  function kvLinie(ko) {
+    const von = Date.now() - 24 * 3600000;
+    const p = (ko.verlauf || []).map((q) => [q[0] * 1000, q[1]]).filter((q) => q[0] >= von && q[1] !== null);
+    if (p.length < 3) return el('p', { class: 'leise klein', text: 'Verlauf: erscheint, sobald der Mac ein paar Werte gemessen hat.' });
     const B = 300, H = 64, x = (t) => ((t - von) / (Date.now() - von)) * B, y = (v) => H - (v / 100) * (H - 4) - 2;
     // Beim Zurücksetzen des Fensters springt der Wert nach oben: dort die Linie unterbrechen
     let d = '';
-    p.forEach((q, i) => { const v = p[i - 1]; d += (!v || q[1] > v[1] + 8 || q[0] - v[0] > 3600000 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1) + ' '; });
+    p.forEach((q, i) => { const v = p[i - 1]; d += (!v || q[1] > v[1] + 8 || q[0] - v[0] > 3600000 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1) + ' h0.1 '; });
     const svg = '<svg viewBox="0 0 ' + B + ' ' + H + '" class="kv-linie" role="img" aria-label="Verlauf des 5-Stunden-Limits, 24 Stunden"><line x1="0" y1="' + y(15) + '" x2="' + B + '" y2="' + y(15) + '" class="kv-knapp"/><path d="' + d + '"/></svg>';
     const box = el('div', { class: 'kv' });
     box.innerHTML = svg;
@@ -393,8 +383,7 @@
           el('div', { class: 'sub', text: prognoseText(p) })
         ]));
       });
-      kvMerken(ko);
-      kk.append(kvLinie());
+      kk.append(kvLinie(ko));
       if (ko.stand) kk.append(el('div', { class: 'leise klein', text: 'Stand ' + new Date(ko.stand * 1000).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }));
     } else {
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
