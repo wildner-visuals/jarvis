@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-26T10:26+01:00",
+  "stand": "2026-12-27T19:52+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -761,15 +761,17 @@
           "titel": "Mindestlohn 2027: Was heißt das für dich?",
           "datum": "2026-12-26",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 117,
+          "id": "cS_qmNyh2Tc"
         },
         {
           "titel": "ISS: Notreparatur an Heiligabend nicht fertig",
           "datum": "2026-12-26",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 90,
+          "id": "tgCL9eBS6uk"
         },
         {
           "id": "1q2wDeqZBi4",
@@ -888,26 +890,54 @@
           "datum": "2026-12-26",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 99
+          "aufrufe": 164,
+          "id": "59jdDcYlOKQ"
         },
         {
           "titel": "Darwins große Reise beginnt: Plymouth, 1831",
           "datum": "2026-12-27",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 133,
+          "id": "m1wE3rDyU9A"
         },
         {
           "titel": "1968: Drei Männer kommen vom Mond zurück",
           "datum": "2026-12-27",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 96,
+          "id": "7szQFOFdqXQ"
         },
         {
           "titel": "Wer wacht über das Weltgeld? Seit 1945 diese zwei",
           "datum": "2026-12-27",
           "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 23,
+          "id": "6QwmC8D6K4o"
+        },
+        {
+          "id": "AFP3pxjAkJY",
+          "titel": "AfD-Verbot: Grüne wollen den Bundestag abstimmen lassen",
+          "datum": "2026-12-28",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "IsTlj6ukZ9I",
+          "titel": "E-Autos: 3.327 Euro Abstand zum Verbrenner",
+          "datum": "2026-12-28",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "n3ERLOk6f9Y",
+          "titel": "Tankrabatt endet: Was heißt das für dich?",
+          "datum": "2026-12-28",
+          "zeit": "08:30",
           "status": "geplant",
           "aufrufe": 0
         }
@@ -925,15 +955,17 @@
           "titel": "Ratespiel: Warum funkt es im Winter?",
           "datum": "2026-12-26",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 41,
+          "id": "Sf1mNd-4HHc"
         },
         {
           "titel": "Warum schläft dein Fuß ein?",
           "datum": "2026-12-26",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 106,
+          "id": "nt4ARxVaj4M"
         },
         {
           "id": "cCGrZd-W0Po",
@@ -1059,30 +1091,110 @@
           "titel": "Geht die meiste Wärme über den Kopf weg?",
           "datum": "2026-12-27",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 40
         },
         {
           "id": "jm06Lbe2Kcg",
           "titel": "Warum knurrt dein Magen?",
           "datum": "2026-12-27",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 149
         },
         {
           "id": "kqZ2hBPoGSs",
           "titel": "Ratespiel: Warum rauscht die Muschel?",
           "datum": "2026-12-27",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 13
         },
         {
           "id": "aEQPBz9xM4E",
           "titel": "Darf man Pilze wirklich nicht aufwärmen?",
           "datum": "2026-12-28",
           "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "yjvJ19y8foM",
+          "titel": "Ist es im Winter kalt, weil die Sonne weiter weg ist?",
+          "datum": "2026-12-31",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "LD5SLnt5Gx4",
+          "titel": "Warum platzt eine Flasche im Gefrierfach?",
+          "datum": "2026-12-31",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "_Y3RbDLeSLs",
+          "titel": "Ratespiel: Warum knirscht Schnee unter deinen Schuhen?",
+          "datum": "2026-12-30",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "lbMoawEGe64",
+          "titel": "Wärmt Alkohol wirklich von innen?",
+          "datum": "2026-12-30",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ycVuxoFeOF8",
+          "titel": "Warum taut Salz das Eis auf dem Gehweg?",
+          "datum": "2026-12-30",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "yhwm_uR6NeE",
+          "titel": "Ratespiel: Warum sprudelt Cola mit Mentos?",
+          "datum": "2026-12-29",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "5_PxkjXuE1o",
+          "titel": "Warum beschlägt deine Brille im Winter?",
+          "datum": "2026-12-29",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "0SXKKFlTAaM",
+          "titel": "Werden Haare durch Rasieren dicker?",
+          "datum": "2026-12-29",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ZqLqGojKT_o",
+          "titel": "Ratespiel: Warum knistert das Kaminfeuer?",
+          "datum": "2026-12-28",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "xBVP-borHE0",
+          "titel": "Warum bekommst du Muskelkater?",
+          "datum": "2026-12-28",
+          "zeit": "13:00",
           "status": "geplant",
           "aufrufe": 0
         }
@@ -1100,15 +1212,17 @@
           "titel": "Prinz Harry: England ist wieder sein Wohnsitz",
           "datum": "2026-12-26",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 119,
+          "id": "x08NpQWGA-U"
         },
         {
           "titel": "Bon Jovi ist zurück: Welchen Song willst du hören?",
           "datum": "2026-12-26",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 48,
+          "id": "4VOxzOouPMM"
         },
         {
           "id": "nPLnfjJirSc",
@@ -1227,26 +1341,54 @@
           "datum": "2026-12-26",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 128
+          "aufrufe": 563,
+          "id": "YerbPnxWa4Y"
         },
         {
           "titel": "Marlene Dietrich wäre 125: Alles begann 1901",
           "datum": "2026-12-27",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 130,
+          "id": "YUzZhY3lwo4"
         },
         {
           "titel": "Nie erwachsen: 1904 kommt Peter Pan auf die Bühne",
           "datum": "2026-12-27",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 85,
+          "id": "CvmMvJt2pG0"
         },
         {
           "titel": "1932: Ein Showpalast mitten in der Krise",
           "datum": "2026-12-27",
           "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 29,
+          "id": "HIKXOpRURGI"
+        },
+        {
+          "id": "hKGXmzuTc0I",
+          "titel": "Rowling verteidigt den neuen Snape. Was meinst du?",
+          "datum": "2026-12-28",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "INWe9pD3Oos",
+          "titel": "William Shatner: Nach Star Trek war er pleite",
+          "datum": "2026-12-28",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "IfaLao7DFo4",
+          "titel": "Helene Fischer: Warum das Duett ausfiel",
+          "datum": "2026-12-28",
+          "zeit": "08:30",
           "status": "geplant",
           "aufrufe": 0
         }
