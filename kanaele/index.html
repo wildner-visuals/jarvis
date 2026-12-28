@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
 <title>Kanäle</title>
 <style>
-:root{--bg:#0f1218;--karte:#181d27;--text:#eef1f6;--leise:#93a0b4;--linie:#2a3242}
+:root{--bg:#0f1218;--karte:#181d27;--text:#eef1f6;--leise:#93a0b4;--linie:rgba(160,180,215,.16)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:16px;padding-top:max(16px,env(safe-area-inset-top));max-width:760px;margin-inline:auto}
 h1{font-size:22px;margin:0 0 2px}
@@ -24,6 +24,9 @@ ul{list-style:none;margin:8px 0 0;padding:0}
 li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--linie);font-size:14px}
 li .t{flex:1;min-width:0}
 li .a{white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{color:var(--leise);font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}li .a{text-align:right;font-weight:600}li .a small{display:block;font-weight:400;font-size:11px;color:var(--leise)}
+summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;border-top:1px solid var(--linie);list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:'›';color:var(--f,var(--leise));font-size:22px;line-height:1;width:12px;transition:transform .2s}details[open]>summary::before{transform:rotate(90deg)}details>ul{margin:0}
 .chip{display:inline-block;font-size:11px;border-radius:99px;padding:1px 8px;margin-right:6px;border:1px solid var(--linie);color:var(--leise)}
 .chip.s{color:#7cc4ff;border-color:#2c5f8a;text-decoration:none}a.chip.s{background:#12304a}.grund{color:var(--leise);font-size:12px;margin-top:3px}.chip.o{color:#6ee7a8;border-color:#2e6e53}.chip.g{color:#ffc857;border-color:#7a6126}.chip.u{color:#ff8a4c;border-color:#8a4a2a}
 a.k{color:var(--leise);font-size:12px}
@@ -59,6 +62,6 @@ a.k{color:var(--leise);font-size:12px}
 <div id="liste"></div>
 <p id="fehler"></p>
 <p class="klein">Sichtprobe = Video mit gravierender Änderung (neuer Stil, neue Stimme, neues Format); Tippen öffnet es auf YouTube. Zahlen werden vom Mac-Auftrag eingelesen (YouTube Studio) und nicht live aktualisiert. Zum Aktualisieren in Claude sagen: „Aktualisiere die Kanal-Zahlen.“</p>
-<script src="kanaele.js?v=5"></script>
+<script src="kanaele.js?v=6"></script>
 </body>
 </html>

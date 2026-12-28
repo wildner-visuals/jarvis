@@ -62,6 +62,51 @@
     $('vor').addEventListener('click', () => { versatz += 7; zeichne(); });
     zeichne();
   }
+  const wann = (v) => (v.datum || '9999') + (v.zeit || '');
+  function zeile(v) {
+    const li = el('li');
+    const t = el('div', 't');
+    const st = status(v);
+    const wort = { oeffentlich: 'live', hochgeladen: 'hochgeladen', unbestaetigt: 'nicht bestätigt', sichtprobe: '' }[st] ?? 'geplant';
+    if (v.status === 'sichtprobe') {
+      const chip = v.link ? el('a', 'chip s', 'Sichtprobe ›') : el('span', 'chip s', 'Sichtprobe · Link folgt');
+      if (v.link) { chip.href = v.link; chip.target = '_blank'; chip.rel = 'noopener'; }
+      t.append(chip);
+    }
+    t.append(document.createTextNode(v.titel));
+    if (v.grund) t.append(el('div', 'grund', v.grund));
+    if (v.datum) {
+      const tag = new Date(v.datum + 'T12:00:00');
+      const form = { day: 'numeric', month: 'short' };
+      if (tag.getFullYear() !== new Date().getFullYear()) form.year = 'numeric';
+      const info = el('div', 'meta', tag.toLocaleDateString('de-DE', form) + (v.zeit ? ', ' + v.zeit : ''));
+      if (wort) info.prepend(el('span', 'chip ' + ({ oeffentlich: 'o', unbestaetigt: 'u' }[st] || 'g'), wort));
+      t.append(info);
+    }
+    li.append(t);
+    if (st === 'oeffentlich') {
+      const a = el('div', 'a', zahl(v.aufrufe)); a.append(el('small', '', 'Aufrufe')); li.append(a);
+    }
+    return li;
+  }
+  function liste(videos) { const ul = el('ul'); ul.append(...videos.map(zeile)); return ul; }
+  function klappe(titel, videos) {
+    const d = el('details');
+    d.append(el('summary', '', titel + ' (' + videos.length + ')'));
+    // Zeilen erst beim ersten Aufklappen bauen (ein Kanal hat über 100 Videos).
+    d.addEventListener('toggle', () => { if (d.open && d.children.length === 1) d.append(liste(videos)); });
+    return d;
+  }
+  // Oben Sichtproben und die 3 neuesten, darunter Ältere (rückwärts), ganz unten Geplantes (vorwärts).
+  function videoListe(box, videos) {
+    const proben = videos.filter((v) => v.status === 'sichtprobe');
+    const vorbei = videos.filter((v) => ['oeffentlich', 'unbestaetigt'].includes(status(v))).sort((a, b) => wann(b).localeCompare(wann(a)));
+    const kommt = videos.filter((v) => ['geplant', 'hochgeladen'].includes(status(v))).sort((a, b) => wann(a).localeCompare(wann(b)));
+    const oben = [...proben, ...vorbei.slice(0, 3)];
+    if (oben.length) box.append(liste(oben));
+    if (vorbei.length > 3) box.append(klappe('Ältere', vorbei.slice(3)));
+    if (kommt.length) box.append(klappe('Geplant', kommt));
+  }
   fetch('data.json?' + Date.now()).then((r) => r.json()).then((d) => {
     const st = new Date(d.stand);
     $('stand').textContent = 'Stand: ' + st.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + ', ' +
@@ -74,9 +119,10 @@
       const k = el('div', 'kachel'); k.append(el('b', '', String(z)), el('span', '', l)); $('summe').append(k);
     });
     const ziele = d.ziele || { abos: 1000, shorts_aufrufe_90t: 10000000 };
-    const monKopf = el('div', 'klein', 'Monetarisierung (YouTube-Partnerprogramm): 1.000 Abonnenten und 4.000 Wiedergabestunden in 12 Monaten, oder 10 Mio. Shorts-Aufrufe in 90 Tagen. Pro Kanal ist das Ziel der Abonnenten; der Shorts-Weg zählt die Aufrufe gesamt (Kanäle sind jung, also etwa 90 Tage).');
-    monKopf.className = 'klein erklaerung';
-    $('liste').append(monKopf);
+    const mon = el('details', 'erklaerung');
+    const monKopf = el('div', 'klein', '1.000 Abonnenten und 4.000 Wiedergabestunden in 12 Monaten, oder 10 Mio. Shorts-Aufrufe in 90 Tagen. Pro Kanal ist das Ziel der Abonnenten; der Shorts-Weg zählt die Aufrufe gesamt (Kanäle sind jung, also etwa 90 Tage).');
+    mon.append(el('summary', '', 'Wann verdient ein Kanal Geld?'), monKopf);
+    $('liste').append(mon);
     d.kanaele.forEach((k) => {
       const box = el('div', 'kanal'); box.style.setProperty('--f', k.farbe);
       const kopf = el('div', 'kopf');
@@ -88,23 +134,7 @@
       const ende = offen.length ? 'Geplant bis ' + new Date(offen[offen.length - 1] + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + ' (' + offen.length + ' Videos)' : 'Nichts geplant';
       box.append(el('b', 'klein', ende));
       if (k.hinweis) box.append(el('div', 'klein', k.hinweis));
-      const ul = el('ul');
-      k.videos.slice().sort((a, b) => (b.status === 'sichtprobe') - (a.status === 'sichtprobe') || (b.datum + b.zeit).localeCompare(a.datum + a.zeit)).forEach((v) => {
-        const li = el('li');
-        const t = el('div', 't');
-        const st = status(v), wort = st === 'oeffentlich' ? 'live' : st === 'hochgeladen' ? 'hochgeladen' : ((st === 'unbestaetigt' ? 'nicht bestätigt ' : 'geplant ') + (v.zeit || '')).trim();
-        t.append(el('span', 'chip ' + ({ oeffentlich: 'o', unbestaetigt: 'u' }[st] || 'g'), wort), document.createTextNode(v.titel));
-        if (v.status === 'sichtprobe') {
-          t.firstChild.remove();
-          const chip = v.link ? el('a', 'chip s', 'Sichtprobe ›') : el('span', 'chip s', 'Sichtprobe · Link folgt');
-          if (v.link) { chip.href = v.link; chip.target = '_blank'; chip.rel = 'noopener'; }
-          t.prepend(chip);
-          if (v.grund) t.append(el('div', 'grund', v.grund));
-        }
-        li.append(t, el('div', 'a', zahl(v.aufrufe)));
-        ul.append(li);
-      });
-      box.append(ul);
+      videoListe(box, k.videos);
       if (k.abos != null) box.append(balken('Abonnenten', k.abos || 0, ziele.abos, k.farbe));
       box.append(balken('Shorts-Aufrufe (Ziel 10 Mio.)', gesamt, ziele.shorts_aufrufe_90t, k.farbe));
       $('liste').append(box);

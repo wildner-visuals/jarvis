@@ -1,3 +1,9 @@
+## Stand 28.12.2026: Kanäle aufklappbar (v107)
+- Je Kanal oben die 3 neuesten Videos, darunter „Ältere“ (rückwärts) und „Geplant“ (nach Datum vorwärts, das Späteste unten), beide eingeklappt. Jedes Video mit Datum, Aufrufe nur bei veröffentlichten. Warum: Julius war die lange Liste zu viel.
+- Zwei Pfeile statt einem. Warum: So bleibt das am weitesten Geplante ganz unten und die alten Videos stören nicht dazwischen.
+- Nach den Design-Regeln: Rahmen halbtransparent, Erklärung zur Monetarisierung eingeklappt.
+- Geprüft: Browser in Handybreite, keine Fehler. Offen: nicht am iPhone geprüft.
+
 ## Stand 26.12.2026: Kontingent-Verlauf (v106)
 - Die 24-Stunden-Linie kommt jetzt vom Mac (`jarvis_sync.py`, `verlauf.json`) statt vom Handy. Warum: Das Handy sammelte nur bei offener App, Punkte mit mehr als 1 Std. Abstand blieben unsichtbar, die Linie war fast leer. Die Prozentzahlen waren richtig.
 - Verlauf einmalig aus `jarvis-sync.log` aufgefüllt. Offen: nicht am iPhone geprüft.
