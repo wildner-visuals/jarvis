@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T09:42+01:00",
+  "stand": "2026-12-28T11:00+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1503,6 +1503,13 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 114
+        },
+        {
+          "titel": "Mord in der Kathedrale: Canterbury, 1170",
+          "datum": "2026-12-29",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -1970,6 +1977,13 @@
           "zeit": "08:30",
           "status": "oeffentlich",
           "aufrufe": 131
+        },
+        {
+          "titel": "Rilke: Tötete ihn wirklich eine Rose?",
+          "datum": "2026-12-29",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 2,
