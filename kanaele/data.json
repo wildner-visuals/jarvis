@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T08:20+01:00",
+  "stand": "2026-12-28T09:20+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -10,6 +10,167 @@
       "stunden28": 0,
       "hinweis": "Eigenes Google-Konto: Geplantes laut Notiz vom 23. Dezember, nicht neu im Studio geprüft.",
       "videos": [
+        {
+          "titel": "Verschneite Anlage am See: mein Foto erwacht",
+          "datum": "2027-02-06",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Tanz im Sprühregen: mein Foto erwacht",
+          "datum": "2027-02-07",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Radtour durch den Wald: mein Foto erwacht",
+          "datum": "2027-02-08",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Tassen im Schnee: mein Foto erwacht",
+          "datum": "2027-02-09",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Boote am Winterufer: mein Foto erwacht",
+          "datum": "2027-02-10",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Im Nebelwald: mein Foto erwacht",
+          "datum": "2027-02-11",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sessel unter der Weide: mein Foto erwacht",
+          "datum": "2027-02-11",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Abendlicht am Weg: mein Foto erwacht",
+          "datum": "2027-02-12",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Rundbau im Morgenlicht: mein Foto erwacht",
+          "datum": "2027-02-12",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Abendrot auf der Düne: mein Foto erwacht",
+          "datum": "2027-02-13",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sessel hinter Schneezweigen: mein Foto erwacht",
+          "datum": "2027-02-13",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Gesicht in der Sonne: mein Foto erwacht",
+          "datum": "2027-02-14",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Verschneiter Weg: mein Foto erwacht",
+          "datum": "2027-02-14",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Schläger auf den Schultern: mein Foto erwacht",
+          "datum": "2027-02-15",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sessel aus Schnee: mein Foto erwacht",
+          "datum": "2027-02-15",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Winter von oben: mein Foto erwacht",
+          "datum": "2027-02-16",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Kaffeepause im Winter: mein Foto erwacht",
+          "datum": "2027-02-16",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Lächeln in den Bergen: mein Foto erwacht",
+          "datum": "2027-02-17",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Lachen vor Graffiti: mein Foto erwacht",
+          "datum": "2027-02-17",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Anruf in der Nacht: mein Foto erwacht",
+          "datum": "2027-02-18",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Weg durch den Wald: mein Foto erwacht",
+          "datum": "2027-02-18",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Winterterrasse: mein Foto erwacht",
+          "datum": "2027-02-19",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Verschneite Baumkronen: mein Foto erwacht",
+          "datum": "2027-02-19",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "titel": "Wolken in der Mondnacht: mein Foto erwacht",
           "datum": "2026-12-28",
