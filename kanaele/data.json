@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T15:40:00+01:00",
+  "stand": "2026-12-28T17:10:00+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1305,10 +1305,178 @@
       "id": "UC2PjpN10UNRIk8LEJ-JqUjQ",
       "videos": [
         {
-          "id": "4434zNLnByw",
-          "titel": "1989: Vom Häftling zum Präsidenten: Václav Havel",
-          "datum": "2026-12-29",
+          "id": "l6SiEmjl9bk",
+          "titel": "Proteste in Israel gegen die neue Regierung | Die Lage in 60 Sekunden",
+          "datum": "2026-12-21",
           "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 114
+        },
+        {
+          "id": "hcq0mr_QpeE",
+          "titel": "Nach Serbien-Explosion: Polen schuetzt seine TNT-Fabrik | Die Lage in 60 Sekunden",
+          "datum": "2026-12-21",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 176
+        },
+        {
+          "id": "jL6HK8zdnig",
+          "titel": "EZB-Aufseherin rät: Bargeld für den Notfall",
+          "datum": "2026-12-22",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 141
+        },
+        {
+          "id": "uNtU6s9oOI4",
+          "titel": "Pflegeheim: Eigenanteil steigt auf 3.361 Euro im Monat",
+          "datum": "2026-12-22",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 39
+        },
+        {
+          "id": "tl-zgo1Wa00",
+          "titel": "UN-Sicherheitsrat einigt sich auf Übergangschefin Pollard",
+          "datum": "2026-12-22",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 19
+        },
+        {
+          "id": "9sTMIDpcbLQ",
+          "titel": "AfD-Verbot: Merz lehnt Prüfgruppe ab",
+          "datum": "2026-12-23",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 472
+        },
+        {
+          "id": "73DUP2jIyyI",
+          "titel": "Elternunterhalt: 100.000-Euro-Grenze bleibt",
+          "datum": "2026-12-23",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 550
+        },
+        {
+          "id": "OGm2MJRgzY4",
+          "titel": "El Gordo: 202 Hauptgewinne in einer Stadt",
+          "datum": "2026-12-23",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 42
+        },
+        {
+          "id": "ftoWFmM1Gdo",
+          "titel": "Kiew: Raketen in der Nacht vor der Waffenruhe",
+          "datum": "2026-12-24",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 490
+        },
+        {
+          "id": "z4JFElYvWx4",
+          "titel": "SpaceX fängt erstmals beide Raketenstufen auf",
+          "datum": "2026-12-24",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 84
+        },
+        {
+          "id": "qB5YS_5XkCA",
+          "titel": "Serbien: Studenten nominieren neuen Regierungschef",
+          "datum": "2026-12-24",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 349
+        },
+        {
+          "id": "Nx-4CrpY1Yg",
+          "titel": "OpenAI-Chef Altman will US-Behörde für KI-Grenzen",
+          "datum": "2026-12-25",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 298
+        },
+        {
+          "id": "eqtq5qf63xY",
+          "titel": "USA und China verlängern die Zollpause um sechs Monate",
+          "datum": "2026-12-25",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 321
+        },
+        {
+          "id": "1q2wDeqZBi4",
+          "titel": "Gericht verbietet Meta den Verkauf von KI-Brillen",
+          "datum": "2026-12-25",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 439
+        },
+        {
+          "titel": "36 Milliarden für den Gauloises-Konzern",
+          "datum": "2026-12-26",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 164,
+          "id": "59jdDcYlOKQ"
+        },
+        {
+          "titel": "ISS: Notreparatur an Heiligabend nicht fertig",
+          "datum": "2026-12-26",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 90,
+          "id": "tgCL9eBS6uk"
+        },
+        {
+          "titel": "Mindestlohn 2027: Was heißt das für dich?",
+          "datum": "2026-12-26",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 117,
+          "id": "cS_qmNyh2Tc"
+        },
+        {
+          "titel": "Darwins große Reise beginnt: Plymouth, 1831",
+          "datum": "2026-12-27",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 134,
+          "id": "m1wE3rDyU9A"
+        },
+        {
+          "titel": "1968: Drei Männer kommen vom Mond zurück",
+          "datum": "2026-12-27",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 98,
+          "id": "7szQFOFdqXQ"
+        },
+        {
+          "titel": "Wer wacht über das Weltgeld? Seit 1945 diese zwei",
+          "datum": "2026-12-27",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 80,
+          "id": "6QwmC8D6K4o"
+        },
+        {
+          "id": "n3ERLOk6f9Y",
+          "titel": "Tankrabatt endet: Was heißt das für dich?",
+          "datum": "2026-12-28",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "IsTlj6ukZ9I",
+          "titel": "E-Autos: 3.327 Euro Abstand zum Verbrenner",
+          "datum": "2026-12-28",
+          "zeit": "13:00",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -1329,185 +1497,31 @@
           "aufrufe": 0
         },
         {
-          "id": "IsTlj6ukZ9I",
-          "titel": "E-Autos: 3.327 Euro Abstand zum Verbrenner",
-          "datum": "2026-12-28",
-          "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "id": "n3ERLOk6f9Y",
-          "titel": "Tankrabatt endet: Was heißt das für dich?",
-          "datum": "2026-12-28",
+          "id": "4434zNLnByw",
+          "titel": "1989: Vom Häftling zum Präsidenten: Václav Havel",
+          "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "geplant",
           "aufrufe": 0
-        },
-        {
-          "titel": "Wer wacht über das Weltgeld? Seit 1945 diese zwei",
-          "datum": "2026-12-27",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 80,
-          "id": "6QwmC8D6K4o"
-        },
-        {
-          "titel": "1968: Drei Männer kommen vom Mond zurück",
-          "datum": "2026-12-27",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 98,
-          "id": "7szQFOFdqXQ"
-        },
-        {
-          "titel": "Darwins große Reise beginnt: Plymouth, 1831",
-          "datum": "2026-12-27",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 134,
-          "id": "m1wE3rDyU9A"
-        },
-        {
-          "titel": "Mindestlohn 2027: Was heißt das für dich?",
-          "datum": "2026-12-26",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 117,
-          "id": "cS_qmNyh2Tc"
-        },
-        {
-          "titel": "ISS: Notreparatur an Heiligabend nicht fertig",
-          "datum": "2026-12-26",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 90,
-          "id": "tgCL9eBS6uk"
-        },
-        {
-          "titel": "36 Milliarden für den Gauloises-Konzern",
-          "datum": "2026-12-26",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 164,
-          "id": "59jdDcYlOKQ"
-        },
-        {
-          "id": "1q2wDeqZBi4",
-          "titel": "Gericht verbietet Meta den Verkauf von KI-Brillen",
-          "datum": "2026-12-25",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 439
-        },
-        {
-          "id": "eqtq5qf63xY",
-          "titel": "USA und China verlängern die Zollpause um sechs Monate",
-          "datum": "2026-12-25",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 321
-        },
-        {
-          "id": "Nx-4CrpY1Yg",
-          "titel": "OpenAI-Chef Altman will US-Behörde für KI-Grenzen",
-          "datum": "2026-12-25",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 298
-        },
-        {
-          "id": "qB5YS_5XkCA",
-          "titel": "Serbien: Studenten nominieren neuen Regierungschef",
-          "datum": "2026-12-24",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 349
-        },
-        {
-          "id": "z4JFElYvWx4",
-          "titel": "SpaceX fängt erstmals beide Raketenstufen auf",
-          "datum": "2026-12-24",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 84
-        },
-        {
-          "id": "ftoWFmM1Gdo",
-          "titel": "Kiew: Raketen in der Nacht vor der Waffenruhe",
-          "datum": "2026-12-24",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 490
-        },
-        {
-          "id": "OGm2MJRgzY4",
-          "titel": "El Gordo: 202 Hauptgewinne in einer Stadt",
-          "datum": "2026-12-23",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 42
-        },
-        {
-          "id": "73DUP2jIyyI",
-          "titel": "Elternunterhalt: 100.000-Euro-Grenze bleibt",
-          "datum": "2026-12-23",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 550
-        },
-        {
-          "id": "9sTMIDpcbLQ",
-          "titel": "AfD-Verbot: Merz lehnt Prüfgruppe ab",
-          "datum": "2026-12-23",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 472
-        },
-        {
-          "id": "tl-zgo1Wa00",
-          "titel": "UN-Sicherheitsrat einigt sich auf Übergangschefin Pollard",
-          "datum": "2026-12-22",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 19
-        },
-        {
-          "id": "uNtU6s9oOI4",
-          "titel": "Pflegeheim: Eigenanteil steigt auf 3.361 Euro im Monat",
-          "datum": "2026-12-22",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 39
-        },
-        {
-          "id": "jL6HK8zdnig",
-          "titel": "EZB-Aufseherin rät: Bargeld für den Notfall",
-          "datum": "2026-12-22",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 141
-        },
-        {
-          "id": "hcq0mr_QpeE",
-          "titel": "Nach Serbien-Explosion: Polen schuetzt seine TNT-Fabrik | Die Lage in 60 Sekunden",
-          "datum": "2026-12-21",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 176
-        },
-        {
-          "id": "l6SiEmjl9bk",
-          "titel": "Proteste in Israel gegen die neue Regierung | Die Lage in 60 Sekunden",
-          "datum": "2026-12-21",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 114
         },
         {
           "titel": "Mord in der Kathedrale: Canterbury, 1170",
           "datum": "2026-12-29",
           "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "36 Jahre Krieg: Als Guatemala 1996 Frieden schloss",
+          "datum": "2026-12-29",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Eine Kuppel im Feuer: London, 1940",
+          "datum": "2026-12-29",
+          "zeit": "19:30",
           "status": "geplant",
           "aufrufe": 0
         }
@@ -1859,10 +1873,178 @@
       "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
       "videos": [
         {
-          "id": "Vx0oPNAia58",
-          "titel": "Marianne Faithfull wäre heute 80 geworden",
-          "datum": "2026-12-29",
+          "id": "WeXfpn7SI9U",
+          "titel": "Jacob Elordi zeigt neuen Vokuhila | Promi-Kurier",
+          "datum": "2026-12-21",
           "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 131
+        },
+        {
+          "id": "Qt-D78IfJPc",
+          "titel": "Kate und William: Weihnachtsbaum statt Porträt | Promi-Kurier",
+          "datum": "2026-12-21",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 96
+        },
+        {
+          "id": "68GntMCvrWo",
+          "titel": "Lance Henriksen ist gestorben",
+          "datum": "2026-12-22",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 75
+        },
+        {
+          "id": "wUHNyIGZxaQ",
+          "titel": "Katy Karrenbauer: \"Ich liebe das Leben\"",
+          "datum": "2026-12-22",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 71
+        },
+        {
+          "id": "tS-hg_T86h4",
+          "titel": "Frankie Valli ist gestorben",
+          "datum": "2026-12-22",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 93
+        },
+        {
+          "id": "D1Mm_Fjh4TE",
+          "titel": "Daniel Radcliffe: Kein Harry Potter mehr",
+          "datum": "2026-12-23",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 157
+        },
+        {
+          "id": "okUGjZAWM5I",
+          "titel": "Schauspieler Richard Portnow ist gestorben",
+          "datum": "2026-12-23",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 130
+        },
+        {
+          "id": "ZGMXsThIbJk",
+          "titel": "Uschi Glas ist wieder Oma geworden",
+          "datum": "2026-12-23",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 108
+        },
+        {
+          "id": "7zO_GRyp3nY",
+          "titel": "Clint Eastwood ist mit 96 Jahren gestorben",
+          "datum": "2026-12-24",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 99
+        },
+        {
+          "id": "Zq6MX0s7o48",
+          "titel": "Bill Kaulitz spricht über seine Schönheits-OP",
+          "datum": "2026-12-24",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 84
+        },
+        {
+          "id": "3n1gjgBHtIg",
+          "titel": "Laura Wontorra hat heimlich geheiratet",
+          "datum": "2026-12-24",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 93
+        },
+        {
+          "id": "_T0_gg6q8gU",
+          "titel": "Dieter Bohlen ist zum zweiten Mal Opa",
+          "datum": "2026-12-25",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 178
+        },
+        {
+          "id": "SOmYFhdDU1Q",
+          "titel": "Thomas Gottschalk meldet sich mit Weihnachtsgruß",
+          "datum": "2026-12-25",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 106
+        },
+        {
+          "id": "nPLnfjJirSc",
+          "titel": "Johannes B. Kerner wird Opa",
+          "datum": "2026-12-25",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 39
+        },
+        {
+          "titel": "Bruce Willis: Der Satz, der ihn berühmt machte",
+          "datum": "2026-12-26",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 565,
+          "id": "YerbPnxWa4Y"
+        },
+        {
+          "titel": "Bon Jovi ist zurück: Welchen Song willst du hören?",
+          "datum": "2026-12-26",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 49,
+          "id": "4VOxzOouPMM"
+        },
+        {
+          "titel": "Prinz Harry: England ist wieder sein Wohnsitz",
+          "datum": "2026-12-26",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 119,
+          "id": "x08NpQWGA-U"
+        },
+        {
+          "titel": "Marlene Dietrich wäre 125: Alles begann 1901",
+          "datum": "2026-12-27",
+          "zeit": "08:30",
+          "status": "oeffentlich",
+          "aufrufe": 134,
+          "id": "YUzZhY3lwo4"
+        },
+        {
+          "titel": "Nie erwachsen: 1904 kommt Peter Pan auf die Bühne",
+          "datum": "2026-12-27",
+          "zeit": "13:00",
+          "status": "oeffentlich",
+          "aufrufe": 85,
+          "id": "CvmMvJt2pG0"
+        },
+        {
+          "titel": "1932: Ein Showpalast mitten in der Krise",
+          "datum": "2026-12-27",
+          "zeit": "19:30",
+          "status": "oeffentlich",
+          "aufrufe": 80,
+          "id": "HIKXOpRURGI"
+        },
+        {
+          "id": "IfaLao7DFo4",
+          "titel": "Helene Fischer: Warum das Duett ausfiel",
+          "datum": "2026-12-28",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "INWe9pD3Oos",
+          "titel": "William Shatner: Nach Star Trek war er pleite",
+          "datum": "2026-12-28",
+          "zeit": "13:00",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -1883,185 +2065,31 @@
           "aufrufe": 0
         },
         {
-          "id": "INWe9pD3Oos",
-          "titel": "William Shatner: Nach Star Trek war er pleite",
-          "datum": "2026-12-28",
-          "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "id": "IfaLao7DFo4",
-          "titel": "Helene Fischer: Warum das Duett ausfiel",
-          "datum": "2026-12-28",
+          "id": "Vx0oPNAia58",
+          "titel": "Marianne Faithfull wäre heute 80 geworden",
+          "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "geplant",
           "aufrufe": 0
-        },
-        {
-          "titel": "1932: Ein Showpalast mitten in der Krise",
-          "datum": "2026-12-27",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 80,
-          "id": "HIKXOpRURGI"
-        },
-        {
-          "titel": "Nie erwachsen: 1904 kommt Peter Pan auf die Bühne",
-          "datum": "2026-12-27",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 85,
-          "id": "CvmMvJt2pG0"
-        },
-        {
-          "titel": "Marlene Dietrich wäre 125: Alles begann 1901",
-          "datum": "2026-12-27",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 134,
-          "id": "YUzZhY3lwo4"
-        },
-        {
-          "titel": "Prinz Harry: England ist wieder sein Wohnsitz",
-          "datum": "2026-12-26",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 119,
-          "id": "x08NpQWGA-U"
-        },
-        {
-          "titel": "Bon Jovi ist zurück: Welchen Song willst du hören?",
-          "datum": "2026-12-26",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 49,
-          "id": "4VOxzOouPMM"
-        },
-        {
-          "titel": "Bruce Willis: Der Satz, der ihn berühmt machte",
-          "datum": "2026-12-26",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 565,
-          "id": "YerbPnxWa4Y"
-        },
-        {
-          "id": "nPLnfjJirSc",
-          "titel": "Johannes B. Kerner wird Opa",
-          "datum": "2026-12-25",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 39
-        },
-        {
-          "id": "SOmYFhdDU1Q",
-          "titel": "Thomas Gottschalk meldet sich mit Weihnachtsgruß",
-          "datum": "2026-12-25",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 106
-        },
-        {
-          "id": "_T0_gg6q8gU",
-          "titel": "Dieter Bohlen ist zum zweiten Mal Opa",
-          "datum": "2026-12-25",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 178
-        },
-        {
-          "id": "3n1gjgBHtIg",
-          "titel": "Laura Wontorra hat heimlich geheiratet",
-          "datum": "2026-12-24",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 93
-        },
-        {
-          "id": "Zq6MX0s7o48",
-          "titel": "Bill Kaulitz spricht über seine Schönheits-OP",
-          "datum": "2026-12-24",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 84
-        },
-        {
-          "id": "7zO_GRyp3nY",
-          "titel": "Clint Eastwood ist mit 96 Jahren gestorben",
-          "datum": "2026-12-24",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 99
-        },
-        {
-          "id": "ZGMXsThIbJk",
-          "titel": "Uschi Glas ist wieder Oma geworden",
-          "datum": "2026-12-23",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 108
-        },
-        {
-          "id": "okUGjZAWM5I",
-          "titel": "Schauspieler Richard Portnow ist gestorben",
-          "datum": "2026-12-23",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 130
-        },
-        {
-          "id": "D1Mm_Fjh4TE",
-          "titel": "Daniel Radcliffe: Kein Harry Potter mehr",
-          "datum": "2026-12-23",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 157
-        },
-        {
-          "id": "tS-hg_T86h4",
-          "titel": "Frankie Valli ist gestorben",
-          "datum": "2026-12-22",
-          "zeit": "19:30",
-          "status": "oeffentlich",
-          "aufrufe": 93
-        },
-        {
-          "id": "wUHNyIGZxaQ",
-          "titel": "Katy Karrenbauer: \"Ich liebe das Leben\"",
-          "datum": "2026-12-22",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 71
-        },
-        {
-          "id": "68GntMCvrWo",
-          "titel": "Lance Henriksen ist gestorben",
-          "datum": "2026-12-22",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 75
-        },
-        {
-          "id": "Qt-D78IfJPc",
-          "titel": "Kate und William: Weihnachtsbaum statt Porträt | Promi-Kurier",
-          "datum": "2026-12-21",
-          "zeit": "13:00",
-          "status": "oeffentlich",
-          "aufrufe": 96
-        },
-        {
-          "id": "WeXfpn7SI9U",
-          "titel": "Jacob Elordi zeigt neuen Vokuhila | Promi-Kurier",
-          "datum": "2026-12-21",
-          "zeit": "08:30",
-          "status": "oeffentlich",
-          "aufrufe": 131
         },
         {
           "titel": "Rilke: Tötete ihn wirklich eine Rose?",
           "datum": "2026-12-29",
           "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Watson oder Dumbledore? Jude Law wird 54",
+          "datum": "2026-12-29",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Mary Tyler Moore: Die Frau, die im Fernsehen Hosen trug",
+          "datum": "2026-12-29",
+          "zeit": "19:30",
           "status": "geplant",
           "aufrufe": 0
         }
@@ -3971,14 +3999,6 @@
       "stunden28": 0,
       "videos": [
         {
-          "id": "96P0w0Eecec",
-          "titel": "Can't say no? A kind no grows things",
-          "datum": "2026-12-28",
-          "zeit": "16:00",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
           "titel": "Wisdom of the Day 002",
           "datum": "2026-12-26",
           "zeit": "08:30",
@@ -4043,6 +4063,14 @@
           "platzhalter": true
         },
         {
+          "id": "96P0w0Eecec",
+          "titel": "Can't say no? A kind no grows things",
+          "datum": "2026-12-28",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Wisdom of the Day 010",
           "datum": "2026-12-28",
           "zeit": "19:30",
@@ -4065,6 +4093,13 @@
           "status": "geplant",
           "aufrufe": 0,
           "platzhalter": true
+        },
+        {
+          "titel": "Feeling lonely? Carry something warm next door",
+          "datum": "2026-12-29",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Wisdom of the Day 013",
