@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T11:00+01:00",
+  "stand": "2026-12-28T15:40:00+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1522,6 +1522,62 @@
       "id": "UCiVtyrJJgm6_LareA0_EQYA",
       "videos": [
         {
+          "id": "x1Fvb-XgTNY",
+          "titel": "Machen Karotten wirklich bessere Augen?",
+          "datum": "2027-01-02",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "W4vxHWKS66U",
+          "titel": "Warum gibt es kaum noch Eisblumen am Fenster?",
+          "datum": "2027-01-01",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "dtHomyZRwwo",
+          "titel": "Ratespiel: Welche Farbe hat die Haut eines Eisbären?",
+          "datum": "2027-01-01",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "6lZyXHD5Nvw",
+          "titel": "Wäsche draußen bei Frost: Trocknet da überhaupt etwas?",
+          "datum": "2027-01-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "Wrc6GkqBVQA",
+          "titel": "Warum läuft dir in der Kälte die Nase?",
+          "datum": "2027-01-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ylioxxpx8p4",
+          "titel": "Ratespiel: Warum beginnt das Jahr am 1. Januar?",
+          "datum": "2026-12-31",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "jEeat6pm46Y",
+          "titel": "Heizung auf 5: Wird es dann wirklich schneller warm?",
+          "datum": "2026-12-31",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "yjvJ19y8foM",
           "titel": "Ist es im Winter kalt, weil die Sonne weiter weg ist?",
           "datum": "2026-12-31",
@@ -1542,6 +1598,14 @@
           "titel": "Ratespiel: Warum knirscht Schnee unter deinen Schuhen?",
           "datum": "2026-12-30",
           "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "GsQO0zJabZU",
+          "titel": "Warum ist es nach Neuschnee so still?",
+          "datum": "2026-12-30",
+          "zeit": "16:00",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -1570,6 +1634,14 @@
           "aufrufe": 0
         },
         {
+          "id": "7FG_1v4zE1Q",
+          "titel": "Ratespiel: Warum frieren Enten nicht am Eis fest?",
+          "datum": "2026-12-29",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "5_PxkjXuE1o",
           "titel": "Warum beschlägt deine Brille im Winter?",
           "datum": "2026-12-29",
@@ -1590,6 +1662,14 @@
           "titel": "Ratespiel: Warum knistert das Kaminfeuer?",
           "datum": "2026-12-28",
           "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "FlWVvuGjoeo",
+          "titel": "Warum klebt die Zunge an eiskaltem Metall?",
+          "datum": "2026-12-28",
+          "zeit": "16:00",
           "status": "geplant",
           "aufrufe": 0
         },
