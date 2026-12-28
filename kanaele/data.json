@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T09:20+01:00",
+  "stand": "2026-12-28T09:42+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -10,6 +10,104 @@
       "stunden28": 0,
       "hinweis": "Eigenes Google-Konto: Geplantes laut Notiz vom 23. Dezember, nicht neu im Studio geprüft.",
       "videos": [
+        {
+          "titel": "Rast in den Bergen: mein Foto erwacht",
+          "datum": "2027-02-20",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Oranger Sessel im Winter: mein Foto erwacht",
+          "datum": "2027-02-20",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Wind am Meer: mein Foto erwacht",
+          "datum": "2027-02-21",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Tassen am Winterufer: mein Foto erwacht",
+          "datum": "2027-02-21",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Tanz auf dem Hügel: mein Foto erwacht",
+          "datum": "2027-02-22",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sonne über dem Rundzelt: mein Foto erwacht",
+          "datum": "2027-02-22",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Blick nach unten: mein Foto erwacht",
+          "datum": "2027-02-23",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Fahne im Schneefeld: mein Foto erwacht",
+          "datum": "2027-02-23",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Die Sonne in den Händen: mein Foto erwacht",
+          "datum": "2027-02-24",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sessel unter Lichterketten: mein Foto erwacht",
+          "datum": "2027-02-24",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Unter alten Laternen: mein Foto erwacht",
+          "datum": "2027-02-25",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sonnenstrahlen auf der Terrasse: mein Foto erwacht",
+          "datum": "2027-02-25",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Sprung in den Sonnenuntergang: mein Foto erwacht",
+          "datum": "2027-02-26",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Wintersonne durch Äste: mein Foto erwacht",
+          "datum": "2027-02-26",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "titel": "Verschneite Anlage am See: mein Foto erwacht",
           "datum": "2027-02-06",
