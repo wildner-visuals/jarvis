@@ -1524,6 +1524,30 @@
           "zeit": "19:30",
           "status": "geplant",
           "aufrufe": 0
+        },
+        {
+          "id": "uF6Hy2p_AZ0",
+          "titel": "USA greifen Kuba an",
+          "datum": "2026-12-28",
+          "zeit": "20:35",
+          "status": "oeffentlich",
+          "aufrufe": 0
+        },
+        {
+          "id": "mgVFHMb2Irg",
+          "titel": "Warum greift Trump an?",
+          "datum": "2026-12-28",
+          "zeit": "20:50",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "rkHuulBbdbg",
+          "titel": "Was heißt das für dich?",
+          "datum": "2026-12-28",
+          "zeit": "21:05",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
