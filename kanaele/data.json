@@ -3159,6 +3159,335 @@
           "aufrufe": 119
         }
       ]
+    },
+    {
+      "name": "Uncle Sencha",
+      "kurz": "Sencha",
+      "farbe": "#8BC34A",
+      "id": "UCyVvlQs6ZIaPgsPvzdrKA6g",
+      "abos": null,
+      "stunden28": 0,
+      "videos": [
+        {
+          "titel": "Wisdom of the Day 002",
+          "datum": "2026-12-26",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 003",
+          "datum": "2026-12-26",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 004",
+          "datum": "2026-12-26",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 005",
+          "datum": "2026-12-27",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 006",
+          "datum": "2026-12-27",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 007",
+          "datum": "2026-12-27",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 008",
+          "datum": "2026-12-28",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 009",
+          "datum": "2026-12-28",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 010",
+          "datum": "2026-12-28",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 011",
+          "datum": "2026-12-29",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 012",
+          "datum": "2026-12-29",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 013",
+          "datum": "2026-12-29",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 014",
+          "datum": "2026-12-30",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 015",
+          "datum": "2026-12-30",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 016",
+          "datum": "2026-12-30",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 017",
+          "datum": "2026-12-31",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 018",
+          "datum": "2026-12-31",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 019",
+          "datum": "2026-12-31",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 020",
+          "datum": "2027-01-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 021",
+          "datum": "2027-01-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 022",
+          "datum": "2027-01-01",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 023",
+          "datum": "2027-01-02",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 024",
+          "datum": "2027-01-02",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 025",
+          "datum": "2027-01-02",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 026",
+          "datum": "2027-01-03",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 027",
+          "datum": "2027-01-03",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 028",
+          "datum": "2027-01-03",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 029",
+          "datum": "2027-01-04",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 030",
+          "datum": "2027-01-04",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 031",
+          "datum": "2027-01-04",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 032",
+          "datum": "2027-01-05",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Wisdom of the Day 033",
+          "datum": "2027-01-05",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0,
+          "platzhalter": true
+        },
+        {
+          "titel": "Too heavy to carry alone? Ask for one more hand 🪵",
+          "datum": "2027-01-05",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Falling behind others? The winter plum blooms in the snow 🌸",
+          "datum": "2027-01-06",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Always rushing? The moon never does 🌙",
+          "datum": "2027-01-06",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Afraid of change? The caterpillar was too 🦋",
+          "datum": "2027-01-06",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Too proud to bend? The willow survives the storm 🌿",
+          "datum": "2027-01-07",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Does your kindness even matter? 🌱",
+          "datum": "2027-01-07",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Can't forgive yourself? Watch this stone ✨",
+          "datum": "2027-01-07",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Too tired to go on? Resting is part of the climb ⛰️",
+          "datum": "2027-01-08",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Feeling unseen? Wait for evening ✨",
+          "datum": "2027-01-08",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        }
+      ]
     }
   ],
   "ziele": {

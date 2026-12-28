@@ -1,3 +1,9 @@
+## Stand 28.12.2026: Kanal-Kalender mit neuer Tagesmenge (v108)
+- Ab 29.12. je Tag 4 Felder je Kanal (8:30, 13:00, 16:00, 19:30), Wildner Visuals 3 (12:00, 16:00, 19:00), „Wie war es wirklich?“ ohne freie Felder. Mehr Videos an einem Tag bekommen ein eigenes Feld. Warum: Julius hat die Menge erhöht und will so viele freie Felder wie geplante Videos. 16:00 liegt in der größten Lücke am Tag.
+- Lo-Fi (8:30, 13:00, 18:00, 19:30) und Blockfunk (12:00, 14:30, 17:00, 19:30) behalten ihre schon genutzten Zeiten.
+- Uncle Sencha neu in `data.json` (Folgen 002–042, Plätze aus Status Kanäle.md, nicht im Studio geprüft).
+- Geprüft: Browser in Handybreite, keine Fehler. Offen: nicht am iPhone geprüft; `data.json` kennt nicht alle geplanten Videos (z. B. Lo-Fi-Fahrt-Shorts), deren Felder wirken leer.
+
 ## Stand 28.12.2026: Kanäle aufklappbar (v107)
 - Je Kanal oben die 3 neuesten Videos, darunter „Ältere“ (rückwärts) und „Geplant“ (nach Datum vorwärts, das Späteste unten), beide eingeklappt. Jedes Video mit Datum, Aufrufe nur bei veröffentlichten. Warum: Julius war die lange Liste zu viel.
 - Zwei Pfeile statt einem. Warum: So bleibt das am weitesten Geplante ganz unten und die alten Videos stören nicht dazwischen.

@@ -24,11 +24,36 @@
     box.append(kopf, spur, el('div', 'klein', rest));
     return box;
   }
-  // Kalender: je Kanal eine Zeile, je Tag drei Slots, Farbe = Status.
+  // Kalender: je Kanal eine Zeile, je Tag so viele Felder wie Videos geplant sind, Farbe = Status.
+  // Tagesmenge ab 29.12.2026 (Julius, 28.12.): 4 je Kanal, Wildner Visuals 3 (2 Foto erwacht + 1 GTA).
+  // Schlüssel = „kurz“ aus data.json. „Wirklich“ hat noch keinen Plan, also keine freien Felder.
+  const NEU_AB = '2026-12-29';
+  const DREI = ['08:30', '13:00', '19:30'];
+  const VIER = ['08:30', '13:00', '16:00', '19:30'];
+  const PLAN = {
+    Visuals: { neu: ['12:00', '16:00', '19:00'], alt: ['12:00', '19:00'] },
+    'Lo-Fi': { neu: ['08:30', '13:00', '18:00', '19:30'] },
+    Blocks: { neu: ['12:00', '14:30', '17:00', '19:30'] },
+    Wirklich: { neu: [], alt: [] }
+  };
+  const plaetze = (kurz, tag) => {
+    const p = PLAN[kurz] || {};
+    return tag < NEU_AB ? p.alt || DREI : p.neu || VIER;
+  };
+  const min = (z) => Number(z.slice(0, 2)) * 60 + Number(z.slice(3, 5));
+  // Videos eines Tages auf die Felder verteilen: jedes nimmt das nächste freie, Überzählige bekommen ein eigenes.
+  function felder(slots, videos) {
+    const f = slots.map((s) => ({ zeit: s, v: null }));
+    const rang = (v) => ({ oeffentlich: 0, geplant: 1 }[v.status] ?? 2);
+    [...videos].sort((a, b) => rang(a) - rang(b) || a.zeit.localeCompare(b.zeit)).forEach((v) => {
+      let best = null;
+      f.forEach((x) => { if (!x.v && (!best || Math.abs(min(x.zeit) - min(v.zeit)) < Math.abs(min(best.zeit) - min(v.zeit)))) best = x; });
+      if (best) best.v = v;
+      else if (rang(v) < 2) f.push({ zeit: v.zeit, v });
+    });
+    return f.sort((a, b) => a.zeit.localeCompare(b.zeit));
+  }
   function kalender(kanaele) {
-    const SLOTS = ['08:30', '13:00', '19:30'];
-    const min = (z) => Number(z.slice(0, 2)) * 60 + Number(z.slice(3, 5));
-    const slot = (z) => SLOTS.reduce((a, b) => (Math.abs(min(b) - min(z)) < Math.abs(min(a) - min(z)) ? b : a));
     const iso = (t) => t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
     let versatz = -1;
     function zeichne() {
@@ -43,9 +68,9 @@
         const tr = el('tr'); const name = el('td', '', k.kurz); name.style.color = k.farbe; tr.append(name);
         tage.forEach((t) => {
           const tag = iso(t); const td = el('td', tag === heute ? 'heute' : '');
-          SLOTS.forEach((s) => {
-            const treffer = k.videos.filter((v) => v.datum === tag && v.zeit && slot(v.zeit) === s);
-            const v = treffer.find((x) => x.status === 'oeffentlich') || treffer.find((x) => x.status === 'geplant') || treffer[0];
+          felder(plaetze(k.kurz, tag), k.videos.filter((v) => v.datum === tag && v.zeit)).forEach((x) => {
+            const v = x.v;
+            const s = v ? v.zeit : x.zeit;
             const b = el('button', 'p ' + (v ? (v.status === 'sichtprobe' ? 'hochgeladen' : status(v)) : ''));
             const info = k.name + ', ' + kurz(t) + ', ' + s + ' Uhr: ' + (v ? v.titel + (status(v) === 'unbestaetigt' ? ' (noch nicht bestätigt)' : '') : 'noch offen');
             b.title = info; b.setAttribute('aria-label', info);
