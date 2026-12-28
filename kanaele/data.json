@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T04:44+01:00",
+  "stand": "2026-12-28T08:20+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1046,6 +1046,22 @@
       "id": "UC2PjpN10UNRIk8LEJ-JqUjQ",
       "videos": [
         {
+          "id": "4434zNLnByw",
+          "titel": "1989: Vom Häftling zum Präsidenten: Václav Havel",
+          "datum": "2026-12-29",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "n6ZFB1-hz4Y",
+          "titel": "Böllerverbot je nach Bundesland? Was heißt das für dich?",
+          "datum": "2026-12-28",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "AFP3pxjAkJY",
           "titel": "AfD-Verbot: Grüne wollen den Bundestag abstimmen lassen",
           "datum": "2026-12-28",
@@ -1496,6 +1512,22 @@
       "farbe": "#E0245E",
       "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
       "videos": [
+        {
+          "id": "Vx0oPNAia58",
+          "titel": "Marianne Faithfull wäre heute 80 geworden",
+          "datum": "2026-12-29",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "RAjD2zvyjE4",
+          "titel": "Tatort Wien: Abschied von Eisner und Fellner",
+          "datum": "2026-12-28",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "hKGXmzuTc0I",
           "titel": "Rowling verteidigt den neuen Snape. Was meinst du?",
@@ -3050,7 +3082,32 @@
       "kurz": "Wirklich",
       "farbe": "#D4A72C",
       "id": "UCayNIQYO6bz6se1S4i0pb1A",
-      "videos": [],
+      "videos": [
+        {
+          "id": "MYB4_6P5HHI",
+          "titel": "Newtons Apfel und der Titanic-Tausch: Was stimmt wirklich?",
+          "datum": "2027-01-11",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "4kaQGis9MlY",
+          "titel": "Geigte Nero, als Rom brannte? 6 Mythen über Antike und Mittelalter",
+          "datum": "2027-01-04",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "_u2-61oeYdM",
+          "titel": "Napoleon war gar nicht klein: 6 Geschichtsmythen im Check",
+          "datum": "2026-12-28",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        }
+      ],
       "abos": 0,
       "stunden28": 0
     },
@@ -3560,6 +3617,14 @@
       "abos": null,
       "stunden28": 0,
       "videos": [
+        {
+          "id": "96P0w0Eecec",
+          "titel": "Can't say no? A kind no grows things",
+          "datum": "2026-12-28",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "titel": "Wisdom of the Day 002",
           "datum": "2026-12-26",
