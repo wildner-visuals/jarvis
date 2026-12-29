@@ -6,11 +6,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Arbeitsbuch">
-<meta name="theme-color" content="#1f2937">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Arbeitsbuch</title>
+<meta name="description" content="Berichtsheft, Verbrauch und Notizen für den Arbeitstag.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arbeitsbuch">
+<meta property="og:description" content="Berichtsheft, Verbrauch und Notizen für den Arbeitstag.">
+<meta property="og:url" content="https://wildner-visuals.github.io/arbeitsbuch/">
+<meta property="og:image" content="https://wildner-visuals.github.io/arbeitsbuch/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 <style>
   :root { --bg:#f4f5f7; --card:#fff; --text:#1f2937; --muted:#5f6672; --akzent:#1f2937; --hell:#e5e7eb; --gefahr:#b91c1c; }
   * { box-sizing:border-box; }
@@ -96,7 +104,51 @@ button:active:not(:disabled) { scale: .97; }
   button.knopf.gefahr { background:transparent; border-color:#6b3434; }
   button.knopf.aktiv { color:#111418; }
 }
+
+/* ---------- 29.12.2026: Woche auf einen Blick, ein Akzent (Tintenblau), ruhigere Knöpfe ---------- */
+:root { --akzent:#2c4f80; --accent:var(--akzent); --auf:#fff; --linie:color-mix(in srgb, var(--text) 13%, transparent); }
+body { -webkit-tap-highlight-color:transparent; }
+h1 { font-size:28px; letter-spacing:-.4px; line-height:1.15; }
+header { padding-inline:18px; } .heute { font-size:16px; }
+.karte { border-radius:20px; padding:16px; border:1px solid var(--linie); box-shadow:0 1px 2px rgba(20,30,50,.04), 0 8px 24px -18px rgba(20,30,50,.4); }
+.karte h2 { font-size:19px; }
+.typen { gap:4px; padding:4px; border-radius:14px; background:color-mix(in srgb, var(--text) 7%, transparent); }
+.typen button { flex:1 1 auto; padding:11px 8px; font-family:inherit; background:none; color:var(--muted); font-weight:600; font-size:14px; white-space:nowrap; transition:background-color .2s, color .2s, scale .1s; }
+.typen button.aktiv { color:var(--auf); }
+input, textarea, .tagnav input[type=date] { border-color:var(--linie); border-radius:12px; background:var(--bg); }
+input:focus, textarea:focus { outline:2px solid var(--akzent); outline-offset:0; border-color:transparent; }
+button.knopf, .tagnav button { border-radius:12px; font-weight:600; }
+button.knopf:not(.zweit):not(.gefahr):not(.aktiv) { color:var(--auf); }
+button.knopf.zweit, .tagnav button { background:color-mix(in srgb, var(--akzent) 11%, transparent); color:var(--akzent); }
+#speichern-knopf { min-height:52px; border-radius:14px; }
+.woche { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; margin:4px -4px 18px; }
+.woche button { display:grid; justify-items:center; gap:6px; min-height:64px; padding:6px 0; border:0; border-radius:12px; background:none; color:var(--muted); font:inherit; font-size:13px; }
+.woche i { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-style:normal; font-weight:600; font-size:15px; color:var(--text); background:color-mix(in srgb, var(--text) 7%, transparent); }
+.woche .da i { background:var(--akzent); color:var(--auf); }
+.woche .jetzt span { color:var(--akzent); font-weight:700; }
+.woche .an { background:color-mix(in srgb, var(--akzent) 12%, transparent); color:var(--text); }
+.woche svg, .flug svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.flug { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--akzent); color:var(--auf); }
+.tag-kopf { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.eintrag { border-top-color:var(--linie); }
+.eintrag .badge { background:color-mix(in srgb, var(--akzent) 12%, transparent); color:var(--akzent); font-weight:600; font-size:13px; }
+.eintrag .kopf + .kopf { color:var(--text); font-weight:600; font-size:15px; font-variant-numeric:tabular-nums; }
+.eintrag .aktionen { gap:4px; margin:6px 0 0 -12px; }
+.eintrag .aktionen button.knopf { background:none; border:0; }
+.eintrag .aktionen .gefahr { color:var(--gefahr); }
+.eintrag.neu { animation:ab-neu 1.6s ease-out; border-radius:12px; }
+@keyframes ab-neu { from { background:color-mix(in srgb, var(--akzent) 20%, transparent); } to { background:transparent; } }
+.eintrag > .kopf { margin-bottom:6px; } .tag-kopf { margin-bottom:6px; } button { font-family:inherit; }
+.leer { text-wrap:balance; max-width:300px; margin:0 auto; line-height:1.4; } .leer b { display:block; margin-bottom:4px; color:var(--text); font-size:17px; }
+.summe { border-top-color:var(--linie); padding:10px 0; } .summe span:last-child { font-weight:700; font-variant-numeric:tabular-nums; }
+.tagliste button { border-radius:12px; background:color-mix(in srgb, var(--text) 6%, transparent); align-items:center; }
+.tagliste button.aktiv { color:var(--auf); }
+.nurleser { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@media (max-width:350px) { .typen button { font-size:12.5px; } }
+@media (prefers-color-scheme: dark) { :root { --akzent:#9dbde8; --auf:#10192a; } input, textarea, .tagnav input[type=date] { background:#12161b; border-color:var(--linie); } .typen button.aktiv, button.knopf:not(.zweit):not(.gefahr):not(.aktiv), .tagliste button.aktiv { color:var(--auf); } }
+@media (prefers-reduced-motion: reduce) { .eintrag.neu { animation:none; } }
 </style>
+<script src="feinschliff.js" defer></script>
 <script src="../../zurueck.js" defer></script>
 </head>
 <body>
@@ -160,6 +212,7 @@ button:active:not(:disabled) { scale: .97; }
         <div class="aktionen"><button type="button" class="knopf zweit" data-diktat="b-fakten">🎤 Diktieren</button><button type="button" class="knopf zweit" id="buch-alle-knopf">Alle Einträge lesen</button></div>
       </div>
 
+      <div class="nurleser" id="gespeichert" role="status"></div>
       <div class="aktionen">
         <button type="submit" class="knopf" id="speichern-knopf">Speichern</button>
         <button type="button" class="knopf zweit" id="abbrechen-knopf" hidden>Abbrechen</button>
@@ -174,7 +227,8 @@ button:active:not(:disabled) { scale: .97; }
       <button type="button" id="tag-vor" aria-label="Nächster Tag">›</button>
       <button type="button" id="tag-heute">Heute</button>
     </div>
-    <h2 id="tag-titel">Heute</h2>
+    <div class="woche" id="woche" role="group" aria-label="Tage dieser Woche"></div>
+    <div class="tag-kopf"><h2 id="tag-titel">Heute</h2><span class="klein" id="tag-zahl"></span></div>
     <div id="liste-heute"></div>
     <button type="button" class="knopf zweit" id="woche-kopieren">Woche fürs Berichtsheft kopieren</button>
   </div>
@@ -447,7 +501,14 @@ $('f-eintrag').onsubmit = ev => {
   formularLeeren(typ);
   alleZeichnen();
   zuletztGespeichert = Date.now();
-  kurzText($('speichern-knopf'), 'Gespeichert ✓');
+  // Gespeichert ist schon. Haken im Knopf, der neue Eintrag fliegt an seinen Tag und leuchtet kurz auf.
+  const knopf = $('speichern-knopf'), F = window.Feinschliff;
+  if (!F) { kurzText(knopf, 'Gespeichert ✓'); return; }
+  F.ring(knopf).haken(700);
+  $('gespeichert').textContent = ''; setTimeout(() => { $('gespeichert').textContent = 'Gespeichert'; }, 100);
+  document.querySelector(`#liste-heute .eintrag[data-id="${CSS.escape(e.id)}"]`)?.classList.add('neu');
+  const ziel = document.querySelector('#woche .an i');
+  if (!vorhandener && ziel) setTimeout(() => F.bogen(knopf, document.querySelector('#woche .an i') || ziel, { inhalt: '<span class="flug"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>' }), 460);
 };
 function kurzText(knopf, text) {
   const alt = knopf.dataset.alt || (knopf.dataset.alt = knopf.textContent);
@@ -492,6 +553,20 @@ function eintragHtml(e) {
   </div>`;
 }
 
+// Montag bis Sonntag des angezeigten Tags: Haken heißt, an dem Tag steht etwas. Antippen öffnet den Tag.
+function wocheZeichnen() {
+  const d = new Date(ansichtTag + 'T12:00:00'), jetzt = heute(), voll = new Set(eintraege.map(e => e.datum));
+  d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  let h = '';
+  for (let i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) {
+    const iso = d.toLocaleDateString('sv-SE'), da = voll.has(iso);
+    h += `<button type="button" data-tag="${iso}" class="${da ? 'da' : ''}${iso === ansichtTag ? ' an' : ''}${iso === jetzt ? ' jetzt' : ''}" aria-pressed="${iso === ansichtTag}" aria-label="${d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}, ${da ? 'mit Eintrag' : 'ohne Eintrag'}">
+      <span>${d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '')}</span><i>${da ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>' : d.getDate()}</i></button>`;
+  }
+  $('woche').innerHTML = h;
+}
+$('woche').onclick = ev => { const k = ev.target.closest('[data-tag]'); if (k) tagWaehlen(k.dataset.tag); };
+
 function heuteZeichnen() {
   $('heute').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const istHeute = ansichtTag === heute();
@@ -500,7 +575,9 @@ function heuteZeichnen() {
   const liste = eintraege.filter(e => e.datum === ansichtTag).sort(SORT);
   $('liste-heute').innerHTML = liste.length
     ? liste.map(eintragHtml).join('')
-    : `<div class="leer">${istHeute ? 'Heute' : 'An diesem Tag'} noch nichts eingetragen.</div>`;
+    : `<div class="leer"><b>${istHeute ? 'Heute' : 'An diesem Tag'} noch nichts eingetragen</b>${istHeute ? 'Ein kurzer Satz oben reicht für den Anfang.' : 'Oben Geschriebenes landet an diesem Tag.'}</div>`;
+  $('tag-zahl').textContent = liste.length ? `${liste.length} ${liste.length === 1 ? 'Eintrag' : 'Einträge'}` : '';
+  wocheZeichnen();
 }
 // Das Datum im Schwarzen Buch geht mit dem angezeigten Tag mit, solange es nicht selbst geändert wurde
 function buchDatumMitnehmen(alterTag) {
@@ -533,7 +610,7 @@ function verlaufZeichnen() {
   const liste = Object.keys(tage).sort().reverse();
   $('verlauf').innerHTML = liste.length
     ? liste.map(t => `<button type="button" class="${t === ansichtTag ? 'aktiv' : ''}" data-tag="${esc(t)}"><span>${esc(datumDe(t))}</span><span>${tage[t]} ${tage[t] === 1 ? 'Eintrag' : 'Einträge'}</span></button>`).join('')
-    : '<div class="leer">Noch keine Einträge.</div>';
+    : '<div class="leer"><b>Noch keine Einträge</b>Jeder Tag, an dem du etwas aufschreibst, erscheint hier.</div>';
 }
 $('verlauf').onclick = ev => {
   const knopf = ev.target.closest('[data-tag]');
@@ -549,7 +626,7 @@ function summenZeichnen() {
   const werte = Object.values(summen).sort((a, b) => String(a.produkt || '').localeCompare(String(b.produkt || ''), 'de'));
   $('summen').innerHTML = werte.length
     ? werte.map(s => `<div class="summe"><span>${esc(s.produkt)}</span><span>${s.menge.toLocaleString('de-DE')} ${esc(s.einheit)}</span></div>`).join('')
-    : '<div class="leer">Noch kein Verbrauch eingetragen.</div>';
+    : '<div class="leer"><b>Noch kein Verbrauch</b>Oben unter „Verbrauch“ trägst du ein, was gebraucht wurde.</div>';
 }
 function alleZeichnen() { heuteZeichnen(); summenZeichnen(); verlaufZeichnen(); }
 

@@ -1,7 +1,7 @@
-:root{--bg:#0b0b0e;--karte:#17171d;--rand:#2a2a33;--text:#f5f2ea;--leise:#8d8b94;--rot:#ff4536;--gold:#ffc857}
+:root{--bg:#0b0b0e;--karte:#17171d;--rand:#ffffff1f;--accent:#ffc857;--text:#f5f2ea;--leise:#8d8b94;--rot:#ff4536;--gold:#ffc857}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:17px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 10px)}
+body{margin:0;height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:17px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 10px)}
 header{display:flex;gap:8px;align-items:center;padding:10px 0}
 h1{font-size:19px;margin:0 auto 0 0;letter-spacing:-.01em}
 h1 span{color:var(--gold)}
@@ -116,7 +116,7 @@ body:not([data-z=liste]) h1{display:none}
 .folge summary small{color:var(--leise);font-size:13px}
 .folge.offen summary .status{color:var(--text)}
 .folge summary .status{color:var(--gold)}
-.folge .eintrag{border-radius:14px;background:var(--bg)}
+.folge .eintrag{border-radius:12px;background:var(--bg)}
 #liste .folge ul{gap:6px;padding-bottom:8px}
 /* Wellenform */
 #ton{margin-top:10px}
@@ -138,3 +138,32 @@ body[data-z=pruefen] #auf{padding:12px 14px;gap:8px}
   #info{grid-row:3}
   footer{grid-row:4}
 }
+
+/* Design-Runde 29.12.2026: eine Hauptaufgabe (Gold), Rot nur fürs Aufnehmen */
+body[data-z=bereit] #auf{background:#d5301f;border-color:#d5301f}
+.fort{margin:6px 4px 4px}
+.fort-text{margin:0 0 8px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;width:max-content}
+.balken{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.balken i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.offen>.oeffnen>.status{display:none}
+.dringend{justify-self:start;margin-top:2px;padding:3px 10px;border-radius:99px;background:color-mix(in oklch,var(--gold) 18%,transparent);color:var(--gold)!important;font-weight:700}
+.eintrag.dran{flex-wrap:wrap;padding:12px 10px;border-color:color-mix(in oklch,var(--gold) 45%,transparent);background:color-mix(in oklch,var(--gold) 7%,var(--karte))}
+.eintrag.dran .oeffnen b{font-size:21px;letter-spacing:-.01em;text-wrap:balance}
+.eintrag.dran .haken{align-self:start}
+.los{flex:1 0 100%;min-height:52px;border-radius:12px;margin-top:6px}
+.striche{display:flex;gap:4px;margin-top:8px}
+.striche i{flex:1;height:5px;border-radius:9px;background:#ffffff1f}
+.striche .da{background:var(--gold)}
+#frei{background:transparent}
+dialog button{background:var(--gold);border-color:var(--gold);color:#1b1400;font-weight:700}
+.fertig-haken{display:block;width:72px;margin:4px auto 14px;fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fertig-haken *{stroke-dasharray:100;animation:zeichnen .45s ease-out backwards}
+.fertig-haken path{animation-delay:.3s;animation-duration:.3s}
+.fertig-haken~h2,.fertig-haken~p{text-align:center;text-wrap:balance}
+@keyframes zeichnen{from{stroke-dashoffset:100}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fertig-haken *{animation:none}.balken i{transition:none}}
+button[aria-busy=true]:disabled{opacity:1}
+
+/* Knopf bleibt kräftig, während Ring und Haken laufen */
+button:disabled:has(.fs-ring){opacity:1}

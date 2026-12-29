@@ -16,6 +16,14 @@
 <script src="update-sofort.js"></script>
 <script src="zoomsperre.js"></script>
 <script src="gruppe.js" data-modus="konto" data-app="habit" data-key="habit.v1" data-name="Habit-Tracker"></script>
+<meta name="description" content="Routinen abhaken, Serien halten und ein Capybara wachsen lassen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Habit-Tracker">
+<meta property="og:description" content="Routinen abhaken, Serien halten und ein Capybara wachsen lassen.">
+<meta property="og:url" content="https://wildner-visuals.github.io/habit-tracker/">
+<meta property="og:image" content="https://wildner-visuals.github.io/habit-tracker/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script src="feinschliff.js" defer></script>
 <script src="../../zurueck.js" defer></script>
 </head>
 <body>
@@ -50,6 +58,7 @@
       <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
         <circle class="spur" cx="60" cy="60" r="52"/>
         <circle id="ring-fg" class="fg" cx="60" cy="60" r="52"/>
+        <path class="ring-haken" d="M40 62l14 14 27-30" pathLength="100" transform="rotate(90 60 60)"/>
       </svg>
       <div class="ring-text">
         <b id="ring-pct">0%</b>
@@ -241,7 +250,7 @@
 
     <div class="row">
       <button type="button" id="f-abbruch" class="ghost">Abbrechen</button>
-      <button type="submit" class="cta">Speichern</button>
+      <button type="submit" id="f-speichern" class="cta">Speichern</button>
     </div>
     <button type="button" id="f-loeschen" class="danger" hidden>Routine löschen</button>
   </form>

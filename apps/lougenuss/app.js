@@ -104,9 +104,12 @@ const STATUS_P = ['Anfrage', 'Planung', 'In Arbeit', 'Fertig', 'Geliefert'];
 
 /* ---------- Hilfen ---------- */
 let toastT;
+const HAKEN = '<svg class="cs-haken" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M7.4 12.5l3.1 3.1 6.1-6.7" pathLength="1"/></svg>';
+// Gelungenes bekommt den gezeichneten Haken, Hinweise bleiben reiner Text
+const GUT = /^(Gespeichert|Einstellungen gespeichert|Als bezahlt|Erledigt|Angebot angelegt|Rechnung angelegt|Projekt angelegt|Kopie angelegt|Status ge|Text kopiert|Backup eingespielt)/;
 function toast(text) {
   const t = document.getElementById('toast');
-  t.textContent = text; t.classList.add('show');
+  t.textContent = text; if (GUT.test(text)) t.insertAdjacentHTML('afterbegin', HAKEN); t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
 async function kopieren(text) {
@@ -354,7 +357,7 @@ function heuteSeite() {
   ${z.heuteTermine ? `<section class="card"><h3>Heute</h3>
     ${heuteListe.length ? heuteListe.map(t => planerZeile(t)).join('') : '<p class="hinweis">Heute ist nichts eingeplant.</p>'}
   </section>` : ''}
-  ${!(z.heuteTermine && heuteListe.length) && !frueher.length && !ueber.length ? '<p class="hinweis">Heute ist alles erledigt. Zeit für Angebote, Rezepte oder den Lager-Check.</p>' : ''}
+  ${!(z.heuteTermine && heuteListe.length) && !frueher.length && !ueber.length ? `<div class="geschafft">${HAKEN.replace('cs-haken', 'cs-haken gross')}<p>Heute ist alles erledigt. Zeit für Angebote, Rezepte oder den Lager-Check.</p></div>` : ''}
   ${z.heuteAnfragen && neueAnfragen.length ? `<section class="card"><h3>Neue Anfragen</h3>
     <button class="ghost klein" data-act="seite" data-n="anfragen">${neueAnfragen.length} ansehen</button></section>` : ''}`;
 }
@@ -807,11 +810,15 @@ document.addEventListener('click', e => {
     }
     case 'kopie': { const d = D(id); if (!d) return; const k = kopieDokument(d); toast('Kopie angelegt.'); return gehe({ n: 'dok', id: k.id }); }
     case 'in-rechnung': { const d = D(id); if (!d) return; const r = kopieAlsRechnung(d); toast('Rechnung angelegt.'); return gehe({ n: 'dok', id: r.id }); }
-    case 'dok-bezahlt': { const d = D(id); if (!d) return; d.status = 'bezahlt'; d.bezahltAm = heute(); speichern(); toast('Als bezahlt markiert.'); return render(); }
+    case 'dok-bezahlt': { const d = D(id); if (!d) return; d.status = 'bezahlt'; d.bezahltAm = heute(); const ok = speichern();
+      const weiter = () => { if (ok) toast('Als bezahlt markiert.'); if (view && view.n === 'dok' && view.id === id) render(); };
+      // Abschluss-Moment: Ring schließt sich zum Haken, dann erst die neue Ansicht
+      if (!ok || !window.Feinschliff) return weiter();
+      t.disabled = true; Feinschliff.ring(t).haken(350).then(weiter); return; }
     case 'dok-loeschen': { const d = D(id); if (!d || !confirm(`${d.nr} wirklich löschen?`)) return; S.dokumente = S.dokumente.filter(x => x.id !== id); speichern(); view = null; stapel = []; return render(); }
     case 'projekt-loeschen': { const p = P(id); if (!p || !confirm(`Projekt „${p.name}“ löschen? Stunden und Planer-Einträge bleiben, verlieren aber die Zuordnung.`)) return; S.projekte = S.projekte.filter(x => x.id !== id); S.planer.forEach(x => { if (x.projektId === id) x.projektId = null; }); S.stunden.forEach(x => { if (x.projektId === id) x.projektId = null; }); speichern(); view = null; stapel = []; return render(); }
     case 'stunde-loeschen': { if (!confirm('Eintrag löschen?')) return; S.stunden = S.stunden.filter(x => x.id !== id); speichern(); return render(); }
-    case 'plan-toggle': { const x = finde(S.planer, id); if (x) { x.erledigt = !x.erledigt; speichern(); render(true); if (x.erledigt) { const b = document.querySelector(`[data-act="plan-toggle"][data-id="${id}"]`); if (b) b.classList.add('pop'); toast('Erledigt ✓'); } } return; }
+    case 'plan-toggle': { const x = finde(S.planer, id); if (x) { x.erledigt = !x.erledigt; speichern(); render(true); if (x.erledigt) { const b = document.querySelector(`[data-act="plan-toggle"][data-id="${id}"]`); if (b) b.classList.add('pop'); toast('Erledigt'); } } return; }
     case 'plan-loeschen': { if (!confirm('Eintrag löschen?')) return; S.planer = S.planer.filter(x => x.id !== id); speichern(); return view && view.n === 'planerForm' ? zurueck() : render(); }
     case 'kal-plan': { const x = finde(S.planer, id); if (x) inKalender([alsKalender(x, 'lougenuss-plan-' + id)], 'Termin'); return; }
     case 'kal-projekt': { const x = lieferungen().find(y => y.lieferung === id); if (x) inKalender([alsKalender(x, 'lougenuss-lieferung-' + id)], 'Lieferung'); return; }

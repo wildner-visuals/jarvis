@@ -1,10 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-woche';
   const TITLE = 'Neu im Tagebuch';
   const NEWS = [
-    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
+    ['Deine Woche:', 'Oben siehst du mit Wochentagen, wann du geschrieben hast und wie es dir ging.'],
+    ['Festgehalten:', 'Nach dem Schreiben gibt es einen kleinen Abschluss mit deiner Serie.'],
   ];
   const KEY = 'tagebuch.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

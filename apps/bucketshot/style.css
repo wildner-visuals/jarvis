@@ -158,3 +158,24 @@ h1,.sub,.karte .t,.shot .titel,.shot .meta,.infos,.erkannt-zeile span{overflow-w
 
 /* Bei offenem Fenster steht die Meldung über den Knöpfen, nicht darauf */
 body:has(.overlay:not(.zu)) #toast{bottom:calc(env(safe-area-inset-bottom) + 92px)}
+
+/* ---------- Design-Runde 29.12.2026: Mint als einziger Akzent, Stand immer im Blick ---------- */
+.btn.primary, .btn.mikro { background: var(--accent); box-shadow: 0 8px 20px -14px var(--accent); }
+.balken i, .balken.fertig i { background: var(--accent); box-shadow: none; }
+.balken { background: rgba(255,255,255,.13); }
+h2 { color: var(--fg); } h2 span { font-variant-numeric: tabular-nums; }
+.knoepfe.start { display: grid; grid-template-columns: 1fr 1fr; }
+.knoepfe.start .primary { grid-column: 1 / -1; min-height: 54px; font-size: 1.05rem; }
+.knoepfe.start .btn:last-child:nth-child(2) { grid-column: 1 / -1; background: none; border-color: transparent; color: var(--muted); }
+h1 + .sub { margin-bottom: 26px; } .zurueck + h1 + .sub { margin-bottom: 0; }
+.stand { position: sticky; top: calc(env(safe-area-inset-top) + 6px); z-index: 20; display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: rgba(29,33,67,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); }
+.stand-text { flex: 1; min-width: 0; }
+.stand .zahl { margin: 0; align-items: baseline; font-size: .9rem; } .stand .zahl b { color: var(--fg); font-size: 1.1rem; }
+.stand .balken { margin-top: 8px; }
+.stand.voll { border-color: rgba(94,242,194,.5); background: rgba(27,62,72,.95); }
+.stand.voll .zahl b { color: var(--accent); }
+.stand.voll > .ico { width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.stand.voll > .ico svg { width: 26px; height: 26px; stroke-width: 3; } .stand.voll > .ico path { stroke-dasharray: 24; animation: zeichnen .45s ease-out .3s backwards; }
+@keyframes zeichnen { from { stroke-dashoffset: 24; } }
+.chip[aria-pressed="true"] { background: rgba(255,255,255,.13); color: var(--fg); }
+.karte .streifen { border-radius: 12px; }

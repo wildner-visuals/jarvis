@@ -167,3 +167,32 @@ button:active:not(:disabled) { scale: .97; }
 .charge > .alt { grid-column: 1 / -1; font-size: .85rem; }
 .charge input { min-width: 0; width: 100%; }
 @media (max-width: 360px) { .charge { grid-template-columns: 64px minmax(0, 1fr) 40px; gap: 6px; } }
+
+
+/* ---------- 29.12.2026: Bereitschaft zuerst, Packliste mit Abschluss ---------- */
+:root { --line: color-mix(in srgb, var(--fg) 15%, transparent); }
+.bereit { margin-top: 16px; padding: 18px; border-radius: 20px; border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.bereit-kopf { justify-content: flex-start; align-items: center; gap: 14px; margin-bottom: 14px; font-size: .98rem; }
+.bereit-kopf strong { display: block; font-size: 1.9rem; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; margin-bottom: 4px; }
+.bereit-kopf .rot { color: var(--rot); }
+.bereit-balken { height: 12px; padding: 2px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.bereit-balken i { border-radius: 999px; }
+.bereit-balken.klein { height: 8px; }
+.bereit.fertig { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--ok) 15%, var(--surface)), var(--surface) 75%); }
+.gross-haken { flex: none; width: 52px; height: 52px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.gross-haken circle { fill: var(--ok); }
+.gross-haken path { stroke: var(--surface); stroke-width: 4.5; stroke-dasharray: 1; animation: bob-haken .4s ease-out .3s both; }
+@keyframes bob-haken { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ueberblick { margin-top: 12px; }
+.ueberblick span { font-size: .88rem; }
+.gepackt { margin: 2px 0 10px; }
+.gepackt p { display: flex; align-items: center; gap: 8px; min-height: 28px; margin-top: 6px; font-size: .95rem; color: var(--muted); }
+.gepackt p b { color: var(--fg); } .gepackt .gross-haken { width: 32px; height: 32px; }
+.gepackt.voll p b { font-size: 1.1rem; } .gepackt.voll .bereit-balken i { background: var(--ok); }
+.haken em { font-style: normal; min-width: 0; overflow-wrap: anywhere; }
+.haken span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 2px solid color-mix(in srgb, var(--fg) 40%, transparent); font-size: 16px; font-weight: 800; line-height: 1; transition: background-color .2s, border-color .2s; }
+.haken[aria-pressed="true"] span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.eingepackt em { color: var(--muted); }
+@media (prefers-color-scheme: dark) { .badge { color: #35100a; } }
+form[data-fertig] { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .gross-haken path { animation: none; } }

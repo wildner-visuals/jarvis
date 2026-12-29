@@ -98,6 +98,12 @@ function aktuellesMonat() {
 const naechsteFrist = () => monatsListe().find(m => m.d >= heute() && !monatErledigt(m)) || null;
 
 /* ---------- Toast & Sheet ---------- */
+/* Haken auf dem Speichern-Knopf zeigen, bevor das Fenster zugeht (feinschliff.js). Der Knopf ist so lange gesperrt. */
+async function gespeichert(sel) {
+  const b = $(sel); if (!b) return;
+  b.disabled = true;
+  await window.Feinschliff?.ring(b).haken(150);
+}
 let toastTimer = null;
 function toast(msg, actLabel, actFn) {
   const t = $('#toast'); t.textContent = msg;
@@ -283,6 +289,14 @@ function renderHome() {
   }
   let h = '<div class="hero"><div class="big">' + esc(heroText) + '</div><div class="small">' + esc(heroSub) + '</div>' + (tagInfo ? '<div class="small">' + esc(tagInfo) + '</div>' : '') + '</div>';
 
+  /* Was ist gerade offen? Zahl und Worte, sonst ein ruhiger Abschluss */
+  const mOffen = aktuellesMonat(), dran = [];
+  if (mOffen && tageBis(mOffen.d) <= state.vorwarnTage) dran.push('Monatsvideo' + (tageBis(mOffen.d) < 0 ? ' (überfällig)' : ''));
+  if (!wocheErledigt(sonntagVon(t))) dran.push('Foto der Woche');
+  h += dran.length
+    ? '<div class="dran"><b>' + dran.length + '</b><span><strong>' + (dran.length === 1 ? 'Sache offen' : 'Sachen offen') + '</strong>' + esc(dran.join(' und ')) + '</span></div>'
+    : '<div class="dran fertig"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Alles festgehalten</strong>Diese Woche ist nichts mehr offen.</span></div>';
+
   /* Hinweis: Frist morgen oder heute, unabhängig von der Vorwarnung */
   const hinweise = [];
   const mFrist = naechsteFrist();
@@ -351,6 +365,7 @@ function renderHome() {
     const umschalten = typ === 'monat'
       ? (() => { const mm = aktuellesMonat(); if (!mm) return null; const war = monatErledigt(mm); monatUmschalten(mm); return { war, zurueck: () => monatUmschalten(mm) }; })()
       : (() => { const so = sonntagVon(heute()); const war = wocheErledigt(so); wocheUmschalten(so); return { war, zurueck: () => wocheUmschalten(so) }; })();
+    const ab = c.querySelector('.rund').getBoundingClientRect();
     renderHome();
     if (!umschalten) return;
     const name = typ === 'monat' ? 'Monatsvideo' : 'Foto der Woche';
@@ -358,6 +373,8 @@ function renderHome() {
       const neu = document.querySelector('[data-abhaken="' + typ + '"]');
       if (neu) { neu.classList.add('flash'); neu.querySelector('.rund').classList.add('pop'); }
       if (navigator.vibrate) navigator.vibrate(12);
+      const ziel = $('.dran'); ziel.classList.add('neu');
+      if (ziel.getBoundingClientRect().top > 0) window.Feinschliff?.bogen({ getBoundingClientRect: () => ab }, ziel.firstElementChild);
       toast(name + ' abgehakt', 'Rückgängig', () => { umschalten.zurueck(); renderHome(); });
     } else toast(name + ' wieder offen', 'Rückgängig', () => { umschalten.zurueck(); renderHome(); });
   }));
@@ -490,11 +507,11 @@ function erinnerungSheet(k) {
     '<button class="btn primary" id="eOk">Speichern</button>' +
     '<button class="btn" id="eZu">Abbrechen</button>',
     () => {
-      $('#eOk').onclick = () => {
+      $('#eOk').onclick = async () => {
         const text = $('#eText').value.trim();
         if (!text) { toast('Bitte etwas schreiben.'); return; }
         state.erinnerungen.push({ id: uid(), datum: $('#eDatum').value || k, text });
-        save(); closeSheet(); go(tab); toast('Erinnerung gespeichert');
+        save(); await gespeichert('#eOk'); closeSheet(); go(tab); toast('Erinnerung gespeichert');
       };
       $('#eZu').onclick = closeSheet;
       $('#eText').focus();
@@ -524,15 +541,15 @@ function bindIdeen() {
 }
 function renderIdeen() {
   const themen = ['Alle', ...state.themen];
-  let h = '<div class="chips">' + themen.map(t => '<button class="fchip' + (t === ideenFilter ? ' on' : '') + '" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>';
+  let h = '<div class="chips fs-randblende">' + themen.map(t => '<button class="fchip' + (t === ideenFilter ? ' on' : '') + '" data-f="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>';
   const liste = state.ideen.filter(i => (ideenFilter === 'Alle' || i.thema === ideenFilter) && !(ideenErledigtAus && i.erledigt))
     .sort((a, b) => Number(a.erledigt) - Number(b.erledigt) || b.datum.localeCompare(a.datum));
-  h += '<label class="ausblend"><input type="checkbox" id="erledigt-aus"' + (ideenErledigtAus ? ' checked' : '') + '> Erledigte ausblenden</label>';
-  h += '<button class="btn small" id="vorlagenBtn">Vorlagen für diese Jahreszeit</button>';
-  h += liste.length ? liste.map(ideeKarte).join('') : '<div class="empty"><div class="big">💡</div><p>Noch keine Ideen in diesem Thema.<br>Mit + eine Idee anlegen, auch mit einem Instagram-Link.</p></div>';
+  if (state.ideen.some(i => i.erledigt)) h += '<label class="ausblend"><input type="checkbox" id="erledigt-aus"' + (ideenErledigtAus ? ' checked' : '') + '> Erledigte ausblenden</label>';
+  if (liste.length) h += '<button class="btn small" id="vorlagenBtn">Vorlagen für diese Jahreszeit</button>';
+  h += liste.length ? liste.map(ideeKarte).join('') : '<div class="empty"><div class="big" aria-hidden="true">💡</div><b>Noch keine Ideen</b><p>Such dir etwas aus den Vorlagen aus oder leg mit + eine eigene an, auch mit einem Instagram-Link.</p><button class="btn primary" id="vorlagenBtn">Vorlagen ansehen</button></div>';
   $('#view').innerHTML = h;
   document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { ideenFilter = b.dataset.f; renderIdeen(); }));
-  $('#erledigt-aus').onchange = e => { ideenErledigtAus = e.target.checked; renderIdeen(); };
+  if ($('#erledigt-aus')) $('#erledigt-aus').onchange = e => { ideenErledigtAus = e.target.checked; renderIdeen(); };
   $('#vorlagenBtn').onclick = vorlagenSheet;
   bindIdeen();
 }
@@ -551,7 +568,7 @@ function ideeSheet(id) {
     (i ? '<button class="btn danger" id="iWeg">Löschen</button>' : '') +
     '<button class="btn" id="iZu">Abbrechen</button>',
     () => {
-      $('#iOk').onclick = () => {
+      $('#iOk').onclick = async () => {
         let url = $('#iUrl').value.trim();
         if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(url)) url = 'https://' + url;   // „instagram.com/…“ reicht
         if (url && !sicherUrl(url)) { toast('Bitte einen Link mit https:// eingeben.'); return; }
@@ -560,7 +577,7 @@ function ideeSheet(id) {
         const daten = { titel, url: sicherUrl(url), thema: $('#iThema').value, notiz: $('#iNotiz').value.trim(), bis: $('#iBis').value || '', erledigt: i ? $('#iErledigt').checked : false };
         if (i) Object.assign(i, daten);
         else state.ideen.push({ id: uid(), datum: iso(heute()), von: nameVon(window.Cloud && Cloud.user()), ...daten });
-        save(); closeSheet(); renderIdeen(); toast('Idee gespeichert');
+        save(); await gespeichert('#iOk'); closeSheet(); renderIdeen(); toast('Idee gespeichert');
       };
       if ($('#iWeg')) $('#iWeg').onclick = () => {
         if (!confirm('Diese Idee löschen?')) return;

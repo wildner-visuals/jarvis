@@ -120,9 +120,19 @@
     if (kr.start && kr.start > monat + '-' + String(Math.min(kr.tag, letzter)).padStart(2, '0')) return null;   // erste Rate erst nach dem Start
     return { rest: soll - bezahlt, tag: Math.min(kr.tag, letzter), diff: Math.min(kr.tag, letzter) - t.getDate(), monat: t.toLocaleDateString('de-DE', { month: 'long' }) };
   }
+  /* Rate in diesem Monat schon bezahlt? Dann kurz bestätigen, statt nichts zu zeigen */
+  function rateBezahltHTML() {
+    const kr = state.kredit, monat = heute().slice(0, 7);
+    if (!kr.rate || summen().offen <= 0) return '';
+    const bezahlt = state.eintraege.filter(e => e.art === 'zurueck' && e.datum.startsWith(monat)).reduce((n, e) => n + e.betrag, 0);
+    if (bezahlt < kr.rate) return '';
+    return `<section class="card rate bezahlt">${HAKEN_BILD}<div><b>Rate für ${new Date().toLocaleDateString('de-DE', { month: 'long' })} ist bezahlt</b><span>${euro(bezahlt)} zurückgezahlt</span></div></section>`;
+  }
+  const HAKEN_BILD = '<svg class="gross-haken" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 24.5l6.5 6.5L33.5 18" pathLength="1"/></svg>';
   function rateHTML() {
     const r = rateOffen();
-    if (!r || r.diff > 7) return ''; // erst in der Woche davor zeigen
+    if (!r) return rateBezahltHTML();
+    if (r.diff > 7) return ''; // erst in der Woche davor zeigen
     const wann = r.diff > 1 ? `in ${r.diff} Tagen fällig` : r.diff === 1 ? 'morgen fällig' : r.diff === 0 ? 'heute fällig' : `seit dem ${r.tag}. offen`;
     return `<section class="card rate${r.diff < 0 ? ' spaet' : ''}"><div><b>Rate für ${r.monat}</b><span>${euro(r.rest)} · ${wann}</span></div><button class="primary" data-rate="${r.rest}">Eintragen</button></section>`;
   }
@@ -160,13 +170,14 @@
       ende.setMonth(ende.getMonth() + m);
       schaetz = `Bei ${euro(kr.rate)} im Monat noch ca. ${m} ${m === 1 ? 'Monat' : 'Monate'}, also etwa bis ${ende.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}.`;
     }
-    const letzte = sortiert().slice(0, 3);
+    const letzte = sortiert().slice(0, 3), fertig = s.erhalten > 0 && s.offen <= 0;
     return rateHTML() + `
-      <section class="card hero">
-        <p class="klein">Noch offen</p>
-        <p class="big" data-zaehl="${Math.abs(s.offen)}" data-vor="${s.offen >= 0 ? '' : 'Überzahlt '}">${s.offen >= 0 ? euro(s.offen) : 'Überzahlt ' + euro(-s.offen)}</p>
+      <section class="card hero${fertig ? ' fertig' : ''}">
+        ${fertig ? `<div class="geschafft">${HAKEN_BILD}<div><b>Geschafft</b><span>Alles ist zurückgezahlt.</span></div></div>` : ''}
+        <p class="klein">${s.offen < 0 ? 'Mehr zurückgezahlt als erhalten' : 'Noch offen'}</p>
+        <p class="big" data-kein-feinschliff data-zaehl="${Math.abs(s.offen)}" data-vor="${s.offen >= 0 ? '' : 'Überzahlt '}">${s.offen >= 0 ? euro(s.offen) : 'Überzahlt ' + euro(-s.offen)}</p>
         <div class="bar" aria-label="${pct} Prozent zurückgezahlt"><span style="width:${pct}%"></span></div>
-        <p class="klein">${pct} % zurückgezahlt${seit ? ' · seit ' + datum(seit) : ''}</p>
+        <p class="klein stand">${s.erhalten ? `<b>${pct} % zurückgezahlt</b>${seit ? '<span>seit ' + datum(seit) + '</span>' : ''}` : 'Tippe unten rechts auf +, um das erste Geld einzutragen.'}</p>
         <div class="chips">
           <div class="chip"><small>Erhalten</small><b>${euro(s.erhalten)}</b></div>
           <div class="chip"><small>Zurückgezahlt</small><b>${euro(s.zurueck)}</b></div>
@@ -190,7 +201,7 @@
     const chips = `<div class="seg drei" role="group" aria-label="Einträge filtern">${[['alle', 'Alle'], ['erhalten', 'Von Eltern'], ['zurueck', 'Zurück']].map(([k, t]) => `<button type="button" data-filter="${k}" class="${filter === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
     const monate = [];
     for (const e of sortiert().filter(x => filter === 'alle' || x.art === filter)) { const k = e.datum.slice(0, 7); if (!monate.length || monate[monate.length - 1].k !== k) monate.push({ k, l: [] }); monate[monate.length - 1].l.push(e); }
-    if (!monate.length) return chips + '<p class="leer">Hier gibt es noch nichts.</p>';
+    if (!monate.length) return chips + `<p class="leer"><b>${filter === 'erhalten' ? 'Noch kein Geld von den Eltern' : 'Noch keine Rückzahlung'}</b><br>Mit + unten rechts trägst du etwas ein.</p>`;
     const summe = l => { const n = l.reduce((z, e) => z + (e.art === 'erhalten' ? e.betrag : -e.betrag), 0); return (n > 0 ? '+' : n < 0 ? '−' : '') + euro(Math.abs(n)); };
     const name = k => istTag(k + '-01') ? new Date(k + '-01T12:00').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }) : 'Ohne Datum';
     return chips + monate.map(m => `<h2 class="monat"><span>${name(m.k)}</span><span>${summe(m.l)}</span></h2><section class="card eng"><ul class="liste">${m.l.map(e => eintragHTML(e, true)).join('')}</ul></section>`).join('') + '<p class="klein mitte">Tippe einen Eintrag an, um ihn zu ändern.</p>';
@@ -243,13 +254,30 @@
     if (ruhig()) fertig(); else { sh.classList.add('closing'); sheetZu = setTimeout(fertig, 180); }
     $('#fab').focus({ preventScroll: true });
   }
-  /* Offenen Betrag beim Öffnen hochzählen */
+  /* Balken wächst vom letzten Stand zum neuen, so sieht man, was eine Rückzahlung bewegt */
+  let balkenAlt = 0;
+  function balkenWachsen() {
+    const b = document.querySelector('.hero .bar span'); if (!b) return;
+    if (!ruhig()) b.animate([{ width: balkenAlt + '%' }, { width: b.style.width }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    balkenAlt = parseFloat(b.style.width) || 0;
+  }
+  /* Nach dem Speichern: Ring und Haken im Knopf, dann weiter. Gespeichert ist da schon. */
+  function knopfFertig(knopf, weiter) {
+    if (!window.Feinschliff) return weiter();
+    knopf.dataset.fertig = '1';
+    Feinschliff.ring(knopf).haken(200);
+    setTimeout(weiter, 620);
+  }
+  /* Offenen Betrag vom letzten Stand zum neuen zählen (beim Öffnen ab 0) */
+  let zaehlAlt = 0;
   function zaehlen() {
     const el = document.querySelector('[data-zaehl]'); if (!el || ruhig()) return;
-    const ziel = +el.dataset.zaehl, vor = el.dataset.vor, t0 = performance.now(), dauer = 700;
+    const ziel = +el.dataset.zaehl, von = zaehlAlt; zaehlAlt = ziel;
+    if (von === ziel) return;
+    const vor = el.dataset.vor, t0 = performance.now(), dauer = 700;
     const schritt = t => {
       const p = Math.min(1, (t - t0) / dauer), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = vor + euro(Math.round(ziel * e));
+      el.textContent = vor + euro(Math.round(von + (ziel - von) * e));
       if (p < 1) requestAnimationFrame(schritt);
     };
     requestAnimationFrame(schritt);
@@ -282,7 +310,7 @@
       [...v.children].forEach((c, i) => c.style.setProperty('--i', i));
       v.querySelectorAll('.liste > li').forEach((c, i) => c.style.setProperty('--i', i + 1));
       void v.offsetWidth; v.classList.add('enter');
-      if (tab === 'home') zaehlen();
+      if (tab === 'home') { zaehlen(); balkenWachsen(); }
     } else v.classList.add('still');
     if (neuId) { const li = v.querySelector(`li[data-id="${neuId}"]`); if (li) li.classList.add('neu'); neuId = null; }
     $('#title').textContent = { home: 'Unterstützung', eintraege: 'Einträge', mehr: 'Mehr' }[tab];
@@ -316,7 +344,8 @@
       return;
     }
     if (t.closest('#f-save')) {
-      if ($('#sheet').classList.contains('closing')) return;   // Doppeltippen
+      const knopf = $('#f-save');
+      if ($('#sheet').classList.contains('closing') || knopf.dataset.fertig) return;   // Doppeltippen
       const betrag = parseEuro($('#f-betrag').value);
       if (isNaN(betrag)) { toast('Bitte einen Betrag eingeben.'); return; }
       const d = $('#f-datum').value;
@@ -328,7 +357,15 @@
         neuId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         state.eintraege.push(Object.assign({ id: neuId }, daten, { von: wer(), ts: Date.now() }));
       }
-      save(); closeSheet(); render(); toast(neuArt === 'erhalten' ? 'Gespeichert: Geld von Eltern' : 'Gespeichert: Rückzahlung');
+      save();
+      const text = neuArt === 'erhalten' ? 'Gespeichert: Geld von Eltern' : 'Gespeichert: Rückzahlung';
+      knopfFertig(knopf, () => {
+        if (knopf.isConnected && $('#sheet').classList.contains('open')) {
+          if (!alt) window.Feinschliff?.bogen(knopf, $('.tabbar [data-tab=eintraege]'), { inhalt: '<span class="flug">€</span>' });
+          closeSheet();
+        }
+        render(); toast(text);
+      });
       if (navigator.vibrate) navigator.vibrate(12);
       return;
     }
@@ -346,11 +383,12 @@
     const zeile = t.closest('.card.eng li[data-id]');
     if (zeile) { const x = state.eintraege.find(y => y.id === zeile.dataset.id); if (x) openNeu(0, x); return; }
     if (t.closest('#k-save')) {
+      const knopf = $('#k-save'); if (knopf.dataset.fertig) return;
       const rateTxt = $('#k-rate').value.trim();
       let rate = 0;
       if (rateTxt) { rate = parseEuro(rateTxt); if (isNaN(rate)) { toast('Die Rate ist keine gültige Zahl.'); return; } }
       state.kredit = { start: $('#k-start').value, rate, tag: +$('#k-tag').value || 0 };
-      save(); render(); toast('Gespeichert');
+      save(); knopfFertig(knopf, () => { if (tab === 'mehr') render(true); toast('Gespeichert'); });
       return;
     }
     const rt = t.closest('[data-rate]');
@@ -404,7 +442,12 @@
     if (!m.at || isNaN(new Date(m.at))) return 'Noch nicht synchron · nach unten ziehen';
     return 'Synchron ' + new Date(m.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
   }
-  function setSyncLabel() { $('#subtitle').textContent = syncText(); }
+  function setSyncLabel() {
+    const el = $('#subtitle'), neu = syncText();
+    if (el.dataset.stand === neu) return;
+    if (el.dataset.stand && window.Feinschliff) Feinschliff.textWechsel(el, neu); else el.textContent = neu;
+    el.dataset.stand = neu;
+  }
 
   let syncBusy = false;
   async function syncManuell(still) {

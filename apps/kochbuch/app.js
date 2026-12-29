@@ -141,7 +141,18 @@ document.addEventListener('click', e => {
   const k = li.dataset.schritt;
   if (fertig.has(k)) fertig.delete(k); else fertig.add(k);
   li.classList.toggle('fertig', fertig.has(k));
+  kochstandZeigen(li.closest('ol'));
 });
+/* Wie weit ist das Essen? Balken über den Schritten, am Ende ein kleiner Abschluss */
+const HAKEN = '<svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9" pathLength="1"/></svg>';
+const standText = (n, von) => n === von ? `${HAKEN}<b>Fertig. Guten Appetit!</b>` : `<b>${n} von ${von}</b> Schritten geschafft`;
+function kochstandZeigen(ol) {
+  const el = ol?.previousElementSibling; if (!el?.classList.contains('kochstand')) return;
+  const alle = ol.children.length, n = ol.querySelectorAll('.fertig').length;
+  el.classList.toggle('voll', n === alle);
+  el.querySelector('i').style.width = n / alle * 100 + '%';
+  el.querySelector('p').innerHTML = standText(n, alle);
+}
 
 const geraet = id => S.geraete.find(g => g.id === id);
 const rezept = id => S.rezepte.find(r => r.id === id);
@@ -322,7 +333,9 @@ function schritteHtml(text, hand, key) {
   const z = String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
   if (!z.length) return '<p class="hinweis">Noch nichts eingetragen.</p>';
   if (z.length < 2) return `<div class="text${hand}">${esc(z[0])}</div>`;
-  return `<ol class="schritte${hand}">${z.map((s, i) => `<li${key ? ` data-schritt="${esc(key)}:${i}"${fertig.has(key + ':' + i) ? ' class="fertig"' : ''}` : ''}>${esc(s.replace(/^(?:\d+[.)]|[-•*–])\s+/, ''))}</li>`).join('')}</ol>`;
+  const n = key ? z.filter((s, i) => fertig.has(key + ':' + i)).length : 0;
+  const stand = key ? `<div class="kochstand${n === z.length ? ' voll' : ''}"><div class="fbalken"><i style="width:${n / z.length * 100}%"></i></div><p aria-live="polite">${standText(n, z.length)}</p></div>` : '';
+  return `${stand}<ol class="schritte${hand}">${z.map((s, i) => `<li${key ? ` data-schritt="${esc(key)}:${i}"${fertig.has(key + ':' + i) ? ' class="fertig"' : ''}` : ''}>${esc(s.replace(/^(?:\d+[.)]|[-•*–])\s+/, ''))}</li>`).join('')}</ol>`;
 }
 
 /* ---------- Rezept ansehen ---------- */
@@ -398,6 +411,7 @@ function editAnsicht(v) {
 }
 
 function formSenden(f) {
+  if (f.dataset.fertig) return;   // Häkchen läuft noch, sonst entstünde das Rezept doppelt
   const d = new FormData(f);
   const titel = String(d.get('titel') || '').trim();
   if (!titel) { toast('Bitte einen Titel eingeben.'); return; }
@@ -420,13 +434,21 @@ function formSenden(f) {
   const iid = f.dataset.import;
   if (iid) S.importe = S.importe.filter(i => i.id !== iid);
   speichern();
-  toast(iid ? '✓ Gespeichert. Screenshots gelöscht.' : '✓ Gespeichert.');
-  stapel = [];
-  view = { name: 'rezept', id };
-  richtung = 'vor';
-  window.scrollTo(0, 0);
-  render();
-  document.querySelector('.rkopf')?.classList.add('frisch');
+  const weiter = () => {
+    toast(iid ? '✓ Gespeichert. Screenshots gelöscht.' : '✓ Gespeichert.');
+    if (!f.isConnected) return;   // inzwischen woanders hingetippt
+    stapel = [];
+    view = { name: 'rezept', id };
+    richtung = 'vor';
+    window.scrollTo(0, 0);
+    render();
+    document.querySelector('.rkopf')?.classList.add('frisch');
+  };
+  const knopf = f.querySelector('[type=submit]') || f.querySelector('.primary');
+  if (!window.Feinschliff || !knopf) return weiter();
+  f.dataset.fertig = '1';
+  Feinschliff.ring(knopf).haken(200);
+  setTimeout(weiter, 620);
 }
 
 /* ---------- Einfügen (Screenshots) ---------- */

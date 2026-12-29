@@ -452,12 +452,18 @@
       const r = await rpc('wb_upload', { p_token: token, p_week: d.week, p_image: image,
         p_thumb: thumb, p_caption: d.caption });
       thumbs.set(r.id, thumb);
+      button.textContent = 'Foto einreichen';
+      await window.Feinschliff?.ring(button).haken(200);
       dropDraft();
       // Das Foto ist angekommen: Scheitert nur das Neuladen, ist das kein Fehler beim Hochladen
       try { await load(true); } catch { if (!state) return; render(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       celebrate();
-      toast('Aufgabe gecheckt!');
+      // Punkt fliegt vom Stempel zur Serie im Aufgabenkopf (feinschliff.js)
+      setTimeout(() => {
+        const von = document.querySelector('.stamp'), nach = document.querySelector('.challenge .serie');
+        if (von && nach && nach.getBoundingClientRect().top > 0) window.Feinschliff?.bogen(von, nach);
+      }, 900);
     } catch (e) {
       fail(e);
       if (e.message === 'week_over') { dropDraft(); load(true).catch(fail); return; }
@@ -512,7 +518,7 @@
         'aria-label': 'Bildunterschrift', value: draft.caption, oninput: e => { draft.caption = e.target.value; } });
       action = h('div', { class: 'draft' },
         h('img', { src: draft.preview, alt: 'Vorschau deines Fotos' }),
-        h('div', { class: 'foto-filters', role: 'radiogroup', 'aria-label': 'Filter für dein Foto' },
+        h('div', { class: 'foto-filters fs-randblende', role: 'radiogroup', 'aria-label': 'Filter für dein Foto' },
           FILTERS.map((f, i) => h('button', { class: 'foto-filter' + (draft.filter === f.id ? ' on' : ''), type: 'button',
             role: 'radio', 'aria-checked': String(draft.filter === f.id), onclick: () => setFilter(f.id) },
             h('img', { src: draft.strips[i], alt: '' }), h('span', {}, f.name)))),
@@ -538,8 +544,8 @@
     // Hinweise, wenn das eigene Foto fehlt: letzte 2 Stunden und laufende Serie
     const restMs = Date.parse(state.deadline) - serverNow();
     const hinweise = [];
-    if (!mine && restMs > 0 && restMs < 2 * 3600e3) hinweise.push(h('p', { class: 'hint', role: 'status' }, 'Noch unter 2 Stunden bis Sonntag, 23:59 Uhr. Dein Foto fehlt noch.'));
-    if (!mine && s.current > 0 && restMs > 0) hinweise.push(h('p', { class: 'hint' }, `Deine Serie von ${s.current} ${s.current === 1 ? 'Woche' : 'Wochen'} hängt an diesem Foto.`));
+    if (!mine && restMs > 0 && restMs < 2 * 3600e3) hinweise.push(h('p', { class: 'hinweis dringend', role: 'status' }, h('b', {}, 'Letzte Chance: '), 'Noch unter 2 Stunden bis Sonntag, 23:59 Uhr. Dein Foto fehlt noch.'));
+    if (!mine && s.current > 0 && restMs > 0) hinweise.push(h('p', { class: 'hinweis' }, h('b', {}, 'Noch offen: '), `Deine Serie von ${s.current} ${s.current === 1 ? 'Woche' : 'Wochen'} hängt an diesem Foto.`));
     return [
       h('p', { class: 'brand' }, 'Wochenbild'),
       h('header', { class: 'challenge viewfinder' },
@@ -551,11 +557,15 @@
           h('li', { class: i < today ? 'past' : i === today ? 'today' : null }, d))),
         h('p', { class: 'meta' },
           h('span', { id: 'countdown' }, WB.remaining(Date.parse(state.deadline) - serverNow())),
-          h('span', {}, s.current ? `Serie: ${s.current} ${s.current === 1 ? 'Woche' : 'Wochen'}` : 'Starte deine Serie'))),
+          h('span', { class: 'serie' }, s.current ? `Serie: ${s.current} ${s.current === 1 ? 'Woche' : 'Wochen'}` : 'Starte deine Serie'))),
       ...hinweise,
       action,
       h('div', { class: 'progressline' }, h('h2', {}, 'Abzüge dieser Woche'),
         h('span', {}, `${count} von ${state.members.length} gecheckt`)),
+      state.members.length > 1 && count === state.members.length
+        ? h('div', { class: 'alle-da' }, h('b', {}, 'Alle dabei!'), h('span', {}, 'Die ganze Runde hat diese Woche ein Foto gemacht.')) : null,
+      state.members.length > 1 && state.members.length <= 14
+        ? h('div', { class: 'felder', 'aria-hidden': 'true' }, state.members.map((m, i) => h('i', { class: i < count ? 'an' : '' }))) : null,
       h('ul', { class: 'crew', 'aria-label': 'Wer hat die Aufgabe gelöst' },
         state.members.map(m => h('li', { class: done.has(m.id) ? 'done' : '' },
           avatar(m.name), m.name, done.has(m.id) ? ' ✓' : null))),
@@ -628,7 +638,7 @@
         if (t.length < 3) { msg.textContent = ERRORS.idea_title; title.focus(); return; }
         send.disabled = true;
         try {
-          if (ideas.on) { await rpc('wb_idea_add', { p_token: token, p_title: t, p_hint: hint.value }); closeViewer(); await load(true); toast('Vorschlag ist drin. Deine Stimme zählt schon.'); }
+          if (ideas.on) { await rpc('wb_idea_add', { p_token: token, p_title: t, p_hint: hint.value }); await window.Feinschliff?.ring(send).haken(150); closeViewer(); await load(true); toast('Vorschlag ist drin. Deine Stimme zählt schon.'); }
           else await shareIdea(`Mein Vorschlag fürs Wochenbild: „${t}“` + (hint.value.trim() ? `\n${hint.value.trim()}` : ''));
         } catch (err) { msg.textContent = ERRORS[err.message] || 'Das hat nicht geklappt. Bitte noch einmal versuchen.'; }
         send.disabled = false;
@@ -726,8 +736,8 @@
       h('div', { class: 'stats' },
         [[s.best, 'beste Serie'], [s.total, 'Fotos gesamt']]
           .map(([n, l]) => h('div', {}, h('b', {}, String(n)), h('span', {}, l)))),
-      h('ul', { class: 'badges' }, WB.BADGES.map(b => h('li', { class: s.best >= b.weeks ? 'got' : '' },
-        h('b', {}, String(b.weeks)), h('span', {}, b.name)))),
+      h('ul', { class: 'badges' }, WB.BADGES.map(b => h('li', { class: s.best >= b.weeks ? 'got' : b === next ? 'next' : '' },
+        h('b', {}, String(b.weeks)), h('span', {}, b.name), b === next ? h('small', {}, 'als Nächstes') : null))),
       h('h2', {}, 'Die Runde'),
       h('ol', { class: 'ranking' }, ranking.map(r => h('li', {},
         avatar(r.m.name), h('span', { class: 'name' }, r.m.name),
@@ -787,8 +797,8 @@
     const del = p.member === state.me ? h('button', { class: 'btn danger', type: 'button', onclick: async e => {
       // Erst nachfragen; ohne zweiten Tipp nach 4 Sekunden wieder entschärfen
       if (!armed) {
-        armed = true; e.target.textContent = 'Wirklich löschen?'; e.target.classList.add('armed');
-        clearTimeout(disarm); disarm = setTimeout(() => { armed = false; e.target.textContent = 'Foto löschen'; e.target.classList.remove('armed'); }, 4000);
+        armed = true; e.target.textContent = 'Sicher?'; e.target.classList.add('armed');
+        clearTimeout(disarm); disarm = setTimeout(() => { armed = false; e.target.textContent = 'Löschen'; e.target.classList.remove('armed'); }, 4000);
         return;
       }
       clearTimeout(disarm);
@@ -798,7 +808,7 @@
         await load(true);
         toast('Foto gelöscht.');
       } catch (err) { fail(err); }
-    } }, 'Foto löschen') : null;
+    } }, 'Löschen') : null;
     const save = p.member === state.me ? h('button', { class: 'btn light', type: 'button', disabled: true, onclick: () => savePhoto(img.src, p) }, 'Foto sichern') : null;
     // Kommentare: eigene lassen sich löschen (erst Nachfrage, dann weg).
     const list = h('div', { class: 'comment-list' }, h('p', { class: 'empty' }, 'Lade Kommentare …'));

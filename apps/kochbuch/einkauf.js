@@ -102,13 +102,16 @@ function ekListenHtml() {
       </li>`;
     }).join('');
     const hatAbgehakt = l.punkte.some(p => p.an);
+    const imKorb = l.punkte.filter(p => p.an).length, alle = l.punkte.length;
+    const korb = alle ? `<div class="korb${imKorb === alle ? ' voll' : ''}" data-korb="${l.id}"><div class="fbalken"><i style="width:${imKorb / alle * 100}%"></i></div><p>${imKorb === alle ? `${HAKEN}<b>Alles im Korb</b>` : `<b>${imKorb} von ${alle}</b> im Korb`}</p></div>` : '';
     return `<section class="card ekliste zettel">
-      <div class="topbar"><div><h3>${esc(l.name)}</h3><p class="hinweis">${kopf}</p></div>
+      <div class="topbar"><div><h3>${esc(l.name)}</h3>${urlaub || !alle ? `<p class="hinweis">${kopf}</p>` : ''}</div>
         <div class="knopfreihe">
           ${l.punkte.length > 1 ? `<button class="ghost klein" data-act="ek-gang" aria-pressed="${nachGang}">${nachGang ? '✓ ' : ''}Nach Gängen</button>` : ''}
           ${urlaub ? `<button class="ghost klein" data-act="ek-urlaub" data-lid="${l.id}">Personen &amp; Tage</button>` : ''}
           <button class="ghost klein gefahr" data-act="ek-liste-loeschen" data-lid="${l.id}">Löschen</button>
         </div></div>
+      ${korb}
       ${zeilen ? `<ul class="liste ekl">${zeilen}</ul>` : `<p class="hinweis">Noch leer. Unten eintragen, was fehlt.</p>`}
       <div class="ekadd">
         <input id="ek-in-${l.id}" type="text" placeholder="Was brauchst du?" data-ek-add data-lid="${l.id}" autocomplete="off" enterkeyhint="done">
@@ -284,7 +287,14 @@ document.addEventListener('click', e => {
       const name = zutatName(p.name || p.text);
       if (p.an) { if (!S.vorrat.some(v => v.toLowerCase() === name.toLowerCase())) { vorratAdd(name); p.neu = true; } }
       else if (p.neu) { S.vorrat = S.vorrat.filter(v => v !== name); delete p.neu; }   // versehentlich abgehakt
-      speichern(); render(); break;
+      speichern();
+      /* Was abgehakt ist, fliegt in den Vorrat unter „Heute“; der Balken wächst vom alten Stand aus */
+      const alt = document.querySelector(`[data-korb="${lid}"] i`)?.style.width, ziel = document.querySelector('.tabbar [data-tab=heute]');
+      if (p.an && ziel?.offsetParent !== null && !document.body.classList.contains('modus-urlaub')) window.Feinschliff?.bogen(t.querySelector('.box'), ziel, { inhalt: '<span class="flug">✓</span>' });
+      render();
+      const i = document.querySelector(`[data-korb="${lid}"] i`);
+      if (i && alt) { const neu = i.style.width; i.style.transition = 'none'; i.style.width = alt; void i.offsetWidth; i.style.transition = ''; i.style.width = neu; }
+      break;
     }
     case 'ek-menge': {
       const p = l && l.punkte.find(x => x.id === pid); if (!p) break;

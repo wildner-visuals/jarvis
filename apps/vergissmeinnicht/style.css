@@ -189,3 +189,18 @@ button:active:not(:disabled) { scale: .97; }
 .gruppenkopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .gruppenkopf .alle { flex: none; min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; font-size: 13px; opacity: .75; cursor: pointer; text-transform: none; letter-spacing: 0; }
 .haus-offen { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; }
+
+/* ---------- Design-Runde 29.12.2026: Zähler immer im Blick, Nebensachen leiser ---------- */
+.hero:first-child { margin-top: 40px; } /* Titelbild unter Support und Account */
+.stand { position: sticky; top: calc(env(safe-area-inset-top) + 6px); z-index: 20; padding: 12px 16px; box-shadow: 0 8px 18px -14px rgba(44,36,22,.55); }
+.stand .zaehler { font-size: 1.2rem; font-variant-numeric: tabular-nums; } .stand .rest { float: right; margin-top: 4px; font-size: .88rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stand.done-all { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; text-align: left; font-weight: 400; background: color-mix(in srgb, var(--greensoft) 100%, transparent); }
+.stand.done-all b { font-size: 1.2rem; } .stand.done-all span { grid-column: 2; font-size: .9rem; } .stand.done-all .bar { grid-column: 1 / -1; }
+.fertig-haken { grid-row: span 2; width: 46px; height: 46px; padding: 9px; border-radius: 50%; background: var(--green); fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fertig-haken path { stroke-dasharray: 100; } .feier .fertig-haken path { animation: zeichnen .45s ease-out .2s backwards; }
+@keyframes zeichnen { from { stroke-dashoffset: 100; } }
+.menue { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.menue .btn { margin: 0; border: 0; border-radius: 0; background: none; text-align: left; padding: 14px 16px; font-weight: 600; } .menue .btn + .btn { border-top: 1px solid var(--line); }
+.trip { border: 1px solid var(--line); } .trip .bar { height: 8px; }
+.gruppenkopf .alle { border-color: transparent; opacity: 1; color: var(--muted); font-weight: 700; padding: 0 6px; }
+.item.on .name { opacity: .85; }

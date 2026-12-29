@@ -234,7 +234,7 @@ function essenSheet(id) {
       });
       $('#esPlus').onclick = () => { $('#esPosten').insertAdjacentHTML('beforeend', postenZeile(null)); essenVorschau(); };
       essenVorschau();
-      $('#esOk').onclick = () => {
+      $('#esOk').onclick = async () => {
         const ohne = [...document.querySelectorAll('#sheetBody .posten')].find(z => z.querySelector('.pn').value.trim() && !(parseFloat(z.querySelector('.pg').value.replace(',', '.')) > 0));
         if (ohne) { toast('Bei „' + ohne.querySelector('.pn').value.trim() + '“ fehlt die Menge in Gramm.'); ohne.querySelector('.pg').focus(); return; }   // sonst fiele die Zeile still weg
         const posten = [...document.querySelectorAll('#sheetBody .posten')].map(z => ({ name: z.querySelector('.pn').value.trim(), g: parseFloat(z.querySelector('.pg').value.replace(',', '.')) || 0 })).filter(p => p.name && p.g > 0);
@@ -245,7 +245,7 @@ function essenSheet(id) {
         if (!state.essen) state.essen = [];
         if (e) Object.assign(e, daten);
         else state.essen.push({ id: uid(), von: nameVon(window.Cloud && Cloud.user()), ...daten });
-        save(); closeSheet(); renderEssen(); toast('Mahlzeit gespeichert');
+        save(); await gespeichert('#esOk'); closeSheet(); renderEssen(); toast('Mahlzeit gespeichert');
       };
       if ($('#esNochmal')) $('#esNochmal').onclick = () => {
         const neu = { id: uid(), von: nameVon(window.Cloud && Cloud.user()), datum: iso(heute()), zeit, mahlzeit: passend, posten: e.posten.map(p => ({ ...p })) };

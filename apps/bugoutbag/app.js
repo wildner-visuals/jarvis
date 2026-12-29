@@ -176,6 +176,7 @@
     if (!da.length) toast('Noch nichts im Rucksack');
   }
 
+  const HAKEN_BILD = '<svg class="gross-haken" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 24.5l6.5 6.5L33.5 18" pathLength="1"/></svg>';
   function uebersichtHtml() {
     const alle = daten.items;
     const kritisch = alle.map((i) => ({ i, s: status(i) }))
@@ -187,17 +188,19 @@
     const nAlt = kritisch.filter((x) => x.s.key === 'abgelaufen').length;
     const liste = sortiert(alle.filter((i) => i.gruppe === aktiveGruppe));
 
-    let h = `<header class="top"><h1>Bug-Out-Bag</h1><p>Was ist da, was fehlt, was läuft ab.</p></header>
-      <section class="ueberblick">
-        <div><strong>${alle.length}</strong><span>Produkte</span></div>
-        <div class="${sehr ? 'rot' : ''}"><strong>${offen.length}</strong><span>fehlen${sehr ? ` (${sehr} sehr wichtig)` : ''}</span></div>
-        <div class="${nAlt ? 'rot' : kritisch.length ? 'warn' : ''}"><strong>${kritisch.length}</strong><span>prüfen${nAlt ? ` (⚠ ${nAlt} abgelaufen)` : ''}</span></div>
-      </section>`;
-    const b = bereitschaft();
-    if (b != null) h += `<section class="bereit" aria-label="Vorrat zu ${b} Prozent vollständig">
-        <div class="bereit-kopf"><span>Vorrat vollständig</span><strong>${b} %</strong></div>
+    let h = `<header class="top"><h1>Bug-Out-Bag</h1><p>Was ist da, was fehlt, was läuft ab.</p></header>`;
+    // Zuerst die Hauptfrage: Sind wir bereit? Dann, was dafür noch fehlt.
+    const b = bereitschaft(), bereit = b === 100 && !nAlt && !offen.length;
+    if (b != null) h += `<section class="bereit${bereit ? ' fertig' : ''}" aria-label="Vorrat zu ${b} Prozent vollständig">
+        <div class="bereit-kopf">${bereit ? HAKEN_BILD : ''}<div><strong>${bereit ? 'Alles bereit' : `${b} % bereit`}</strong>
+        <span>${bereit ? 'Es fehlt nichts, und nichts ist abgelaufen.' : offen.length ? `Es ${offen.length === 1 ? 'fehlt noch 1 Produkt' : `fehlen noch ${offen.length} Produkte`}${sehr ? `, <b class="rot">${sehr === offen.length ? (sehr === 1 ? 'sehr wichtig' : 'alle sehr wichtig') : `${sehr} davon sehr wichtig`}</b>` : ''}` : 'Die Menge stimmt.'}</span></div></div>
         <div class="bereit-balken${b === 100 ? ' voll' : ''}"><i data-ziel="${b}" style="width:${letzteBereitschaft ?? b}%"></i></div>
         ${nAlt ? `<p class="alt">⚠ Mitgezählt, aber abgelaufen: ${nAlt === 1 ? '1 Produkt' : `${nAlt} Produkte`}</p>` : ''}
+      </section>`;
+    if (alle.length) h += `<section class="ueberblick">
+        <div><strong>${alle.length}</strong><span>${alle.length === 1 ? 'Produkt' : 'Produkte'}</span></div>
+        <div class="${sehr ? 'rot' : ''}"><strong>${offen.length}</strong><span>${offen.length === 1 ? 'fehlt' : 'fehlen'}</span></div>
+        <div class="${nAlt ? 'rot' : kritisch.length ? 'warn' : ''}"><strong>${kritisch.length}</strong><span>prüfen</span></div>
       </section>`;
     if (!alle.length) h += `<div class="leer-gross"><div class="leer-bild" aria-hidden="true">🎒</div><strong>Dein Rucksack ist noch leer</strong><span>Unter „Produkte“ trägst du ein, was du hast. Mit „Vorschläge übernehmen“ bekommst du eine fertige Liste nach BBK.</span><button class="btn primary" data-view="produkte">Zu den Produkten</button></div>`;
     if (!alle.length) return h;
@@ -220,7 +223,8 @@
     if (zieh.length) h += `<p class="tip">Funktioniert es noch, ist es voll, liegt es am Platz?</p><ul class="liste">${zieh.map(zeileUebersicht).join('')}</ul>`;
     // Bei Alarm mitnehmen: feste Liste zum Abhaken, nur auf diesem Gerät
     const alarm = alarmStand(), gepackt = ALARM.filter(([id]) => alarm[id]).length;
-    h += `<h2>Bei Alarm mitnehmen${gepackt ? ` (${gepackt}/${ALARM.length})` : ''}</h2><ul class="liste">${ALARM.map(([id, t]) => `<li class="eintrag"><button type="button" class="haken" data-alarm="${id}" aria-pressed="${!!alarm[id]}"><span>${alarm[id] ? '✓' : '○'}</span> ${esc(t)}</button></li>`).join('')}</ul>`;
+    h += `<h2>Bei Alarm mitnehmen</h2><div class="gepackt${gepackt === ALARM.length ? ' voll' : ''}"><div class="bereit-balken"><i style="width:${gepackt / ALARM.length * 100}%"></i></div>
+      <p>${gepackt === ALARM.length ? `${HAKEN_BILD}<b>Alles gepackt. Ihr könnt los.</b>` : `<b>${gepackt} von ${ALARM.length}</b> gepackt`}</p></div><ul class="liste">${ALARM.map(([id, t]) => `<li class="eintrag${alarm[id] ? ' eingepackt' : ''}"><button type="button" class="haken" data-alarm="${id}" aria-pressed="${!!alarm[id]}"><span aria-hidden="true">${alarm[id] ? '✓' : ''}</span><em>${esc(t)}</em></button></li>`).join('')}</ul>`;
     if (gepackt) h += `<div class="knoepfe"><button class="btn" data-act="alarm-neu">Haken zurücksetzen</button></div>`;
     // Notrufnummern in Deutschland, zum Antippen
     h += `<h2>Notrufnummern</h2><ul class="liste">${NOTRUF.map(([n, t]) => `<li class="eintrag"><a class="notruf" href="tel:${n.replace(/\s/g, '')}"><strong>${esc(n)}</strong> ${esc(t)}</a></li>`).join('')}</ul>`;
@@ -393,6 +397,7 @@
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (form.dataset.fertig) return;   // Häkchen läuft noch, sonst entstünde das Produkt doppelt
       const f = new FormData(form);
       const name = String(f.get('name')).trim();
       if (!name) return;
@@ -415,7 +420,13 @@
       aktiveGruppe = eintrag.gruppe;
       if (item) daten.items = daten.items.map((i) => (i.id === item.id ? eintrag : i));
       else daten.items.push(eintrag);
-      speichern(); zu(); render(); toast('Gespeichert');
+      speichern();
+      // Gespeichert ist schon. Kurzer Haken im Knopf, dann schließen.
+      const weiter = () => { zu(); render(); toast('Gespeichert'); };
+      if (!window.Feinschliff) return weiter();
+      form.dataset.fertig = '1';
+      Feinschliff.ring(form.querySelector('[type=submit]')).haken(200);
+      setTimeout(weiter, 620);
     });
     if (!bearbeiten) form.querySelector('input[name="name"]').focus();
   }
@@ -501,7 +512,12 @@
       const alarm = alarmStand();
       alarm[al.dataset.alarm] = !alarm[al.dataset.alarm];
       localStorage.setItem('bugoutbag.alarm', JSON.stringify(alarm));
-      return render();
+      const alt = app.querySelector('.gepackt i').style.width;
+      render();
+      const i = app.querySelector('.gepackt i'), neu = i.style.width;   // Balken wächst vom alten Stand
+      i.style.transition = 'none'; i.style.width = alt; void i.offsetWidth; i.style.transition = ''; i.style.width = neu;
+      app.querySelector(`[data-alarm="${al.dataset.alarm}"]`)?.focus({ preventScroll: true });
+      return;
     }
     const li = e.target.closest('.eintrag[data-id]');
     if (li && ansicht === 'produkte') formular(daten.items.find((i) => i.id === li.dataset.id));

@@ -1,12 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-balken';
   const TITLE = 'Neu im Finanzrechner';
   const NEWS = [
-    ['Hinweise sichtbar:', 'Meldungen stehen jetzt über dem offenen Fenster.'],
-    ['Übersicht:', 'Sie zeigt auch Zahlen, wenn es nur Buchungen und noch keinen Plan gibt.'],
-    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
+    ['Übersicht:', 'Ein Balken zeigt, wie viel von euren Einnahmen in diesem Monat schon verplant ist.'],
+    ['Budgets:', 'Wird ein Budget knapp, steht das jetzt in Worten dabei.'],
+    ['Sparziele:', 'Beim Einzahlen wächst der Balken. Ist das Ziel erreicht, bekommt ihr einen Haken.'],
   ];
   const KEY = 'finanzrechner.news';   // je App eigen: alle Apps teilen sich dieselbe Adresse
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

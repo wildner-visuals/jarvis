@@ -1,12 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-design';
   const TITLE = 'Neu in der Anouk-App';
   const NEWS = [
-    ['Essen:', 'Die Schätzung zeigt jetzt Kacheln und Balken, mit Komma in den Zahlen.'],
-    ['Ohne Geburtstag:', 'Der Start sagt jetzt, was noch fehlt.'],
-    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
+    ['Start:', 'Ganz oben steht, was diese Woche noch offen ist. Ist alles gemacht, zeichnet sich ein Haken.'],
+    ['Speichern:', 'Der Knopf zeigt kurz einen Haken, bevor das Fenster zugeht.'],
+    ['Ideen:', 'Ist die Liste leer, führt ein Knopf direkt zu den Vorlagen.'],
   ];
   const KEY = 'anouk.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

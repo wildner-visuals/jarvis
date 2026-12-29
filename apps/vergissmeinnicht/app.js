@@ -170,9 +170,9 @@
         ${list.map((t) => { const s = status(t); return `<button class="card trip" data-act="open" data-id="${t.id}">
           <span class="trip-kopf"><b>📍 ${esc(t.place)}</b>${countdown(t)}</span><span class="muted small">${fmt(t.from)} – ${fmt(t.to)} · ${s.text}</span>${hausOffen(t)}
           <div class="bar"><i style="width:${s.all ? s.done / s.all * 100 : 0}%"></i></div></button>`; }).join('')}
-        <button class="btn ghost" data-act="own">⭐ Meine Stammsachen (${data.own.length})</button>
+        <div class="menue"><button class="btn ghost" data-act="own">⭐ Meine Stammsachen (${data.own.length})</button>
         <button class="btn ghost" data-act="lists">🗂️ Alltagslisten (${data.lists.length})</button>
-        <button class="btn ghost" data-act="groups">↕️ Gruppen ordnen</button>
+        <button class="btn ghost" data-act="groups">↕️ Gruppen ordnen</button></div>
         <h2>Sicherung</h2>
         <div class="row"><button class="btn ghost" data-act="export">Exportieren</button><label class="btn ghost" style="margin:12px 0 0">Importieren<input type="file" accept="application/json,.json" id="import" hidden></label></div>
         <p class="muted small" style="margin-top:14px">Deine Listen liegen auf diesem Gerät und in deinem Account. Für das Wetter gehen nur Ort und Zeitraum an Open-Meteo.</p>
@@ -229,24 +229,27 @@
         return `<h2 class="gruppenkopf"><span>${icon} ${esc(title)} · ${n}/${g.length}</span>${alle}</h2>${body}`;
       }).join('');
       const edit = t.items.find((i) => i.id === view.item);
+      // Leere Notiz steht unten, damit die Packliste früher kommt
+      const notizKarte = `<details class="card notiz"${t.notiz ? ' open' : ''}><summary><span>📝 Notiz für die Reise</span></summary><textarea id="tripNotiz" rows="3" placeholder="z. B. Schlüssel beim Nachbarn, Pflanzen gießen">${esc(t.notiz || '')}</textarea></details>`;
 
       return `<button class="back" data-act="home">‹ Alle Reisen</button>
         <header class="hero">${HERO}<div><div class="trip-kopf"><h1>${esc(t.place)}</h1>${countdown(t)}</div><p>${fmt(t.from)} – ${fmt(t.to)} · ${L.tripDays(t.from, t.to)} Tage</p></div></header>
         ${remind ? '<button class="banner btn" data-act="phase" data-phase="back" style="background:var(--yellow);color:#17213a">🌙 Letzte Nacht? Jetzt gegenchecken, ob alles wieder dabei ist.</button>' : ''}
         ${back ? '' : hausKarte(t)}
-        <details class="card notiz"${t.notiz ? ' open' : ''}><summary><span>📝 Notiz für die Reise</span></summary><textarea id="tripNotiz" rows="3" placeholder="z. B. Schlüssel beim Nachbarn, Pflanzen gießen">${esc(t.notiz || '')}</textarea></details>
+        ${t.notiz ? notizKarte : ''}
         ${weather}
         <div class="seg"><button data-act="phase" data-phase="pack" aria-pressed="${!back}">🧳 Packen</button><button data-act="phase" data-phase="back" aria-pressed="${back}">🏠 Rückreise</button></div>
         <div class="seg klein"><button data-act="mode" data-mode="list" aria-pressed="${view.mode !== 'case'}">Liste</button><button data-act="mode" data-mode="case" aria-pressed="${view.mode === 'case'}">Koffer-Ansicht</button></div>
-        <div class="card ${items.length && done === items.length ? 'done-all' : ''}">${items.length && done === items.length
-          ? (back ? '🎉 Alles wieder dabei. Gute Heimreise!' : '🎉 Alles gepackt. Gute Reise!')
+        <div class="card stand ${items.length && done === items.length ? 'done-all' : ''}">${items.length && done === items.length
+          ? '<svg class="fertig-haken" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M5 12.5l4.5 4.5L19 7.5"/></svg>' + (back ? '<b>Alles wieder dabei</b><span>Gute Heimreise!</span>' : `<b>Alles gepackt</b><span>${items.length} Sachen dabei. Gute Reise!</span>`)
           : back && !items.length ? 'Noch nichts als gepackt abgehakt. Erst unter „Packen“ abhaken, was mitkommt.'
-          : `<b>${done} von ${items.length}</b> ${back ? 'wieder drin' : 'gepackt'}`}
+          : `<b class="zaehler">${done} von ${items.length}</b> ${back ? 'wieder drin' : 'gepackt'}<span class="rest">noch ${items.length - done}</span>`}
           <div class="bar"><i style="width:${items.length ? done / items.length * 100 : 0}%"></i></div></div>
         ${view.nurOffen || (items.length > done && done > 0) ? `<button class="link" data-act="offen" aria-pressed="${!!view.nurOffen}">${view.nurOffen ? '👀 Alles zeigen' : '🎯 Nur zeigen, was noch fehlt'}</button>` : ''}
         ${back ? '' : gewichtHtml(t)}
         <button class="link" data-act="groups">↕️ Gruppen ordnen</button>
         ${view.mode === 'case' ? `<div class="suitcase">${groups}</div>` : groups}
+        ${t.notiz ? '' : notizKarte}
         ${edit ? `<div class="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-label="Eintrag ändern"><b>${edit.icon} ${esc(edit.name)}</b>
           <label>Anzahl</label><div class="row stepper"><button class="btn ghost fit" data-act="step" data-by="-1" aria-label="Weniger">−</button><strong>${edit.qty}</strong><button class="btn ghost fit" data-act="step" data-by="1" aria-label="Mehr">＋</button></div>
           <label for="itemCat">Gruppe</label><select id="itemCat">${catOptions(all[edit.cat] ? edit.cat : 'sonst')}</select>
@@ -261,10 +264,10 @@
             <select data-pending="${n}" aria-label="Kategorie">${catOptions(p.cat)}</select><button class="side" data-act="drop" data-n="${n}" aria-label="Verwerfen">${KREUZ}</button></li>`).join('')}</ul>
             <button class="btn" data-act="addPending">${pending.length} hinzufügen</button></div>` : ''}
         </div>
-        <button class="btn ghost" data-act="teilen">📤 Liste als Text teilen</button>
+        <div class="menue"><button class="btn ghost" data-act="teilen">📤 Liste als Text teilen</button>
         <button class="btn ghost" data-act="calendar">⏰ Erinnerung für den letzten Abend in den Kalender</button>
         <button class="btn ghost" data-act="copy">📋 Als Vorlage für neue Reise</button>
-        <button class="btn ghost" data-act="edit">✏️ Reise ändern</button>
+        <button class="btn ghost" data-act="edit">✏️ Reise ändern</button></div>
         <button class="btn danger" data-act="delete">Reise löschen</button>`;
     },
 
@@ -314,7 +317,7 @@
       const sug = L.seasonSuggestions(today(), l.items.map((i) => i.name));
       return `<button class="back" data-act="lists">‹ Alltagslisten</button>
         <h1>${l.icon} ${esc(l.name)}</h1>
-        <div class="card ${l.items.length && n === l.items.length ? 'done-all' : ''}">${l.items.length ? `<b>${n} von ${l.items.length}</b> abgehakt` : 'Noch leer. Unten Sachen eintragen.'}
+        <div class="card stand ${l.items.length && n === l.items.length ? 'done-all' : ''}">${l.items.length ? `${n === l.items.length ? '<svg class="fertig-haken" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}<b class="zaehler">${n} von ${l.items.length}</b> abgehakt` : 'Noch leer. Unten Sachen eintragen.'}
           <div class="bar"><i style="width:${l.items.length ? n / l.items.length * 100 : 0}%"></i></div></div>
         ${l.items.length ? `<ul class="list">${l.items.map((i) => `<li class="item ${i.done ? 'on' : ''}"><button class="tick" data-act="listTick" data-id="${i.id}" aria-pressed="${i.done}"><span class="box">${i.done ? '✓' : ''}</span><span>${i.icon}</span><span class="name">${esc(i.name)}</span></button><button class="side" data-act="listRemove" data-id="${i.id}" aria-label="${esc(i.name)} entfernen">${KREUZ}</button></li>`).join('')}</ul>` : ''}
         ${n ? '<button class="btn ghost" data-act="listReset">Alle Haken zurücksetzen</button>' : ''}
@@ -500,6 +503,9 @@
     save();
   });
 
+  // Punkt fliegt vom Haken zum Zähler (feinschliff.js); ab = Stelle des Hakens vor dem Neuzeichnen
+  const zumStand = (ab) => { const z = app.querySelector('.stand b'); if (z) window.Feinschliff?.bogen({ getBoundingClientRect: () => ab }, z); };
+
   const actions = {
     home: () => go({ page: 'home' }),
     new: () => { draft = newDraft(); go({ page: 'form' }); },
@@ -565,12 +571,13 @@
     phase: (el) => { view.phase = el.dataset.phase; render(); },
     mode: (el) => { view.mode = el.dataset.mode; render(); },
     tick: (el) => {
+      const ab = (el.querySelector('.box') || el).getBoundingClientRect();
       const i = current().items.find((x) => x.id === el.dataset.id);
       if (view.phase === 'back') { i.back = !i.back; i.left = false; }
       else { i.packed = !i.packed; if (!i.packed) i.back = i.left = false; }
       save(); render();
       const neu = app.querySelector(`[data-act="tick"][data-id="${i.id}"]`);
-      if (neu && neu.getAttribute('aria-pressed') === 'true') { neu.classList.add('hit'); if (navigator.vibrate) navigator.vibrate(10); }
+      if (neu && neu.getAttribute('aria-pressed') === 'true') { neu.classList.add('hit'); if (navigator.vibrate) navigator.vibrate(10); zumStand(ab); }
     },
     tickGroup: (el) => {
       const all = cats();

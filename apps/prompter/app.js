@@ -35,6 +35,7 @@ function schaetzen() {
 const STATUS = { offen: 'Nicht eingesprochen', eingesprochen: 'Eingesprochen', erledigt: 'Erledigt' };
 const ZEICHEN = { offen: '', eingesprochen: '🎙', erledigt: '✓' };
 const WEITER = { offen: 'eingesprochen', eingesprochen: 'erledigt', erledigt: 'offen' };
+const DRINGEND = /heute|morgen|fällig/i;
 const STAND = { gesendet: 'Unterwegs zum Mac', laeuft: 'Dein Mac baut das Video', fertig: 'Video mit deiner Stimme ist fertig', fehler: 'Hat nicht geklappt' };
 let texte = [], lage = null, erledigtOffen = false;
 const folgenOffen = new Set();
@@ -43,8 +44,10 @@ try { texte = JSON.parse(localStorage.getItem('prompter.texte') || '[]'); } catc
 function zeile(t) {
   const li = bau('li', 'eintrag ' + t.status), haken = bau('button', 'haken', ZEICHEN[t.status]), auf = bau('button', 'oeffnen');
   haken.setAttribute('aria-label', `${STATUS[t.status]}. Antippen für: ${STATUS[WEITER[t.status]]}`);
-  haken.onclick = () => abhaken(t);
-  auf.append(bau('b', '', kurz(t)), bau('small', '', [!istTeil(t) && t.kanal, 'ca. ' + dauer([t]), t.hinweis].filter(Boolean).join(' · ')), bau('small', 'status', STATUS[t.status]));
+  haken.onclick = () => abhaken(t, haken);
+  auf.append(bau('b', '', kurz(t)), bau('small', '', [!istTeil(t) && t.kanal, 'ca. ' + dauer([t]), !DRINGEND.test(t.hinweis || '') && t.hinweis].filter(Boolean).join(' · ')));
+  if (DRINGEND.test(t.hinweis || '') && t.status === 'offen') auf.append(bau('small', 'dringend', t.hinweis));
+  auf.append(bau('small', 'status', STATUS[t.status]));
   if (t.verarbeitung) auf.append(bau('small', 'stand ' + t.verarbeitung, istTeil(t) && t.verarbeitung === 'laeuft' && t.meldung || STAND[t.verarbeitung] + (t.meldung ? ': ' + t.meldung : '')));
   auf.onclick = () => oeffnen(t);
   li.append(haken, auf);
@@ -74,6 +77,10 @@ function langeFolge({ folge, teile, status }) {
   kopf.append(bau('b', '', teile[0].titel.split(' · Teil ')[0]),
     bau('small', '', [teile[0].kanal, 'ca. ' + dauer(teile), teile[0].hinweis].filter(Boolean).join(' · ')),
     bau('small', 'status', `${teile.length - rest.length} von ${teile.length} Teilen eingesprochen` + (rest.length && rest.length < teile.length ? `, noch ca. ${dauer(rest)}` : '')));
+  // Ein Strich je Teil: man sieht, wie viel noch fehlt
+  const striche = bau('span', 'striche'); striche.setAttribute('aria-hidden', 'true');
+  striche.append(...teile.map((t) => bau('i', rest.includes(t) ? '' : 'da')));
+  kopf.append(striche);
   d.open = folgenOffen.has(folge);
   d.ontoggle = () => { folgenOffen[d.open ? 'add' : 'delete'](folge); };
   ul.append(...teile.map(zeile)); d.append(kopf, ul); li.append(d);
@@ -104,10 +111,23 @@ function zeichnen() {
   if (lage?.art === 'einrichten') teile.push(karte('Datenbank noch nicht eingerichtet', 'Es fehlt noch ein Schritt am Mac: Die Datei supabase-prompter.sql einmal in Supabase einfügen und ausführen. Danach erscheinen hier die Texte. Dein eigenes Skript kannst du unten schon aufnehmen.'));
   else if (lage) teile.push(bau('p', 'hinweis', lage.message + (texte.length ? ' Du siehst den letzten Stand.' : '')));
   const eintraege = buendeln(texte), gruppe = (s) => eintraege.filter((e) => e.status === s);
+  const offen = gruppe('offen'), da = gruppe('eingesprochen').length;
+  if (offen.length || da) {
+    const f = bau('div', 'fort'), balken = bau('div', 'balken'), fuell = bau('i');
+    fuell.style.width = Math.round(da / (offen.length + da) * 100) + '%';
+    balken.append(fuell); f.append(bau('p', 'fort-text', `${da} von ${offen.length + da} eingesprochen`), balken); teile.push(f);
+  }
   for (const [s, titel] of [['offen', 'Zum Einsprechen'], ['eingesprochen', 'Eingesprochen']]) {
     const g = gruppe(s);
     if (!g.length) continue;
     const ul = bau('ul'); ul.append(...g.map((e) => e.li()));
+    // Der nächste Text ist die Hauptaufgabe: größer, mit eigenem Knopf
+    const erster = ul.querySelector('.eintrag');
+    if (s === 'offen' && !g[0].folge && erster) {
+      const los = bau('button', 'gold los', 'Jetzt einsprechen');
+      los.onclick = () => erster.querySelector('.oeffnen').click();
+      erster.classList.add('dran'); erster.append(los);
+    }
     teile.push(bau('h2', '', `${titel} (${g.length})`), ul);
   }
   const fertig = gruppe('erledigt');
@@ -127,9 +147,11 @@ async function laden() {
   } catch (e) { lage = e; }
   if (document.body.dataset.z === 'liste') zeichnen();
 }
-async function abhaken(t) {
-  const alt = t.status;
+async function abhaken(t, knopf) {
+  const alt = t.status, platz = knopf?.getBoundingClientRect();
   t.status = WEITER[alt]; zeichnen();
+  const ziel = document.querySelector('.fort-text');
+  if (alt === 'offen' && platz && ziel && ziel.getBoundingClientRect().top >= 0) window.Feinschliff?.bogen({ getBoundingClientRect: () => platz }, ziel);
   try { await Daten.status(t.id, t.status); lage = null; } catch (e) { t.status = alt; lage = e; zeichnen(); }
 }
 function oeffnen(t) {
@@ -233,10 +255,11 @@ async function mikrofon() {
     .catch(() => navigator.mediaDevices.getUserMedia({ audio: ROH }));
 }
 
-const zeig = (html) => { $('di').innerHTML = html; $('d').showModal(); };
+const HAKEN = '<svg class="fertig-haken" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100"/><path d="M20 33l8 8 16-18" pathLength="100"/></svg>';
+const zeig = (html) => { $('di').innerHTML = html; $('d').showModal(); $('d').scrollTop = 0; };
 const keinMikrofon = () => zeig('<h2>Kein Mikrofon</h2><p>Bitte den Zugriff in den Einstellungen erlauben.</p>');
 $('hilfe').onclick = () => zeig('<h2>So gehts</h2><ol><li>In der Liste stehen die Texte, die du einsprechen sollst. Der Kreis links hakt ab: nicht eingesprochen, eingesprochen, erledigt.</li><li>Externes Mikrofon anschließen und auf 🎙 tippen. Du siehst seinen Namen und deinen Ausschlag, aufgenommen wird dabei nichts.</li><li>Text antippen, dann Aufnehmen. Der Text läuft weiter, solange du sprichst. Ein Tipp auf den Text hält ihn an.</li><li>Versprochen? Den ganzen Satz einfach noch einmal sagen, die letzte Fassung zählt.</li><li>Stopp, anhören, „Aufnahme senden“. Dein Mac baut das Video mit deiner Stimme. Schickst du nichts, bleibt die Fassung mit Thorsten.</li></ol><h2>Lange Folgen</h2><p>„Wie war es wirklich?“ wird nur mit deiner Stimme veröffentlicht. Antippen klappt die Teile auf. Jeden Teil einzeln aufnehmen und senden, danach kommt gleich der nächste. Du kannst jederzeit aufhören und später weitermachen. Passt ein Teil nicht, sprichst du nur diesen neu.</p><h2>Eigenes Skript</h2><p>Unten in der Liste. Mit [Kaffee] vor einem Satz wünschst du dir dieses Bild. Teilen, „In Dateien sichern“, dann iCloud Drive → Daily Vlog → Voiceover.</p>');
-$('neu').onclick = () => zeig('<h2>Neu (24.12.2026)</h2><p>Lange Folgen stehen jetzt in Teilen in der Liste. Du sprichst und sendest jeden Teil einzeln.</p><p>Die App öffnet jetzt mit einer Liste deiner Texte zum Abhaken.</p><p>Mit 🎙 testest du das Mikrofon. Beim Test und beim Sprechen siehst du deine Stimme als Wellenform.</p><p>Der Text wartet, wenn du eine Pause machst (abschaltbar).</p><p>„Aufnahme senden“ schickt deine Stimme an den Mac, der sie in das Video einbaut.</p><p>Ein angeschlossenes Mikrofon (Funk oder USB) wird automatisch genommen.</p><h2>22.12.2026</h2><p>Neues Aussehen, Countdown, Querformat, Bildwünsche in [Klammern] und Sprechzeit.</p>');
+$('neu').onclick = () => zeig('<h2>Neu (29.12.2026)</h2><p>Der nächste Text steht jetzt groß oben, mit eigenem Knopf „Jetzt einsprechen“.</p><p>Ein Balken zeigt, wie viele Texte schon eingesprochen sind, bei langen Folgen ein Strich je Teil.</p><p>Beim Senden dreht sich ein Ring und wird zum Haken, sobald deine Aufnahme angekommen ist.</p><h2>24.12.2026</h2><p>Lange Folgen stehen jetzt in Teilen in der Liste. Du sprichst und sendest jeden Teil einzeln.</p><p>Die App öffnet jetzt mit einer Liste deiner Texte zum Abhaken.</p><p>Mit 🎙 testest du das Mikrofon. Beim Test und beim Sprechen siehst du deine Stimme als Wellenform.</p><p>Der Text wartet, wenn du eine Pause machst (abschaltbar).</p><p>„Aufnahme senden“ schickt deine Stimme an den Mac, der sie in das Video einbaut.</p><p>Ein angeschlossenes Mikrofon (Funk oder USB) wird automatisch genommen.</p>');
 
 /* ---------- Aufnahme ---------- */
 let rec, datei, takt, sperre, uhr, abbruch, pause = false, startet = false, gesichert = true, mikro = '';
@@ -338,10 +361,13 @@ $('auf').onclick = async () => {
 $('senden').onclick = async () => {
   const knopf = $('senden'), t = aktiv;
   knopf.disabled = $('auf').disabled = $('zurliste').disabled = true;
-  knopf.textContent = 'Wird gesendet …';
+  const ring = window.Feinschliff?.ring(knopf);
+  if (!ring) knopf.textContent = 'Wird gesendet …';
+  $('info').textContent = 'Wird gesendet …';
   try {
     await Daten.senden(t.id, datei[0], mikro);
     gesichert = true;
+    await ring?.haken(250);
     // Die Liste kann inzwischen neu geladen sein, dann steht der Text dort als eigener Eintrag
     for (const x of [t, ...texte.filter((x) => x.id === t.id)]) Object.assign(x, { status: 'eingesprochen', verarbeitung: 'gesendet', meldung: '' });
     $('hoeren').pause();
@@ -350,8 +376,9 @@ $('senden').onclick = async () => {
     const weiter = rest.find((x) => teilNr(x) > teilNr(t)) || rest[0];
     if (weiter) { oeffnen(weiter); $('info').textContent = `✓ Teil ${teilNr(t)} gesendet. Weiter mit ${kurz(weiter)}`; }
     else { aktiv = null; zustand('liste'); zeichnen(); laden(); }
-    if (!weiter) zeig(istTeil(t) ? '<h2>Alle Teile gesendet</h2><p>Dein Mac prüft sie und baut dann die lange Folge. Passt ein Teil nicht, steht es in der Liste.</p>' : '<h2>Gesendet</h2><p>Dein Mac holt die Aufnahme und baut sie in das Video ein. Den Stand siehst du in der Liste.</p>');
+    if (!weiter) zeig(istTeil(t) ? HAKEN + '<h2>Alle Teile gesendet</h2><p>Dein Mac prüft sie und baut dann die lange Folge. Passt ein Teil nicht, steht es in der Liste.</p>' : HAKEN + '<h2>Gesendet</h2><p>Dein Mac holt die Aufnahme und baut sie in das Video ein. Den Stand siehst du in der Liste.</p>');
   } catch (e) {
+    await ring?.fehler();
     $('info').textContent = `⚠️ Nicht gesendet: ${e.message} Die Aufnahme ist noch da. Nochmal senden oder teilen.`;
   }
   knopf.disabled = $('auf').disabled = $('zurliste').disabled = false;

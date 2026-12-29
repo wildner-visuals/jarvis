@@ -8,12 +8,20 @@
 <meta name="apple-mobile-web-app-title" content="Lager">
 <meta name="theme-color" content="#1f5c49">
 <title>Lager</title>
+<meta name="description" content="Bestand auf einen Blick: Was ist da, was wird knapp, was muss bestellt werden.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lager">
+<meta property="og:description" content="Bestand auf einen Blick: Was ist da, was wird knapp, was muss bestellt werden.">
+<meta property="og:url" content="https://wildner-visuals.github.io/lager/">
+<meta property="og:image" content="https://wildner-visuals.github.io/lager/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <style>html,body{touch-action:pan-x pan-y}</style>
 <script src="zoomsperre.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
+<script src="feinschliff.js" defer></script>
 <script src="../../zurueck.js" defer></script>
 </head>
 <body>
@@ -26,6 +34,7 @@
 <main>
   <!-- Ausgabe-Ansicht (für alle) -->
   <section id="view-start" class="view active">
+    <div id="lage" class="lage" role="status"></div>
     <input id="search" class="search" type="search" placeholder="Suchen …" aria-label="Suchen">
     <button type="button" id="b-knapp" class="knapp-filter" aria-pressed="false" hidden></button>
     <p id="heute-entnommen" class="hint" hidden></p>

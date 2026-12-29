@@ -1,5 +1,5 @@
 :root {
-  --bg: #FBF6EE; --card: #FFFDF9; --text: #3B2A20; --muted: #75655A; --line: #EADBC6;
+  --bg: #FBF6EE; --card: #FFFDF9; --text: #3B2A20; --muted: #75655A; --line: rgba(150,98,48,.24);
   --accent: #D9714F; --accent-dark: #B85A3C; --soft: #F6E7DA; --sage: #A3A989; --rose: #E8C9BE;
   --ok: #5E7D4A; --warn: #C2452D; --radius: 18px;
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -12,7 +12,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: .2px; }
 
-#app { min-height: 100vh; max-width: 680px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(104px + var(--safe-b)); }
+#app { min-height: 100vh; min-height: 100svh; max-width: 680px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(104px + var(--safe-b)); }
 .top { padding: 6px 4px 14px; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--soft); }
@@ -318,7 +318,7 @@ button.plan-txt { border: 0; background: none; text-align: left; padding: 4px 0;
 form select { -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%) !important; background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50% !important; background-size: 6px 6px !important; background-repeat: no-repeat !important; padding-right: 36px !important; }
 .news-blatt ul { list-style: none; padding: 0; } .news-blatt h2 { font-size: 26px; }
 @media screen and (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --bg: #1B1411; --card: #271D18; --text: #F5EAE0; --muted: #BDAA9B; --line: #40322A; --accent-dark: #F2AD94; --soft: #3A2A22; --rose: #8A5B4A; --ok: #B2D099; --warn: #FF9F88; --feld: #1B1411; }
+  :root { color-scheme: dark; --bg: #1B1411; --card: #271D18; --text: #F5EAE0; --muted: #BDAA9B; --line: rgba(245,214,190,.15); --accent-dark: #F2AD94; --soft: #3A2A22; --rose: #8A5B4A; --ok: #B2D099; --warn: #FF9F88; --feld: #1B1411; }
   #app { background: radial-gradient(900px 500px at 100% -10%, rgba(181, 86, 58, .22), transparent 60%); }
   .tabbar { background: rgba(39, 29, 24, .95); }
   .card.warnung, .plan.liefer { background: #34211A; border-color: #5E3A2D; } .card .plan.liefer { background: none; }
@@ -380,3 +380,18 @@ button:active:not(:disabled) { scale: .97; }
 
 /* Der Support-Knopf gehört nicht auf den Ausdruck */
 @media print { .hh-btn, .hh-back { display: none !important; } }
+
+/* ---------- Gemeinsame Cockpit-Sprache (29. Dezember 2026), gleich in Jarvis, Lou's Cockpit, User-Cockpit und Lougenuss-Cockpit:
+   Ring schließt sich und wird zum Haken, Karten außen 18 px, innen 12 px, Rahmen halbtransparent. Farben bleiben je Cockpit. ---------- */
+.cs-haken { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--ok); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cs-haken circle, .cs-haken path { stroke-dasharray: 1; }
+.cs-haken circle { transform: rotate(-90deg); transform-origin: 12px 12px; animation: cs-zeichnen .32s ease-out both; }
+.cs-haken path { animation: cs-zeichnen .24s .28s ease-out both; }
+.cs-haken.gross { width: 60px; height: 60px; stroke-width: 1.5; }
+@keyframes cs-zeichnen { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .cs-haken circle, .cs-haken path { animation: none; } }
+#toast { display: flex; align-items: center; justify-content: center; gap: 10px; }
+#toast .cs-haken { stroke: currentColor; }
+.geschafft { display: grid; justify-items: center; gap: 10px; padding: 14px 8px 4px; text-align: center; color: var(--muted); font-size: 15px; }
+.geschafft p { margin: 0; }
+@media print { .cs-haken { display: none; } }

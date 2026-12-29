@@ -1,10 +1,11 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-balken';
   const TITLE = 'Neu in Unterstützung';
   const NEWS = [
-    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
+    ['Rate bezahlt:', 'Ist die Rate für den Monat eingetragen, steht das jetzt oben mit Haken.'],
+    ['Fortschritt:', 'Nach einer Rückzahlung wächst der Balken sichtbar weiter. Ist alles zurückgezahlt, steht dort „Geschafft“.'],
   ];
   const KEY = 'unterstuetzung.news';
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

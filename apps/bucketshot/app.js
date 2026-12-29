@@ -253,7 +253,7 @@
         })
       : [h('div', { class: 'leer' }, h('div', { class: 'leer-bild', 'aria-hidden': 'true' }, ico('klappe')), h('strong', {}, 'Noch kein Projekt'), h('span', {}, 'Leg eins an oder lass dir von Claude Shot-Ideen liefern und füge sie über „Import / Export“ ein.'))];
     $app.replaceChildren(kopf,
-      h('div', { class: 'knoepfe' },
+      h('div', { class: 'knoepfe start' },
         h('button', { class: 'btn primary', onclick: () => projektDialog() }, '+ Neues Projekt'),
         h('button', { class: 'btn', onclick: datenDialog }, 'Import / Export'),
         !db.projekte.length && h('button', { class: 'btn', onclick: beispiel }, 'Beispiel laden')),
@@ -270,12 +270,15 @@
       h('h1', {}, p.name),
       h('p', { class: 'sub' }, [p.ort, zeitraum(p), countdown(p), p.mit && 'mit ' + p.mit].filter(Boolean).join(' · ')),
       heuteZeile(p),
-      balken(p, s),
-      h('div', { class: 'zahl' }, s.ges && s.fertig === s.ges ? `Alle ${s.ges} Shots im Kasten` : `${s.fertig} von ${s.ges} im Kasten · ${s.ges - s.fertig} offen`),
-      h('div', { class: 'tabs', role: 'tablist' },
+    );
+    // Stand bleibt beim Scrollen oben stehen; ist alles gedreht, wird daraus der Abschluss
+    const voll = s.ges > 0 && s.fertig === s.ges;
+    const standZeile = h('div', { class: 'stand' + (voll ? ' voll' : '') }, voll && ico('haken'),
+      h('div', { class: 'stand-text' }, h('div', { class: 'zahl' }, voll ? h('b', {}, 'Alles im Kasten') : h('b', {}, `${s.fertig} von ${s.ges} im Kasten`), h('span', {}, voll ? `${s.ges} Shots gedreht` : `${s.ges - s.fertig} offen`)), balken(p, s)));
+    const reiter = h('div', {}, h('div', { class: 'tabs', role: 'tablist' },
         ['shots', 'infos'].map((t) => h('button', { class: 'tab', role: 'tab', 'aria-selected': ansicht.tab === t, onclick: () => { ansicht.tab = t; zeige(); } }, t === 'shots' ? 'Shots' : 'Infos & Ideen'))));
     const inhalt = ansicht.tab === 'shots' ? shotsTab(p) : infosTab(p);
-    $app.replaceChildren(kopf, inhalt);
+    $app.replaceChildren(kopf, standZeile, reiter, inhalt);
   }
 
   // Zieht einen offenen Shot, nie zweimal hintereinander denselben
@@ -427,8 +430,11 @@
   function shotZeile(p, x) {
     const pop = zuletzt === x.id;
     return h('li', { class: 'shot' + (x.fertig ? ' fertig' : '') + (pop ? ' pop' : '') },
-      h('button', { class: 'haken', 'aria-label': (x.fertig ? 'Wieder offen: ' : 'Im Kasten: ') + x.titel, 'aria-pressed': !!x.fertig, onclick: () => {
+      h('button', { class: 'haken', 'aria-label': (x.fertig ? 'Wieder offen: ' : 'Im Kasten: ') + x.titel, 'aria-pressed': !!x.fertig, onclick: (e) => {
+        const ab = e.currentTarget.getBoundingClientRect();
         x.fertig = !x.fertig; zuletzt = x.id; speichern(); zeige();
+        const ziel = $app.querySelector('.stand .zahl b');
+        if (x.fertig && ziel) window.Feinschliff?.bogen({ getBoundingClientRect: () => ab }, ziel); // Punkt fliegt zum Stand
         const s = stand(p); if (x.fertig && s.fertig === s.ges) toast('Alle Shots im Kasten. Starke Arbeit!');
       } }, x.fertig && ico('haken')),
       h('div', { class: 'inhalt', role: 'button', tabindex: '0', onkeydown: (e) => { if (e.key === 'Enter') shotDialog(p, x); }, onclick: () => shotDialog(p, x) },
@@ -511,13 +517,14 @@
       h('div', { class: 'paar' }, lab('Von', f.von), lab('Bis', f.bis)),
       lab('Mit', f.mit), lab('Art (für Shot-Ideen)', f.art), lab('Infos & Ideen', f.infos),
       h('div', { class: 'knoepfe' },
-        h('button', { class: 'btn primary', onclick: () => {
+        h('button', { class: 'btn primary', onclick: async (e) => {
+          const knopf = e.currentTarget; if (knopf.querySelector('.fs-ring')) return;
           const name = f.name.value.trim(); if (!name) { toast('Bitte einen Namen eintragen'); return; }
           if (f.von.value && f.bis.value && f.bis.value < f.von.value) { toast('Das Ende liegt vor dem Anfang'); return; }
           const daten = { name, ort: f.ort.value.trim(), von: f.von.value, bis: f.bis.value, mit: f.mit.value.trim(), art: f.art.value, infos: f.infos.value.trim() };
           if (neu) { const np = { id: id(), shots: [], ...daten }; ergaenzeStandard(np); db.projekte.push(np); ansicht = { projekt: np.id, tab: 'shots', filter: 'alle' }; }
           else Object.assign(p, daten);
-          speichern(); zu(); zeige();
+          speichern(); await window.Feinschliff?.ring(knopf).haken(150); zu(); zeige();
         } }, 'Speichern'),
         h('button', { class: 'btn', onclick: () => zu() }, 'Abbrechen'),
         !neu && h('button', { class: 'btn danger', onclick: () => {

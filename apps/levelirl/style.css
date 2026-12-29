@@ -229,3 +229,27 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 
 /* Lange Namen umbrechen, damit der Rang daneben lesbar bleibt */
 header .rank { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; margin-bottom: 2px; }
+
+/* ---------- Design-Runde 29.12.2026: Neon nur für die Hauptaktion, Limette heißt geschafft ---------- */
+:root { --innen: 14px; }
+.qstand { margin: 0 2px 4px; } .qstand > b { display: block; font-size: 1.15rem; font-weight: 900; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.qfelder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.qfelder i { height: 10px; border-radius: 4px; background: rgba(255,255,255,.13); } .qfelder i:first-child { border-radius: 99px 4px 4px 99px; } .qfelder i:last-child { border-radius: 4px 99px 99px 4px; }
+.qfelder i.an { background: var(--lime); }
+.card.qstand.voll { display: flex; gap: 14px; align-items: center; margin: 0; border-color: rgba(182,255,59,.45); background: linear-gradient(rgba(182,255,59,.1), rgba(182,255,59,.1)), rgba(27,21,60,.94); }
+.qstand.voll svg { width: 54px; flex: none; border-radius: 50%; background: var(--lime); padding: 9px; }
+.qstand.voll path { fill: none; stroke: #0b0820; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; animation: zeichnen .45s ease-out .25s backwards; }
+@keyframes zeichnen { from { stroke-dashoffset: 100; } }
+.qstand.voll b { display: block; font-size: 1.15rem; font-weight: 900; } .qstand.voll span { display: block; margin: 2px 0 10px; font-size: .85rem; color: var(--muted); }
+.card.alle { border-color: rgba(182,255,59,.45); }
+.xpbar i { background: var(--lime); box-shadow: none; }
+.avatar { box-shadow: none; }
+.card.glow { box-shadow: 0 10px 34px -14px rgba(139,92,246,.6); }
+.btn { box-shadow: 0 6px 20px -10px rgba(139,92,246,.6); } .big { box-shadow: 0 8px 26px -12px rgba(255,61,166,.6); }
+.chip.on { background: rgba(139,92,246,.38); color: var(--text); border-color: rgba(167,139,250,.75); }
+nav { border-color: rgba(255,255,255,.1); } nav button.on { background: rgba(255,255,255,.13); }
+.quest .ico, .ziele > div { border-radius: var(--innen); }
+.quest .xp { display: block; margin-top: 4px; line-height: 1.45; }
+.daybar { gap: 2px; background: none; height: 22px; } .daybar i { border-radius: 3px; }
+.bars i { background: var(--cyan); } .bars i.over { background: var(--pink); }
+.card.boss { border-width: 1.5px; box-shadow: none; }

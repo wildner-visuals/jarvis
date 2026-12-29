@@ -4,11 +4,12 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-design';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
-    'Behoben: Hohe Balken im 14-Tage-Diagramm sind richtig abgestuft.',
-    'Behoben: Lange Gründe bleiben in der Karte.',
+    'Unter Fortschritt steht jetzt groß, wie viel du gespart hast.',
+    'Bei der Erholung siehst du sofort, welcher Schritt als Nächstes kommt.',
+    'Hast du den Suchtdruck ausgehalten, zeichnet sich ein Haken. Das Aussehen ist ruhiger, mit einer Leuchtfarbe.',
   ];
   const AUSLOESER = ['Stress', 'Kaffee', 'Pause', 'Langeweile', 'Alkohol', 'Nach dem Essen', 'Gesellschaft', 'Gewohnheit'];
   const TIPPS = [
@@ -345,9 +346,12 @@
   function lustZu() { clearInterval(lustTimer); zu($('sheet-lust')); $('atem').classList.remove('gross'); }
   $('btn-lust').addEventListener('click', lustStart);
   $('lust-zu').addEventListener('click', lustZu);
-  $('lust-ok').addEventListener('click', () => {
-    if ($('sheet-lust').classList.contains('zu')) return;
-    db.lust++; speichern(); lustZu(); toast('Stark! Das war es wert. 💪'); render();
+  $('lust-ok').addEventListener('click', async () => {
+    const knopf = $('lust-ok');
+    if ($('sheet-lust').classList.contains('zu') || knopf.querySelector('.fs-ring')) return;
+    db.lust++; speichern();
+    await window.Feinschliff?.ring(knopf).haken(250);
+    lustZu(); toast('Stark! Das war es wert. 💪'); render();
     // Erfolg sichtbar machen: Ring leuchtet kurz grün auf
     const h = $('hero'); h.classList.remove('stark'); void h.offsetWidth; h.classList.add('stark');
     if (navigator.vibrate) navigator.vibrate([12, 40, 18]);
@@ -448,8 +452,10 @@
   }
   $('btn-plan').addEventListener('click', planOeffnen);
   $('p-abbruch').addEventListener('click', () => zu($('sheet-plan')));
-  $('form-plan').addEventListener('submit', (e) => {
+  $('form-plan').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const knopf = $('form-plan').querySelector('[type=submit]');
+    if (knopf.querySelector('.fs-ring')) return;
     // 0 ist eine gültige Eingabe (Höchstgrenze 0), nur Leeres bekommt den Standard
     const zahl = (id, min, max, std) => { const n = parseInt($(id).value, 10); return Math.max(min, Math.min(max, Number.isFinite(n) ? n : std)); };
     const neuLimit = zahl('p-limit', 0, 200, 10);
@@ -465,9 +471,10 @@
     db.preis = Math.max(0.1, parseFloat(String($('p-preis').value).replace(',', '.')) || 9);
     if (!db.eingerichtet) { db.eingerichtet = true; db.start = dkey(); db.startZeit = Date.now(); }
     speichern();
+    render();
+    await window.Feinschliff?.ring(knopf).haken(150);
     zu($('sheet-plan'));
     toast('Gespeichert');
-    render();
   });
 
   /* ---------- Sichern / Laden ---------- */

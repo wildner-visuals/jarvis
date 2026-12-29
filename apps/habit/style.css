@@ -322,3 +322,33 @@ button:active:not(:disabled) { scale: .97; }
 
 /* Hinter der Uhr bleibt es ruhig, wenn beim Scrollen Inhalt darunter durchläuft (nur als App vom Home-Bildschirm sichtbar) */
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(var(--bg) 60%,transparent);z-index:40;pointer-events:none}
+
+/* ---------- Design-Runde 29.12.2026: ein Akzent, alles andere ruhig ---------- */
+.cta,.lust{background:var(--accent);box-shadow:0 10px 26px -16px var(--accent)}
+.nav.active{background:rgba(255,255,255,.12);color:var(--accent);box-shadow:none}
+.seg button.an{background:rgba(255,255,255,.13);color:var(--text)}
+.bar i,.messer .bar i,.bar-xp i,.wochentage .bar i{background:var(--c,var(--accent));box-shadow:none}
+.ring .fg{filter:none}
+@keyframes zeichnen{from{stroke-dashoffset:100}}
+.ring-haken{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;display:none}
+.ring-card.komplett .ring-haken{display:block;animation:zeichnen .4s ease-out .5s backwards}
+.ring-card.ruhe .ring-haken{display:none}
+.ring-card.komplett{background:rgba(94,242,194,.1);box-shadow:none;border-color:rgba(94,242,194,.4)}
+.ring-card.komplett #ring-pct{background:none;color:var(--accent)}
+.ring-text b{font-size:42px}
+.ring-text span{font-size:15px}
+/* Knöpfe in der Farbe der Routine, aber gedämpft: leuchten soll nur, was geschafft ist */
+.schritte button{border-radius:12px}
+.schritte .plus{background:color-mix(in oklch,var(--c) 24%,transparent);border-color:color-mix(in oklch,var(--c) 45%,transparent);color:var(--text);box-shadow:none}
+.karte.fertig{background:color-mix(in oklch,var(--c) 10%,var(--raised));box-shadow:none}
+.emo{border-radius:14px}
+/* Wochenringe ohne Loch in Hintergrundfarbe */
+.tag .kreis,.woche .tag.ruhe .kreis{background:none}
+.tag .kreis::after{inset:0;background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.13) 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
+.tag.ruhe .kreis::after{background:rgba(196,155,255,.55)}
+.woche .tag.heute .kreis{box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.stat-leer,.rueckblick{background:rgba(255,255,255,.05);border-color:var(--line)}
+.rb-balken i:not(.ruhe,.kommt){background:var(--accent)}
+.leer .cta{margin-top:8px}
+#view-routinen>.cta{margin-top:12px}
+.karte.fertig .info p,.karte.fertig .folge{color:color-mix(in srgb,var(--text) 82%,transparent)}

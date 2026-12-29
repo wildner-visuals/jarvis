@@ -1,11 +1,12 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-design';
   const TITLE = 'Neu im Wochenbild';
   const NEWS = [
-    ['Filter:', 'Man sieht jetzt, dass es noch mehr gibt.'],
-    ['Stimmen:', 'Die Mehrzahl stimmt.'],
+    ['Eure Runde:', 'Felder zeigen, wie viele ihr Foto schon haben. Sind alle dabei, wird es gefeiert.'],
+    ['Einreichen:', 'Der Knopf zeigt einen Haken, danach fliegt ein Punkt zu deiner Serie.'],
+    ['Erfolge:', 'Das nächste Abzeichen ist markiert.'],
   ];
   const KEY = 'wochenbild.news';   // je App eigen: alle Apps teilen sich dieselbe Adresse
   try { if (localStorage.getItem(KEY) === NEWS_ID) return; } catch (e) { return; }

@@ -4,11 +4,12 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-design';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
-    ['Statistik:', 'Die Balken der Wochentage sind wieder zu sehen.'],
-    ['Bearbeiten:', 'Dein eigenes Symbol steht in der Auswahl.'],
+    ['Ruhiger:', 'Nur noch eine Leuchtfarbe, deine Routinen behalten ihre eigenen Farben.'],
+    ['Geschafft:', 'Sind alle Routinen erledigt, zeichnet sich ein Haken in den Ring.'],
+    ['Abhaken:', 'Ein Punkt fliegt zu deinem Tagesstand, die Zahl rollt mit.'],
   ];
   const FARBEN = ['#5ef2c2', '#8f7bff', '#b8ec7c', '#7aa2ff', '#38d6ff', '#c49bff'];
   // Frühere Farben (Rosa, Gelb, Orange) auf die neue Palette umstellen, eins zu eins
@@ -384,7 +385,7 @@
     $('pause').hidden = !pause.length;
     $('pause').textContent = `Heute frei: ${pause.map((r) => `${r.emoji} ${r.name}`).join(', ')}`.replace('Heute', istHeute ? 'Heute' : 'An diesem Tag');
     $('ring-sub').textContent = ruht || ganzFrei ? 'Deine Serie bleibt bestehen' : db.routines.length
-      ? `${fertig} von ${heuteDran.length} Routinen erledigt`
+      ? komplett ? `Alles geschafft${serie() > 1 ? `, ${serie()} Tage in Folge` : ''}` : `${fertig} von ${heuteDran.length} Routinen erledigt`
       : 'Noch nichts angelegt';
 
     // Serie
@@ -501,7 +502,11 @@
     setzen(k, r.id, nv);
     if (nv >= r.ziel && c < r.ziel) toast(`${r.emoji} ${r.name}: geschafft!`);
     if (navigator.vibrate) navigator.vibrate(12);
+    const ab = document.querySelector(`.karte[data-id="${CSS.escape(r.id)}"] [data-act="${r.ziel > 1 && !voll ? 'plus' : 'voll'}"], .karte[data-id="${CSS.escape(r.id)}"] .fertig-btn`)?.getBoundingClientRect();
     render();
+    // Punkt fliegt zum Tagesstand, wenn der zu sehen ist (feinschliff.js)
+    const pct = $('ring-pct').getBoundingClientRect();
+    if (ab && nv >= r.ziel && c < r.ziel && pct.top > 40) window.Feinschliff?.bogen({ getBoundingClientRect: () => ab }, $('ring-pct'));
     // Animation nur für die gerade geänderte Karte
     const karte = document.querySelector(`.karte[data-id="${CSS.escape(r.id)}"]`);
     const geschafft = nv >= r.ziel && c < r.ziel;
@@ -889,8 +894,9 @@
   $('f-abbruch').addEventListener('click', schliesseForm);
   $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) schliesseForm(); });
 
-  $('form').addEventListener('submit', (e) => {
+  $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('f-speichern').querySelector('.fs-ring')) return;
     const name = $('f-name').value.trim();
     if (!name || $('sheet').classList.contains('zu')) return;
     const ziel = Math.max(1, Math.min(10000, parseInt($('f-ziel').value, 10) || 1));
@@ -906,10 +912,12 @@
     } else {
       db.routines.push({ id: uid(), seit: heuteKey(), ...daten });
     }
+    const text = formId ? 'Gespeichert' : 'Routine angelegt';
     speichern();
-    schliesseForm();
-    toast(formId ? 'Gespeichert' : 'Routine angelegt');
     render();
+    await window.Feinschliff?.ring('#f-speichern').haken(150);
+    schliesseForm();
+    toast(text);
   });
 
   $('f-loeschen').addEventListener('click', () => {

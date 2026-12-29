@@ -110,8 +110,8 @@ function vorsorgeSheet(id) {
     };
     // Abgehakt am Termintag, wenn der schon war; liegt das Zeitfenster zurück und fehlt ein Termin, bleibt das Datum offen
     const erledigtAm = () => { const t = $('#vTermin').value; return t && t <= iso(heute()) ? t : s === 'vorbei' ? '1' : iso(heute()); };
-    if ($('#vOk')) $('#vOk').onclick = () => { const war = v.ok; sichern(war ? '' : erledigtAm()); closeSheet(); go(tab, true); toast(war ? v.name + ' ist wieder offen' : v.name + ' abgehakt'); };
-    $('#vSpeichern').onclick = () => { sichern(e.datum || ''); closeSheet(); go(tab, true); toast('Gespeichert'); };
+    if ($('#vOk')) $('#vOk').onclick = async () => { const war = v.ok; sichern(war ? '' : erledigtAm()); if (!war) await gespeichert('#vOk'); closeSheet(); go(tab, true); toast(war ? v.name + ' ist wieder offen' : v.name + ' abgehakt'); };
+    $('#vSpeichern').onclick = async () => { sichern(e.datum || ''); await gespeichert('#vSpeichern'); closeSheet(); go(tab, true); toast('Gespeichert'); };
     if ($('#vKal')) $('#vKal').onclick = () => {
       sichern(e.datum || '');
       const { termin, zeit } = eintrag(id);
@@ -189,13 +189,13 @@ function meilenSheet(id, vorgabe) {
     '<button class="btn primary" id="mOk">Speichern</button>' + (m ? '<button class="btn danger" id="mWeg">Löschen</button>' : '') + '<button class="btn" id="mZu">Abbrechen</button>', () => {
     const zeig = () => { const a = $('#mDatum').value && alterAm($('#mDatum').value); $('#mAlter').textContent = a ? 'Alter: ' + a : ''; };
     $('#mDatum').oninput = zeig; zeig();
-    $('#mOk').onclick = () => {
+    $('#mOk').onclick = async () => {
       const titel = $('#mTitel').value.trim(), datum = $('#mDatum').value;
       if (!titel) { toast('Bitte eintragen, was geklappt hat.'); return; }
       if (!datum || datum > iso(heute()) || (GEBURT && datum < state.geburt)) { toast('Das Datum liegt zwischen Geburt und heute.'); return; }
       const neu = { titel, datum, notiz: $('#mNotiz').value.trim() };
       if (m) Object.assign(m, neu); else state.meilensteine.push({ id: uid(), ...neu });
-      save(); closeSheet(); go(tab, true); toast('Meilenstein gespeichert');
+      save(); await gespeichert('#mOk'); closeSheet(); go(tab, true); toast('Meilenstein gespeichert');
     };
     if (m) $('#mWeg').onclick = () => {
       if (!confirm('Diesen Meilenstein löschen?')) return;

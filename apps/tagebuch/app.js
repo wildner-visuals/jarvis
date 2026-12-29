@@ -164,11 +164,17 @@
     return l.length > 1 ? `<nav class="blaettern" aria-label="Blättern">${knopf(l[i + 1], '← Älter')}${knopf(l[i - 1], 'Neuer →')}</nav>` : '';
   };
 
+  // Kurzer schöner Abschluss nach dem Schreiben
+  const frischHtml = () => {
+    const n = schreibSerie();
+    return `<div class="frisch"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M15 24.5l6.5 6.5L33.5 18" pathLength="1"/></svg><p><b>Festgehalten</b><span>${n > 1 ? `${n} Tage in Folge geschrieben` : 'Schön, dass du dir die Zeit genommen hast'}</span></p></div>`;
+  };
   const pageDetail = () => {
     const e = data.entries.find((x) => x.id === view.id);
     if (!e) { view = { page: 'list' }; return pageList(); }
     return `
       <button type="button" class="zurueck" data-act="tab" data-to="list">← Alle Einträge</button>
+      ${view.frisch ? frischHtml() : ''}
       <article class="card blatt">
         <div class="datum">${esc(datumLang(e.date))}${e.mood ? ' ' + esc(e.mood) : ''}</div>
         ${e.title ? `<h1 class="titel">${esc(e.title)}</h1>` : ''}
@@ -264,14 +270,15 @@
   function wocheStimmungHtml() {
     if (!data.entries.length) return '';
     const heute = L.today();
-    const tage = [];
+    const tage = []; let voll = 0;
     for (let i = 6; i >= 0; i--) {
       const d = new Date(heute + 'T12:00:00'); d.setDate(d.getDate() - i);
       const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       const e = data.entries.filter((x) => x.date === k && x.mood).pop();   // zweiter Eintrag am Tag: die Stimmung zählt trotzdem
-      tage.push(`<span class="wt" title="${esc(datumKopf(k))}">${e && e.mood ? esc(e.mood) : '·'}</span>`);
+      const da = data.entries.some((x) => x.date === k); if (da) voll++;
+      tage.push(`<span class="wt${i ? '' : ' heute'}${da ? ' da' : ''}" title="${esc(datumKopf(k))}"><small>${i ? d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2) : 'heute'}</small><i>${e ? esc(e.mood) : da ? '✓' : ''}</i></span>`);
     }
-    return `<div class="card wochen-stimmung" aria-label="Stimmung der letzten 7 Tage">${tage.join('')}</div>`;
+    return `<div class="card woche"><p><b>Deine Woche</b><span>${voll} von 7 Tagen</span></p><div class="wochen-stimmung" aria-hidden="true">${tage.join('')}</div></div>`;
   }
   const pages = { list: pageList, detail: pageDetail, write: pageWrite, settings: pageSettings, print: pagePrint };
 
@@ -286,7 +293,7 @@
 
   const render = () => { app.classList.remove('rein'); app.innerHTML = pages[view.page](); nav(); letzteStimmung = null; fotosZeigen(); };
   // Seitenwechsel: Inhalt blendet weich ein
-  const go = (page, extra) => { view = Object.assign({ page }, extra); render(); void app.offsetWidth; app.classList.add('rein'); window.scrollTo(0, 0); };
+  const go = (page, extra) => { app.inert = false; view = Object.assign({ page }, extra); render(); void app.offsetWidth; app.classList.add('rein'); window.scrollTo(0, 0); };
 
   /* ---------- Aktionen ---------- */
   const startNeu = () => {
@@ -327,8 +334,13 @@
     if (!save()) { data.entries = JSON.parse(vorher); return; }
     if (neu) draftClear();
     form = null;
-    toast('Gespeichert');
-    go('detail', { id: e.id });
+    // Gespeichert ist schon. Der Haken im Knopf läuft kurz, so lange ist die Seite gesperrt.
+    const knopf = app.querySelector('[data-act="speichern"]');
+    const weiter = () => { app.inert = false; if (view.page === 'write' && !form) go('detail', { id: e.id, frisch: neu }); if (!neu) toast('Gespeichert'); };
+    if (!window.Feinschliff || !knopf) return weiter();
+    app.inert = true;
+    Feinschliff.ring(knopf).haken(200);
+    setTimeout(weiter, 620);
   };
 
   const gesichert = () => { data.settings.gesichert = Date.now(); save(); };

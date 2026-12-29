@@ -214,6 +214,13 @@ function donut(cats) {
 }
 
 /* ---------- Ansichten ---------- */
+/* Wie viel vom Einkommen ist schon weg? Ein Balken sagt das schneller als zwei Beträge. */
+function verplant(c) {
+  if (!(c.inc > 0)) return '';
+  const q = c.exp / c.inc;
+  return `<div class="hbalken" role="img" aria-label="${pctf.format(q)} der Einnahmen verplant"><i style="width:${Math.min(100, Math.max(0, q * 100))}%"></i></div>
+    <div class="htext"><span>${pctf.format(q)} verplant</span><span>${q > 1.0004 ? 'über den Einnahmen' : pctf.format(Math.max(0, 1 - Math.round(q * 100) / 100)) + ' frei'}</span></div>`;
+}
 function viewOverview() {
   if (!state.entries.length && !state.txs.length) return emptyState();
   const m = ui.month, c = calcMonth(m);
@@ -228,7 +235,7 @@ function viewOverview() {
     <div class="row"><span class="small">davon Anteil Gemeinsam (${pctf.format(p.share)})</span><span class="small">${fmt(p.jInc - p.jExp)}</span></div>
     <div class="row"><span class="small">davon Sparen</span><span class="small">${fmt(p.sav)}</span></div></div>`;
   h += '<div class="actions" style="margin:0 0 12px"><button class="btn primary" data-act="newtx">+ Ausgabe buchen</button><button class="btn" data-act="receipt">Beleg einlesen</button></div>';
-  h += `<div class="card haupt"><h2>Haushalt gesamt · ${esc(monthName(m))}</h2><div class="big ${signCls(c.rest)}">${fmt(c.rest)}</div><div class="small mute">${c.hasTx ? 'Prognose inkl. Buchungen · Plan-Rest ' + fmt(c.planRest) : 'Saldo (Einnahmen − Ausgaben)'}</div>
+  h += `<div class="card haupt"><h2>Haushalt gesamt · ${esc(monthName(m))}</h2><div class="big ${signCls(c.rest)}">${fmt(c.rest)}</div><div class="small mute">${c.hasTx ? 'Prognose inkl. Buchungen · Plan-Rest ' + fmt(c.planRest) : 'Saldo (Einnahmen − Ausgaben)'}</div>${verplant(c)}
     <div class="row"><span>Einnahmen</span><span>${fmt(c.inc)}</span></div><div class="row"><span>Ausgaben</span><span>${fmt(-c.exp)}</span></div>
     <div class="row"><span>Sparquote</span><span>${c.inc > 0 ? pctf.format(c.sav / c.inc) : '–'}</span></div>
     <div class="row"><span>Fixkostenquote</span><span>${c.inc > 0 ? pctf.format(c.fix / c.inc) : '–'}</span></div></div>`;
@@ -295,9 +302,10 @@ function budgetsCard(c, withHint) {
   const tage = ui.month === nowMonth() ? abbuchungen(ui.month).letzter - new Date().getDate() + 1 : 0;   // Resttage mit heute
   return '<div class="card"><h2>Budgets · ' + esc(monthName(ui.month)) + '</h2>' + c.budgets.map(b => {
     const p = b.budget > 0 ? Math.min(1, b.spent / b.budget) : (b.spent > 0 ? 1 : 0), over = b.spent > b.budget + 0.004, left = b.budget - b.spent;
-    return `<div style="padding:6px 0"><div class="row"><span style="color:inherit"><b>${esc(b.e.name)}</b> <span class="tag">${esc(personLabel(b.e.person))}</span></span><span class="${over ? 'neg' : ''}">${fmt(b.spent)} / ${fmt(b.budget)}</span></div>
-    <svg viewBox="0 0 100 3" width="100%" height="8" preserveAspectRatio="none" role="img" aria-label="${pctf.format(p)} verbraucht"><rect width="100" height="3" rx="1.5" fill="currentColor" opacity=".15"/><rect width="${p * 100}" height="3" rx="1.5" style="fill:${over ? '#dc2626' : 'var(--accent)'}"/></svg>
-    <div class="small ${over ? 'neg' : 'mute'}">${over ? 'überzogen um ' + fmt(-left) : 'noch ' + fmt(left) + ' frei' + (tage > 1 && left >= 1 ? ' · etwa ' + fmt(left / tage) + ' pro Tag' : '')}</div></div>`;
+    const wort = over ? 'überzogen' : p >= .85 ? 'fast leer' : '';
+    return `<div class="budget${over ? ' over' : wort ? ' knapp' : ''}"><div class="row"><span class="wer"><b>${esc(b.e.name)}</b> <span class="tag">${esc(personLabel(b.e.person))}</span></span><span>${fmt(b.spent)} / ${fmt(b.budget)}</span></div>
+    <div class="bar" role="img" aria-label="${pctf.format(p)} verbraucht"><div style="width:${p * 100}%"></div></div>
+    <div class="small ${over ? 'neg' : 'mute'}">${over ? 'überzogen um ' + fmt(-left) : (wort ? '<b>Fast leer:</b> ' : '') + 'noch ' + fmt(left) + ' frei' + (tage > 1 && left >= 1 ? ' · etwa ' + fmt(left / tage) + ' pro Tag' : '')}</div></div>`;
   }).join('') + '</div>';
 }
 function viewTx() {
@@ -306,7 +314,7 @@ function viewTx() {
   h += budgetsCard(c, true);
   const list = state.txs.filter(t => t.date.slice(0, 7) === m).sort((a, b) => b.date.localeCompare(a.date));
   h += '<div class="card"><h2>Buchungen · ' + esc(monthName(m)) + '</h2>';
-  if (!list.length) h += '<p class="mute">Noch keine Buchungen in diesem Monat. Trage Ausgaben aus dem Laden ein oder lies einen Beleg ein – der Rest wird sofort neu berechnet.</p>';
+  if (!list.length) h += '<div class="leerzeile"><span aria-hidden="true">🧾</span><p><b>Noch nichts gebucht</b><br>Trage eine Ausgabe ein oder lies einen Beleg ein. Der Rest wird sofort neu berechnet.</p></div>';
   let last = '';
   for (const t of list) {
     if (t.date !== last) { last = t.date; h += `<div class="small mute" style="padding-top:8px">${esc(new Date(t.date + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' }))}</div>`; }
@@ -375,12 +383,14 @@ function viewGoals() {
     h += `<div class="row"><span><b>Summe</b></span><span><b>${fmt(sumM)}/Monat · ${fmt(sumM * 12)}/Jahr</b></span></div>`;
   }
   h += '</div><div class="card"><h2>Sparziele</h2>';
-  if (!state.goals.length) h += '<p class="mute">Noch keine Sparziele.</p>';
+  if (!state.goals.length) h += '<div class="leerzeile"><span aria-hidden="true">🌱</span><p><b>Noch kein Sparziel</b><br>Worauf wollt ihr sparen? Lege ein Ziel an und sieh zu, wie der Balken wächst.</p></div>';
   h += state.goals.map(g => {
     const p = g.target > 0 ? Math.min(1, Math.max(0, g.saved / g.target)) : 0;
-    return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><span style="color:inherit"><b>${esc(g.name || '(ohne Namen)')}</b></span><span>${fmt(g.saved)} / ${fmt(g.target)}</span></div>
-    <svg viewBox="0 0 100 3" width="100%" height="10" preserveAspectRatio="none" role="img" aria-label="${pctf.format(p)} erreicht"><rect width="100" height="3" rx="1.5" fill="currentColor" opacity=".15"/><rect width="${p * 100}" height="3" rx="1.5" style="fill:var(--accent)"/></svg>
-    <div class="actions"><span class="small mute" style="align-self:center">${pctf.format(p)} erreicht</span><button class="btn" data-act="deposit" data-id="${esc(g.id)}">+ Einzahlen</button><button class="btn" data-act="goal" data-id="${esc(g.id)}">Bearbeiten</button></div></div>`;
+    const voll = g.target > 0 && g.saved >= g.target;
+    return `<div class="ziel${voll ? ' voll' : ''}" data-ziel="${esc(g.id)}"><div class="row"><span class="wer"><b>${esc(g.name || '(ohne Namen)')}</b></span><span>${fmt(g.saved)} / ${fmt(g.target)}</span></div>
+    <div class="bar" role="img" aria-label="${pctf.format(p)} erreicht"><div style="width:${p * 100}%"></div></div>
+    <p class="zieltext">${voll ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9" pathLength="1"/></svg><b>Geschafft.</b> Das Ziel ist erreicht.' : `<b>${pctf.format(p)}</b> geschafft, noch ${fmt(Math.max(0, g.target - g.saved))}`}</p>
+    <div class="actions"><button class="btn" data-act="deposit" data-id="${esc(g.id)}">+ Einzahlen</button><button class="btn" data-act="goal" data-id="${esc(g.id)}">Bearbeiten</button></div></div>`;
   }).join('');
   return h + '<button class="btn primary block" data-act="goal">Sparziel hinzufügen</button></div>';
 }
@@ -488,6 +498,13 @@ function render() {
 }
 const dlg = $('#dlg');
 function openDialog(html) { if (dlg.contains($('#toast'))) document.body.append($('#toast')); dlg.innerHTML = '<div class="dlg">' + html + '</div>'; if (!dlg.open) dlg.showModal(); }
+/* Kurzer Haken im Knopf, dann erst schließen. Gespeichert ist da schon; die Sperre verhindert doppelte Buchungen. */
+function fertig(id, text, danach) {
+  const f = $('#' + id), k = f && f.querySelector('[type=submit]'), F = window.Feinschliff;
+  const zu = () => { if (dlg.open && f.isConnected) closeDialog(); render(); if (text) toast(text); if (danach) danach(); };
+  if (!F || !k) return zu();
+  f.dataset.fertig = '1'; F.ring(k).haken(200); setTimeout(zu, 620);
+}
 function closeDialog() { if (dlg.open) dlg.close(); }
 
 /* ---------- Dialoge ---------- */
@@ -560,7 +577,7 @@ function submitTx() {
   if (!t) return toast('Bitte Betrag und Datum prüfen.');   // sonst stünde ein leerer Eintrag in den Daten und die App bliebe stehen
   const i = state.txs.findIndex(x => x.id === id);
   if (i >= 0) state.txs[i] = t; else state.txs.push(t);
-  ui.month = date.slice(0, 7); save(); closeDialog(); render(); toast('Gebucht – neu berechnet');
+  ui.month = date.slice(0, 7); save(); fertig('tf', 'Gebucht, neu berechnet');
 }
 function confirmDialog(text, okLabel, onOk) {
   openDialog(`<h2>Bist du sicher?</h2><p>${esc(text)}</p><div class="actions"><button class="btn danger" id="c-ok">${esc(okLabel)}</button><button class="btn" data-act="close">Abbrechen</button></div>`);
@@ -589,7 +606,7 @@ function submitNote() {
   const n = cleanNote({ id: id || uid(), by: old ? old.by : me(), shared: $('#n-shared').checked, title: $('#n-title').value.trim(), body: $('#nbody').value.replace(/\s+$/, ''), updated: new Date().toISOString() });
   const i = state.notes.findIndex(x => x.id === id);
   if (i >= 0) state.notes[i] = n; else state.notes.unshift(n);
-  save(); closeDialog(); render();
+  save(); fertig('nf', 'Gespeichert');
 }
 function sendMsg() {
   const text = $('#mtext').value.trim();
@@ -614,7 +631,7 @@ function submitEntry() {
   if (!e) return toast('Der Betrag ist zu groß.');
   const i = state.entries.findIndex(x => x.id === id);
   if (i >= 0) state.entries[i] = e; else state.entries.push(e);
-  save(); closeDialog(); render(); toast('Gespeichert');
+  save(); fertig('ef', 'Gespeichert');
 }
 function submitGoal() {
   const target = parseAmount($('#g-target').value), saved = parseAmount($('#g-saved').value);
@@ -623,14 +640,20 @@ function submitGoal() {
   const g = cleanGoal({ id: id || uid(), name: $('#g-name').value.trim(), target, saved });
   const i = state.goals.findIndex(x => x.id === id);
   if (i >= 0) state.goals[i] = g; else state.goals.push(g);
-  save(); closeDialog(); render();
+  save(); fertig('gf', 'Gespeichert');
 }
 function submitDeposit() {
   const g = state.goals.find(x => x.id === $('#d-id').value); if (!g) return;
   const v = parseAmount($('#d-amt').value);
   if (isNaN(v)) return toast('Ungültiger Betrag');
   if (round2(g.saved + v) < 0) return toast('So viel ist in diesem Ziel nicht drin.');
-  g.saved = round2(g.saved + v); save(); closeDialog(); render();
+  const alt = g.target > 0 ? Math.min(100, Math.max(0, g.saved / g.target * 100)) : 0, vorher = g.saved >= g.target;
+  g.saved = round2(g.saved + v); save();
+  // Der Balken wächst sichtbar vom alten zum neuen Stand
+  fertig('df', g.target > 0 && g.saved >= g.target && !vorher ? 'Ziel erreicht' : v < 0 ? 'Entnommen' : 'Eingezahlt', () => {
+    const b = document.querySelector(`[data-ziel="${CSS.escape(g.id)}"] .bar>div`); if (!b) return;
+    const neu = b.style.width; b.style.transition = 'none'; b.style.width = alt + '%'; void b.offsetWidth; b.style.transition = ''; b.style.width = neu;
+  });
 }
 // Alle Buchungen als Tabelle (CSV mit Semikolon, Excel-tauglich mit Umlauten)
 function exportCsv() {
@@ -712,6 +735,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('submit', ev => {
   ev.preventDefault();
+  if (ev.target.dataset.fertig) return;
   if (ev.target.id === 'ef') submitEntry(); else if (ev.target.id === 'gf') submitGoal(); else if (ev.target.id === 'df') submitDeposit(); else if (ev.target.id === 'tf') submitTx();
   else if (ev.target.id === 'mf') sendMsg(); else if (ev.target.id === 'nf') submitNote();
 });

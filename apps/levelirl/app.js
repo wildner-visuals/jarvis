@@ -3,10 +3,11 @@
   const L = window.Logic;
   const STORE = 'levelirl.v1';
   // Bei jeder spürbaren Änderung Kennung und Punkte ersetzen (und VERSION in sw.js erhöhen)
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-design';
   const NEWS = [
-    ['Belohnungen:', 'Löschen lässt sich rückgängig machen.'],
-    ['Lesbarer:', 'Lange Namen und Wörter brechen jetzt sauber um und schieben nichts mehr aus dem Bild.'],
+    ['Quests:', 'Drei Felder zeigen, wie viele Tagesquests du schon hast. Beim Abhaken fliegt ein Punkt hinein.'],
+    ['Alle drei geschafft?', 'Dann gibt es einen eigenen Abschluss.'],
+    ['Aufgeräumt:', 'Neon leuchtet nur noch da, wo es drauf ankommt.'],
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -183,7 +184,7 @@
     const min = liveMinutes(), goal = L.goalOn(S.profile, today()), C = 2 * Math.PI * 100;
     const frac = Math.min(1, min / goal);
     const color = min > goal ? '#ff3da6' : frac > .75 ? '#ffb020' : '#22e1ff';
-    const sub = min > goal ? L.fmt(min - goal) + ' über deinem Ziel' : 'noch ' + L.fmt(goal - min) + ' bis zum Limit';
+    const sub = min > goal ? L.fmt(min - goal) + ' über deinem Ziel' : 'noch ' + L.fmt(goal - min).replace(/ /g, '\u00a0') + '<br>bis zum Limit';
     return `<div class="ring ${S.timer ? 'live' : ''}"><svg viewBox="0 0 232 232" aria-hidden="true"><circle class="track" cx="116" cy="116" r="100"/><circle class="val" cx="116" cy="116" r="100" style="color:${color};stroke-dasharray:${C};stroke-dashoffset:${C * (1 - frac)};opacity:${min ? 1 : 0}"/></svg>
       <div><div class="muted small">${S.timer ? 'Session läuft · ' + esc(S.timer.dev) : 'Heute gezockt'}</div><strong id="ring-time">${S.timer ? clock(running()) : L.fmt(min)}</strong><div class="small" style="color:${color}">${S.timer ? 'heute ' + L.fmt(min) : sub}</div></div></div>`;
   }
@@ -191,7 +192,7 @@
   function questCard(q, key, boss) {
     const done = !!(S.quests[key] && S.quests[key][q.id]);
     const sealed = !!S.confirmed[key + '|' + q.id];
-    const seal = sealed ? ' · ✔ bestätigt' : done ? ' · ⏳ wartet auf Eltern' : '';
+    const seal = sealed ? ' · ✔ bestätigt' : done ? '<br>⏳ wartet auf Eltern' : '';
     return `<div class="card quest ${done ? 'done' : ''} ${boss ? 'boss' : ''}"><div class="ico">${q.icon}</div><div class="grow"><h3>${esc(q.title)}</h3>${q.text ? `<p class="small muted">${esc(q.text)}</p>` : ''}<span class="xp">+${q.xp} XP${seal}</span></div>
       <button class="check" data-act="quest" data-id="${q.id}" data-key="${key}" data-xp="${q.xp}" aria-label="${done ? 'Erledigt – zurücknehmen' : 'Als erledigt markieren'}">✓</button></div>`;
   }
@@ -230,7 +231,7 @@
       ${rewardCard()}
       <div class="card tip"><b>🤖</b><div><h2>Dein Coach</h2><p>${esc(L.tip(S, t))}</p></div></div>
       <div class="card"><h2>Dein Tag heute</h2>${dayBar(S.profile, t, liveMinutes())}</div>
-      ${next ? `<h2 style="margin-top:22px">Nächste Quest</h2>${questCard(next, t)}` : '<div class="card center-text">🏆 <b>Alle Quests für heute geschafft!</b></div>'}
+      ${next ? `<h2 style="margin-top:22px">Nächste Quest</h2>${questCard(next, t)}` : '<div class="card center-text alle">🏆 <b>Alle Quests für heute geschafft!</b></div>'}
       <div class="push-platz" data-push-platz></div>`;
   }
 
@@ -238,14 +239,20 @@
     'Lies ein Kapitel in einem Buch.', 'Back oder koch etwas Kleines mit Hilfe.', 'Räum eine Schublade auf und finde einen Schatz.', 'Erfinde eine eigene Superheldin oder einen eigenen Superhelden.',
     'Mach 10 Hampelmänner und 10 Kniebeugen.', 'Schreib jemandem eine Nachricht auf Papier.', 'Lern einen Zaubertrick.', 'Bau eine Höhle aus Decken.'];
   let letzteIdee = '';
+  // Fortschritt der Tagesquests als drei Felder, bei allen dreien ein Abschluss
+  function questStand(done) {
+    const felder = `<div class="qfelder" role="img" aria-label="${done} von 3 geschafft">${[0, 1, 2].map((i) => `<i class="${i < done ? 'an' : ''}"></i>`).join('')}</div>`;
+    if (done < 3) return `<div class="qstand"><b>${done} von 3 geschafft</b>${felder}</div>`;
+    return `<div class="card qstand voll"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M5 12.5l4.5 4.5L19 7.5"/></svg><div class="grow"><b>Alle drei geschafft!</b><span>${S.parent ? 'Lass sie von deinen Eltern bestätigen, dann gibt es XP.' : 'Stark. Morgen warten neue Quests.'}</span>${felder}</div></div>`;
+  }
   function viewQuests() {
     const t = today(), mon = L.monday(t);
     const quests = L.dailyQuests(t, L.minutesOn(S, t));
     const done = quests.filter((q) => S.quests[t] && S.quests[t][q.id]).length, own = L.ownQuests(S, t);
-    return `${header()}${own.length ? `<h2 style="margin-top:22px">🏠 Von deinen Eltern</h2>${own.map((q) => questCard(q, t)).join('')}` : ''}<h2 style="margin-top:22px">Tagesquests · ${done}/3</h2>${quests.map((q) => questCard(q, t)).join('')}
+    return `${header()}${own.length ? `<h2 style="margin-top:22px">🏠 Von deinen Eltern</h2>${own.map((q) => questCard(q, t)).join('')}` : ''}<h2 style="margin-top:22px">Tagesquests</h2>${questStand(done)}${quests.map((q) => questCard(q, t)).join('')}
       <h2 style="margin-top:22px">🐉 Boss der Woche · noch ${7 - L.weekday(t)} ${L.weekday(t) === 6 ? 'Tag' : 'Tage'}</h2>${questCard(L.bossQuest(t), mon, true)}
       ${rewardCard()}
-      <button class="btn" data-act="idee" style="margin-top:14px">🎲 Was mache ich ohne Bildschirm?</button>
+      <button class="btn ghost" data-act="idee" style="margin-top:14px">🎲 Was mache ich ohne Bildschirm?</button>
       ${letzteIdee ? `<div class="card" role="status">${esc(letzteIdee)}</div>` : ''}
       <p class="muted small center-text" style="margin-top:14px">Abhaken, dann bestätigen lassen: Erst dann gibt es XP. Morgen gibt es neue Quests.</p>`;
   }
@@ -563,6 +570,9 @@
       sound([523, 659, 784]); confetti(50);
       const hit = document.querySelector(`.check[data-id="${id}"][data-key="${key}"]`);
       if (hit) hit.classList.add('hit');
+      // Punkt fliegt vom Haken ins gefüllte Feld (feinschliff.js)
+      const feld = [...document.querySelectorAll('.qfelder i.an')].pop();
+      if (hit && feld && key === today() && feld.getBoundingClientRect().top > 60) window.Feinschliff?.bogen(hit, feld);
     },
     report: () => {
       openSheet(`<h3>Dein Wochenbericht</h3><textarea id="f-report" aria-label="Wochenbericht">${esc(reportText())}</textarea><button class="btn" data-act="share">Teilen</button><button class="btn ghost" data-act="close">Doch nicht</button>`);

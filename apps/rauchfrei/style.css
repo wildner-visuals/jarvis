@@ -287,3 +287,30 @@ button:active:not(:disabled) { scale: .97; }
 
 /* Hinter der Uhr bleibt es ruhig, wenn beim Scrollen Inhalt darunter durchläuft (nur als App vom Home-Bildschirm sichtbar) */
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(var(--bg) 60%,transparent);z-index:40;pointer-events:none}
+
+/* ---------- Design-Runde 29.12.2026: ein Akzent, alles andere ruhig ---------- */
+.cta,.lust{background:var(--accent);box-shadow:0 10px 26px -16px var(--accent)}
+.nav.active{background:rgba(255,255,255,.12);color:var(--accent);box-shadow:none}
+.seg button.an{background:rgba(255,255,255,.13);color:var(--text)}
+.bar i,.messer .bar i,.bar-xp i,.wochentage .bar i{background:var(--c,var(--accent));box-shadow:none}
+.ring .fg{filter:none}
+@keyframes zeichnen{from{stroke-dashoffset:100}}
+.ring-haken{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;display:none}
+.hero{background:rgba(255,255,255,.05)}
+.hero-mitte b{font-size:64px}
+.hero-satz{color:var(--text);text-wrap:balance}
+.zig.an{background:rgba(255,255,255,.75);border-color:transparent}
+.risiko{background:rgba(255,255,255,.06);border-color:var(--line)}
+.risiko button{border-radius:10px;background:rgba(255,255,255,.1);border-color:transparent;color:var(--text)}
+.kachel b{white-space:nowrap}
+#k-seit{font-size:clamp(18px,5.6vw,24px);line-height:29px}
+#view-heute .kachel.breit{display:flex;align-items:baseline;gap:10px}
+.log-zeit::before{background:rgba(255,255,255,.4)}
+.log-zeile .log-grund{background:rgba(255,255,255,.08);color:var(--text)}
+/* Fortschritt: das Ersparte ist die Hauptzahl */
+#view-fortschritt .kl .kachel:has(#f-geld){grid-column:1/-1;order:-1;padding:18px;background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.35)}
+#f-geld{font-size:46px!important;color:var(--accent)}
+#view-fortschritt .kl .kachel:has(#f-lust){grid-column:auto}
+.ms.da+.ms:not(.da) b::after,.ms:first-child:not(.da) b::after{content:"als Nächstes";margin-left:8px;padding:2px 9px;border-radius:99px;background:rgba(61,220,151,.16);color:var(--accent);font-size:12px;vertical-align:1px;white-space:nowrap}
+.ms.da+.ms:not(.da) .pkt,.ms:first-child:not(.da) .pkt{border-color:var(--accent)}
+#lust-zu{border-color:transparent;background:none;color:var(--muted)}

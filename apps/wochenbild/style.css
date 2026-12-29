@@ -364,3 +364,27 @@ button:active:not(:disabled) { scale: .97; }
 /* Am Entwurf schaut der fünfte Filter an, damit man sieht: die Reihe geht seitlich weiter */
 .draft .foto-filter { flex-basis: 68px; }
 .draft .foto-filter img { width: 68px; height: 68px; }
+
+/* ---------- Design-Runde 29.12.2026: Aufgabe kürzer, Runde sichtbar, weniger Leuchten ---------- */
+.challenge { padding: 38px 28px 26px; box-shadow: 0 18px 40px -24px var(--tone), inset 0 1px 0 rgb(255 255 255 / .22); }
+.challenge h1 { margin: 14px 0 8px; } .challenge .hint { margin-bottom: 8px; }
+.challenge .link { padding: 0; margin-bottom: 8px; color: #fff; font-weight: 600; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 4px; }
+.days li.today::before { box-shadow: none; outline: 2px solid rgb(255 255 255 / .35); outline-offset: 1px; }
+.hinweis { margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: var(--surface); border: 1px solid rgb(255 255 255 / .1); font-size: 15px; }
+.hinweis.dringend { background: color-mix(in srgb, var(--warn) 14%, var(--surface)); border-color: color-mix(in srgb, var(--warn) 50%, transparent); }
+.hinweis.dringend b { color: var(--warn); }
+.checked .stamp { box-shadow: none; text-shadow: none; } .shot i { box-shadow: none; }
+.checked .btn { background: transparent; border-color: rgb(255 255 255 / .16); }
+.felder { display: flex; gap: 5px; margin: -4px 0 16px; }
+.felder i { flex: 1; height: 8px; border-radius: 3px; background: rgb(255 255 255 / .13); } .felder i.an { background: var(--ok); }
+.felder i:first-child { border-radius: 99px 3px 3px 99px; } .felder i:last-child { border-radius: 3px 99px 99px 3px; }
+.alle-da { margin: 0 0 16px; padding: 14px 18px; border-radius: 16px; background: color-mix(in srgb, var(--ok) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
+.alle-da b { display: block; font: 800 25px/1.1 var(--display); color: var(--ok); } .alle-da span { font-size: 14px; }
+.crew li, .idea-list li, .stats div, .badges li, .draft { border-color: rgb(255 255 255 / .1); }
+.crew li.done { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.badges li.got b { box-shadow: none; } .hero-stat b { text-shadow: none; }
+.badges li.next { border-color: color-mix(in srgb, var(--glanz) 60%, transparent); color: var(--fg); } .badges li.next b { color: var(--glanz); }
+.badges small { font-size: 12px; font-weight: 700; color: var(--glanz); margin-top: -4px; }
+.draft { border-radius: 22px; } .draft .foto-filters { --fs-rand: 12px; margin-inline: -12px; padding-inline: 12px; }
+.primary:disabled:has(.fs-ring) { opacity: 1; }
+.viewer:not(.sheet) .row .btn { white-space: nowrap; }

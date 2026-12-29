@@ -321,3 +321,31 @@ button:active:not(:disabled) { scale: .97; }
 .schritte li.fertig{opacity:.45;text-decoration:line-through}
 #mein-name, #heute-geb-in{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:16px}
 .kindform label{font-size:13px;color:var(--muted)}
+
+
+/* ---------- 29.12.2026: Fortschritt beim Kochen und Einkaufen, ruhigere Rahmen ---------- */
+.card { border-color: color-mix(in srgb, var(--accent) 15%, transparent); }
+.fbalken { height: 10px; padding: 2px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.fbalken i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width .45s cubic-bezier(.2,.8,.25,1); }
+.kochstand { margin: 2px 0 16px; }
+.kochstand p, .korb p { display: flex; align-items: center; gap: 6px; min-height: 28px; margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.kochstand b { color: var(--text); }
+.kochstand.voll b { font: 600 19px/1.2 var(--display); }
+.haken { flex: none; width: 28px; height: 28px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.haken circle { fill: var(--accent); } .haken path { stroke: var(--card); stroke-width: 2.4; stroke-dasharray: 1; animation: kb-haken .4s ease-out .25s both; }
+@keyframes kb-haken { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.schritte li { transition: opacity .25s ease-out; }
+.schritte li.fertig { opacity: .6; }
+.schritte li.fertig::before { content: "✓"; background: var(--accent); color: var(--card); }
+/* Auf dem Zettel in den Papierfarben, auch im Dunkeln */
+.korb { margin: 10px 4px 4px 0; }
+.korb .fbalken { background: #dbe5cd; } .korb .fbalken i { background: #4a7338; }
+.ekliste.zettel .korb p { font: 17px/1.2 "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; color: #55653f; }
+.korb.voll p b { font-size: 21px; color: #3f6b34; }
+.korb .haken circle { fill: #4a7338; } .korb .haken path { stroke: #fffdf3; }
+.ekliste.zettel .ekcheck.an .box { background: #4a7338; border-color: #4a7338; }
+.ekliste.zettel .ekcheck.an .ptext.aus { color: #6b7a5b; }
+.flug { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #4a7338; color: #fff; font: 700 16px/1 system-ui; }
+form[data-fertig] { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .haken path { animation: none; } }
+.ekliste.zettel .ghost { background: #e3ecd6; color: #365c2c; } .ekliste.zettel .ghost.gefahr { color: #a8322d; }
