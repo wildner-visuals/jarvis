@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-29T05:45:00+01:00",
+  "stand": "2026-12-29T12:24:55+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1497,6 +1497,62 @@
           "aufrufe": 0
         },
         {
+          "id": "uF6Hy2p_AZ0",
+          "titel": "USA greifen Kuba an",
+          "datum": "2026-12-28",
+          "zeit": "20:35",
+          "status": "oeffentlich",
+          "aufrufe": 0
+        },
+        {
+          "id": "mgVFHMb2Irg",
+          "titel": "Warum greift Trump an?",
+          "datum": "2026-12-28",
+          "zeit": "20:50",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "rkHuulBbdbg",
+          "titel": "Was heißt das für dich?",
+          "datum": "2026-12-28",
+          "zeit": "21:05",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "7zBLZZ7fXAc",
+          "titel": "Kubas Antwort: Kontakt zu den USA abgebrochen",
+          "datum": "2026-12-28",
+          "zeit": "22:39",
+          "status": "oeffentlich",
+          "aufrufe": 0
+        },
+        {
+          "id": "zstLMFrHCTc",
+          "titel": "Jubel und Wut: So reagiert die Welt auf Kuba",
+          "datum": "2026-12-28",
+          "zeit": "23:15",
+          "status": "oeffentlich",
+          "aufrufe": 0
+        },
+        {
+          "id": "qRg0ABcKxQo",
+          "titel": "Noch nicht fertig? Trumps Warnung an Kuba",
+          "datum": "2026-12-29",
+          "zeit": "02:19",
+          "status": "oeffentlich",
+          "aufrufe": 0
+        },
+        {
+          "id": "wF-JE9_3lg8",
+          "titel": "Gab es die Gefahr aus Kuba? Trump gegen Schumer",
+          "datum": "2026-12-29",
+          "zeit": "03:47",
+          "status": "oeffentlich",
+          "aufrufe": 0
+        },
+        {
           "id": "4434zNLnByw",
           "titel": "1989: Vom Häftling zum Präsidenten: Václav Havel",
           "datum": "2026-12-29",
@@ -1519,69 +1575,6 @@
           "aufrufe": 0
         },
         {
-          "titel": "Eine Kuppel im Feuer: London, 1940",
-          "datum": "2026-12-29",
-          "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "id": "uF6Hy2p_AZ0",
-          "titel": "USA greifen Kuba an",
-          "datum": "2026-12-28",
-          "zeit": "20:35",
-          "status": "oeffentlich",
-          "aufrufe": 0
-        },
-        {
-          "id": "mgVFHMb2Irg",
-          "titel": "Warum greift Trump an?",
-          "datum": "2026-12-28",
-          "zeit": "20:50",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
-          "id": "7zBLZZ7fXAc",
-          "titel": "Kubas Antwort: Kontakt zu den USA abgebrochen",
-          "datum": "2026-12-28",
-          "zeit": "22:39",
-          "status": "oeffentlich",
-          "aufrufe": 0
-        },
-        {
-          "id": "wF-JE9_3lg8",
-          "titel": "Gab es die Gefahr aus Kuba? Trump gegen Schumer",
-          "datum": "2026-12-29",
-          "zeit": "03:47",
-          "status": "oeffentlich",
-          "aufrufe": 0
-        },
-        {
-          "id": "qRg0ABcKxQo",
-          "titel": "Noch nicht fertig? Trumps Warnung an Kuba",
-          "datum": "2026-12-29",
-          "zeit": "02:19",
-          "status": "oeffentlich",
-          "aufrufe": 0
-        },
-        {
-          "id": "zstLMFrHCTc",
-          "titel": "Jubel und Wut: So reagiert die Welt auf Kuba",
-          "datum": "2026-12-28",
-          "zeit": "23:15",
-          "status": "oeffentlich",
-          "aufrufe": 0
-        },
-        {
-          "id": "rkHuulBbdbg",
-          "titel": "Was heißt das für dich?",
-          "datum": "2026-12-28",
-          "zeit": "21:05",
-          "status": "geplant",
-          "aufrufe": 0
-        },
-        {
           "titel": "Die Zinsen essen zuerst (Karikatur)",
           "datum": "2026-12-29",
           "zeit": "17:30",
@@ -1589,9 +1582,23 @@
           "aufrufe": 0
         },
         {
+          "titel": "Eine Kuppel im Feuer: London, 1940",
+          "datum": "2026-12-29",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Bahn: 28.000 Baustellen. Was heißt das für dich?",
           "datum": "2026-12-30",
           "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Serbien: Studenten-Kandidat wird Präsident",
+          "datum": "2026-12-30",
+          "zeit": "13:00",
           "status": "geplant",
           "aufrufe": 0
         }
@@ -2172,7 +2179,8 @@
         }
       ],
       "abos": 2,
-      "stunden28": 0.8
+      "stunden28": 0.8,
+      "hinweis": "Upload-Limit seit 29.12., 30.12. 13:00 noch offen."
     },
     {
       "name": "Clip the World",
