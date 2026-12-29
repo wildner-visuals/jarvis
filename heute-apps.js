@@ -394,7 +394,10 @@
     const k = el('button', { type: 'button', class: 'vk-haken' + (an ? ' an' : ''), 'aria-pressed': String(an) }, [
       el('i', { 'aria-hidden': 'true' }), el('span', null, [el('span', { class: 'vk-text', text }), sub ? el('small', { text: sub }) : null])
     ]);
-    k.addEventListener('click', () => { k.classList.toggle('an', !an); if (!an && navigator.vibrate) navigator.vibrate(10); tun(!an); });
+    k.addEventListener('click', () => {
+      const ziel = !an && k.closest('.vk') && k.closest('.vk').querySelector('.vk-kopf a > *');   // Haken fliegt im Bogen ins App-Symbol
+      if (ziel && window.Feinschliff) Feinschliff.bogen(k.querySelector('i'), ziel, { inhalt: '<b style="display:block;width:16px;height:16px;border-radius:50%;background:' + getComputedStyle(k).getPropertyValue('--c') + '"></b>' });
+      k.classList.toggle('an', !an); if (!an && navigator.vibrate) navigator.vibrate(10); tun(!an); });
     return extra ? el('div', { class: 'vk-zeile' }, [k, extra]) : k;
   }
   const info = (text, wert, art) => el('div', { class: 'vk-info' + (art ? ' ' + art : '') }, [el('span', { text }), el('b', { text: wert })]);

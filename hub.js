@@ -307,14 +307,16 @@
   async function sichtbarkeitSpeichern() {
     const zeilen = Object.values(ENTWURF);
     if (!zeilen.length) return;
-    const k = $('sicht-speichern'); k.disabled = true; k.textContent = 'Speichere …';
+    const k = $('sicht-speichern'); k.disabled = true;
+    const ring = window.Feinschliff ? Feinschliff.ring(k) : null;
     try {
       await H.api('app_sichtbarkeit?on_conflict=app_id', { methode: 'POST', kopf: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: zeilen });
       // Was während des Speicherns umgeschaltet wurde, bleibt als offene Änderung stehen
       zeilen.forEach((z) => { SICHT[z.app_id] = z; if (ENTWURF[z.app_id] === z) delete ENTWURF[z.app_id]; });
       kacheln(); kontenZeichnen();
+      if (ring) await ring.haken(300);
       H.toast('Sichtbarkeit gespeichert. Gilt jetzt in allen Cockpits.', 'ok');
-    } catch (e) { H.toast('Sichtbarkeit nicht gespeichert. Bitte erneut auf Speichern tippen.', 'warn'); }
+    } catch (e) { if (ring) await ring.fehler(); H.toast('Sichtbarkeit nicht gespeichert. Bitte erneut auf Speichern tippen.', 'warn'); }
     sichtKnopf();
   }
   // Drei Reiter (Jarvis, Lu, User), je eine ruhige Liste mit einem Schalter pro App und „Alle an / Alle aus“

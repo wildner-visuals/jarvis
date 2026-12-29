@@ -1,3 +1,9 @@
+## 29.12.2026: Design-Runde (v109)
+- `feinschliff.js` (Vorlage aus `Apps/_gemeinsam/`) eingebaut. Anmelden und „Sichtbarkeit speichern“ zeigen einen Ring, der zum Haken wird; ein Fehler schüttelt den Knopf. Erfolgsmeldungen haben einen gezeichneten Haken. Beim Aktualisieren leuchtet der Bildschirmrand, minimiert bleibt er ruhig. Haken bei eigenen Apps fliegen ins App-Symbol. Warum: Julius wollte das neue Designwissen überall sehen, die Cockpits sollen zusammenpassen.
+- Block „Gemeinsame Cockpit-Sprache“ in `style.css` steht gleich in Lou's Cockpit, User-Cockpit und Lougenuss-Cockpit: bei Änderungen überall anpassen. Karten außen 18 px, Rahmen halbtransparent; Farben bleiben je Cockpit.
+- `lds/index.html`: Anmeldeseite gestaltet (Kopie aus `Apps/LDS-Websites/docs/`).
+- Der Flug der Haken ins App-Symbol wurde nicht einzeln angesehen. Geprüft: Mac (headless Chrome, 390 px, erfundene Daten, Schreibzugriffe gesperrt), keine JS-Fehler. Offen: nicht am iPhone geprüft.
+
 ## Stand 28.12.2026: Kanal-Kalender mit neuer Tagesmenge (v108)
 - Ab 29.12. je Tag 4 Felder je Kanal (8:30, 13:00, 16:00, 19:30), Wildner Visuals 3 (12:00, 16:00, 19:00), „Wie war es wirklich?“ ohne freie Felder. Mehr Videos an einem Tag bekommen ein eigenes Feld. Warum: Julius hat die Menge erhöht und will so viele freie Felder wie geplante Videos. 16:00 liegt in der größten Lücke am Tag.
 - Lo-Fi (8:30, 13:00, 18:00, 19:30) und Blockfunk (12:00, 14:30, 17:00, 19:30) behalten ihre schon genutzten Zeiten.

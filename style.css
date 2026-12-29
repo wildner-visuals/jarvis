@@ -2,7 +2,7 @@
   --bg: #060b16;
   --flaeche: #0d1628;
   --flaeche2: #132038;
-  --linie: #1f3050;
+  --linie: rgba(112,164,226,.2);
   --text: #e6f3ff;
   --leise: #8fa6c4;
   --akzent: #5fd4ff;
@@ -10,7 +10,7 @@
   --gut: #6ee7a8;
   --warn: #ffc857;
   --schlecht: #ff7a7a;
-  --radius: 16px;
+  --radius: 18px; --accent: var(--akzent);
   --abstand: 16px;
   --kopf-bg: #060b16e6; --tabs-bg: #0a1322f2; --rand-stark: #2a5a8a; --meldung-bg: #3a2a0a;
   --auf-akzent: #04101f; --glow: #12305a55; --skelett: #1e3254; --gut-bg: #1d4a36;
@@ -28,7 +28,7 @@
 html, body { margin: 0; background: var(--bg); color: var(--text); touch-action: pan-x pan-y; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-  font-size: 16px; line-height: 1.45; min-height: 100vh;
+  font-size: 16px; line-height: 1.45; min-height: 100vh; min-height: 100svh;
   padding: 0 0 calc(96px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
   background: radial-gradient(900px 500px at 50% -10%, var(--glow), transparent 70%), var(--bg);
@@ -58,7 +58,7 @@ p { text-wrap: pretty; }
 
 /* Anmeldung */
 .ansicht { padding: 0 16px; }
-#login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+#login { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .login-karte { width: 100%; max-width: 380px; text-align: center; }
 .block { display: flex; flex-direction: column; gap: 10px; text-align: left; margin-top: 18px; }
 input, textarea {
@@ -300,7 +300,7 @@ button:active:not(:disabled) { transform: scale(.96); }
 /* ---------- Runde 2 (15.12.2026): Kontrast und Hell/Dunkel ---------- */
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f2f6fb; --flaeche: #ffffff; --flaeche2: #e9f0f9; --linie: #cbd8e8;
+    --bg: #f2f6fb; --flaeche: #ffffff; --flaeche2: #e9f0f9; --linie: rgba(28,72,124,.19);
     --text: #0c1a2e; --leise: #46607f; --akzent: #0b66ad; --akzent2: #1a6fc4;
     --gut: #12704a; --warn: #8a5600; --schlecht: #b01f1f;
     --kopf-bg: #f2f6fbe6; --tabs-bg: #ffffffee; --rand-stark: #7fa6cf; --meldung-bg: #fff1d0;
@@ -994,3 +994,16 @@ body { isolation: isolate; }
 .frage p { margin: 0 0 4px; font-size: 15px; }
 .frage-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .frage-knoepfe .knopf { min-height: 48px; margin: 0; }
+
+/* ---------- Gemeinsame Cockpit-Sprache (29. Dezember 2026), gleich in Jarvis, Lou's Cockpit, User-Cockpit und Lougenuss-Cockpit:
+   Ring schließt sich und wird zum Haken, Karten außen 18 px, innen 12 px, Rahmen halbtransparent. Farben bleiben je Cockpit. ---------- */
+.cs-haken { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--gut); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cs-haken circle, .cs-haken path { stroke-dasharray: 1; }
+.cs-haken circle { transform: rotate(-90deg); transform-origin: 12px 12px; animation: cs-zeichnen .32s ease-out both; }
+.cs-haken path { animation: cs-zeichnen .24s .28s ease-out both; }
+.cs-haken.gross { width: 60px; height: 60px; stroke-width: 1.5; }
+@keyframes cs-zeichnen { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .cs-haken circle, .cs-haken path { animation: none; } }
+.toast.ok::before { content: none; }
+/* Eigene Apps: der frisch gesetzte Haken federt kurz */
+.vk-haken.an i { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent); }

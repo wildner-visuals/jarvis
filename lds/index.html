@@ -1,10 +1,32 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>LDS neu gedacht</title>
-<body style="font:17px system-ui;display:grid;place-items:center;min-height:90vh;margin:0">
-<a href="../" style="position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 4px);padding:12px;color:#555;text-decoration:none">‹ Jarvis</a>
-<form style="display:grid;gap:12px;width:min(300px,85vw)"><h1 style="font-size:22px;margin:0">LDS neu gedacht</h1>
-<input name="name" placeholder="Name" autocomplete="username" autocapitalize="none" required style="font:inherit;padding:12px">
-<input name="passwort" type="password" placeholder="Passwort" autocomplete="current-password" required style="font:inherit;padding:12px">
-<button style="font:inherit;padding:12px">Anmelden</button><p id="m" style="margin:0"></p></form>
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#12181b" media="(prefers-color-scheme:dark)">
+<style>
+:root{--bg:#f3f1ec;--flaeche:#fff;--text:#1a2529;--leise:#56656b;--akzent:#0d6b70;--auf:#fff;--rand:rgba(26,60,66,.2);--schlecht:#a3271f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12181b;--flaeche:#1b2428;--text:#eef4f4;--leise:#a2b3b7;--akzent:#5cc7c4;--auf:#062122;--rand:rgba(180,220,224,.18);--schlecht:#ff9d92;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:72px 20px 32px;background:radial-gradient(520px 340px at 50% 18%,color-mix(in oklch,var(--akzent) 13%,transparent),transparent 75%),var(--bg);color:var(--text);font:17px/1.45 system-ui,sans-serif}
+.zurueck{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 4px);padding:12px;color:var(--akzent);font-weight:600;text-decoration:none}
+form{display:grid;gap:14px;width:min(360px,100%);padding:26px;border-radius:26px;border:1px solid var(--rand);background:var(--flaeche);box-shadow:0 24px 50px -30px color-mix(in oklch,var(--akzent) 60%,transparent);animation:rein .35s ease-out both}
+.pin{width:44px;height:44px;margin-left:-8px;fill:none;stroke:var(--akzent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.3px;margin:0 0 4px}
+label{display:grid;gap:6px;font-size:15px;font-weight:600;color:var(--leise)}
+input{font:400 17px/1.3 system-ui,sans-serif;width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--rand);background:var(--bg);color:var(--text)}
+button{position:relative;font:700 17px/1.2 system-ui,sans-serif;min-height:52px;margin-top:4px;border:0;border-radius:12px;background:var(--akzent);color:var(--auf);cursor:pointer;white-space:nowrap;transition:transform .15s}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+#m{margin:0;min-height:1.45em;font-weight:600;color:var(--leise)}#m.f{color:var(--schlecht)}
+.laedt span{visibility:hidden}
+.laedt::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:dreh .8s linear infinite}
+@keyframes dreh{to{transform:rotate(1turn)}}
+@keyframes rein{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){form{animation:none}.laedt::after{animation-duration:2.4s}}
+</style>
+<body>
+<a href="../" class="zurueck">‹ Jarvis</a>
+<form><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h1>LDS neu gedacht</h1>
+<label>Name<input name="name" autocomplete="username" autocapitalize="none" required></label>
+<label>Passwort<input name="passwort" type="password" autocomplete="current-password" required></label>
+<button><span>Anmelden</span></button><p id="m" role="status"></p></form>
 <script>
 const URL_DB = 'https://xgutbeabqmyvmvlgqlwu.supabase.co', KEY = 'sb_publishable_AJ5SF86hpWuw_oCHhPSEuA_ah-OVcik';
 const f = document.querySelector('form'), m = document.querySelector('#m');
@@ -23,14 +45,18 @@ try {
   const s = JSON.parse(localStorage.getItem('jarvis.sitzung.v1'));
   if (s && s.ablauf - Date.now() > 30000) zeigen(s.access).catch(() => {});
 } catch {}
+const knopf = f.querySelector('button');
+const sagen = t => { m.className = 'f'; m.textContent = t; };
 f.onsubmit = async e => {
   e.preventDefault();
-  if (f.elements.name.value.trim().toLowerCase() !== 'pan') return m.textContent = 'Unbekannter Name.';
-  m.textContent = 'Einen Moment …';
+  if (knopf.disabled) return;
+  if (f.elements.name.value.trim().toLowerCase() !== 'pan') return sagen('Unbekannter Name.');
+  m.className = ''; m.textContent = 'Einen Moment …'; knopf.disabled = true; knopf.className = 'laedt';
   try {
     const a = await fetch(URL_DB + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'pan@haushalt.local', password: f.elements.passwort.value }) });
-    if (!a.ok) return m.textContent = 'Name oder Passwort stimmt nicht.';
-    if (!await zeigen((await a.json()).access_token)) m.textContent = 'Die Karte ist noch nicht hochgeladen.';
-  } catch { m.textContent = 'Keine Verbindung.'; }
+    if (!a.ok) return sagen('Name oder Passwort stimmt nicht.');
+    if (!await zeigen((await a.json()).access_token)) sagen('Die Karte ist noch nicht hochgeladen.');
+  } catch { sagen('Keine Verbindung.'); }
+  finally { knopf.disabled = false; knopf.className = ''; }
 };
 </script></body></html>

@@ -43,8 +43,11 @@
   /* Kurze Rückmeldung unten: art = ok | info | warn | fehler */
   let toastTimer = null;
   // aktion (optional): { text: 'Rückgängig', tun: function }
+  const HAKEN = '<svg class="cs-haken" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M7.4 12.5l3.1 3.1 6.1-6.7" pathLength="1"/></svg>';
   function toast(text, art, aktion) {
     const t = $('toast');
+    t.querySelectorAll('.cs-haken').forEach((h) => h.remove());
+    if (art === 'ok') t.insertAdjacentHTML('afterbegin', HAKEN);
     const knopf = $('toast-aktion');
     $('toast-text').textContent = text;
     t.className = 'toast ' + (art || 'info');
@@ -93,8 +96,9 @@
     ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
     ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
   ];
-  const NEWS_ID = '2026-12-25-feinschliff';
+  const NEWS_ID = '2026-12-29-design';
   const NEWS = [
+    ['Schöner in Bewegung:', 'Beim Anmelden und Speichern schließt sich ein Ring zum Haken, Karten kommen nacheinander, Zahlen rollen. Beim Aktualisieren leuchtet der Bildschirmrand. Ein Haken bei deinen Apps fliegt ins App-Symbol.'],
     ['Feinschliff:', 'Hilfe öffnet oben, lange Namen passen, Kanäle und LDS haben einen Rückweg, und beim Anmelden siehst du, dass etwas passiert.'],
     ['Fragen an dich:', 'Wenn eine Claude-Sitzung etwas wissen will, steht es oben auf Heute. Aufklappen, Ja oder Nein tippen, fertig.'],
     ['Mac nur auf Anfrage:', 'Frische Daten kommen beim Öffnen und über ↻. Der Chat ist ausgeschaltet, Ideen kommen weiter an.'],
@@ -840,7 +844,8 @@
     const eingabe = $('name').value.trim().toLowerCase();
     const konto = eingabe.includes('@') ? eingabe : KONTEN[eingabe];
     if (!konto) { $('login-fehler').textContent = 'Unbekannter Name.'; return; }
-    absenden.disabled = true; absenden.textContent = 'Anmelden …';
+    absenden.disabled = true;
+    const ring = window.Feinschliff ? Feinschliff.ring(absenden) : null;   // Ladering, wird bei Erfolg zum Haken
     try {
       const passwort = $('passwort').value;
       const d = await authRuf('/token?grant_type=password', { email: konto, password: passwort });
@@ -848,12 +853,14 @@
       if (!d.access_token) throw new Error('Keine Sitzung erhalten.');
       if (!(await istPan(d.access_token))) throw new Error(NUR_PAN);
       sitzungSpeichern(d);
+      if (ring) await ring.haken(150);
       ansichtApp();
       toast('Angemeldet.', 'ok');
     } catch (err) {
       $('login-fehler').textContent = /invalid login/i.test(err.message) ? 'E-Mail oder Passwort stimmt nicht.'
         : err instanceof TypeError ? 'Keine Verbindung. Bitte noch einmal versuchen.' : err.message;
-    } finally { absenden.disabled = false; absenden.textContent = 'Anmelden'; }
+      if (ring) await ring.fehler();
+    } finally { absenden.disabled = false; }
   });
 
   function abmeldenFragen() { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); }
@@ -941,6 +948,7 @@
   }
   function klappen(zu) {
     klein = zu;
+    if (window.Feinschliff) Feinschliff.leuchten(!zu && $('neu-laden').disabled);   // minimiert: Rand bleibt ruhig
     $('aktual-stand').hidden = zu;
     $('aktual-mini').hidden = !zu;
   }
@@ -977,6 +985,7 @@
     const k = $('neu-laden');
     k.classList.add('busy'); k.disabled = true;
     klein = false;
+    if (window.Feinschliff) Feinschliff.leuchten(true);   // Rand glüht, solange der Mac arbeitet
     let r = null, ergebnis = null, grund = '';
     try {
       // Erst den Mac bitten, frisch zu holen. Klappt das nicht, nur neu laden.
@@ -987,7 +996,7 @@
       } catch (e) { grund = e.message; }
       r = await datenLaden();
       if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
-    } finally { k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
+    } finally { if (window.Feinschliff) Feinschliff.leuchten(false); k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
     if (ergebnis) setTimeout(verbergeAktualisieren, 6000);   // auch bei „fehler“, sonst zählt die Anzeige weiter
     if (!ergebnis) verbergeAktualisieren();   // keine Antwort: keine Anzeige, die endlos weiterzählt
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
@@ -1358,7 +1367,7 @@
     $('karten-erledigt').disabled = leerDeck;
     $('karten-vorlesen').hidden = leerDeck;
     if (leerDeck) {
-      bu.replaceChildren(el('div', { class: 'karte-karte leer-karte' }, [el('div', { class: 'gross-haken', text: '✓', 'aria-hidden': 'true' }), el('h2', { text: 'Alles durchgelesen' }), el('p', { class: 'leise', text: 'Keine offenen Sitzungen mehr. Schließen oder oben links zurück.' })]));
+      bu.replaceChildren(el('div', { class: 'karte-karte leer-karte' }, [(() => { const h = el('div', { class: 'gross-haken', 'aria-hidden': 'true' }); h.innerHTML = HAKEN; return h; })(), el('h2', { text: 'Alles durchgelesen' }), el('p', { class: 'leise', text: 'Keine offenen Sitzungen mehr. Schließen oder oben links zurück.' })]));
       return;
     }
     const k = el('div', { class: 'karte-karte' + (richtung ? ' ' + richtung : '') }, sitzungInhalt(deck[pos]));
