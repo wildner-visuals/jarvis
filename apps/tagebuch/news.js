@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-woche';
+  const NEWS_ID = '2026-12-29-account';
   const TITLE = 'Neu im Tagebuch';
   const NEWS = [
+    ['Dein Account:', 'Der Text liegt jetzt in deinem Account in der Cloud, du kommst mit dem Account-Code auf jedem Gerät hinein. Fotos bleiben auf diesem Gerät.'],
     ['Deine Woche:', 'Oben siehst du mit Wochentagen, wann du geschrieben hast und wie es dir ging.'],
     ['Festgehalten:', 'Nach dem Schreiben gibt es einen kleinen Abschluss mit deiner Serie.'],
   ];

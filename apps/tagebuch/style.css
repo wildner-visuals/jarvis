@@ -206,3 +206,5 @@ button:active:not(:disabled) { scale: .97; }
 .frisch span { font: .92rem system-ui, -apple-system, sans-serif; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .frisch path { animation: none; } }
 @media print { .woche, .frisch { display: none; } }
+/* Anmelde-Tor in Pflaume (die helle theme-color wäre dort unlesbar) */
+html:root { --tor: #6d3f63; }

@@ -2,7 +2,13 @@
   'use strict';
   const L = globalThis.Logic;
   const KEY = 'tagebuch.v1';
-  const DRAFT = 'tagebuch.entwurf';   // angefangener, noch nicht gespeicherter Eintrag
+  // Angefangener, noch nicht gespeicherter Eintrag: je Account getrennt, sonst sähe ihn der nächste Account auf diesem Gerät
+  const KONTO = localStorage.getItem('gruppe.tagebuch.aktiv');
+  const DRAFT = 'tagebuch.entwurf' + (KONTO ? '.' + KONTO : '');
+  if (KONTO) try {
+    const alt = localStorage.getItem('tagebuch.entwurf');   // von vor dem Account
+    if (alt) { if (!localStorage.getItem(DRAFT)) localStorage.setItem(DRAFT, alt); localStorage.removeItem('tagebuch.entwurf'); }
+  } catch (e) { /* Entwurf bleibt, wo er ist */ }
   const app = document.getElementById('app');
   const SIZES = [['klein', 'Klein'], ['normal', 'Normal'], ['gross', 'Groß']];
 
@@ -46,6 +52,7 @@
   let search = '';
   let stimmungFilter = ''; // Filter nach Stimmung (Emoji), leer = alle
   let form = null;               // Formular beim Schreiben oder Bearbeiten
+  window.gruppeBeschaeftigt = () => !!form || !!geparkt;   // Angefangenes (auch Fotos) nicht durch einen Abgleich verwerfen (gruppe.js)
   const blank = () => ({ id: null, date: L.today(), title: '', text: '', mood: '', frage: 0 });
 
   // beim Bearbeiten: wurde etwas geändert, das beim Verlassen verloren ginge?
@@ -149,7 +156,7 @@
     <h1>Tagebuch</h1>
     <p class="sub">${[anzahlText(data.entries.length) || 'Dein Tagebuch ist noch leer', schreibSerie() > 1 ? `${schreibSerie()} Tage in Folge geschrieben` : ''].filter(Boolean).join(' · ')}</p>
     ${!search && entwurfOffen() ? `<button type="button" class="card hinweis" data-act="tab" data-to="write"><b>Angefangener Eintrag</b><span>Weiterschreiben →</span></button>` : ''}
-    ${!search && sicherungFaellig() ? '<button type="button" class="card hinweis" data-act="tab" data-to="settings"><b>Zeit für eine Sicherung</b><span>Die Einträge liegen nur auf diesem Gerät →</span></button>' : ''}
+    ${!search && sicherungFaellig() ? '<button type="button" class="card hinweis" data-act="tab" data-to="settings"><b>Zeit für eine Sicherung</b><span>Deine Fotos liegen nur auf diesem Gerät →</span></button>' : ''}
     ${wocheStimmungHtml()}
     ${rueckblickHtml()}
     ${jahrHtml()}
@@ -225,7 +232,7 @@
       `<button type="button" class="chip" data-act="groesse" data-wert="${k}" aria-pressed="${data.settings.size === k}">${l}</button>`).join('')}</div>
     <h2>Sicherung</h2>
     <div class="card karte">
-      <p class="muted small">Die Einträge liegen nur auf diesem Gerät. Speichere ab und zu eine Sicherung und bewahre sie woanders auf.</p>
+      <p class="muted small">Der Text liegt in deinem Account in der Cloud. Fotos bleiben nur auf diesem Gerät. Eine Sicherung enthält beides.</p>
       <button type="button" class="btn" data-act="exportieren">Sicherung speichern (${data.entries.length} ${data.entries.length === 1 ? 'Eintrag' : 'Einträge'})</button>
       <button type="button" class="btn ghost" data-act="importieren">Sicherung laden</button>
     </div>
@@ -461,12 +468,14 @@
         return document.getElementById('datei').click();
       case 'alleLoeschen': {
         if (!data.entries.length) return toast('Es gibt nichts zu löschen.');
-        if (!confirm(`Wirklich alle ${data.entries.length} Einträge löschen?`)) return;
+        if (!confirm(`Wirklich alle ${data.entries.length} Einträge löschen, auch im Account?`)) return;
         if (!confirm('Das lässt sich nicht rückgängig machen. Ganz sicher?')) return;
+        const weg = data.entries;
         data.entries = [];
         save();
         draftClear(); form = null;
-        F.leeren().catch(() => {});
+        // nur die Fotos dieses Accounts, andere Accounts auf dem Gerät behalten ihre
+        weg.forEach((e) => { if (e.foto) F.weg(e.id).catch(() => {}); });
         toast('Alle Einträge gelöscht');
         return go('settings');
       }
