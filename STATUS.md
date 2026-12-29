@@ -1,4 +1,4 @@
-## 29.12.2026: Daily Prompter übernommen (v111)
+## 29.12.2026: Daily Prompter übernommen (v111, v112: prompter-v18)
 - Kopie mit Technik-Runden (prompter-v17): Tempo als Zahl, Wischen beim Aufnehmen, große Aufnahmezeit, Ton auf Lautsprecher, Aufnahme bleibt gespeichert. Einzelheiten in `Apps/Daily-Prompter/STATUS.md`. Nicht am iPhone geprüft.
 
 ## 29.12.2026: Design-Runde (v109)
