@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-29T12:24:55+01:00",
+  "stand": "2026-12-29T16:56:10+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1599,6 +1599,20 @@
           "titel": "Serbien: Studenten-Kandidat wird Präsident",
           "datum": "2026-12-30",
           "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Staat gibt beim Sparen Geld dazu: Was heißt das für dich?",
+          "datum": "2026-12-30",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Russische Rakete über Finnland: Was Putin dazu sagt",
+          "datum": "2026-12-30",
+          "zeit": "19:30",
           "status": "geplant",
           "aufrufe": 0
         }
