@@ -28,14 +28,28 @@ dialog li{margin:8px 0}
 dialog button{width:100%;margin-top:8px}
 
 /* Aufnahme: nur Text, Tempo und Stopp */
-body[data-z=laeuft] header,body[data-z=countdown] header,body[data-z=laeuft] #regler label+label,body[data-z=countdown] #regler{display:none}
-#lauf{overflow:hidden;white-space:pre-wrap;padding:30% 18px 100% 34px;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
+body[data-z=laeuft] header,body[data-z=countdown] header,body[data-z=laeuft] #regler>label,body[data-z=countdown] #regler,body[data-z=laeuft] #info,body[data-z=countdown] #info,body[data-z=laeuft] #folgen,body[data-z=countdown] #folgen{display:none}
+.rand{display:none}
+body[data-z=laeuft] .rand,body[data-z=countdown] .rand{display:block}
+.rand.oben{height:30cqh}
+.rand.unten{height:70cqh}
+#zeit{display:flex;align-items:baseline;gap:10px;padding:8px 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#zeituhr{font-size:34px;font-weight:800;line-height:1.1}
+#zeituhr::before{content:"●";color:var(--rot);font-size:18px;margin-right:8px;vertical-align:4px}
+#zeitsoll{color:var(--leise);font-size:15px}
+#zeitstand{margin-left:auto;color:var(--gold);font-size:14px;font-weight:600}
+body:has(#jarvis-zurueck) #zeit{padding-top:4px}
+#regler{flex-wrap:wrap;row-gap:8px}
+.tempo{flex:1 0 100%}
+.tempo label b{color:var(--text);font-size:16px;font-variant-numeric:tabular-nums}
+.tempo>div{display:flex;gap:10px;align-items:center}
+.tempo input{flex:1;min-width:0}
+.tempo button{flex:0 0 52px;padding:0;font-size:24px;line-height:1}
+#tonhilfe{margin:-4px 4px 12px;font-size:13px;color:var(--leise)}
+main{container-type:size}
+#lauf{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;white-space:pre-wrap;padding:0 18px 0 34px;min-height:0;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
 #marke{position:absolute;left:8px;top:calc(30% + 4px);border:9px solid transparent;border-left-color:var(--gold);pointer-events:none}
 #zahl{position:absolute;inset:0;display:grid;place-items:center;font-size:140px;font-weight:800;color:var(--gold);background:#0b0b0ed9;border-radius:20px}
-#info b{color:var(--rot);white-space:nowrap;font-variant-numeric:tabular-nums}
-/* Beim Aufnehmen bleibt die Zeile mit dem Titel einzeilig, der Platz gehört dem Text */
-body[data-z=laeuft] #info{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body[data-z=laeuft] #info b{margin-right:8px}
 body[data-z=laeuft] #auf,body[data-z=countdown] #auf{background:var(--karte);border-color:var(--rot)}
 body[data-z=laeuft] #auf i,body[data-z=countdown] #auf i{background:var(--rot);border-radius:4px}
 /* Prüfen: Senden ist die Hauptaktion */
@@ -53,6 +67,10 @@ audio{height:44px}
   #info{grid-column:2;grid-row:2;align-self:end}
   footer{grid-column:2;grid-row:3}
   #regler{flex-direction:column;gap:6px}
+  .tempo{flex:none}
+  .tempo button{min-height:36px;flex-basis:40px}
+  #zeit{grid-column:2;grid-row:1;flex-wrap:wrap}
+  #zeitstand{margin-left:0;width:100%}
   h1{font-size:15px}
   #zahl{font-size:100px}
   #knoepfe{flex-direction:column}

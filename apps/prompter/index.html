@@ -26,6 +26,11 @@
   <button id="neu" class="rund" aria-label="Neuigkeiten">✦</button>
   <button id="hilfe" class="rund" aria-label="Hilfe">?</button>
 </header>
+<div id="zeit" hidden>
+  <b id="zeituhr">0:00</b>
+  <span id="zeitsoll"></span>
+  <span id="zeitstand" aria-live="polite"></span>
+</div>
 <main>
   <section id="liste" aria-live="polite"></section>
   <textarea id="text" aria-label="Skript" placeholder="Dein Skript für heute …&#10;&#10;[Kaffee] Der Morgen startet ruhig."></textarea>
@@ -40,11 +45,15 @@
 <p id="info"></p>
 <footer>
   <div id="regler">
-    <label>Tempo<input id="tempo" type="range" min="10" max="120" value="44"></label>
+    <div class="tempo">
+      <label for="wpm">Tempo <b id="wpmwert">150</b> Wörter je Minute</label>
+      <div><button id="langsamer" type="button" aria-label="Langsamer">−</button><input id="wpm" type="range" min="80" max="230" step="5" value="150"><button id="schneller" type="button" aria-label="Schneller">+</button></div>
+    </div>
     <label>Schrift<input id="groesse" type="range" min="20" max="52" value="30"></label>
   </div>
   <label id="folgen"><input id="folgt" type="checkbox" checked>Text wartet, wenn ich nicht spreche</label>
-  <audio id="hoeren" controls hidden></audio>
+  <audio id="hoeren" controls playsinline preload="auto" hidden></audio>
+  <p id="tonhilfe" hidden>Kommt kein Ton aus dem Lautsprecher? Dann den Funk-Empfänger kurz abziehen.</p>
   <div id="knoepfe">
     <button id="auf"><i></i><span>Aufnehmen</span></button>
     <button id="senden" hidden>Aufnahme senden</button>
