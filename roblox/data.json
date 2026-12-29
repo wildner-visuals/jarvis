@@ -60,6 +60,16 @@
       "besuche": 0,
       "favoriten": 0,
       "likes": 0
+    },
+    {
+      "name": "Riese unterm Rasen",
+      "universe": 10796538210,
+      "place": 82376859100915,
+      "farbe": "#9ccc65",
+      "aktiv": 0,
+      "besuche": 0,
+      "favoriten": 0,
+      "likes": 0
     }
   ]
 }
