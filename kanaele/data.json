@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T17:10:00+01:00",
+  "stand": "2026-12-29T05:45:00+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1580,6 +1580,20 @@
           "zeit": "21:05",
           "status": "geplant",
           "aufrufe": 0
+        },
+        {
+          "titel": "Die Zinsen essen zuerst (Karikatur)",
+          "datum": "2026-12-29",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Bahn: 28.000 Baustellen. Was heißt das für dich?",
+          "datum": "2026-12-30",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
         }
       ],
       "abos": 0,
@@ -2146,6 +2160,13 @@
           "titel": "Mary Tyler Moore: Die Frau, die im Fernsehen Hosen trug",
           "datum": "2026-12-29",
           "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "titel": "Kommt Wetten, dass..? noch einmal?",
+          "datum": "2026-12-30",
+          "zeit": "08:30",
           "status": "geplant",
           "aufrufe": 0
         }
