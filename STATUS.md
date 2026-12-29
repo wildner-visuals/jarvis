@@ -1,6 +1,9 @@
 ## 29.12.2026: Daily Prompter übernommen (v111, v112: prompter-v18)
 - Kopie mit Technik-Runden (prompter-v17): Tempo als Zahl, Wischen beim Aufnehmen, große Aufnahmezeit, Ton auf Lautsprecher, Aufnahme bleibt gespeichert. Einzelheiten in `Apps/Daily-Prompter/STATUS.md`. Nicht am iPhone geprüft.
 
+## 29.12.2026: Link zur Info-Seite „Kanal Upload“
+- Unten im Kanal-Dashboard (`kanaele/`) führt ein Link zu https://wildner-visuals.github.io/kanal-upload/ (eigenes Repo, Quelle `Apps/Kanal-Upload/`). Warum: Julius hat zugestimmt; die Seite liefert Startseite, Datenschutz und Nutzungsbedingungen für das Google-Projekt von `Werkzeuge/yt-upload`. Offen: nicht am iPhone geprüft.
+
 ## 29.12.2026: Design-Runde (v109)
 - `feinschliff.js` (Vorlage aus `Apps/_gemeinsam/`) eingebaut. Anmelden und „Sichtbarkeit speichern“ zeigen einen Ring, der zum Haken wird; ein Fehler schüttelt den Knopf. Erfolgsmeldungen haben einen gezeichneten Haken. Beim Aktualisieren leuchtet der Bildschirmrand, minimiert bleibt er ruhig. Haken bei eigenen Apps fliegen ins App-Symbol. Warum: Julius wollte das neue Designwissen überall sehen, die Cockpits sollen zusammenpassen.
 - Block „Gemeinsame Cockpit-Sprache“ in `style.css` steht gleich in Lou's Cockpit, User-Cockpit und Lougenuss-Cockpit: bei Änderungen überall anpassen. Karten außen 18 px, Rahmen halbtransparent; Farben bleiben je Cockpit.
