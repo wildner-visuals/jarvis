@@ -881,7 +881,7 @@
         return c;
       })));
       const schieben = (d) => () => { const n = l.slice(); [n[i], n[i + d]] = [n[i + d], n[i]]; setze(n); };
-      const hoch = knopf('chip', '↑ Höher', schieben(-1)), runter = knopf('chip', '↓ Tiefer', schieben(1));
+      const hoch = knopf('chip', '↑', schieben(-1), a.name + ' höher'), runter = knopf('chip', '↓', schieben(1), a.name + ' tiefer');
       hoch.disabled = i === 0; runter.disabled = i === l.length - 1;
       block.append(el('div', { class: 'anp-reihe' }, [hoch, runter]));
       return block;

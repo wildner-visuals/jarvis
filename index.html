@@ -5,7 +5,7 @@
   <!-- Nur eigene Skripte; Verbindungen nur zur eigenen Seite und zur Datenbank -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#221d33">
+  <meta name="theme-color" content="#12181f">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Jarvis: alles Wichtige vom Mac auf einen Blick.">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,6 +33,9 @@
       <p class="fehler" id="login-fehler" role="alert"></p>
     </div>
   </section>
+
+  <!-- Himmel hinter dem Kopf aller Seiten außer „Heute“ -->
+  <div id="horizont" class="szene horizont" aria-hidden="true"></div>
 
   <!-- Hauptbereich -->
   <main id="app" hidden>
@@ -84,14 +87,14 @@
         <div class="spalte">
           <section class="tafel wichtig" id="t-braucht"><h2>Braucht dich<em id="braucht-zahl" class="marke warn" hidden></em></h2><div id="braucht"><span class="skelett"></span><span class="skelett kurz"></span></div></section>
           <section class="tafel besuch" id="besuch-karte" hidden></section>
+        </div>
+        <div class="spalte">
+          <section class="tafel" id="t-heute"><h2><button type="button" data-ziel="termine">Termine<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="tag"></div><div id="heute-eintraege"></div></section>
           <section class="tafel nur-gross" id="t-ideen"><h2><button type="button" data-ziel="ideen">Ideen<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="ideen-kurzliste"></div></section>
         </div>
         <div class="spalte">
-          <section class="tafel" id="t-heute"><h2><button type="button" data-ziel="termine">Heute<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="tag"></div><div id="heute-eintraege"></div></section>
-        </div>
-        <div class="spalte">
           <section class="tafel" id="t-mac"><h2><button type="button" data-ziel="mac">Mac<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="mac-jetzt"></div></section>
-          <section class="tafel" id="t-kontingent"><h2><button type="button" data-ziel="kontingent">Claude-Kontingent<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="kontingent-jetzt"></div></section>
+          <section class="tafel" id="t-kontingent"><h2><button type="button" data-ziel="kontingent">Kontingent<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="kontingent-jetzt"></div></section>
         </div>
         <div class="spalte nur-gross">
           <section class="tafel" id="t-kanaele"><h2><button type="button" data-ziel="kanaele">Kanäle<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="kanal-tafel" class="kanal-plan"></div></section>
@@ -140,46 +143,55 @@
     </section>
 
     <section class="ansicht" data-ansicht="mac" data-titel="Mac" hidden>
+      <p class="mac-lage" id="mac-lage"></p>
       <div class="mac-raster">
-        <div>
-          <p class="mac-lage" id="mac-lage"></p>
-          <div class="liste">
-            <button type="button" class="reihe" data-holen="kostenlos"><span class="reihe-text"><b>Kostenlos aktualisieren</b><small>Festplatte, YouTube, Kanäle, Roblox, Bots, Sitzungen. Ohne Claude, etwa eine Viertelstunde.</small></span></button>
-            <button type="button" class="reihe" data-holen="alles"><span class="reihe-text"><b>Mit Claude aktualisieren</b><small>Dazu Tagesbot und Sitzungen nach Themen. Kostet Claude-Kontingent.</small></span></button>
-            <button type="button" class="reihe" data-holen="ablauf"><span class="reihe-text"><b>Arbeitsablauf</b><small>Was der Mac gerade rechnet und was als Nächstes dran ist. Kostenlos.</small></span></button>
-            <button type="button" class="reihe" id="push-an"><span class="reihe-text"><b>Benachrichtigungen einschalten</b><small>Meldungen vom Mac auf dieses Gerät.</small></span></button>
-          </div>
+        <div class="mac-spalte">
+          <section class="m1" aria-label="Seiten">
+            <div class="liste mac-kacheln">
+            <button type="button" class="reihe" data-ziel="termine"><span class="reihe-text"><b>Termine</b><small id="termine-kurz"></small></span><em id="termine-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="ideen"><span class="reihe-text"><b>Ideen</b><small id="ideen-kurz"></small></span><em id="ideen-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="briefing"><span class="reihe-text"><b>Briefing</b><small id="briefing-kurz"></small></span><em id="briefing-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="projekte"><span class="reihe-text"><b>Projekte</b><small id="projekte-kurz"></small></span><em id="projekte-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="zahlen"><span class="reihe-text"><b>Zahlen</b><small id="zahlen-kurz"></small></span><em id="zahlen-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="woche"><span class="reihe-text"><b>Meine Woche</b><small id="woche-kurz"></small></span><em id="woche-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="waechter"><span class="reihe-text"><b>Wächter</b><small id="waechter-kurz"></small></span><em id="waechter-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="tagesbot"><span class="reihe-text"><b>Tagesbot</b><small id="tagesbot-kurz"></small></span><em id="tagesbot-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="kontingent"><span class="reihe-text"><b>Kontingent</b><small id="kontingent-kurz"></small></span><em id="kontingent-zahl" class="marke" hidden></em></button>
+            <button type="button" class="reihe" data-ziel="platte"><span class="reihe-text"><b>Festplatte</b><small id="platte-kurz"></small></span><em id="platte-zahl" class="marke" hidden></em></button>
+            </div>
+          </section>
+          <section class="m4">
+            <h2>Aktualisieren</h2>
+            <div class="liste">
+            <button type="button" class="reihe" data-holen="kostenlos"><span class="reihe-text"><b>Kostenlos aktualisieren</b><small>Ohne Claude, etwa eine Viertelstunde</small></span></button>
+            <button type="button" class="reihe" data-holen="alles"><span class="reihe-text"><b>Mit Claude aktualisieren</b><small>Dazu Tagesbot und Themen, kostet Kontingent</small></span></button>
+            <button type="button" class="reihe" data-holen="ablauf"><span class="reihe-text"><b>Arbeitsablauf</b><small>Was der Mac gerade rechnet, kostenlos</small></span></button>
+            </div>
+          </section>
+          <section class="m5">
+            <h2>Jarvis</h2>
+            <div class="liste">
+            <button type="button" class="reihe" id="mac-einstellungen"><span class="reihe-text"><b>Einstellungen</b><small>Apps, Sichtbarkeit, Konten, Gruppen, Abmelden</small></span><span class="pfeil" aria-hidden="true">›</span></button>
+            <button type="button" class="reihe" id="push-an"><span class="reihe-text"><b>Benachrichtigungen einschalten</b><small>Meldungen vom Mac auf dieses Gerät</small></span></button>
+            <button type="button" class="reihe" id="hilfe-knopf"><span class="reihe-text"><b>Hilfe</b><small>So funktioniert Jarvis</small></span></button>
+            </div>
+          </section>
         </div>
-        <section>
-          <h2>Sitzungen<em id="sitzungen-zahl" class="marke" hidden></em></h2>
-          <p class="leise klein" id="sitzungen-kurz"></p>
-          <div id="sitzungen-inhalt"></div>
-          <details class="einklapp" id="erledigt-karte" hidden>
-            <summary><h3>Heute erledigt</h3><small id="erledigt-kurz"></small><em id="erledigt-zahl" class="marke" hidden></em></summary>
-            <div id="erledigt-inhalt"></div>
-          </details>
-        </section>
-        <section>
-          <h2>Bots</h2>
-          <div id="bots-liste"></div>
-        </section>
-        <section>
-          <h2>Mehr</h2>
-          <div class="liste">
-        <button type="button" class="reihe" data-ziel="termine"><span class="reihe-text"><b>Termine</b><small id="termine-kurz"></small></span><em id="termine-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="ideen"><span class="reihe-text"><b>Ideen</b><small id="ideen-kurz"></small></span><em id="ideen-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="briefing"><span class="reihe-text"><b>Briefing</b><small id="briefing-kurz"></small></span><em id="briefing-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="projekte"><span class="reihe-text"><b>Projekte</b><small id="projekte-kurz"></small></span><em id="projekte-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="zahlen"><span class="reihe-text"><b>Zahlen</b><small id="zahlen-kurz"></small></span><em id="zahlen-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="woche"><span class="reihe-text"><b>Meine Woche</b><small id="woche-kurz"></small></span><em id="woche-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="waechter"><span class="reihe-text"><b>Wächter</b><small id="waechter-kurz"></small></span><em id="waechter-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="tagesbot"><span class="reihe-text"><b>Tagesbot</b><small id="tagesbot-kurz"></small></span><em id="tagesbot-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="kontingent"><span class="reihe-text"><b>Claude-Kontingent</b><small id="kontingent-kurz"></small></span><em id="kontingent-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" data-ziel="platte"><span class="reihe-text"><b>Festplatte</b><small id="platte-kurz"></small></span><em id="platte-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" id="mac-einstellungen"><span class="reihe-text"><b>Einstellungen</b><small>Apps, Sichtbarkeit, Konten, Gruppen, Abmelden</small></span><span class="pfeil" aria-hidden="true">›</span></button>
-        <button type="button" class="reihe" id="hilfe-knopf"><span class="reihe-text"><b>Hilfe</b><small>So funktioniert Jarvis</small></span></button>
-          </div>
-        </section>
+        <div class="mac-spalte">
+          <section class="m2">
+            <h2>Sitzungen<em id="sitzungen-zahl" class="marke" hidden></em></h2>
+            <p class="leise klein" id="sitzungen-kurz"></p>
+            <div id="sitzungen-inhalt"></div>
+            <details class="einklapp" id="erledigt-karte" hidden>
+              <summary><h3>Heute erledigt</h3><small id="erledigt-kurz"></small><em id="erledigt-zahl" class="marke" hidden></em></summary>
+              <div id="erledigt-inhalt"></div>
+            </details>
+          </section>
+          <section class="m3">
+            <h2>Bots</h2>
+            <div id="bots-liste"></div>
+          </section>
+        </div>
       </div>
     </section>
 

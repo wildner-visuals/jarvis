@@ -4,41 +4,41 @@
   'use strict';
   // Reihenfolge und Farben wie in der freigegebenen Vorschau. ordner = Unterseite unter apps/.
   const APPS = [
-    { id: 'todo', name: 'To-Do', farbe: '#5fd4ff', ordner: 'todo' },
-    { id: 'habit', name: 'Habit-Tracker', farbe: '#6ee7a8', ordner: 'habit' },
-    { id: 'anouk', name: 'Anouk-App', farbe: '#ffc857', ordner: 'anouk' },
-    { id: 'meinbaby', name: 'Mein Baby', farbe: '#ffd9a0', ordner: 'meinbaby' },
-    { id: 'kochbuch', name: 'Kochbuch', farbe: '#ff9f6e', ordner: 'kochbuch' },
-    { id: 'vergissmeinnicht', name: 'Vergissmeinnicht', farbe: '#c792ea', ordner: 'vergissmeinnicht' },
-    { id: 'haus', name: 'Haus-Cockpit', farbe: '#ff7a7a', ordner: 'haus' },
-    { id: 'bugoutbag', name: 'Bug-Out-Bag', farbe: '#8fa6c4', ordner: 'bugoutbag' },
+    { id: 'todo', name: 'To-Do', farbe: '#6fa9c4', ordner: 'todo' },
+    { id: 'habit', name: 'Habit-Tracker', farbe: '#93ad7a', ordner: 'habit' },
+    { id: 'anouk', name: 'Anouk-App', farbe: '#e0b45c', ordner: 'anouk' },
+    { id: 'meinbaby', name: 'Mein Baby', farbe: '#d9bd8c', ordner: 'meinbaby' },
+    { id: 'kochbuch', name: 'Kochbuch', farbe: '#d98a4e', ordner: 'kochbuch' },
+    { id: 'vergissmeinnicht', name: 'Vergissmeinnicht', farbe: '#7f9fc6', ordner: 'vergissmeinnicht' },
+    { id: 'haus', name: 'Haus-Cockpit', farbe: '#d26a4c', ordner: 'haus' },
+    { id: 'bugoutbag', name: 'Bug-Out-Bag', farbe: '#8a9aa8', ordner: 'bugoutbag' },
     // nur: sieht nur Julius
-    { id: 'fuerdich', name: 'Für dich', farbe: '#ff8fb1', ordner: 'fuerdich', nur: true },
-    { id: 'unterstuetzung', name: 'Unterstützung', farbe: '#7fd8c8', ordner: 'unterstuetzung', nur: true },
-    { id: 'bucketshot', name: 'Bucket-Shot', farbe: '#ffb454', ordner: 'bucketshot', nur: true },
-    { id: 'wochenbild', name: 'Wochenbild', farbe: '#9db4ff', ordner: 'wochenbild', nur: true },
-    { id: 'levelirl', name: 'Level-IRL', farbe: '#b4f06a', ordner: 'levelirl', nur: true },
-    { id: 'rauchfrei', name: 'Rauchfrei', farbe: '#6fd0ff', ordner: 'rauchfrei', nur: true },
-    { id: 'lager', name: 'Lager', farbe: '#d9b98a', ordner: 'lager', nur: true },
-    { id: 'kammer', name: 'Kammer', farbe: '#8fc7b5', ordner: 'kammer', nur: true },
-    { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#f2a65a', ordner: 'lougenuss', nur: true },
-    { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4fd1b8', ordner: 'finanzrechner', nur: true },
-    { id: 'tagebuch', name: 'Tagebuch', farbe: '#d6b4fc', ordner: 'tagebuch', nur: true },
-    { id: 'arbeitsbuch', name: 'Arbeitsbuch', farbe: '#d8b26e', ordner: 'arbeitsbuch', nur: true },
-    { id: 'prompter', name: 'Daily Prompter', farbe: '#ff8a5c', ordner: 'prompter', nur: true }
+    { id: 'fuerdich', name: 'Für dich', farbe: '#d9803a', ordner: 'fuerdich', nur: true },
+    { id: 'unterstuetzung', name: 'Unterstützung', farbe: '#5fa8a0', ordner: 'unterstuetzung', nur: true },
+    { id: 'bucketshot', name: 'Bucket-Shot', farbe: '#e8a24a', ordner: 'bucketshot', nur: true },
+    { id: 'wochenbild', name: 'Wochenbild', farbe: '#6f8fb8', ordner: 'wochenbild', nur: true },
+    { id: 'levelirl', name: 'Level-IRL', farbe: '#a9bd6a', ordner: 'levelirl', nur: true },
+    { id: 'rauchfrei', name: 'Rauchfrei', farbe: '#62b0b8', ordner: 'rauchfrei', nur: true },
+    { id: 'lager', name: 'Lager', farbe: '#c2a071', ordner: 'lager', nur: true },
+    { id: 'kammer', name: 'Kammer', farbe: '#7fae9c', ordner: 'kammer', nur: true },
+    { id: 'lougenuss', name: 'Lougenuss-Cockpit', farbe: '#dd9a55', ordner: 'lougenuss', nur: true },
+    { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4f9f94', ordner: 'finanzrechner', nur: true },
+    { id: 'tagebuch', name: 'Tagebuch', farbe: '#9aa9b5', ordner: 'tagebuch', nur: true },
+    { id: 'arbeitsbuch', name: 'Arbeitsbuch', farbe: '#c9a35e', ordner: 'arbeitsbuch', nur: true },
+    { id: 'prompter', name: 'Daily Prompter', farbe: '#cf7850', ordner: 'prompter', nur: true }
   ];
   // Webseiten werden nicht kopiert, die Kachel führt direkt zur Seite
   const SEITEN = [
-    { id: 'w-lougenuss', name: 'Lougenuss', farbe: '#e98a9c', repo: 'lougenuss', bild: true },
-    { id: 'w-wildner', name: 'Wildner Visuals', farbe: '#9fb4c8', repo: 'wildner-visuals', bild: true },
-    { id: 'w-fabrik', name: 'Agenten-Fabrik', farbe: '#7fd0a8', repo: 'agenten-fabrik' },
-    { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#8cc6f0', repo: 'eisbergmodell' },
-    { id: 'w-cockpit-tinkerbell', name: 'Lou\'s Cockpit', farbe: '#e6b8ff', repo: 'cockpit-tinkerbell' },
-    { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#9ee6d6', repo: 'cockpit-gast' },
-    { id: 'w-kanaele', name: 'Kanäle', farbe: '#ff6b6b', repo: 'jarvis/kanaele' },
-    { id: 'w-roblox', name: 'Roblox', farbe: '#7cc4ff', repo: 'jarvis/roblox' },
+    { id: 'w-lougenuss', name: 'Lougenuss', farbe: '#c98a5a', repo: 'lougenuss', bild: true },
+    { id: 'w-wildner', name: 'Wildner Visuals', farbe: '#93a7b8', repo: 'wildner-visuals', bild: true },
+    { id: 'w-fabrik', name: 'Agenten-Fabrik', farbe: '#7ba886', repo: 'agenten-fabrik' },
+    { id: 'w-eisberg', name: 'Eisbergmodell', farbe: '#7fb0cc', repo: 'eisbergmodell' },
+    { id: 'w-cockpit-tinkerbell', name: 'Lou\'s Cockpit', farbe: '#b9b08e', repo: 'cockpit-tinkerbell' },
+    { id: 'w-cockpit-gast', name: 'User-Cockpit', farbe: '#82b8ae', repo: 'cockpit-gast' },
+    { id: 'w-kanaele', name: 'Kanäle', farbe: '#d26a4c', repo: 'jarvis/kanaele' },
+    { id: 'w-roblox', name: 'Roblox', farbe: '#6f9cc8', repo: 'jarvis/roblox' },
     // Kopie von Apps/LDS-Websites/docs/index.html: liegt in Jarvis, damit die Anmeldung mitgilt
-    { id: 'w-lds', name: 'LDS neu gedacht', farbe: '#e8b04b', repo: 'jarvis/lds' }
+    { id: 'w-lds', name: 'LDS neu gedacht', farbe: '#dba84a', repo: 'jarvis/lds' }
   ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch', 'prompter': 'daily-prompter' };
@@ -198,7 +198,7 @@
     const knopf = (text, tun, zweit) => { const k = H.el('button', { type: 'button', class: 'knopf' + (zweit ? ' zweit' : ''), text }); k.addEventListener('click', tun); return k; };
     const qr = H.el('img', { class: 'qr', src: 'qr/' + a.id + '.png', alt: 'QR-Code für ' + a.name, hidden: '' });
     const karte = H.el('div', { class: 'teilen-karte', role: 'dialog', 'aria-label': a.name + ' teilen' }, [
-      H.el('h2', { text: a.name + ' teilen' }), qr,
+      H.el('h2', { text: a.name + ' teilen' }), H.el('a', { class: 'teilen-adresse', href: url, target: '_blank', rel: 'noopener', text: url.slice(8) }), qr,
       knopf('Link senden', async () => {
         try {
           if (navigator.share) await navigator.share({ title: a.name, url });
@@ -471,9 +471,9 @@
           kacheln();
           auswahlSpeichern();
         });
-        const teilen = H.el('button', { type: 'button', class: 'knopf zweit klein-knopf', text: 'Teilen' });
+        const teilen = H.el('button', { type: 'button', class: 'knopf link', text: 'Teilen', 'aria-label': a.name + ' teilen' });
         teilen.addEventListener('click', () => teilenBlatt(a));
-        return H.el('div', { class: 'app-zeile' }, [z, H.el('div', { class: 'adresse' }, [H.el('a', { href: adresse(a), target: '_blank', rel: 'noopener', text: adresse(a).slice(8) }), teilen])]);
+        return H.el('div', { class: 'app-zeile' }, [teilen, z]);
       })
     );
   }

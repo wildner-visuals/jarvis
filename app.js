@@ -79,20 +79,20 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
-    ['Das Fenster:', 'Die Lampe brennt, solange der Mac antwortet. Der Bildschirm leuchtet, wenn dort etwas arbeitet. Hat die Katze die Augen offen, wartet etwas auf dich.'],
+    ['Das Fenster:', 'Lampe und Lichterkette brennen, solange der Mac antwortet. Der Bildschirm leuchtet, wenn dort etwas arbeitet. Hat die Katze die Augen offen, wartet etwas auf dich.'],
     ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Alle 5 Minuten holt der Mac frische Daten, und der Bildschirm bleibt an.'],
     ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
     ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps. „Karten auswählen“ stellt ein, was du siehst.'],
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
-    ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du unter Mac bei „Mehr“. Die Lupe durchsucht alles.']
+    ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
   const NEWS_ID = '2026-12-30-abend';
   const NEWS = [
     ['Neuer Look:', 'ein warmes Lo-Fi-Zimmer mit Fenster, Lampe und Katze. Was darin leuchtet, zeigt den echten Stand vom Mac.'],
     ['Ein Fenster für den großen Bildschirm:', 'alles Wichtige ohne Aufklappen, mit Vollbild und frischen Daten alle 5 Minuten.'],
-    ['Vier Reiter am Handy:', 'Heute, Kanäle, Apps und Mac. Selteneres liegt unter Mac bei „Mehr“.'],
+    ['Vier Reiter am Handy:', 'Heute, Kanäle, Apps und Mac. Selteneres liegt oben unter Mac.'],
     ['Kanäle:', 'je Kanal das nächste Video und bis wann geplant ist.']
   ];
   function neuigkeitenZeigen() {
@@ -465,7 +465,7 @@
     const z = terminZahlen();
     symbolZahl(z.heute + z.ueber);
     $('termine-ueberfaellig').parentNode.hidden = !(t.ueberfaellig || []).length;
-    kurz('termine', z.heute ? z.heute + (z.heute === 1 ? ' Termin heute' : ' Termine heute') : 'Heute nichts', z.ueber ? z.ueber + ' überfällig' : '', 'warn');
+    kurz('termine', z.ueber ? z.ueber + ' überfällig' + (z.heute ? ', ' + z.heute + ' heute' : '') : z.heute ? z.heute + (z.heute === 1 ? ' Termin heute' : ' Termine heute') : 'Heute nichts', z.ueber ? String(z.ueber) : '', 'warn');
   }
   /* Wochenstreifen: sieben Tage ab heute, Punkte = Termine, Tippen zeigt die Termine des Tages */
   let wocheTag = 0;
@@ -550,11 +550,12 @@
   }
   function kanalZeile(k) {
     const v = k.naechstes, bis = !k.bis ? 'nichts geplant' : k.allein ? 'danach nichts mehr' : 'geplant bis ' + tagKurz(k.bis);
-    const z = el('a', { class: 'eintrag kanal', href: 'kanaele/' }, [
+    const knapp = !k.bis || tageAb(k.bis) < 2;
+    const z = el('a', { class: 'eintrag kanal' + (knapp ? ' knapp' : ''), href: 'kanaele/' }, [
       el('span', { class: 'kanal-name' }, [el('i', { 'aria-hidden': 'true' }), el('b', { text: k.name }), k.v48 ? el('span', { class: 'kanal-plus', text: '+' + zahl(k.v48), title: zahl(k.v48) + ' Aufrufe in 48 Stunden' }) : null]),
       el('span', { class: 'kanal-wann', text: v ? tagKurz(v.wann) + (v.ohneZeit ? '' : ', ' + uhrText(v.wann)) : '' }),
       el('span', { class: 'kanal-titel', text: v ? v.titel || 'Titel fehlt' : k.bis ? 'Nächstes Video steht im neuen Stand' : 'Kein kommendes Video' }),   // der Mac schickt nur die nächsten 8
-      el('span', { class: 'kanal-bis' + (!k.bis || tageAb(k.bis) < 2 ? ' knapp' : ''), text: bis })
+      el('span', { class: 'kanal-bis' + (knapp ? ' knapp' : ''), text: bis })
     ]);
     z.style.setProperty('--c', k.farbe);
     return z;
@@ -606,20 +607,25 @@
       $('kanal-ziele').replaceChildren(el('h2', { text: 'Geld verdienen' }), ...(partner.length ? [el('p', { class: 'leise', text: 'Verdient schon: ' + partner.join(', ') })] : []), ...ziele.slice(0, 4).map(zielZeile));
     }
     $('kanal-stand').textContent = (d.voll ? 'Gemessen ' : 'Nur der Plan, ohne Aufrufe. Stand ') + gemessen(d.stand) + '.';
-    $('kanal-zahlen').replaceChildren(...d.liste.map((k) => {
-      const wert = (titel, x) => el('div', null, [el('div', { class: 'leise klein', text: titel }), el('b', { text: x })]);
-      const block = el('div', { class: 'kanal-block' }, [el('h3', { text: k.name }), el('div', { class: 'kanal-werte' }, [
-        wert('Abos', zahl(k.abos || 0)), wert('Aufrufe', zahl(k.aufrufe || 0)), wert('Online', zahl(k.online || 0)), wert('Geplant', zahl(k.geplant)), wert('Std. 28 T.', zahl(k.stunden28 || 0))])]);
-      block.style.setProperty('--c', k.farbe);
-      return block;
-    }), el('p', { class: 'leise klein', text: 'Gemessen ' + gemessen(d.stand) }));
+    // Eine Tabelle: die Spaltennamen stehen einmal oben statt bei jedem Kanal
+    const SPALTEN = [['Abos', 'abos'], ['Aufrufe', 'aufrufe'], ['Online', 'online'], ['Geplant', 'geplant'], ['Stunden', 'stunden28']];
+    $('kanal-zahlen').replaceChildren(el('table', { class: 'kanal-tabelle' }, [
+      el('thead', null, [el('tr', null, [el('th', { scope: 'col', class: 'kt-name', text: 'Kanal' }), ...SPALTEN.map((x) => el('th', { scope: 'col', text: x[0] }))])]),
+      el('tbody', null, d.liste.map((k) => {
+        const z = el('tr', null, [el('th', { scope: 'row', class: 'kt-name' }, [el('i', { 'aria-hidden': 'true' }), k.name]), ...SPALTEN.map((x) => el('td', { text: zahl(k[x[1]] || 0) }))]);
+        z.style.setProperty('--c', k.farbe);
+        return z;
+      }))
+    ]), el('p', { class: 'leise klein', text: 'Stunden: Wiedergabezeit in 28 Tagen. Gemessen ' + gemessen(d.stand) + '.' }));
     einpassen();
   }
 
   function zeichneZahlen() {
     if (kanaele || w('kanal_dashboard')) zeichneKanaele();
     const c = w('content') || {};
-    const v = c.verlauf || [];
+    // Älteste links: der Mac schickt die Videos nicht immer in dieser Reihenfolge
+    const tagZahl = (x) => { const m = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(x.datum || ''); return m ? +(m[3] + m[2] + m[1]) : 0; };
+    const v = [...(c.verlauf || [])].sort((a, b) => tagZahl(a) - tagZahl(b));
     const summe = v.reduce((s, x) => s + (x.aufrufe || 0), 0);
     kurz('zahlen', v.length ? zahl(summe) + ' Aufrufe bei ' + v.length + ' Videos' : 'YouTube, Kanäle, Testdepot');
     const yz = $('youtube-zahlen');
@@ -644,11 +650,9 @@
       linie.style.bottom = Math.round((schnitt / max) * 100) + '%';
       balken.append(linie);
       bx.append(balken);
-      bx.append(el('p', { class: 'leise klein', text: 'Gestrichelt: Schnitt ' + zahl(Math.round(schnitt)) + ' Aufrufe' }));
-      const bester = v.slice(-14).reduce((a, x) => ((x.aufrufe || 0) > (a.aufrufe || 0) ? x : a));
-      if (bester.aufrufe) bx.append(el('p', { class: 'leise klein', text: 'Stärkstes Video: ' + zahl(bester.aufrufe) + ' Aufrufe' + (bester.datum ? ' (' + bester.datum + ')' : '') }));
-      const letztes = v.slice(-14);
-      bx.append(el('div', { class: 'balken-beschriftung' }, [el('span', { text: letztes[0].datum || '' }), el('span', { text: letztes[letztes.length - 1].datum || '' })]));
+      bx.append(el('div', { class: 'balken-beschriftung' }, [el('span', { text: teil[0].datum || '' }), el('span', { text: teil[teil.length - 1].datum || '' })]));
+      const bester = teil.reduce((a, x) => ((x.aufrufe || 0) > (a.aufrufe || 0) ? x : a));
+      bx.append(el('p', { class: 'leise klein balken-satz', text: 'Gestrichelt: Schnitt ' + zahl(Math.round(schnitt)) + ' Aufrufe.' + (bester.aufrufe ? ' Stärkstes Video: ' + zahl(bester.aufrufe) + (bester.datum ? ' am ' + bester.datum : '') + '.' : '') }));
     } else {
       bx.append(leer('Noch keine YouTube-Zahlen.'));
     }
@@ -681,7 +685,7 @@
     const fb = $('fortschritt');
     fb.replaceChildren();
     const filter = sessionStorage.getItem('jarvis.filter') || 'alle';
-    const chips = el('div', null);
+    const chips = el('div', { class: 'chips' });
     [['alle', 'Alle'], ['laeuft', 'Läuft'], ['wartet', 'Wartet'], ['fertig', 'Fertig']].forEach(([k, t]) => {
       const b = el('button', { class: 'chip' + (filter === k ? ' aktiv' : ''), type: 'button', text: t });
       b.addEventListener('click', () => { sessionStorage.setItem('jarvis.filter', k); zeichneProjekte(); });
@@ -739,6 +743,8 @@
     minuteZeichnen();
     setTimeout(ticken, 60000 - (Date.now() % 60000) + 40);
   })();
+  // Gescrollter Text soll am iPhone nicht unter Uhrzeit und Akku stehen: dann deckt ein Streifen sie ab (style.css, body::before)
+  addEventListener('scroll', () => document.body.classList.toggle('gerollt', window.scrollY > 12), { passive: true });
   const HAUPT = ['heute', 'kanaele', 'start', 'mac'];
   let oben = 'mac';   // von welchem Reiter eine Unterseite geöffnet wurde
   const reiterStelle = {};   // wo man in jedem Reiter war
@@ -1386,9 +1392,17 @@
     return [
       el('div', { class: 'detail-kopf' }, [badge(s.status), el('span', { class: 'leise klein', text: standText(s) })]),
       el('h2', { class: 'detail-titel', id: 'detail-titel', text: s.titel || 'Sitzung' }),
-      el('div', { class: 'antwort', text: s.antwort || 'Noch keine Antwort von Claude.' }),
+      el('div', { class: 'antwort' }, antwortTeile(s.antwort || 'Noch keine Antwort von Claude.')),
       gekuerzt ? el('p', { class: 'leise klein', text: 'Gekürzt: die ersten ' + s.antwort.length + ' von ' + s.antwort_laenge + ' Zeichen. Den Rest findest du in der Desktop-App.' }) : null
     ];
+  }
+  /* Claudes Antworten kommen als Markdown: Fettes, Code, Punkte und Überschriften zeigen statt der Zeichen. Nur Textknoten, kein HTML. */
+  function antwortTeile(text) {
+    const fein = (t) => t.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/).filter(Boolean).map((x) => x.length > 4 && x.startsWith('**') && x.endsWith('**') ? el('b', { text: x.slice(2, -2) }) : x.length > 2 && x.startsWith('`') && x.endsWith('`') ? el('code', { text: x.slice(1, -1) }) : x);
+    return text.split('\n').flatMap((z, i) => {
+      const kopf = /^#{1,6}\s+(.*)$/.exec(z), punkt = /^(\s*)[-*]\s+(.*)$/.exec(z);
+      return [i ? '\n' : '', ...(kopf ? [el('b', { text: kopf[1].replace(/\*\*/g, '') })] : punkt ? [punkt[1] + '•  ', ...fein(punkt[2])] : fein(z))].filter((x) => x !== '');
+    });
   }
   let detailSitzung = null, detailHerkunft = null;
   function detailZeigen(s) {
@@ -1640,6 +1654,13 @@
     $('plus-hg').firstElementChild.scrollTop = offen ? stelle : 0;
     if (!offen || document.activeElement === document.body) $('plus-zu').focus({ preventScroll: true });
   }
+  // Eigene Zeichnung: die Katze vom Schreibtisch, eingerollt
+  function ruheBild() {
+    const box = el('div', { class: 'ruhe-bild' });
+    box.innerHTML = '<svg viewBox="0 0 120 74" aria-hidden="true"><ellipse cx="60" cy="67" rx="52" ry="5" fill="#161e26" opacity=".45"/><path d="M12 48C10 22 36 8 64 9c28 1 46 17 45 36-1 15-19 21-50 21S13 62 12 48Z" fill="#545f68"/><path d="M64 9c28 1 46 17 45 36" fill="none" stroke="#e9a878" stroke-width="2.4" stroke-linecap="round"/><path d="M62 15q-4 9 1 17M77 17q-3 9 2 17M91 24q-3 7 1 13" fill="none" stroke="#3d454c" stroke-width="4" stroke-linecap="round"/><path d="M108 48c-4 14-24 17-52 15-8-1-8-9 0-9 22 1 38 0 44-10z" fill="#646f79"/><path d="M58 54q-9 1-6 9l9 1q-5-5-3-10z" fill="#d9b7a4"/><path d="M17 45l-3-17 12 7q9-3 17 0l12-8-1 18q0 14-18 14T17 45Z" fill="#485057"/><path d="M18 33l2 7 5-4zM51 33l-2 7-5-4z" fill="#a28876"/><path d="M36 58q-10 0-13-6 13-6 26 0-3 6-13 6Z" fill="#c9b6aa"/><path d="M34 48h4l-2 2.400z" fill="#deb69b"/><path d="M22 45q4 3 8 0M42 45q4 3 8 0" fill="none" stroke="#1d262d" stroke-width="1.900" stroke-linecap="round"/></svg>';
+    box.append(el('div', null, [el('b', { text: 'Alles ruhig' }), el('span', { text: 'Nichts wartet auf dich.' })]));
+    return box;
+  }
   function zeichneBraucht() {
     const fragen = fragenOffen(), rest = brauchtDich(), n = fragen.length + rest.length, z = terminZahlen();
     const m = $('braucht-zahl'); m.hidden = !n; m.textContent = String(n);
@@ -1649,7 +1670,8 @@
     r.hidden = !n; r.textContent = n > 9 ? '9+' : String(n);
     reiter.setAttribute('aria-label', n ? 'Heute, ' + n + (n === 1 ? ' Sache braucht dich' : ' Sachen brauchen dich') : 'Heute');
     const zeilen = [...fragen.map(frageKarte), ...rest.map(brauchtZeile)];
-    if (!n) zeilen.push(el('p', { class: 'ruhig-satz', text: !Object.keys(daten).length ? 'Der Mac hat noch nichts gesendet.' : 'Alles ruhig. Die Katze schläft.' }));
+    if (!n) zeilen.push(!Object.keys(daten).length ? el('p', { class: 'ruhig-satz', text: 'Der Mac hat noch nichts gesendet.' }) : ruheBild());
+    $('t-braucht').classList.toggle('ruht', !n);
     const teile = [z.ueber ? z.ueber + ' überfällig' : '', z.heute ? z.heute + ' heute fällig' : ''].filter(Boolean);
     const fuss = teile.length ? el('button', { type: 'button', class: 'fuss', 'data-ziel': 'termine' }, [el('span', { text: teile.join(', ') }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]) : null;
     const neu = listeFuellen('braucht', zeilen, fuss, 4);
@@ -1662,12 +1684,13 @@
       .sort((a, b) => a.z.tage - b.z.tage || (a.z.min ?? 1440) - (b.z.min ?? 1440));
     const name = (x) => feld(x, ['text', 'titel', 'name', 'was']);
     const zeile = (wann, x, sub, klasse) => el('div', { class: 'eintrag termin ' + (klasse || '') }, [el('time', { text: wann }), el('div', null, [el('span', { class: 'eintrag-titel', text: name(x) }), sub ? el('small', { text: sub }) : null])]);
-    const heute = alle.filter((t) => t.z.tage === 0), danach = alle.filter((t) => t.z.tage > 0);
+    // Was länger als zwei Stunden vorbei ist, steht nur noch unter Termine
+    const heuteAlle = alle.filter((t) => t.z.tage === 0), heute = heuteAlle.filter((t) => t.z.min === null || t.z.min > jetztMin - 120), danach = alle.filter((t) => t.z.tage > 0);
     const zeilen = heute.map(({ x, z }) => {
       const vorbei = z.min !== null && z.min < jetztMin;
       return zeile(z.min === null ? 'Heute' : x.uhrzeit.replace(' Uhr', ''), x, [x.bereich, vorbei ? 'vorbei' : z.min === null ? '' : P.inZeit(z.min, j)].filter(Boolean).join(', '), vorbei ? 'vorbei' : 'jetzt');
     });
-    if (!heute.length) zeilen.push(el('p', { class: 'ruhig-satz', text: w('termine') ? 'Heute steht nichts an.' : 'Noch keine Termine vom Mac.' }));
+    if (!heute.length) zeilen.push(el('p', { class: 'ruhig-satz', text: w('termine') ? (heuteAlle.length ? 'Für heute ist alles vorbei.' : 'Heute steht nichts an.') : 'Noch keine Termine vom Mac.' }));
     danach.slice(0, gross.matches ? 6 : 2).forEach(({ x, z }) => {
       const d = new Date(j.getFullYear(), j.getMonth(), j.getDate() + z.tage);
       zeilen.push(zeile(z.tage === 1 ? 'Morgen' : d.toLocaleDateString('de-DE', z.tage < 7 ? { weekday: 'long' } : { day: 'numeric', month: 'short' }), x, [x.uhrzeit, x.bereich].filter(Boolean).join(', ')));

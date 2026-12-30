@@ -1,3 +1,13 @@
+## 30.12.2026: Farben „Nachtschicht“ (v119)
+- Schieferblau-Schwarz, Bernstein, Petrol, Stahlblau, Moosgrün, Warnung in Rost; Himmel von Tiefblau über Petrol zu gebranntem Orange; Tisch aus dunklem Holz, Kopfhörer, dunkles Schnittprogramm. Warum: Julius wollte eine coolere, männlichere Farbauswahl statt Pflaume und Rosa.
+- Unverändert: Kennfarben der Kanäle (kommen aus den Daten) und die App-Symbole; darunter sind noch rosa und lila Töne.
+
+## 30.12.2026: Aussehen, Runde 2 (v118)
+- Großes Fenster: größere Schrift, Knöpfe und Reiter wachsen bis 27 Zoll mit, je Kanal nur noch eine Zeile (Titel und „geplant bis“ stehen unter Kanäle, Engpässe weiter in Worten), Termine nach zwei Stunden weg, alle Spalten enden auf einer Linie. Warum: aus 2 m lesbar und ruhiger.
+- Szene: Lichterkette, Kamera, Notizheft, ferner Bergzug, Kirche, Rauch; Lampe kleiner und Mond tiefer, weil beide unter der Leiste oder am Rand abgeschnitten waren. Derselbe Himmel liegt schmal hinter dem Kopf aller anderen Seiten. Warum: Diese sahen noch nach alter App aus.
+- „Mac“: die zehn Seiten als Kacheln ganz oben, Aktualisieren kürzer darunter. Zahlen: eine Tabelle statt elfmal dieselben Überschriften, Balken von alt nach neu. App-Adressen stehen jetzt im Blatt „Teilen“. Claudes Antworten zeigen Fettes und Punkte statt Sternchen.
+- iPhone: beim Scrollen deckt ein Streifen die Statusleiste ab (vorher lag Text unter der Uhr). Geprüft mit nachgestellten 59 px in Chrome, nicht am echten iPhone, nicht in Safari.
+
 ## 30.12.2026: Drei Wege zum Aktualisieren (v117)
 - Am Pfeil und unter „Mac“: „Kostenlos aktualisieren“ (voller Lauf ohne claude-Aufruf), „Mit Claude aktualisieren“ (wie bisher, kostet Kontingent), „Arbeitsablauf“ (was der Mac rechnet und die Warteschlange der großen Jobs). „Nur, was gerade läuft“ und „Bots-Stand holen“ sind raus. Warum: Wunsch von Julius, Kontingent sparen.
 - `kostenlos` und `ablauf` gehen als `umfang: bots` mit zusätzlichem `modus` an den Mac. Warum: Der alte Dienst startet bei unbekanntem Umfang den bezahlten Lauf; so liest er nur die Bots, und die App sagt, dass er neu starten muss.
