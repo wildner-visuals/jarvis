@@ -16,6 +16,7 @@
 - Zweite Runde (Julius, 30.12.): Kurven enden am letzten vollen Tag und der letzten vollen Stunde; der laufende Tag steht nur als „Heute kamen schon … dazu“. Warum: Der gestrichelte Abfall wirkte deprimierend.
 - TikTok-Zahlen direkt unter YouTube; Kampagnen zeigen YouTube und TikTok ab 0 Aufrufen; Programm mit einer Farbsprache (blau belegt, rosa frei). Warum: Kanalfarben und freie Plätze waren nicht zu unterscheiden.
 - Pfeil-Knopf und Öffnen (ab 15 Minuten Alter, offen einmal je Stunde) lassen den Mac neu messen: Auftrag `aktualisieren`, Umfang `kanaele`, in `jarvis_sync.py`. Kein Claude-Kontingent. Warum: Julius will beim Öffnen aktuelle Zahlen.
+- „YouTube Analytics API“ im Google-Projekt „Kanal Upload“ am 30.12. eingeschaltet (Julius’ Ja); es fehlt je Kanal seine Zustimmung: `kanal_zahlen.py anmelden alle`.
 - Tempo: Zeitfaden rechnet höchstens einmal je Bild, kein Unschärfe-Kopf. Warum: Es ruckelte. Gemessen bei vierfach gebremstem Rechner: Zeitfaden vorher bis 67 ms je Bild, danach rund 17 ms.
 - `data.json` bleibt für die Karten in `app.js`; Reihe Null und ExplainTheWorldHQ ergänzt. Alte Seite in `kanaele/alt/`.
 - Geprüft: Mac (headless Chrome 1920 px, Browser 375 px), keine JS-Fehler. Offen: nicht am iPhone geprüft; Freigabe für Analytics (`kanal_zahlen.py anmelden`) ungetestet.
