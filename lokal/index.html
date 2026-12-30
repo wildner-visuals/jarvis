@@ -14,21 +14,21 @@ li{margin:6px 0}[hidden]{display:none}
 <h1>Lokale KI</h1>
 <p>Bilder ändern, Schleifen anpassen und Fragen stellen. Alles rechnet auf deinem Mac, ohne Claude.</p>
 <a id="auf" class="knopf" hidden>Studio öffnen</a>
-<input id="adr" type="url" inputmode="url" autocapitalize="off" placeholder="https://…ts.net" aria-label="Adresse deines Macs">
+<input id="adr" type="url" inputmode="url" autocapitalize="off" placeholder="http://…ts.net" aria-label="Adresse deines Macs">
 <button id="ok">Adresse merken</button>
 <p id="hinweis" role="status"></p>
 <h2>Einmal einrichten</h2>
 <ol>
 <li>Mac: Tailscale einschalten.</li>
-<li>Mac: „Lo-Fi Studio“ doppelklicken. Es zeigt eine https-Adresse.</li>
+<li>Mac: „Lo-Fi Studio“ doppelklicken. Es zeigt die Adresse.</li>
 <li>Handy: Tailscale installieren, mit demselben Konto anmelden, einschalten.</li>
 <li>Die Adresse oben eintragen.</li>
 </ol>
 <p>Der Mac muss an und wach sein. Die Adresse bleibt nur auf diesem Gerät.</p>
 <script>
-const gut = (a) => { try { const u = new URL(a); return u.protocol === 'https:' && u.hostname.endsWith('.ts.net') ? u.href : ''; } catch (e) { return ''; } };
+const gut = (a) => { try { const u = new URL(a); return (u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.endsWith('.ts.net') ? u.href : ''; } catch (e) { return ''; } };
 function zeige() { const a = gut(localStorage.getItem('jarvis.lokal') || ''); auf.hidden = !a; if (a) { auf.href = a; adr.value = a; } }
-ok.onclick = () => { const a = gut(adr.value.trim()); if (a) localStorage.setItem('jarvis.lokal', a); hinweis.textContent = a ? 'Gemerkt.' : 'Das ist keine https-Adresse von Tailscale (…ts.net).'; zeige(); };
+ok.onclick = () => { const a = gut(adr.value.trim()); if (a) localStorage.setItem('jarvis.lokal', a); hinweis.textContent = a ? 'Gemerkt.' : 'Das ist keine Adresse von Tailscale (…ts.net).'; zeige(); };
 zeige();
 </script>
 </html>
