@@ -1,5 +1,5 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v116';
+const CACHE = 'jarvis-v117';
 const FILES = ['feinschliff.js', 'passwort-auge.js', 'update-sofort.js', './', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'hub.js', 'heute-apps.js', 'apps/kochbuch/mengen.js', 'zurueck.js', 'app.js', 'zoomsperre.js', 'szene.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   // Symbole der Kacheln, damit das Dashboard auch ohne Netz vollständig ist
@@ -7,8 +7,9 @@ const FILES = ['feinschliff.js', 'passwort-auge.js', 'update-sofort.js', './', '
   // QR-Codes zum Vorzeigen, auch ohne Netz
   ...['todo', 'habit', 'anouk', 'meinbaby', 'kochbuch', 'vergissmeinnicht', 'haus', 'bugoutbag', 'fuerdich', 'unterstuetzung', 'bucketshot', 'wochenbild', 'levelirl', 'rauchfrei', 'lager', 'lougenuss', 'finanzrechner', 'tagebuch', 'prompter', 'kammer', 'arbeitsbuch', 'w-lougenuss', 'w-wildner', 'w-fabrik', 'w-eisberg', 'w-arbeitsbuch', 'w-cockpit-tinkerbell', 'w-cockpit-gast', 'w-kanaele', 'w-roblox', 'w-lds'].map(a => 'qr/' + a + '.png')];
 
+// „reload“: sonst landen bis zu 10 Minuten alte Dateien aus dem Browser-Speicher im neuen Offline-Stand
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

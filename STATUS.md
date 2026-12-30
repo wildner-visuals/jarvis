@@ -1,3 +1,9 @@
+## 30.12.2026: Drei Wege zum Aktualisieren (v117)
+- Am Pfeil und unter „Mac“: „Kostenlos aktualisieren“ (voller Lauf ohne claude-Aufruf), „Mit Claude aktualisieren“ (wie bisher, kostet Kontingent), „Arbeitsablauf“ (was der Mac rechnet und die Warteschlange der großen Jobs). „Nur, was gerade läuft“ und „Bots-Stand holen“ sind raus. Warum: Wunsch von Julius, Kontingent sparen.
+- `kostenlos` und `ablauf` gehen als `umfang: bots` mit zusätzlichem `modus` an den Mac. Warum: Der alte Dienst startet bei unbekanntem Umfang den bezahlten Lauf; so liest er nur die Bots, und die App sagt, dass er neu starten muss.
+- `Jarvis-Cockpit/jarvis_sync.py` schickt beim Arbeitsablauf nur feste kurze Namen, keine Pfade, Befehle oder Dateinamen. Der kostenlose Lauf lässt mit dem Tagesbot auch dessen iCloud-Sicherung aus.
+- Geprüft: Mac-Teil mit ersetzten Aufrufen (kein Upload, kein claude), App in headless Chrome mit altem und neuem Dienst. Offen: Mac-Dienst neu starten, danach ein echter Lauf.
+
 ## 30.12.2026: Logik-Runde 1 (v117)
 - Dauerbetrieb: Tageswechsel auch ohne Netz, neue Versionen kommen alle 30 Minuten an (auch nach dem allerersten Öffnen), hängende Anfragen enden nach 25 Sekunden, ein abgelehntes Token wird erst erneuert statt abzumelden. Warum: Das Fenster bleibt tagelang offen.
 - „Alles aktualisieren“ wartet bis zu 30 Minuten, solange der Mac daran arbeitet. Warum: Die Festplatten-Prüfung dauert über 11 Minuten, nach 5 stand da fälschlich „Der Mac antwortet nicht“.

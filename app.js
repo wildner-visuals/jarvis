@@ -82,7 +82,7 @@
     ['Das Fenster:', 'Die Lampe brennt, solange der Mac antwortet. Der Bildschirm leuchtet, wenn dort etwas arbeitet. Hat die Katze die Augen offen, wartet etwas auf dich.'],
     ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Alle 5 Minuten holt der Mac frische Daten, und der Bildschirm bleibt an.'],
     ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
-    ['Aktualisieren (Pfeil oben):', 'bittet den Mac um neue Daten. Herunterziehen lädt nur neu, was schon da ist.'],
+    ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
     ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps. „Karten auswählen“ stellt ein, was du siehst.'],
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
@@ -112,9 +112,11 @@
       ablauf: Date.now() + (s.expires_in || 3600) * 1000
     }));
   }
+  // Eine hängende Verbindung (Mac gerade aufgewacht) darf den Dauerbetrieb nicht minutenlang aufhalten
+  const zeitlimit = () => (window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined);
   async function authRuf(pfad, body) {
     const r = await fetch(C.url + '/auth/v1' + pfad, {
-      method: 'POST',
+      method: 'POST', signal: zeitlimit(),
       headers: { apikey: C.key, 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     });
@@ -122,15 +124,18 @@
     if (!r.ok) throw Object.assign(new Error(d.msg || d.error_description || d.error || ('Fehler ' + r.status)), { status: r.status });
     return d;
   }
-  async function gueltigesToken() {
+  // abgelehnt: dieses Token wollte die Datenbank nicht, also erneuern, auch wenn es laut Uhr noch gilt
+  async function gueltigesToken(abgelehnt) {
     const s = sitzungLesen();
     if (!s) return null;
-    if (s.ablauf - Date.now() > 60000) return s.access;
+    if (s.ablauf - Date.now() > 60000 && s.access !== abgelehnt) return s.access;
     // Nur eine Erneuerung zur selben Zeit, der Erneuerungs-Schlüssel gilt nur einmal
     if (!erneuert) erneuert = authRuf('/token?grant_type=refresh_token', { refresh_token: s.refresh }).then((neu) => { sitzungSpeichern(neu); return neu; }).finally(() => { erneuert = null; });
     try {
       return (await erneuert).access_token;
     } catch (e) {
+      const n = sitzungLesen();
+      if (n && n.refresh !== s.refresh) return n.access;   // ein anderer Tab (z. B. das Kanal-Dashboard) war schneller
       if (e.status >= 400 && e.status < 500 && e.status !== 429) { abmelden(); return null; }
       throw new Error(KEIN_NETZ);   // ohne Netz angemeldet bleiben
     }
@@ -142,7 +147,7 @@
     sitzungSpeichern(null);
     symbolZahl(0);
     ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf', AUFTRAG].forEach((k) => localStorage.removeItem(k));
-    daten = {}; macAntwort = ''; angefragt = 0; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false;
+    daten = {}; macAntwort = ''; angefragt = 0; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false; besuchBasis = null;
     window.JHub.abmelden();
   }
 
@@ -162,14 +167,15 @@
   /* ---------- Daten ---------- */
   async function api(pfad, optionen) {
     const o = optionen || {};
-    const t = await gueltigesToken();
+    const t = await gueltigesToken(o.abgelehnt);
     if (!t) { ansichtAnmelden(); throw new Error('Bitte neu anmelden.'); }
     let r;
     try { r = await fetch(C.url + '/rest/v1/' + pfad, {
-      method: o.methode || 'GET',
+      method: o.methode || 'GET', signal: zeitlimit(),
       headers: Object.assign({ apikey: C.key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, o.kopf || {}),
       body: o.body ? JSON.stringify(o.body) : undefined
     }); } catch (e) { throw Object.assign(new Error(KEIN_NETZ), { netz: true }); }
+    if (r.status === 401 && !o.abgelehnt) return api(pfad, Object.assign({}, o, { abgelehnt: t }));   // einmal mit erneuerter Anmeldung
     if (r.status === 401) { abmelden(); ansichtAnmelden(); throw new Error('Sitzung abgelaufen.'); }
     if (!r.ok) throw Object.assign(new Error('Serverfehler ' + r.status), { status: r.status });
     if (r.status === 204) return null;
@@ -194,10 +200,7 @@
       letzterStand = neuster;
       const stand = standZeigen();
       meldung('');
-      // Neuer Tag: auch ohne neue Daten alles neu rechnen (heute, morgen, Gruß)
-      const neuerTag = gezeichnet && gezeichnetTag !== new Date().toDateString();
-      if (zeilen.length || !gezeichnet || neuerTag) allesZeichnen(); else zeichneJetzt();
-      if (neuerTag) { window.JHub.heuteLaden(); window.JVorne.laden(); }   // sonst landet ein Haken auf den Karten noch beim Vortag
+      if (!neuerTag()) { if (zeilen.length || !gezeichnet) allesZeichnen(); else zeichneJetzt(); }
       besuchPruefen();
       ideenNachsenden();
       return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
@@ -223,10 +226,10 @@
     const n = neusterStand(), alt = !n || Date.now() - new Date(n).getTime() > ALT_MS;
     const b = w('bots') || {};
     const laufend = [
-      ...(b.bots || []).filter((x) => x.status === 'arbeitet').map((x) => ({ titel: x.name || 'Bot', sub: x.zeile || '', bot: x })),
+      ...(b.bots || []).filter((x) => x.status === 'arbeitet' && !botVeraltet(x, b)).map((x) => ({ titel: x.name || 'Bot', sub: x.zeile || '', bot: x })),
       ...sitzungenOffen().filter((x) => x.status === 'arbeitet').map((x) => ({ titel: x.titel || 'Sitzung', sub: 'Claude arbeitet daran', sitzung: x }))
     ];
-    return { n, alt, laufend, wach: !!n && (!alt || macAntwort === 'da') };
+    return { n, alt, laufend, wach: !!n && !alt };
   }
   function standSatz(l) {
     if (!l.n) return macAntwort === 'stumm' ? 'Der Mac antwortet nicht.' : macAntwort === 'netz' ? 'Keine Verbindung.' : 'Noch keine Daten vom Mac.';
@@ -249,6 +252,14 @@
     gezeichnet = true;
     gezeichnetTag = new Date().toDateString();
     zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
+  }
+  // Neuer Tag: auch ohne Netz und ohne neue Daten alles neu rechnen (heute, morgen, Woche)
+  function neuerTag() {
+    if (!gezeichnet || gezeichnetTag === new Date().toDateString()) return false;
+    wocheTag = 0;
+    allesZeichnen();
+    window.JHub.heuteLaden(); window.JVorne.laden();   // sonst landet ein Haken auf den Karten noch beim Vortag
+    return true;
   }
   // Letzten Stand sofort zeigen, das Netz liefert danach nach
   function schnellstart() {
@@ -308,7 +319,13 @@
     const b = w('briefing');
     $('briefing').textContent = typeof b === 'string' ? b : '–';
     kurz('briefing', typeof b === 'string' ? b : 'Noch kein Briefing');
-
+    const bs = typeof b === 'string' && daten.briefing.stand;
+    $('briefing-stand').textContent = bs ? 'Stand ' + gemessen(bs) : '';
+    zeichneKontingentSeite();
+    zeichneMeldungen();
+  }
+  // Eigene Funktion, weil sie jede Minute neu rechnet: Reset und Prognose hängen an der Uhr
+  function zeichneKontingentSeite() {
     const ko = w('kontingent');
     const kk = $('kontingent-inhalt');
     kk.replaceChildren();
@@ -322,7 +339,7 @@
         fuell.style.width = rest + '%';
         const eng = !!p && (p.art === 'knapp' || p.art === 'leer');
         stände.push((/woche/i.test(f.label) ? 'Wo. ' : /stunden/i.test(f.label) ? '5 Std. ' : f.label + ' ') + rest + ' %');
-        if (eng && !knapp) knapp = p.art === 'leer' ? 'Aufgebraucht' : 'Leer ' + wannText(p.leer).replace('heute ', '').replace(' Uhr', '');
+        if (eng && !knapp) knapp = p.art === 'leer' ? 'Aufgebraucht' : p.leer <= Date.now() ? 'Wohl leer' : 'Leer ' + wannText(p.leer).replace('heute ', '').replace(' Uhr', '');
         kk.append(el('div', { class: 'limit' + (p && (p.art === 'knapp' || p.art === 'leer') ? ' knapp' : '') }, [
           el('div', { class: 'limit-kopf' }, [el('span', { text: f.label }), el('b', { text: rest + ' % übrig' })]),
           el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [fuell]),
@@ -335,7 +352,9 @@
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
     }
     kurz('kontingent', stände.join(', ') || 'Noch keine Werte', knapp ? 'knapp' : '', knapp ? 'schlecht' : '');
-
+  }
+  /* Tagesbot, Wächter und Ideen */
+  function zeichneMeldungen() {
     const tb = w('tagesbot');
     const tk = $('tagesbot-inhalt');
     const hinweiseOffen = !!(tk.querySelector('details') || {}).open;   // aufgeklappt bleibt aufgeklappt
@@ -513,7 +532,7 @@
     if (d && Array.isArray(d.kanaele) && d.kanaele.length) {
       return { stand: d.stand, voll: d, liste: d.kanaele.map((k) => {
         const kommt = (k.naechste || []).map((v) => ({ titel: v.titel, wann: new Date(v.wann) })).filter((v) => v.wann > jetzt).sort((a, b) => a.wann - b.wann);
-        const bis = k.geplantBis && new Date(k.geplantBis) > jetzt ? new Date(k.geplantBis) : null;
+        const bis = k.geplantBis && new Date(k.geplantBis) > jetzt ? new Date(k.geplantBis) : kommt.length ? kommt[kommt.length - 1].wann : null;
         return { name: k.name, farbe: k.farbe, abos: k.abos, aufrufe: k.aufrufe, online: k.online, stunden28: k.stunden28, naechstes: kommt[0] || null, bis, allein: !!bis && kommt.length === 1 && +bis === +kommt[0].wann, geplant: k.geplant || 0, v48: summeV(k.std) };
       }) };
     }
@@ -534,7 +553,7 @@
     const z = el('a', { class: 'eintrag kanal', href: 'kanaele/' }, [
       el('span', { class: 'kanal-name' }, [el('i', { 'aria-hidden': 'true' }), el('b', { text: k.name }), k.v48 ? el('span', { class: 'kanal-plus', text: '+' + zahl(k.v48), title: zahl(k.v48) + ' Aufrufe in 48 Stunden' }) : null]),
       el('span', { class: 'kanal-wann', text: v ? tagKurz(v.wann) + (v.ohneZeit ? '' : ', ' + uhrText(v.wann)) : '' }),
-      el('span', { class: 'kanal-titel', text: v ? v.titel || 'Titel fehlt' : 'Kein kommendes Video' }),
+      el('span', { class: 'kanal-titel', text: v ? v.titel || 'Titel fehlt' : k.bis ? 'Nächstes Video steht im neuen Stand' : 'Kein kommendes Video' }),   // der Mac schickt nur die nächsten 8
       el('span', { class: 'kanal-bis' + (!k.bis || tageAb(k.bis) < 2 ? ' knapp' : ''), text: bis })
     ]);
     z.style.setProperty('--c', k.farbe);
@@ -550,7 +569,8 @@
   function kanalSumme(d) {
     const s = (f) => zahl(d.voll.kanaele.reduce((a, k) => a + f(k), 0)), t = (n) => (k) => summeV((k.tage || []).slice(-n));
     return el('div', { class: 'kanal-summe' }, [
-      el('div', { class: 'haupt' }, [el('b', { text: s((k) => summeV(k.std)) }), el('span', { text: 'Aufrufe in 48 Stunden' })]),
+      // Ab einem Tag Alter dazusagen, sonst sehen alte Zahlen im Dauerbetrieb frisch aus
+      el('div', { class: 'haupt' }, [el('b', { text: s((k) => summeV(k.std)) }), el('span', { text: 'Aufrufe in 48 Stunden' + (Date.now() - new Date(d.stand).getTime() > 86400000 ? ', Stand ' + new Date(d.stand).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '') })]),
       el('div', null, [el('b', { text: s(t(7)) }), el('span', { text: 'in 7 Tagen' })]),
       el('div', null, [el('b', { text: s(t(30)) }), el('span', { text: 'in 30 Tagen' })])
     ]);
@@ -690,9 +710,33 @@
     $('uhr').textContent = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     $('uhr-datum').textContent = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   }
-  (function ticken() {
+  /* Nachsehen, ob es eine neue Jarvis-Version gibt, höchstens alle 30 Minuten. Der Browser tut das nur beim Öffnen,
+     ein dauernd offenes Fenster oder die App im Hintergrund des Handys bekäme sie sonst nie. */
+  let versionUm = Date.now();
+  function versionPruefen() {
+    if (!('serviceWorker' in navigator) || !navigator.onLine || Date.now() - versionUm < 30 * 60000) return;
+    versionUm = Date.now();
+    navigator.serviceWorker.getRegistration().then((reg) => reg && reg.update()).catch(() => {});
+  }
+  // Seite neu rechnen, die gerade offen ist, aber keinen Knopf unter der Tastatur wegziehen
+  function seiteAuffrischen(name, zeichnen) {
+    const s = document.querySelector('.ansicht[data-ansicht="' + name + '"]');
+    if (!s.hidden && !s.contains(document.activeElement)) zeichnen();
+  }
+  function minuteZeichnen() {
     uhrZeigen();
-    if (gezeichnet && !document.hidden && !$('app').hidden) { zeichneJetzt(); if (kanaele || w('kanal_dashboard')) zeichneKanaele(); }
+    if (document.hidden) return;
+    versionPruefen();
+    if (!gezeichnet || $('app').hidden) return;
+    if (!neuerTag()) {
+      zeichneJetzt(); zeichneKontingentSeite();
+      if (kanaele || w('kanal_dashboard')) zeichneKanaele();
+      seiteAuffrischen('termine', zeichneTermine); seiteAuffrischen('mac', zeichneBots);
+    }
+    wachPruefen();   // falls das System die Sperre von sich aus gelöst hat
+  }
+  (function ticken() {
+    minuteZeichnen();
     setTimeout(ticken, 60000 - (Date.now() % 60000) + 40);
   })();
   const HAUPT = ['heute', 'kanaele', 'start', 'mac'];
@@ -719,26 +763,29 @@
     sessionStorage.setItem('jarvis.tab', name);
     window.scrollTo(0, haupt ? reiterStelle[name] || 0 : 0);
     if (name === 'einstellungen') window.JHub.einstellungen();
+    if (name === 'start' && gross.matches && vorher) window.JVorne.laden();   // hier liegen die Karten der eigenen Apps, sonst stünde ein Stand vom Öffnen da
+    if (name === 'heute' && admin && vorher) minutenTaktHeute();
     einpassen(); wachPruefen();
   }
   $('zurueck').addEventListener('click', () => tab(oben));
   document.addEventListener('click', (e) => { const z = e.target.closest('[data-ziel]'); if (z) tab(z.dataset.ziel); });
   function timerDatenStart() { if (timerDaten) clearInterval(timerDaten); timerDaten = setInterval(minutenTakt, 60000); }
   /* Dauerbetrieb: Im großen Fenster alle 5 Minuten den Mac fragen, aber nur solange es sichtbar ist.
-     Dazu alle 15 Minuten die Kanäle und jede Stunde nach einer neuen Jarvis-Version sehen (das Fenster lädt sonst wochenlang nicht neu). */
+     Dazu alle 15 Minuten die Kanäle und, wenn sie zu sehen sind, die Karten der eigenen Apps. */
   let takte = 0;
+  function minutenTaktHeute() { if (gross.matches && document.body.dataset.ansicht === 'heute') frischAnfordern(); }
   function minutenTakt() {
     if (document.hidden) return;
     takte++;
     datenLaden();
-    if (gross.matches && document.body.dataset.ansicht === 'heute') frischAnfordern();
-    if (takte % 15 === 0) kanaeleLaden();
-    if (takte % 60 === 0 && 'serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then((reg) => reg && reg.update()).catch(() => {});
+    minutenTaktHeute();
+    if (takte % 15 === 0) { kanaeleLaden(); if ($('vorne').offsetParent) window.JVorne.laden(); }
   }
 
   function ansichtAnmelden() {
     // Offene Blätter dürfen nicht über der Anmeldung liegen bleiben
-    ['blatt-hg', 'plus-hg', 'detail-hg', 'karten-hg', 'aktual-wahl'].forEach((id) => { $(id).hidden = true; });
+    plusZu();   // beendet auch eine laufende Aufnahme
+    ['blatt-hg', 'detail-hg', 'karten-hg', 'aktual-wahl'].forEach((id) => { $(id).hidden = true; });
     document.body.classList.remove('blatt-offen', 'karten-offen');
     sprechenStop();
     $('app').hidden = true;
@@ -801,7 +848,7 @@
       toast('Angemeldet.', 'ok');
     } catch (err) {
       $('login-fehler').textContent = /invalid login/i.test(err.message) ? 'E-Mail oder Passwort stimmt nicht.'
-        : err instanceof TypeError ? 'Keine Verbindung. Bitte noch einmal versuchen.' : err.message;
+        : err instanceof TypeError || err.name === 'TimeoutError' ? 'Keine Verbindung. Bitte noch einmal versuchen.' : err.message;
       if (ring) await ring.fehler();
     } finally { absenden.disabled = false; }
   });
@@ -820,19 +867,21 @@
     return z[0].id;
   }
   let auftragStatus = '';   // zuletzt gesehener Stand, auch wenn das Warten ohne Ergebnis endet
-  async function auftragAbwarten(id, maxSek, beiStand) {
-    auftragStatus = '';
-    const ende = Date.now() + maxSek * 1000;
-    while (Date.now() < ende) {
+  // laenger: arbeitet der Mac schon daran, so viele Sekunden insgesamt warten („Alles“ dauert mit der Festplatte rund eine Viertelstunde)
+  async function auftragAbwarten(id, maxSek, beiStand, laenger) {
+    let status = auftragStatus = '';   // eigener Stand je Auftrag: Arbeitsablauf und großer Lauf warten manchmal gleichzeitig
+    const start = Date.now();
+    while (Date.now() < start + (status === 'laeuft' && laenger ? laenger : maxSek) * 1000) {
       await new Promise((r) => setTimeout(r, 3000));
       let z;
       try { z = await api('jarvis_auftraege?id=eq.' + id + '&select=status,ergebnis'); }
       catch (e) { if (e.netz) continue; throw e; }   // kurzer Netzausfall (z. B. Handy gesperrt): weiter warten
       if (!z[0]) continue;
-      auftragStatus = z[0].status;
+      status = auftragStatus = z[0].status;
       if (beiStand && z[0].ergebnis && z[0].ergebnis.schritte) beiStand(z[0].ergebnis);
       if (z[0].status === 'fertig' || z[0].status === 'fehler') return z[0];
     }
+    auftragStatus = status;
     return null;
   }
 
@@ -935,14 +984,74 @@
     if (restTimer) { clearInterval(restTimer); restTimer = null; }
   }
 
-  /* Aktualisieren fragt zuerst: nur die Bots (was gerade läuft) oder alles */
-  function wahlZeigen(an) { $('aktual-wahl').hidden = !an; if (an) $('aktual-nur-bots').focus({ preventScroll: true }); }
+  /* Drei Wege, am Pfeil und unter „Mac“: kostenlos, mit Claude (kostet Kontingent), Arbeitsablauf.
+     „kostenlos“ und „ablauf“ gehen als umfang „bots“ mit zusätzlichem modus raus. Warum: Ein Mac-Dienst von vor dem 30.12.2026
+     startet bei unbekanntem Umfang den bezahlten Lauf; so liest er nur die Bots, und am fehlenden modus erkennt man ihn. */
+  function wahlZeigen(an) { $('aktual-wahl').hidden = !an; if (an) $('aktual-wahl').querySelector('[data-holen]').focus({ preventScroll: true }); }
   $('neu-laden').addEventListener('click', () => wahlZeigen($('aktual-wahl').hidden));
-  $('mac-alles').addEventListener('click', () => { if ($('neu-laden').disabled) toast('Es wird schon aktualisiert.', 'info'); else aktualisieren('alles'); });
+  document.querySelectorAll('[data-holen]').forEach((b) => b.addEventListener('click', () => {
+    wahlZeigen(false);
+    if (b.dataset.holen === 'ablauf') ablaufZeigen();
+    else if ($('neu-laden').disabled) toast('Es wird schon aktualisiert.', 'info');
+    else aktualisieren(b.dataset.holen);
+  }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') wahlZeigen(false); });
   $('aktual-abbruch').addEventListener('click', () => wahlZeigen(false));
-  $('aktual-nur-bots').addEventListener('click', () => { wahlZeigen(false); aktualisieren('bots'); });
-  $('aktual-alles').addEventListener('click', () => { wahlZeigen(false); aktualisieren('alles'); });
+
+  /* Arbeitsablauf: Momentaufnahme vom Mac in einem Blatt. Bleibt nur auf diesem Gerät im Speicher, sie ist schnell veraltet. */
+  let ablauf = null, ablaufOffen = false, ablaufFragt = false;
+  const dauerText = (s) => (s < 60 ? 'weniger als 1 Min' : minText(s));
+  function ablaufBlatt(hinweis) {
+    const kinder = [], a = ablauf && ablauf.ablauf, titel = (t) => el('h3', { class: 'zwischen', text: t });
+    const eintrag = (kopf, unter, rechts, klasse) => el('div', { class: 'eintrag ablauf-zeile' + (klasse ? ' ' + klasse : '') }, [
+      el('div', null, [el('span', { class: 'eintrag-titel', text: kopf }), unter ? el('small', { text: unter }) : null]), rechts ? el('span', { class: 'ablauf-wert', text: rechts }) : null]);
+    if (hinweis) kinder.push(el('p', { class: 'leise', text: hinweis }));
+    if (a) {
+      kinder.push(el('p', { class: 'leise klein', text: 'Stand ' + ablauf.stand + ' Uhr' }));
+      const s = a.system || {}, werte = [['Prozessor', s.cpu], ['Grafik', s.gpu], ['Speicher', s.speicher]].filter((x) => typeof x[1] === 'number');
+      kinder.push(el('div', { class: 'ablauf-werte' }, werte.map(([n, p]) => el('div', null, [el('small', { text: n }), el('b', { text: p + ' %' }), balken(p)]))));
+      kinder.push(titel('Große Jobs, der Reihe nach'));
+      const jobs = a.schlange || []; let nr = 0;
+      if (!jobs.length) kinder.push(el('p', { class: 'ruhig-satz', text: 'Die Warteschlange ist leer.' }));
+      jobs.forEach((j) => {
+        const seit = dauerText(j.seit_s || 0), teile = [j.projekt];
+        if (j.status === 'laeuft') teile.push('seit ' + seit, j.dauer_min ? 'geschätzt ' + j.dauer_min + ' Min' : '');
+        else if (j.status === 'angehalten') teile.push('vom Wächter angehalten, läuft später weiter');
+        else teile.push('wartet seit ' + seit, j.dauer_min ? 'dauert etwa ' + j.dauer_min + ' Min' : '');
+        if (j.vorrang) teile.push('Vorrang');
+        if (j.frist) teile.push('fertig bis ' + (j.frist.slice(0, 10) === ablauf.stand.slice(0, 10) ? '' : j.frist.slice(0, 6) + ', ') + j.frist.slice(11) + ' Uhr');
+        kinder.push(eintrag(j.name, teile.filter(Boolean).join(', '), j.status === 'laeuft' ? 'läuft' : j.status === 'angehalten' ? 'Pause' : ++nr + '.', j.status));
+      });
+      kinder.push(titel('Läuft gerade'));
+      const pr = a.programme || [];
+      if (!pr.length) kinder.push(el('p', { class: 'ruhig-satz', text: 'Nichts Größeres.' }));
+      pr.forEach((x) => kinder.push(eintrag(x.name + (x.art === 'job' && x.anzahl > 1 ? ' (' + x.anzahl + ')' : ''),
+        [x.angehalten ? 'angehalten' : '', x.art === 'job' ? 'seit ' + dauerText(x.seit_s || 0) : '', x.gb >= 0.1 ? zahl(x.gb) + ' GB Speicher' : ''].filter(Boolean).join(', '), x.cpu ? x.cpu + ' %' : '')));
+    }
+    const neu = el('button', { type: 'button', class: 'knopf zweit', text: ablaufFragt ? 'Der Mac sieht nach …' : 'Noch einmal nachsehen' });
+    neu.disabled = ablaufFragt;
+    neu.addEventListener('click', ablaufZeigen);
+    kinder.push(neu);
+    const rolle = $('plus-hg').firstElementChild, stelle = ablaufOffen ? rolle.scrollTop : 0, fokus = !ablaufOffen || document.activeElement === document.body || $('plus-inhalt').contains(document.activeElement);
+    plusZeigen('Arbeitsablauf', kinder, () => { ablaufOffen = false; });
+    ablaufOffen = true; rolle.scrollTop = stelle;
+    if (fokus) $('plus-zu').focus({ preventScroll: true });
+  }
+  async function ablaufZeigen() {
+    if (ablaufFragt) return ablaufBlatt();
+    ablaufFragt = true;
+    ablaufBlatt(ablauf ? '' : 'Der Mac sieht nach, was gerade läuft.');
+    let hinweis = '';
+    try {
+      const e = await auftragAbwarten(await auftragSenden('aktualisieren', { umfang: 'bots', modus: 'ablauf' }), 60), erg = (e && e.ergebnis) || {};
+      if (e && e.status === 'fertig' && erg.modus === 'ablauf') ablauf = erg;
+      else if (e && e.status === 'fertig') hinweis = DIENST_ALT;
+      else hinweis = e ? 'Der Mac konnte nicht nachsehen.' : 'Der Mac antwortet noch nicht.';
+    } catch (err) { hinweis = err.message || 'Das hat nicht geklappt.'; }
+    ablaufFragt = false;
+    if (ablaufOffen) ablaufBlatt(hinweis);   // inzwischen zugemacht: nicht wieder aufgehen
+  }
+  const DIENST_ALT = 'Der Dienst auf dem Mac kennt das noch nicht. Er muss einmal neu starten.';
 
   async function aktualisieren(umfang) {
     const k = $('neu-laden');
@@ -953,19 +1062,21 @@
     try {
       // Erst den Mac bitten, frisch zu holen. Klappt das nicht, nur neu laden.
       try {
-        const id = await auftragSenden('aktualisieren', { umfang: umfang });
-        toast(umfang === 'youtube' ? 'Der Mac holt die YouTube-Zahlen …' : umfang === 'bots' ? 'Der Mac liest nur die Bots ein …' : 'Der Mac holt alle Daten. Das dauert ein paar Minuten …', 'info');
-        ergebnis = await auftragAbwarten(id, 300, zeigeAktualisieren);
+        const id = await auftragSenden('aktualisieren', umfang === 'kostenlos' ? { umfang: 'bots', modus: 'kostenlos' } : { umfang: umfang });
+        toast(umfang === 'youtube' ? 'Der Mac holt die YouTube-Zahlen …' : (umfang === 'kostenlos' ? 'Der Mac holt alles ohne Claude.' : 'Der Mac holt alles, auch mit Claude.') + ' Das kann eine Viertelstunde dauern …', 'info');
+        ergebnis = await auftragAbwarten(id, 300, zeigeAktualisieren, 1800);
       } catch (e) { grund = e.message; }
       r = await datenLaden();
     } finally { if (window.Feinschliff) Feinschliff.leuchten(false); k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
     if (ergebnis) setTimeout(verbergeAktualisieren, 6000);   // auch bei „fehler“, sonst zählt die Anzeige weiter
     if (!ergebnis) verbergeAktualisieren();   // keine Antwort: keine Anzeige, die endlos weiterzählt
-    if (ergebnis) macAntwort = ergebnis.status === 'fertig' ? 'da' : 'fehler'; else if (!grund) macAntwort = 'stumm';
+    if (ergebnis) macAntwort = ergebnis.status === 'fertig' ? 'da' : 'fehler'; else if (!grund) macAntwort = auftragStatus === 'laeuft' ? 'fragt' : 'stumm';
     zeichneJetzt();
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
+    if (ergebnis && ergebnis.status === 'fertig' && umfang === 'kostenlos' && (ergebnis.ergebnis || {}).modus !== 'kostenlos') return toast('Nur Bots und Sitzungen sind neu. ' + DIENST_ALT, 'warn');
     if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig, Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
     if (ergebnis && ergebnis.status === 'fehler') return toast('Der Mac konnte nicht aktualisieren. Daten sind vom letzten Stand.', 'fehler');
+    if (!ergebnis && !grund && auftragStatus === 'laeuft') return toast('Der Mac arbeitet noch daran. Neue Daten erscheinen dann von allein.', 'info');
     if (!ergebnis && !grund) return toast('Der Mac antwortet noch nicht. Daten vom letzten Stand (' + r.stand + ').', 'warn');
     if (grund) return toast(grund + ' Daten wurden nur neu geladen.', 'warn');
     if (r.leer) return toast('Der Mac hat noch keine Daten gesendet.', 'warn');
@@ -1049,9 +1160,14 @@
     }
     return aus;
   }
-  function botKarte(x) {
-    const st = BOT_TAG[x.status] ? x.status : 'ruht';
-    return el('div', { class: 'bot' }, [el('div', { class: 'bot-kopf' }, [el('b', { text: x.name || 'Bot' }), el('span', { class: 'badge ' + st, text: BOT_TAG[st] })]), x.zeile ? el('small', { text: x.zeile }) : null, ...botZusatz(x)]);
+  // Drei Bots trägt eine Sitzung von Hand ein, ihr Stand kann Wochen alt sein. Dann das Datum dazu, und „arbeitet“ gilt nicht mehr.
+  function botVeraltet(x, b) {
+    const zeit = (t) => { const m = /^(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2})/.exec(t || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5]).getTime() : 0; };
+    return !!zeit(x.stand) && zeit(b.stand) - zeit(x.stand) > 6 * 3600000;
+  }
+  function botKarte(x, b, alt) {
+    const v = botVeraltet(x, b), st = v && x.status === 'arbeitet' ? 'ruht' : BOT_TAG[x.status] ? x.status : 'ruht';
+    return el('div', { class: 'bot' }, [el('div', { class: 'bot-kopf' }, [el('b', { text: x.name || 'Bot' }), el('span', { class: 'badge ' + st, text: BOT_TAG[st] })]), x.zeile ? el('small', { text: x.zeile }) : null, v ? el('small', { text: 'Stand ' + x.stand + ' Uhr' }) : null, ...(v || alt ? [] : botZusatz(x))]);
   }
   function zeichneBots() {
     botsGeladenUm = Date.parse((daten.bots || {}).stand) || Date.now();   // Laufzeiten gelten für den Moment, in dem der Mac gemessen hat
@@ -1075,7 +1191,8 @@
         voll.append(el('p', { class: 'warnung klein', text: 'Sitzungen von ' + sst + ' Uhr. Aktualisieren drücken, wenn der Mac läuft.' }));
       }
     }
-    liste.forEach((x) => voll.append(botKarte(x)));
+    const alt = lage().alt;   // alte Daten: keine mitlaufende Laufzeit
+    liste.forEach((x) => voll.append(botKarte(x, b, alt)));
   }
 
   /* ---------- Sitzungen: Liste, Detail, Karteikarten, Erledigt ---------- */
@@ -1109,7 +1226,7 @@
     const k = $('sitzungen-inhalt');
     k.replaceChildren();
     if (!b) { k.append(leer('Noch kein Stand vom Mac.')); return; }
-    if (!hatSitzungen) { k.append(leer('Die Sitzungsliste kommt mit dem nächsten Mac-Lauf (Sync neu starten, dann „Bots-Stand aktualisieren“).')); return; }
+    if (!hatSitzungen) { k.append(leer('Die Sitzungsliste kommt mit dem nächsten Mac-Lauf (Sync neu starten, dann aktualisieren).')); return; }
     const liste = sitzungenListe();
     if (!liste.length) { kurz('sitzungen', 'Keine offenen Sitzungen'); k.append(leer('Keine offenen Sitzungen.')); return; }
     const warten = liste.filter((x) => x.status === 'wartet').length;
@@ -1275,6 +1392,7 @@
   }
   let detailSitzung = null, detailHerkunft = null;
   function detailZeigen(s) {
+    s = sitzungenOffen().find((x) => x.id === s.id) || s;   // die Zeile kann älter sein als die Daten, dann stünde hier die vorige Antwort
     detailSitzung = s;
     $('detail-inhalt').replaceChildren(...sitzungInhalt(s).filter(Boolean));
     $('detail-erledigt').hidden = s.status === 'fertig';
@@ -1353,22 +1471,6 @@
       else if (e.key === 'ArrowLeft') kartenZurueck();
     } else if (!$('detail-hg').hidden && e.key === 'Escape') detailZu();
   });
-  $('bots-pruefen').addEventListener('click', async () => {
-    const k = $('bots-pruefen');
-    k.classList.add('busy'); k.disabled = true;
-    try {
-      const id = await auftragSenden('bots');
-      toast('Der Mac prüft die Bots. Die Telegram-Nachricht kommt danach.', 'info');
-      const e = await auftragAbwarten(id, 120);
-      if (!e) return toast('Der Mac antwortet noch nicht. Bitte später nachsehen.', 'warn');
-      if (e.status === 'fehler') return toast('Bots-Stand hat nicht geklappt.', 'fehler');
-      const erg = e.ergebnis || {};
-      await datenLaden();
-      toast('Bots-Stand ' + (erg.stand || '') + ', Telegram ' + (erg.telegram || '?'), erg.telegram === 'gesendet' ? 'ok' : 'warn');
-    } catch (err) { toast(err.message || 'Bots-Stand hat nicht geklappt.', 'fehler'); }
-    finally { k.classList.remove('busy'); k.disabled = false; }
-  });
-
   /* Push-Nachrichten: Erlaubnis holen, Abo beim Server speichern */
   function base64urlZuBytes(s) {
     const pad = '='.repeat((4 - (s.length % 4)) % 4);
@@ -1398,7 +1500,7 @@
     sprich(t);
   });
 
-  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) { window.JVorne.laden(); datenLaden(); kanaeleLaden(); frischAnfordern(); } }
+  function zurueckImBild() { minuteZeichnen(); window.JHub.heuteLaden(); if (admin) { window.JVorne.laden(); datenLaden(); kanaeleLaden(); frischAnfordern(); } }
   document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) { if (admin) besuchMerken(); } else zurueckImBild(); } });
   window.addEventListener('online', () => { if (!$('app').hidden) { meldung(''); zurueckImBild(); } });
   // Netz weg: sofort sagen, nicht erst beim nächsten Abgleich
@@ -1416,14 +1518,15 @@
   }
   function wannText(ms) {
     const d = new Date(ms), uhr = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-    return (d.toDateString() === new Date().toDateString() ? 'heute' : d.toLocaleDateString('de-DE', { weekday: 'long' })) + ' um ' + uhr + ' Uhr';
+    const n = tageAb(d);   // in genau einer Woche heißt der Tag wie heute
+    return (n === 0 ? 'heute' : n === 1 ? 'morgen' : (n === 7 ? 'nächsten ' : '') + d.toLocaleDateString('de-DE', { weekday: 'long' })) + ' um ' + uhr + ' Uhr';
   }
   function prognoseText(p) {
     if (!p) return '';
     if (p.art === 'neu') return 'Wurde inzwischen zurückgesetzt';
     const reset = 'neu ' + wannText(p.reset);
     if (p.art === 'leer') return 'Aufgebraucht, ' + reset;
-    if (p.art === 'knapp') return 'Bei diesem Tempo leer ' + wannText(p.leer) + ', ' + reset;
+    if (p.art === 'knapp') return (p.leer <= Date.now() ? 'Bei diesem Tempo inzwischen leer' : 'Bei diesem Tempo leer ' + wannText(p.leer)) + ', ' + reset;
     return p.art === 'reicht' ? 'Reicht bei diesem Tempo, ' + reset : reset.replace(/^n/, 'N');
   }
 
@@ -1432,6 +1535,7 @@
   function plusZeigen(titel, kinder, nachZu) {
     if ($('plus-hg').hidden) plusHerkunft = document.activeElement;
     plusAuf = nachZu || null;
+    brauchtOffen = false;
     $('plus-titel').textContent = titel;
     $('plus-inhalt').replaceChildren(...kinder);
     $('plus-hg').hidden = false;
@@ -1495,13 +1599,21 @@
     zeichneJetzt();
     toast('Bis morgen ausgeblendet.', 'info', { text: 'Rückgängig', tun: () => { merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: spaeterLesen().filter((i) => i !== x.id) }); zeichneJetzt(); } });
   }
+  // „30.12.2026 17:00“ → „seit 17:00 Uhr“, an anderen Tagen „seit 30. Dezember“
+  function seitText(t) {
+    const m = /^(\d{2})\.(\d{2})\.(\d{4}) (\d{2}:\d{2})/.exec(t || '');
+    if (!m) return '';
+    const d = new Date(+m[3], +m[2] - 1, +m[1]);
+    return 'seit ' + (tageAb(d) === 0 ? m[4] + ' Uhr' : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }));
+  }
   function frageKarte(f) {
     const knopf = (wort, klasse) => {
       const b = el('button', { type: 'button', class: 'knopf' + klasse, text: wort, 'aria-label': wort + ': ' + f.text });
       b.addEventListener('click', () => frageBeantworten(f, wort));
       return b;
     };
-    return el('div', { class: 'eintrag frage' }, [el('p', { text: f.text }), f.von ? el('small', { text: 'Fragt: ' + f.von }) : null, el('div', { class: 'frage-knoepfe' }, [knopf('Ja', ''), knopf('Nein', ' zweit')])]);
+    // data-id: gleiche Frage mit neuer Nummer muss neu gezeichnet werden, sonst geht die Antwort an die alte
+    return el('div', { class: 'eintrag frage', 'data-id': f.id }, [el('p', { text: f.text }), f.von || f.zeit ? el('small', { text: [f.von ? 'Fragt: ' + f.von : '', seitText(f.zeit)].filter(Boolean).join(', ') }) : null, el('div', { class: 'frage-knoepfe' }, [knopf('Ja', ''), knopf('Nein', ' zweit')])]);
   }
   /* Eine Zeile zum Antippen. tun: Funktion oder nichts (dann nur Text) */
   function eintrag(titel, sub, tun, extra) {
@@ -1514,9 +1626,19 @@
   function brauchtZeile(x) {
     const s = el('button', { type: 'button', class: 'link ruhig spaeter', text: 'Später', 'aria-label': 'Später: ' + x.titel });
     s.addEventListener('click', () => spaeter(x));
-    const b = eintrag(x.titel, x.sub, () => (x.sitzung ? detailZeigen(x.sitzung) : tab(x.ziel)));
+    const b = eintrag(x.titel, x.sub, () => { plusZu(); if (x.sitzung) detailZeigen(x.sitzung); else tab(x.ziel); });
     b.className = 'eintrag-innen';
-    return el('div', { class: 'eintrag mit-spaeter' + (x.rot ? ' rot' : '') }, [b, s]);
+    return el('div', { class: 'eintrag mit-spaeter' + (x.rot ? ' rot' : ''), 'data-id': x.id }, [b, s]);
+  }
+  /* Alles, was dich braucht, als Blatt: im großen Fenster passen oft nicht alle Zeilen, und keine andere Seite zeigt sie zusammen */
+  let brauchtOffen = false;
+  function brauchtBlatt() {
+    const zeilen = [...fragenOffen().map(frageKarte), ...brauchtDich().map(brauchtZeile)], stelle = $('plus-hg').firstElementChild.scrollTop, offen = brauchtOffen;
+    if (!zeilen.length) return plusZu();
+    plusZeigen('Braucht dich (' + zeilen.length + ')', zeilen, () => { brauchtOffen = false; });
+    brauchtOffen = true;
+    $('plus-hg').firstElementChild.scrollTop = offen ? stelle : 0;
+    if (!offen || document.activeElement === document.body) $('plus-zu').focus({ preventScroll: true });
   }
   function zeichneBraucht() {
     const fragen = fragenOffen(), rest = brauchtDich(), n = fragen.length + rest.length, z = terminZahlen();
@@ -1530,7 +1652,8 @@
     if (!n) zeilen.push(el('p', { class: 'ruhig-satz', text: !Object.keys(daten).length ? 'Der Mac hat noch nichts gesendet.' : 'Alles ruhig. Die Katze schläft.' }));
     const teile = [z.ueber ? z.ueber + ' überfällig' : '', z.heute ? z.heute + ' heute fällig' : ''].filter(Boolean);
     const fuss = teile.length ? el('button', { type: 'button', class: 'fuss', 'data-ziel': 'termine' }, [el('span', { text: teile.join(', ') }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]) : null;
-    listeFuellen('braucht', zeilen, fuss, 4);
+    const neu = listeFuellen('braucht', zeilen, fuss, 4);
+    if (neu && brauchtOffen) brauchtBlatt();
     return n;
   }
   function zeichneTag() {
@@ -1557,7 +1680,7 @@
       : l.alt ? 'Zuletzt ' + (k === 1 ? 'lief 1 Sache.' : 'liefen ' + k + ' Sachen.') : k === 1 ? '1 Sache läuft.' : k + ' Sachen laufen.';
     zeilen.push(el('p', { class: 'mac-satz' + (l.alt ? ' alt' : k ? ' laeuft' : ''), text: satz }));
     if (l.alt && l.n) zeilen.push(el('small', { class: 'mac-alter', text: 'Letzte Daten ' + vorText(l.n) }));
-    if (macAntwort === 'stumm') zeilen.push(el('small', { class: 'mac-alter', text: 'Schau, ob er an ist und Netz hat.' }));
+    if (l.alt && macAntwort === 'stumm') zeilen.push(el('small', { class: 'mac-alter', text: 'Schau, ob er an ist und Netz hat.' }));
     l.laufend.forEach((x) => { const z = eintrag(x.titel, x.sub, x.sitzung ? () => detailZeigen(x.sitzung) : () => tab('mac'), x.bot && !l.alt ? botZusatz(x.bot) : []); if (l.alt) z.classList.add('vorbei'); zeilen.push(z); });
     const p = w('platte');
     let fuss = null;
@@ -1572,7 +1695,7 @@
     if (!ko || !(ko.fenster || []).length) { box.replaceChildren(leer('Noch keine Werte vom Mac.')); return; }
     box.replaceChildren(...ko.fenster.map((f) => {
       const p = P.prognose(f, ko.stand, new Date()), rest = p && p.art === 'neu' ? 100 : Math.max(0, Math.round(100 - f.verbraucht)), eng = (!!p && (p.art === 'knapp' || p.art === 'leer')) || rest < 15;
-      const sub = !p ? '' : p.art === 'neu' ? 'Inzwischen zurückgesetzt' : p.art === 'knapp' ? ('Leer ' + wannText(p.leer) + ', neu ' + wannText(p.reset)).replace(/heute | Uhr/g, '') : (p.art === 'leer' ? 'Aufgebraucht, neu ' : 'Neu ') + wannText(p.reset);
+      const sub = !p ? '' : p.art === 'neu' ? 'Inzwischen zurückgesetzt' : p.art === 'knapp' ? ((p.leer <= Date.now() ? 'Wohl schon leer' : 'Leer ' + wannText(p.leer)) + ', neu ' + wannText(p.reset)).replace(/heute | Uhr/g, '') : (p.art === 'leer' ? 'Aufgebraucht, neu ' : 'Neu ') + wannText(p.reset);
       const i = el('i', null); i.style.width = rest + '%';
       return el('div', { class: 'meter' + (eng ? ' knapp' : '') }, [el('div', { class: 'meter-kopf' }, [el('span', { text: /woche/i.test(f.label) ? 'Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label }), el('b', { text: rest + ' %' }), el('span', { class: 'leise', text: 'übrig' })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i]), el('small', { text: sub })]);
     }));
@@ -1602,12 +1725,14 @@
     }
     // Unverändert: stehen lassen, sonst verliert eine Zeile alle Minute Fokus und Zeiger
     const neu = [...zeilen, mehr, ...(fuss ? [fuss] : [])], kennung = gross.matches + '|' + neu.map((z) => z.outerHTML).join('');
-    if (gezeigt.get(id) === kennung) return;
+    if (gezeigt.get(id) === kennung) return false;
     gezeigt.set(id, kennung);
     box.classList.add('passt');
     box.replaceChildren(...neu);
+    if (id === 'braucht' && gross.matches) mehr.addEventListener('click', brauchtBlatt);
+    return true;
   }
-  const MEHR_ZIEL = { braucht: 'mac', tag: 'termine', 'ideen-kurzliste': 'ideen', 'mac-jetzt': 'mac', 'kanal-tafel': 'kanaele' };
+  const MEHR_ZIEL = { tag: 'termine', 'ideen-kurzliste': 'ideen', 'mac-jetzt': 'mac', 'kanal-tafel': 'kanaele' };
   let passtGeplant = false;
   function einpassen() {
     if (passtGeplant) return;
@@ -1625,7 +1750,7 @@
           if (!b) break;
           b[1][b[1].length - 1].hidden = true;
           const m = b[0].querySelector('.mehr-zeile'), n = zeilen(b[0]).filter((z) => z.hidden).length;
-          m.hidden = false; m.textContent = n === 1 ? 'und 1 weiterer Eintrag' : 'und ' + n + ' weitere'; m.dataset.ziel = MEHR_ZIEL[b[0].id];
+          m.hidden = false; m.textContent = n === 1 ? 'und 1 weiterer Eintrag' : 'und ' + n + ' weitere'; if (MEHR_ZIEL[b[0].id]) m.dataset.ziel = MEHR_ZIEL[b[0].id];
         }
       });
     });
@@ -1698,7 +1823,7 @@
     k.hidden = !neu.length;
     if (!neu.length) return;
     const zu = el('button', { class: 'link ruhig', type: 'button', text: 'Gesehen' });
-    zu.addEventListener('click', () => { besuchBasis = null; k.hidden = true; });
+    zu.addEventListener('click', () => { besuchBasis = null; k.hidden = true; einpassen(); });
     const zeilen = neu.map((x) => {
       const b = el('button', { class: 'besuch-zeile', type: 'button' }, [el('span', { text: x.text }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]);
       b.addEventListener('click', () => springen(x));
@@ -1708,7 +1833,7 @@
     const rest = zeilen.splice(3);
     if (rest.length) {
       const mehr = el('button', { class: 'besuch-zeile besuch-mehr', type: 'button', text: rest.length === 1 ? '1 weitere Änderung' : rest.length + ' weitere Änderungen' });
-      mehr.addEventListener('click', () => mehr.replaceWith(...rest));
+      mehr.addEventListener('click', () => { mehr.replaceWith(...rest); einpassen(); });
       zeilen.push(mehr);
     }
     k.replaceChildren(el('div', { class: 'besuch-kopf' }, [el('h2', { text: 'Seit deinem letzten Besuch' }), zu]), ...zeilen);

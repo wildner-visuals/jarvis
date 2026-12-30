@@ -57,8 +57,11 @@
     <div id="aktual-stand" class="aktual-stand" role="status" aria-live="polite" hidden></div>
     <div id="aktual-wahl" class="aktual-stand aktual-wahl" hidden>
       <h3>Was soll der Mac holen?</h3>
-      <button type="button" class="knopf" id="aktual-nur-bots">Nur, was gerade läuft</button>
-      <button type="button" class="knopf zweit" id="aktual-alles">Alles aktualisieren</button>
+      <div class="wahl-reihen">
+        <button type="button" class="reihe" data-holen="kostenlos"><span class="reihe-text"><b>Kostenlos aktualisieren</b><small>Festplatte, YouTube, Kanäle, Roblox, Bots, Sitzungen. Ohne Claude, etwa eine Viertelstunde.</small></span></button>
+        <button type="button" class="reihe" data-holen="alles"><span class="reihe-text"><b>Mit Claude aktualisieren</b><small>Dazu Tagesbot und Sitzungen nach Themen. Kostet Claude-Kontingent.</small></span></button>
+        <button type="button" class="reihe" data-holen="ablauf"><span class="reihe-text"><b>Arbeitsablauf</b><small>Was der Mac gerade rechnet und was als Nächstes dran ist. Kostenlos.</small></span></button>
+      </div>
       <button type="button" class="link ruhig" id="aktual-abbruch">Abbrechen</button>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-aktion" hidden></button></div>
@@ -141,8 +144,9 @@
         <div>
           <p class="mac-lage" id="mac-lage"></p>
           <div class="liste">
-            <button type="button" class="reihe" id="mac-alles"><span class="reihe-text"><b>Alles aktualisieren</b><small>YouTube, Festplatte, Sitzungen. Dauert ein paar Minuten.</small></span></button>
-            <button type="button" class="reihe" id="bots-pruefen"><span class="reihe-text"><b>Bots-Stand holen</b><small>Kurz nachsehen, Ergebnis auch per Telegram.</small></span></button>
+            <button type="button" class="reihe" data-holen="kostenlos"><span class="reihe-text"><b>Kostenlos aktualisieren</b><small>Festplatte, YouTube, Kanäle, Roblox, Bots, Sitzungen. Ohne Claude, etwa eine Viertelstunde.</small></span></button>
+            <button type="button" class="reihe" data-holen="alles"><span class="reihe-text"><b>Mit Claude aktualisieren</b><small>Dazu Tagesbot und Sitzungen nach Themen. Kostet Claude-Kontingent.</small></span></button>
+            <button type="button" class="reihe" data-holen="ablauf"><span class="reihe-text"><b>Arbeitsablauf</b><small>Was der Mac gerade rechnet und was als Nächstes dran ist. Kostenlos.</small></span></button>
             <button type="button" class="reihe" id="push-an"><span class="reihe-text"><b>Benachrichtigungen einschalten</b><small>Meldungen vom Mac auf dieses Gerät.</small></span></button>
           </div>
         </div>
@@ -203,7 +207,7 @@
     </section>
 
     <section class="ansicht unter" data-ansicht="briefing" data-titel="Briefing" hidden>
-      <div class="karte"><p id="briefing"></p>
+      <div class="karte"><p id="briefing"></p><p class="leise klein" id="briefing-stand"></p>
         <div class="knopf-reihe"><button type="button" class="knopf" id="vorlesen">Vorlesen</button><button type="button" class="knopf zweit" id="teilen">Teilen</button></div></div>
     </section>
 

@@ -120,7 +120,10 @@ input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--lampe); 
 body.karten-offen .toast { bottom: calc(176px + env(safe-area-inset-bottom)); }
 @keyframes hoch { from { opacity: 0; translate: 0 10px; } }
 .aktual-stand { position: fixed; z-index: 12; top: calc(var(--oben) + 60px); right: max(12px, calc(50vw - 368px)); width: min(340px, calc(100vw - 24px)); padding: 16px; border-radius: 20px; background: #40365d; box-shadow: 0 24px 48px -14px rgba(18, 12, 32, .85); animation: hoch .25s var(--weich); }
-.aktual-wahl .knopf { width: 100%; margin-top: 10px; } .aktual-wahl .link { width: 100%; }
+.aktual-wahl .reihe { min-height: 64px; }
+.ablauf-werte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 10px 0 18px; } .ablauf-werte small, .ablauf-werte b { display: block; } .ablauf-werte small { color: var(--leise); } .ablauf-werte b { font-size: 22px; font-variant-numeric: tabular-nums; } .ablauf-werte .bot-bar { margin-top: 6px; }
+.eintrag.ablauf-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .ablauf-zeile > div { min-width: 0; } .eintrag.ablauf-zeile small { white-space: normal; } .ablauf-wert { flex: none; color: var(--leise); font-weight: 600; font-variant-numeric: tabular-nums; } .ablauf-zeile.laeuft .ablauf-wert { color: var(--salbei); } .ablauf-zeile.angehalten .ablauf-wert { color: var(--lampe); }
+.aktual-wahl .link { width: 100%; margin-top: 6px; }
 .aktual-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
 .aktual-stand .schritt { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--leise); }
 .aktual-stand .zeichen { width: 20px; text-align: center; font-weight: 700; }
