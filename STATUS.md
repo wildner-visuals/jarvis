@@ -1,3 +1,9 @@
+## 30.12.2026: Heute am Handy umgebaut (v128)
+- Unter 1100 px: kleines Fensterbild, „Heute online“ (Zeitleiste aus `kanaele/data.json`), „Frei bei Claude“, je eine Zeile für Termine, Braucht dich, Vorschläge vom Tagesbot, Sitzungen, Mac; Knöpfe, Apps und „Seite anpassen“ darunter. „Braucht dich“ zeigt nur Fragen, wartende Sitzungen und rote Meldungen (höchstens 3). Großes Fenster unverändert. Warum: Julius war die Seite zu unübersichtlich und hat die Vorschau bestätigt.
+- Gelbe Wächter-Meldungen stehen am Handy nur noch unter Mac → Wächter.
+- Geprüft in headless Chrome (390 und 1440 px, Testfragen, eigene Reihenfolge, alter Stand), nicht am iPhone.
+- Mac-Dienst am 30.12. neu gestartet.
+
 ## 30.12.2026: Kanal-Dashboard ohne Zoom, mit YouTube-Block (v127)
 - `kanaele/`: Zoom am Handy gesperrt (`zoomsperre.js`). Warum: Julius' Wunsch („Kanal-Dashboard“ aus der Spracheingabe gelesen).
 - Neuer Block „YouTube“ über „TikTok“, gleiche Karten. Warum: Die YouTube-Zahlen waren da, standen aber nur klein an den Kurven; nur TikTok hatte eine eigene Übersicht.
@@ -6,8 +12,8 @@
 ## 30.12.2026: Sitzungszahl und Titel richtig (v126)
 - Mac (`Jarvis-Cockpit/sitzungen.py`, alte Fassung in `alt/`): Titel, „archiviert“ und „wartet auf dich“ kommen jetzt aus dem Verzeichnis der Claude-Desktop-App. Archivierte, „✅“ und „Archivieren:“ zählen nicht mehr. Warum: 14 von 17 angezeigten Sitzungen waren schon archiviert, und jedes Fragezeichen galt als „wartet“.
 - App: unter einer wartenden Sitzung steht, worauf sie wartet; in den Details „In Claude öffnen“ (nur Sitzungen mit Remote Control). Warum: Julius will von Jarvis aus hinspringen.
-- Geprüft: Mac-Teil mit echten Daten, ohne hochzuladen; App in headless Chrome. Offen: Link am iPhone; Mac-Dienst neu starten, sonst rechnet der Minuten-Lauf noch alt.
-- Offen: Umbau Heute am Handy, Vorschau liegt Julius vor, wartet auf sein Ja.
+- Geprüft: Mac-Teil mit echten Daten, ohne hochzuladen; App in headless Chrome. Offen: Link am iPhone. Mac-Dienst ist neu gestartet.
+- Erledigt mit v128: Umbau Heute am Handy.
 
 ## 30.12.2026: „Seite anpassen“ (v125)
 - Unten auf Heute und unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe, Zeilen bei „Braucht dich“, Karten an/aus und Reihenfolge, je Gerät. Ohne Auswahl wie vorher. Warum: Julius will die Seite stärker selbst einstellen. Geprüft in headless Chrome ohne Daten, nicht am iPhone.

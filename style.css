@@ -388,12 +388,32 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 /* ---------- 11 Seite anpassen ---------- */
 .anp-aus { display: none !important; }
 .anp-zeile { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--linie); } .anp-zeile label { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 48px; } .anp-zeile .chip { min-width: 44px; }
+@media (min-width: 1100px) { .handy, .tafel.nur-handy { display: none; } }
 @media (max-width: 1099px) {
   .spalten .spalte { display: contents; }
-  #t-kanaele:not(.anp-dazu) { display: none; }
-  #t-ideen.anp-dazu { display: block; }
+  .spalten .tafel { order: var(--ordnung); }
+  /* Heute am Handy (30.12.2026): flache Zeilen statt Karten, das Wichtigste zuerst */
+  .fenster:not([hidden]) { display: flex; flex-direction: column; } .fenster > .werkzeug { order: 1; margin: 6px 0 16px; justify-content: center; } .fenster > .meine-apps { order: 2; }
+  .fenster .szene { height: calc(175px + var(--oben) * .7); }
+  .fenster .uhr { top: auto; bottom: 4px; } .fenster #uhr { font-size: 60px; } .fenster .stand:not(.alt) { display: none; }
+  .spalten { gap: 0; margin-bottom: 0; }
+  .spalten .tafel { padding: 0 4px; border-radius: 0; background: none; border-bottom: 1px solid var(--linie); }
+  #t-kanaele, #t-kontingent { padding: 16px 4px; }
+  :is(#t-kanaele, #t-kontingent, #t-heute, #t-mac) > :not(.handy), .tafel.nichts > :not(.handy), #t-braucht:not(.nichts) > .handy { display: none; }
+  .spalten #t-braucht:not(.nichts), .spalten :is(#besuch-karte, #t-ideen) { padding: 14px 16px; margin: 10px 0; border-radius: var(--r); background: var(--flaeche); }
+  .spalten #t-braucht:not(.nichts) { background: #22303b; }
+  .spalten #t-braucht.nichts { background: none; box-shadow: none; }
+  .tipp { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 54px; padding: 8px 0; border: 0; background: none; font: inherit; color: var(--kreide); text-align: left; }
+  .tipp .wert { color: var(--leise); text-align: right; }
+  .handy h2 .rechts { margin-left: auto; font: 500 15px/1.3 var(--schrift); color: var(--leise); }
+  .leiste { display: flex; align-items: stretch; margin-top: 12px; } .leiste > div { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; }
+  .leiste span { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-height: 44px; padding-bottom: 6px; border-bottom: 2px solid var(--linie); }
+  .leiste i { width: 8px; height: 8px; border-radius: 3px; background: var(--petrol); } .leiste i.war { opacity: .4; }
+  .leiste small { padding-top: 5px; color: var(--leise); font-size: 13px; } .leiste.eng > div:nth-child(even) small { visibility: hidden; }
+  .knapp-satz { margin-top: 8px; color: var(--lampe); line-height: 1.35; }
+  .frei { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; } .frei .meter p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; } .frei .meter b { font-size: 30px; } .frei .meter span { color: var(--leise); font-size: 14px; white-space: nowrap; }
+  .spalten #t-ideen.anp-dazu { display: block; }
   [data-schrift="gross"] :is(.spalten, .werkzeug, .meine-apps) { zoom: 1.12; }
-  [data-bild="klein"] .fenster .szene { height: calc(200px + var(--oben) * .7); }
-  [data-bild="aus"] .fenster .szene { height: calc(150px + var(--oben)); background: none; } [data-bild="aus"] .fenster .szene > svg, [data-bild="aus"] .szene::after { display: none; }
-  [data-bild="aus"] .werkzeug { margin-top: 0; }
+  [data-bild="klein"] .fenster .szene { height: calc(140px + var(--oben) * .7); }
+  [data-bild="aus"] .fenster .szene { height: calc(130px + var(--oben)); background: none; } [data-bild="aus"] .fenster .szene > svg, [data-bild="aus"] .szene::after { display: none; }
 }

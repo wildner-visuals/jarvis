@@ -3,16 +3,18 @@
   const KEY = 'jarvis.aussehen';
   const lies = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const schreib = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* Speicher voll */ } };
-  const KARTEN = [['braucht', 'Braucht dich', 't-braucht'], ['besuch', 'Besuch', 'besuch-karte'], ['heute', 'Termine', 't-heute'], ['mac', 'Mac', 't-mac'],
-    ['kontingent', 'Kontingent', 't-kontingent'], ['ideen', 'Ideen', 't-ideen', true], ['kanaele', 'Kanäle', 't-kanaele', true]]; // true: am Handy erst auf Wunsch
+  const KARTEN = [['kanaele', 'Heute online', 't-kanaele'], ['kontingent', 'Frei bei Claude', 't-kontingent'], ['heute', 'Termine', 't-heute'], ['braucht', 'Braucht dich', 't-braucht'],
+    ['vorschlaege', 'Vorschläge vom Tagesbot', 't-vorschlaege'], ['sitzungen', 'Sitzungen', 't-sitzungen'], ['mac', 'Mac', 't-mac'], ['besuch', 'Besuch', 'besuch-karte'], ['ideen', 'Ideen', 't-ideen', true]]; // true: am Handy erst auf Wunsch
   const KNOEPFE = [['idee-knopf', 'Idee'], ['zeit-knopf', 'Ich habe Zeit'], ['fokus-knopf', 'Fokus']];
   const FARBEN = [['', 'Bernstein', '#e8a24a'], ['petrol', 'Petrol', '#5fa8a0'], ['stahl', 'Stahlblau', '#7f9fc6'], ['moos', 'Moos', '#9db884'], ['eis', 'Eis', '#cfd9df']];
   const $ = (id) => document.getElementById(id);
   let H = null;
 
   function reihenfolge(v) {
-    const ids = KARTEN.map((k) => k[0]), eigene = (v.ordnung || []).filter((id) => ids.includes(id));
-    return [...eigene, ...ids.filter((id) => !eigene.includes(id))];
+    const ids = KARTEN.map((k) => k[0]), folge = (v.ordnung || []).filter((id) => ids.includes(id));
+    // Neue Karten kommen hinter ihren Vorgänger, nicht ans Ende einer alten eigenen Reihenfolge
+    ids.forEach((id, i) => { if (!folge.includes(id)) folge.splice(folge.indexOf(ids[i - 1]) + 1, 0, id); });
+    return folge;
   }
   const sichtbar = (v, k) => (v.karten || {})[k[0]] ?? !k[3];
 
@@ -28,7 +30,7 @@
       if (!e) return;
       e.classList.toggle('anp-aus', wahl === false);
       e.classList.toggle('anp-dazu', wahl === true);
-      e.style.order = folge.indexOf(k[0]);
+      e.style.setProperty('--ordnung', folge.indexOf(k[0]));   // gilt nur am Handy (style.css)
     });
     KNOEPFE.forEach(([id]) => { const e = $(id); if (e) e.classList.toggle('anp-aus', (v.ohne || []).includes(id)); });
   }
@@ -82,7 +84,7 @@
         const an = !(v.ohne || []).includes(id);
         return chip(name, an, () => setze((n) => { n.ohne = an ? [...(n.ohne || []), id] : (n.ohne || []).filter((x) => x !== id); }));
       })),
-      ...wahl('Zeilen bei „Braucht dich“ (Handy)', 'zeilen', v, [['2', '2'], ['', '4'], ['8', '8']]),
+      ...wahl('Zeilen bei „Braucht dich“ (Handy)', 'zeilen', v, [['2', '2'], ['', '3'], ['8', '8']]),
       H.el('h3', { class: 'vk-zwischen', text: 'Karten' }),
       H.el('p', { class: 'sub', text: 'Ein- und ausschalten. Die Reihenfolge gilt am Handy.' }),
       ...zeilen, apps, zurueck
@@ -91,7 +93,7 @@
 
   window.JAnpassen = {
     himmel: () => lies().himmel || '',
-    zeilen: () => Number(lies().zeilen) || 4,
+    zeilen: () => Number(lies().zeilen) || 3,
     init(hilfen) {
       H = hilfen;
       document.querySelectorAll('[data-anpassen]').forEach((b) => b.addEventListener('click', () => { oeffnen(); $('plus-zu').focus(); }));

@@ -591,6 +591,7 @@
   }
   function zielZeile(z) { return el('div', { class: 'eintrag ziel' + (z.anteil >= 1 ? ' da' : '') }, [el('span', { class: 'eintrag-titel', text: z.titel }), el('small', { text: z.text }), balken(z.anteil * 100)]); }
   function zeichneKanaele() {
+    zeichneOnline();
     const d = kanalDaten();
     if (!d) {
       ['kanal-tafel', 'kanal-liste', 'kanal-zahlen'].forEach((id) => { gezeigt.delete(id); $(id).replaceChildren(leer('Kanäle gerade nicht erreichbar.')); });
@@ -1630,10 +1631,11 @@
   const TERMIN_MELDUNG = /^(Datum vorbei|Heute:|Morgen:|In \d+ Tagen:)/;
   function brauchtDich() {
     const weg = spaeterLesen(), verborgen = verborgeneLesen();
-    const meld = (w('waechter') || []).filter((x) => x.stufe !== 'ok' && x.text && !TERMIN_MELDUNG.test(x.text) && !verborgen.includes(x.text))
+    const handy = !gross.matches;   // am Handy nur Rotes und Wartendes, die Vorschläge haben dort eine eigene Zeile
+    const meld = (w('waechter') || []).filter((x) => x.stufe !== 'ok' && x.text && !TERMIN_MELDUNG.test(x.text) && !verborgen.includes(x.text) && (!handy || x.stufe === 'bad' || x.stufe === 'fehler'))
       .map((x) => ({ id: 'waechter:' + x.text, titel: x.text, sub: 'Meldung vom Wächter', rot: x.stufe === 'bad' || x.stufe === 'fehler', ziel: 'waechter' }));
     const sitz = sitzungenListe().filter((s) => s.status === 'wartet').map((s) => ({ id: 'sitzung:' + s.id, titel: s.titel || 'Sitzung', sub: s.braucht || 'Claude wartet auf dich', sitzung: s }));
-    const ents = ((w('tagesbot') || {}).entscheidungen || []).filter((e) => e.was).map((e) => ({ id: 'entscheidung:' + e.was, titel: e.was, sub: e.vorschlag || 'Deine Entscheidung', ziel: 'tagesbot' }));
+    const ents = (handy ? [] : (w('tagesbot') || {}).entscheidungen || []).filter((e) => e.was).map((e) => ({ id: 'entscheidung:' + e.was, titel: e.was, sub: e.vorschlag || 'Deine Entscheidung', ziel: 'tagesbot' }));
     return [...meld.filter((x) => x.rot), ...sitz, ...ents, ...meld.filter((x) => !x.rot)].filter((x) => !weg.includes(x.id));
   }
   function spaeter(x) {
@@ -1698,10 +1700,12 @@
     r.hidden = !n; r.textContent = n > 9 ? '9+' : String(n);
     reiter.setAttribute('aria-label', n ? 'Heute, ' + n + (n === 1 ? ' Sache braucht dich' : ' Sachen brauchen dich') : 'Heute');
     const zeilen = [...fragen.map(frageKarte), ...rest.map(brauchtZeile)];
-    if (!n) zeilen.push(!Object.keys(daten).length ? el('p', { class: 'ruhig-satz', text: 'Der Mac hat noch nichts gesendet.' }) : ruheBild());
+    if (!n && gross.matches) zeilen.push(!Object.keys(daten).length ? el('p', { class: 'ruhig-satz', text: 'Der Mac hat noch nichts gesendet.' }) : ruheBild());
     $('t-braucht').classList.toggle('ruht', !n);
     const teile = [z.ueber ? z.ueber + ' überfällig' : '', z.heute ? z.heute + ' heute fällig' : ''].filter(Boolean);
-    const fuss = teile.length ? el('button', { type: 'button', class: 'fuss', 'data-ziel': 'termine' }, [el('span', { text: teile.join(', ') }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]) : null;
+    handyFuellen('h-braucht', n ? [] : [tippZeile('Braucht dich', Object.keys(daten).length ? 'nichts Dringendes' : 'noch nichts vom Mac')]);
+    $('t-braucht').classList.toggle('nichts', !n);
+    const fuss = teile.length && gross.matches ? el('button', { type: 'button', class: 'fuss', 'data-ziel': 'termine' }, [el('span', { text: teile.join(', ') }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]) : null;
     const neu = listeFuellen('braucht', zeilen, fuss, window.JAnpassen.zeilen());
     if (neu && brauchtOffen) brauchtBlatt();
     return n;
@@ -1757,10 +1761,74 @@
     const zeilen = (id.neueste || []).slice(0, 4).map((x) => eintrag(x.titel || '', '', () => springen({ art: 'Ideen', titel: x.titel, ziel: 'ideen' })));
     listeFuellen('ideen-kurzliste', zeilen.length ? zeilen : [el('p', { class: 'ruhig-satz', text: w('ideen') ? 'Noch keine Ideen. Oben auf „Idee“ tippen.' : 'Noch keine Ideen vom Mac.' })]);
   }
+  /* Am Handy (unter 1100 px): Zeitleiste, freies Kontingent und je eine Zeile zum Antippen. Im großen Fenster unsichtbar. */
+  function handyFuellen(id, teile) {
+    const neu = teile.map((z) => z.outerHTML).join('');
+    if (gezeigt.get(id) === neu) return;   // stehen lassen, sonst verliert eine Zeile alle Minute den Fokus
+    gezeigt.set(id, neu);
+    $(id).replaceChildren(...teile);
+  }
+  function tippZeile(titel, wert, ziel) {
+    const innen = [el('span', { text: titel }), el('span', { class: 'wert', text: wert + (ziel ? ' ›' : '') })];
+    return ziel ? el('button', { type: 'button', class: 'tipp', 'data-ziel': ziel }, innen) : el('div', { class: 'tipp' }, innen);
+  }
+  const handyKopf = (titel, ziel, rechts) => el('h2', null, [el('button', { type: 'button', 'data-ziel': ziel, text: titel }), rechts ? el('span', { class: 'rechts', text: rechts }) : null]);
+  function zeichneOnline() {
+    const liste = kanaele && kanaele.kanaele;
+    if (!Array.isArray(liste)) return handyFuellen('h-online', [handyKopf('Heute online', 'kanaele'), leer('Plan noch nicht geladen.')]);
+    const jetzt = new Date(), heute = isoTag(jetzt);
+    const plan = (k) => k.videos.filter((v) => v.status === 'geplant' || v.status === 'oeffentlich');
+    const videos = liste.flatMap((k) => plan(k).filter((v) => v.datum === heute));
+    const stunden = videos.filter((v) => v.zeit).map((v) => Number(v.zeit.slice(0, 2)));
+    const teile = [handyKopf('Heute online', 'kanaele', videos.length === 1 ? '1 Video' : videos.length + ' Videos')];
+    if (stunden.length) {
+      const von = Math.min(...stunden), n = Math.max(...stunden) - von + 1;
+      teile.push(el('div', { class: 'leiste' + (n > 12 ? ' eng' : ''), role: 'img', 'aria-label': videos.length + ' Videos zwischen ' + von + ' und ' + (von + n - 1) + ' Uhr' }, Array.from({ length: n }, (_, i) => {
+        const h = von + i, hier = videos.filter((v) => v.zeit && Number(v.zeit.slice(0, 2)) === h);
+        return el('div', null, [el('span', null, hier.map((v) => el('i', { class: new Date(heute + 'T' + v.zeit) <= jetzt ? 'war' : '' }))), el('small', { text: String(h) })]);
+      })));
+    }
+    if (videos.length > stunden.length) teile.push(el('p', { class: 'leise klein', text: (videos.length - stunden.length) + ' davon ohne Uhrzeit.' }));
+    const knapp = { heute: [], morgen: [] };
+    liste.forEach((k) => {
+      const bis = plan(k).map((v) => v.datum).sort().pop(), n = bis ? tageAb(new Date(bis + 'T12:00:00')) : -1;
+      if (n === 0) knapp.heute.push(k.name); else if (n === 1) knapp.morgen.push(k.name);
+    });
+    const saetze = Object.entries(knapp).filter((x) => x[1].length).map(([tag, namen]) => namen.join(', ') + (namen.length === 1 ? ' ist' : ' sind') + ' nur bis ' + tag + ' geplant.');
+    if (saetze.length) teile.push(el('p', { class: 'knapp-satz', text: saetze.join(' ') }));
+    handyFuellen('h-online', teile);
+  }
+  function zeichneHandy(l) {
+    const ko = w('kontingent');
+    const frei = ((ko && ko.fenster) || []).map((f) => {
+      const p = P.prognose(f, ko.stand, new Date()), rest = p && p.art === 'neu' ? 100 : Math.max(0, Math.round(100 - f.verbraucht));
+      const i = el('i', null); i.style.width = rest + '%';
+      return el('div', { class: 'meter' + ((p && (p.art === 'knapp' || p.art === 'leer')) || rest < 15 ? ' knapp' : '') }, [el('p', null, [el('b', { text: rest + ' %' }), el('span', { text: /woche/i.test(f.label) ? 'diese Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i])]);
+    });
+    handyFuellen('h-kontingent', [handyKopf('Frei bei Claude', 'kontingent'), frei.length ? el('div', { class: 'frei' }, frei) : leer('Noch keine Werte vom Mac.'),
+      ...(frei.length && ko.stand && Date.now() / 1000 - ko.stand > 3600 ? [el('small', { class: 'leise', text: 'Gemessen ' + vorText(ko.stand * 1000) })] : [])]);
+    const j = new Date(), min = j.getHours() * 60 + j.getMinutes(), z = terminZahlen();
+    const heute = (((w('termine') || {}).naechste) || []).filter((x) => typeof x !== 'string').map((x) => ({ x, z: P.terminZeit(x, j) })).filter((t) => t.z.tage === 0 && (t.z.min === null || t.z.min >= min))
+      .sort((a, b) => (a.z.min ?? 1440) - (b.z.min ?? 1440));
+    const termine = !w('termine') ? 'noch kein Stand' : [heute.length ? heute.length + ' heute' + (heute[0].z.min === null ? '' : ', ab ' + heute[0].x.uhrzeit.replace(' Uhr', '')) : 'heute keine', z.ueber ? z.ueber + ' überfällig' : ''].filter(Boolean).join(', ');
+    handyFuellen('h-heute', [tippZeile('Termine', termine, 'termine')]);
+    const v = (((w('tagesbot') || {}).entscheidungen) || []).filter((e) => e.was).length;
+    handyFuellen('h-vorschlaege', [tippZeile('Vorschläge vom Tagesbot', v ? v + ' ansehen' : 'keine', 'tagesbot')]);
+    const s = sitzungenListe(), a = s.filter((x) => x.status === 'arbeitet').length, warten = s.filter((x) => x.status === 'wartet').length;
+    const sitz = [a ? a + (a === 1 ? ' arbeitet' : ' arbeiten') : '', warten ? warten + (warten === 1 ? ' wartet' : ' warten') : ''].filter(Boolean).join(' / ');
+    handyFuellen('h-sitzungen', [tippZeile('Sitzungen', sitz || (w('bots') ? 'keine arbeitet' : 'noch kein Stand'), 'mac')]);
+    let mac = 'noch keine Daten';
+    if (l.n) {
+      const d = new Date(l.n), stand = 'Stand ' + (d.toDateString() === j.toDateString() ? uhrText(d) : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }));
+      mac = (!l.alt ? 'an, ' : macAntwort === 'stumm' ? 'antwortet nicht, ' : '') + stand;
+    } else if (macAntwort === 'stumm') mac = 'antwortet nicht';
+    handyFuellen('h-mac', [tippZeile('Mac', mac, 'mac')]);
+    zeichneOnline();
+  }
   /* Alles, was auf „Heute“ steht, samt Szene */
   function zeichneJetzt() {
     const l = lage(), n = zeichneBraucht();
-    zeichneTag(); zeichneMac(l); zeichneKontingent(); zeichneIdeenKurz(); standZeigen();
+    zeichneTag(); zeichneMac(l); zeichneKontingent(); zeichneIdeenKurz(); zeichneHandy(l); standZeigen();
     window.JSzene.setzen({ wach: l.wach, arbeitet: l.wach && !l.alt && l.laufend.length > 0, ruft: n > 0 });
     einpassen();
   }
