@@ -368,6 +368,7 @@ body.dicht .kacheln { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)
   /* Je Kanal eine Zeile. Titel und „geplant bis“ stehen unter Kanäle; nur ein Engpass meldet sich hier in Worten. */
   .fenster .kanal-titel, .fenster .kanal:not(.knapp) .kanal-bis { display: none; } .fenster .kanal-bis { grid-column: 1 / -1; } }
 .mac-alter { display: block; }
+.fenster .eng .eintrag .bot-bar, .fenster .eng .eintrag .bot-zeit, .fenster .enger .eintrag small { display: none; } .spalte:has(.engst) .meter small { display: none; } .fenster .enger .eintrag-titel { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 1100px) { .fenster .kanal-summe { padding-top: .35em; } }
 @media (max-width: 1099px) { .werkzeug { grid-template-columns: repeat(3, auto); } .werkzeug .pille { min-width: 0; padding: 8px; gap: 6px; font-size: 15px; } .werkzeug .pille span { font-variant-numeric: tabular-nums; } }
 #dichte[aria-pressed="true"] { color: var(--lampe); } #dichte { background: var(--flaeche); }

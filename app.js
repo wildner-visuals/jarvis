@@ -146,7 +146,7 @@
     if (timerDaten) { clearInterval(timerDaten); timerDaten = null; }   // sonst räumt der Minuten-Takt die Anmeldeseite leer
     sitzungSpeichern(null);
     symbolZahl(0);
-    ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf', AUFTRAG].forEach((k) => localStorage.removeItem(k));
+    ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf', AUFTRAG, LAUF].forEach((k) => localStorage.removeItem(k));
     daten = {}; macAntwort = ''; angefragt = 0; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false; besuchBasis = null;
     window.JHub.abmelden();
   }
@@ -754,6 +754,7 @@
     const vorher = document.body.dataset.ansicht;
     if (vorher === name) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }   // zweiter Tipp: nach oben
     if (vorher) reiterStelle[vorher] = window.scrollY;
+    wahlZeigen(false);
     const haupt = HAUPT.includes(name);
     if (haupt) oben = name; else if (HAUPT.includes(vorher)) oben = vorher;
     document.body.dataset.ansicht = name;
@@ -873,7 +874,7 @@
     return z[0].id;
   }
   let auftragStatus = '';   // zuletzt gesehener Stand, auch wenn das Warten ohne Ergebnis endet
-  // laenger: arbeitet der Mac schon daran, so viele Sekunden insgesamt warten („Alles“ dauert mit der Festplatte rund eine Viertelstunde)
+  // laenger: arbeitet der Mac schon daran, so viele Sekunden insgesamt warten („Alles“ dauert mit der Festplatte bis zu einer Viertelstunde)
   async function auftragAbwarten(id, maxSek, beiStand, laenger) {
     let status = auftragStatus = '';   // eigener Stand je Auftrag: Arbeitsablauf und großer Lauf warten manchmal gleichzeitig
     const start = Date.now();
@@ -894,7 +895,7 @@
   /* Der Mac schickt Daten nur auf Anfrage: beim Öffnen und im großen Fenster höchstens alle 5 Minuten darum bitten.
      Liegt der letzte Auftrag noch, wird auf ihn gewartet statt ein neuer gestellt. Warum: Schläft der Mac über Nacht,
      lägen sonst morgens über hundert Aufträge bereit, die er alle nacheinander abarbeitet. */
-  const AUFTRAG = 'jarvis.auftrag';
+  const AUFTRAG = 'jarvis.auftrag', LAUF = 'jarvis.lauf';
   let angefragt = 0, fragtGerade = false;
   async function frischAnfordern() {
     if (fragtGerade || Date.now() - angefragt < 5 * 60 * 1000 - 5000 || $('neu-laden').disabled) return;
@@ -1059,31 +1060,48 @@
   }
   const DIENST_ALT = 'Der Dienst auf dem Mac kennt das noch nicht. Er muss einmal neu starten.';
 
+  /* Liegt derselbe Lauf noch beim Mac (er schlief, oder die Seite lud neu), auf ihn warten statt einen zweiten zu schicken.
+     Warum: Der Mac arbeitet später alle ab, und „Mit Claude“ würde dann mehrmals Kontingent kosten. */
+  async function laufSenden(umfang) {
+    const a = lesen(LAUF, null);
+    if (a && a.umfang === umfang) {
+      const z = (await api('jarvis_auftraege?id=eq.' + a.id + '&select=status,aktualisiert'))[0];
+      if (z && (z.status === 'offen' || (z.status === 'laeuft' && Date.now() - (Date.parse(z.aktualisiert) || a.zeit) < 30 * 60000))) return { id: a.id, schonDa: true };
+    }
+    const id = await auftragSenden('aktualisieren', umfang === 'kostenlos' ? { umfang: 'bots', modus: 'kostenlos' } : { umfang: umfang });
+    merken(LAUF, { id, umfang, zeit: Date.now() });
+    return { id, schonDa: false };
+  }
   async function aktualisieren(umfang) {
     const k = $('neu-laden');
     k.classList.add('busy'); k.disabled = true;
     klein = false;
     if (window.Feinschliff) Feinschliff.leuchten(true);   // Rand glüht, solange der Mac arbeitet
-    let r = null, ergebnis = null, grund = '';
+    let r = null, ergebnis = null, grund = '', arbeitet = false;
     try {
       // Erst den Mac bitten, frisch zu holen. Klappt das nicht, nur neu laden.
       try {
-        const id = await auftragSenden('aktualisieren', umfang === 'kostenlos' ? { umfang: 'bots', modus: 'kostenlos' } : { umfang: umfang });
-        toast(umfang === 'youtube' ? 'Der Mac holt die YouTube-Zahlen …' : (umfang === 'kostenlos' ? 'Der Mac holt alles ohne Claude.' : 'Der Mac holt alles, auch mit Claude.') + ' Das kann eine Viertelstunde dauern …', 'info');
+        const { id, schonDa } = await laufSenden(umfang);
+        toast(schonDa ? 'Der Auftrag liegt schon beim Mac. Ich warte darauf.' : umfang === 'youtube' ? 'Der Mac holt die YouTube-Zahlen …' : (umfang === 'kostenlos' ? 'Der Mac holt alles ohne Claude.' : 'Der Mac holt alles, auch mit Claude.') + ' Das dauert meist ein paar Minuten …', 'info');
         ergebnis = await auftragAbwarten(id, 300, zeigeAktualisieren, 1800);
+        arbeitet = auftragStatus === 'laeuft';   // gleich festhalten, ein Arbeitsablauf nebenher überschreibt den Stand
+        if (ergebnis) localStorage.removeItem(LAUF);
       } catch (e) { grund = e.message; }
       r = await datenLaden();
     } finally { if (window.Feinschliff) Feinschliff.leuchten(false); k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
     if (ergebnis) setTimeout(verbergeAktualisieren, 6000);   // auch bei „fehler“, sonst zählt die Anzeige weiter
     if (!ergebnis) verbergeAktualisieren();   // keine Antwort: keine Anzeige, die endlos weiterzählt
-    if (ergebnis) macAntwort = ergebnis.status === 'fertig' ? 'da' : 'fehler'; else if (!grund) macAntwort = auftragStatus === 'laeuft' ? 'fragt' : 'stumm';
+    if (ergebnis) macAntwort = ergebnis.status === 'fertig' ? 'da' : 'fehler'; else if (!grund) macAntwort = arbeitet ? 'fragt' : 'stumm';
     zeichneJetzt();
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
     if (ergebnis && ergebnis.status === 'fertig' && umfang === 'kostenlos' && (ergebnis.ergebnis || {}).modus !== 'kostenlos') return toast('Nur Bots und Sitzungen sind neu. ' + DIENST_ALT, 'warn');
+    // Der Mac meldet auch „fertig“, wenn ein einzelner Schritt scheitert (z. B. der Tagesbot)
+    const kaputt = ergebnis ? ((ergebnis.ergebnis || {}).schritte || []).filter((s) => s.status === 'fehler').map((s) => s.text).join(', ') : '';
+    if (ergebnis && ergebnis.status === 'fertig' && kaputt) return toast('Fertig, aber nicht geklappt hat: ' + kaputt + '.', 'warn');
     if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig, Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
-    if (ergebnis && ergebnis.status === 'fehler') return toast('Der Mac konnte nicht aktualisieren. Daten sind vom letzten Stand.', 'fehler');
-    if (!ergebnis && !grund && auftragStatus === 'laeuft') return toast('Der Mac arbeitet noch daran. Neue Daten erscheinen dann von allein.', 'info');
-    if (!ergebnis && !grund) return toast('Der Mac antwortet noch nicht. Daten vom letzten Stand (' + r.stand + ').', 'warn');
+    if (ergebnis && ergebnis.status === 'fehler') return toast('Der Mac konnte nicht alles aktualisieren' + (kaputt ? ': ' + kaputt : '') + '. Stand ' + r.stand + '.', 'fehler');
+    if (!ergebnis && !grund && arbeitet) return toast('Der Mac arbeitet noch daran. Neue Daten erscheinen dann von allein.', 'info');
+    if (!ergebnis && !grund) return toast('Der Mac antwortet noch nicht. Der Auftrag bleibt liegen, bis er wach ist.', 'warn');
     if (grund) return toast(grund + ' Daten wurden nur neu geladen.', 'warn');
     if (r.leer) return toast('Der Mac hat noch keine Daten gesendet.', 'warn');
     if (r.alt) return toast('Keine frischen Daten. Letzter Stand: ' + r.stand + '. Mac schläft oder Sync läuft nicht.', 'warn');
@@ -1766,14 +1784,20 @@
       document.querySelectorAll('.spalte').forEach((s) => {
         const boxen = [...s.querySelectorAll('.passt')];
         const zeilen = (b) => [...b.children].filter((z) => z.matches('.eintrag:not(.kanal-pause)'));
-        boxen.forEach((b) => { zeilen(b).forEach((z) => { z.hidden = false; }); b.querySelector('.mehr-zeile').hidden = true; });
-        for (let i = 0; i < 80 && s.scrollHeight > s.clientHeight + 1; i++) {
-          const offen = boxen.map((x) => [x, zeilen(x).filter((z) => !z.hidden)]), idee = offen.find((x) => x[0].id === 'ideen-kurzliste' && x[1].length > 1);   // Ideen geben zuerst nach
-          const b = idee ? idee : (offen.some((x) => x[1].length > 1) ? offen.filter((x) => x[1].length > 1) : offen.filter((x) => x[1].length && x[0].id !== 'braucht')).sort((a, c) => c[1].length - a[1].length)[0];
-          if (!b) break;
-          b[1][b[1].length - 1].hidden = true;
-          const m = b[0].querySelector('.mehr-zeile'), n = zeilen(b[0]).filter((z) => z.hidden).length;
-          m.hidden = false; m.textContent = n === 1 ? 'und 1 weiterer Eintrag' : 'und ' + n + ' weitere'; if (MEHR_ZIEL[b[0].id]) m.dataset.ziel = MEHR_ZIEL[b[0].id];
+        // Wird es eng, verlieren laufende Sachen erst Balken und Laufzeit, dann die zweite Zeile, zuletzt das Kontingent seine Reset-Zeit, damit wenigstens zwei Namen stehen bleiben
+        const mac = boxen.find((b) => b.id === 'mac-jetzt');
+        for (const stufe of mac ? ['', 'eng', 'eng enger', 'eng enger engst'] : ['']) {
+          if (mac) { mac.classList.remove('eng', 'enger', 'engst'); if (stufe) mac.classList.add(...stufe.split(' ')); }
+          boxen.forEach((b) => { zeilen(b).forEach((z) => { z.hidden = false; }); b.querySelector('.mehr-zeile').hidden = true; });
+          for (let i = 0; i < 80 && s.scrollHeight > s.clientHeight + 1; i++) {
+            const offen = boxen.map((x) => [x, zeilen(x).filter((z) => !z.hidden)]), idee = offen.find((x) => x[0].id === 'ideen-kurzliste' && x[1].length > 1);   // Ideen geben zuerst nach
+            const b = idee ? idee : (offen.some((x) => x[1].length > 1) ? offen.filter((x) => x[1].length > 1) : offen.filter((x) => x[1].length && x[0].id !== 'braucht')).sort((a, c) => c[1].length - a[1].length)[0];
+            if (!b) break;
+            b[1][b[1].length - 1].hidden = true;
+            const m = b[0].querySelector('.mehr-zeile'), n = zeilen(b[0]).filter((z) => z.hidden).length;
+            m.hidden = false; m.textContent = n === 1 ? 'und 1 weiterer Eintrag' : 'und ' + n + ' weitere'; if (MEHR_ZIEL[b[0].id]) m.dataset.ziel = MEHR_ZIEL[b[0].id];
+          }
+          if (!mac || zeilen(mac).filter((z) => !z.hidden).length >= Math.min(2, zeilen(mac).length)) break;
         }
       });
     });
@@ -1949,7 +1973,7 @@
       ['Idee einsprechen', 'Sprechen oder tippen', sym('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), () => ideeZeigen(true)],
       ['Ich habe Zeit', 'Zwei Vorschläge für jetzt', sym('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'), () => zeitZeigen(Number(lesen('jarvis.zeit', 15)) || 15)],
       ['Alle Sitzungen durchlesen', sitzungenOffen().length + ' offen', sym('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), () => { if (sitzungenOffen().length) kartenStart(); else toast('Keine offenen Sitzungen.', 'info'); }],
-      ['Aktualisieren', 'Mac-Stand neu holen', sym('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>'), () => $('neu-laden').click()],
+      ['Aktualisieren', 'Mac-Stand neu holen', sym('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>'), () => wahlZeigen(true)],
     ];
     return [el('div', { class: 'zwischen', text: 'Befehle' }), ...liste.map(([t, s, svg, tun]) => {
       const sy = el('span', { class: 'befehl-sym' }); sy.innerHTML = svg;

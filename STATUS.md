@@ -1,3 +1,6 @@
+## 30.12.2026: Gegenprüfung, Runde 3 (v120)
+- Laufende Sachen bleiben auch bei 1100 px sichtbar, derselbe Aktualisieren-Auftrag geht nicht zweimal an den schlafenden Mac, gescheiterte Schritte werden beim Namen genannt, und die Texte der drei Knöpfe passen zum neuen Mac-Dienst. Warum: „Mit Claude“ hätte sonst mehrfach Kontingent gekostet, und „Fertig“ stand auch bei einem gescheiterten Tagesbot da.
+
 ## 30.12.2026: Farben „Nachtschicht“ (v119)
 - Schieferblau-Schwarz, Bernstein, Petrol, Stahlblau, Moosgrün, Warnung in Rost; Himmel von Tiefblau über Petrol zu gebranntem Orange; Tisch aus dunklem Holz, Kopfhörer, dunkles Schnittprogramm. Warum: Julius wollte eine coolere, männlichere Farbauswahl statt Pflaume und Rosa.
 - Unverändert: Kennfarben der Kanäle (kommen aus den Daten) und die App-Symbole; darunter sind noch rosa und lila Töne.
