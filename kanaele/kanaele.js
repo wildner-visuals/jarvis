@@ -145,11 +145,13 @@
   }
   // Maße nur neu lesen, wenn sich etwas verschoben hat. Warum: Bei jeder Mausbewegung neu zu messen hat geruckelt
   ['scroll', 'resize'].forEach((e) => addEventListener(e, () => { faden.mass = null; }, { passive: true }));
-  $('wand').addEventListener('pointermove', (ev) => {
+  function fadenZiel(ev) {
     if (!D || ev.target.closest('.mehr')) return fadenWeg();
     faden.x = ev.clientX; faden.y = ev.clientY;
     if (!faden.bild) faden.bild = requestAnimationFrame(fadenZeigen);
-  });
+  }
+  // Auch ein Antippen setzt den Zeitfaden, nicht erst das Ziehen
+  ['pointerdown', 'pointermove'].forEach((n) => $('wand').addEventListener(n, fadenZiel));
   function fadenZeigen() {
     faden.bild = 0; if (!faden.mass) faden.mass = [$('achse').getBoundingClientRect(), $('wand').getBoundingClientRect()];
     const [a, w] = faden.mass, n = faden.r.length, ev = { clientX: faden.x, clientY: faden.y };
@@ -160,7 +162,9 @@
     f.classList.toggle('links', i > n * .7); f.firstElementChild.textContent = punktName(faden.r[i]);
     zeilen.forEach((z) => { z.w.data = zahl(z.r[i].v); }); $('summe').textContent = zahl(faden.ges[i]);
   }
-  $('wand').addEventListener('pointerleave', fadenWeg);
+  // Beim Finger bleibt der Wert nach dem Loslassen stehen, bis man woanders tippt
+  $('wand').addEventListener('pointerleave', (ev) => { if (ev.pointerType !== 'touch') fadenWeg(); });
+  addEventListener('pointerdown', (ev) => { if (!$('wand').contains(ev.target)) fadenWeg(); });
 
   /* ---------- Aufgeklappter Kanal ---------- */
   const wert = (t, w) => el('div', {}, el('dt', {}, t), el('dd', {}, w));

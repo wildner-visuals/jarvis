@@ -5,7 +5,7 @@
 --rand:clamp(16px,3vw,64px);--karte:clamp(8px,1.3vw,28px);--innen:clamp(16px,1.8vw,40px);--zahl:clamp(92px,9vw,190px);--name:clamp(128px,17vw,330px);color-scheme:dark}
 html{font-size:clamp(16px,.42vw + 11px,30px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.45 var(--schrift);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{overflow-x:clip;overscroll-behavior-x:none}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.45 var(--schrift);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}h1,h2,h3{font-family:var(--schrift-gross);font-synthesis:none}h2{font-size:1.45rem;line-height:1.2;font-weight:700}h3{font-size:1.12rem;margin-top:2rem}
 :focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .leise{color:var(--leise);font-size:.875rem;max-width:75ch}a{color:inherit}p a{color:var(--akzent)}
@@ -30,7 +30,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.75re
 main{padding:0 0 5rem}main>section:not(.wand),.paar>section{padding:var(--innen);border-radius:var(--r);background:var(--flaeche);--bg:var(--flaeche);min-width:0}
 main>section:not(.wand),.paar{margin:clamp(14px,1.3vw,28px) calc(var(--rand) - var(--karte)) 0}
 /* Die Wand: ein gemeinsames Raster, damit der Zeitfaden durch alle Kurven läuft */
-.wand{position:relative;--x0:calc(var(--rand) + var(--name));--x1:calc(var(--rand) + var(--zahl))}
+.wand{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;--x0:calc(var(--rand) + var(--name));--x1:calc(var(--rand) + var(--zahl))}
 .gesamt{position:relative;height:clamp(310px,43vh,620px)}
 .gesamt svg{position:absolute;left:var(--x0);right:var(--x1);width:calc(100% - var(--x0) - var(--x1));height:44%;bottom:0;overflow:visible}
 .gesamt-text{position:absolute;z-index:2;left:var(--rand);top:clamp(1rem,3vh,2.5rem);pointer-events:none;text-shadow:0 2px 14px rgba(10,15,20,.75)}

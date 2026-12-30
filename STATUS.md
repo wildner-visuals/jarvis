@@ -1,6 +1,9 @@
 ## 30.12.2026: Gegenprüfung, Runde 3 (v120)
 - Laufende Sachen bleiben auch bei 1100 px sichtbar, derselbe Aktualisieren-Auftrag geht nicht zweimal an den schlafenden Mac, gescheiterte Schritte werden beim Namen genannt, und die Texte der drei Knöpfe passen zum neuen Mac-Dienst. Warum: „Mit Claude“ hätte sonst mehrfach Kontingent gekostet, und „Fertig“ stand auch bei einem gescheiterten Tagesbot da.
 
+## 30.12.2026: Kanal-Kurven mit dem Finger
+- `kanaele/`: waagrechtes Wischen bewegt den Zeitfaden statt das Bild, senkrecht scrollt weiter, der Wert bleibt nach dem Loslassen stehen. Warum: Julius konnte am Handy die Zeitleiste nicht durchgehen. Geprüft mit nachgestellter Berührung in Chrome, nicht am iPhone.
+
 ## 30.12.2026: Dauerbild jede Minute (v122)
 - Großes Fenster: jede Minute kostenloser Bots-Auftrag, stündlich der kostenlose Gesamtlauf; mit Claude nur per Knopf. Warum: Julius' Wunsch. Die Auftragstabelle wächst dabei um bis zu 1440 Zeilen am Tag, Aufräumen fehlt.
 
