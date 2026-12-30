@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T14:11:17+01:00",
+  "stand": "2026-12-30T14:33:19+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1311,7 +1311,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 3,
+          "aufrufe": 12,
           "id": "b4qUaOdmV7g"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 578,
+          "aufrufe": 585,
           "id": "gyoTDV485i8"
         },
         {
@@ -1342,14 +1342,14 @@
           "datum": "2026-12-29",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 66
+          "aufrufe": 69
         },
         {
           "titel": "Palmenallee vor dem Pavillon im Sonnenlicht",
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 886,
+          "aufrufe": 888,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1635,7 +1635,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 462,
+          "aufrufe": 530,
           "id": "aOsdDee1jJY"
         },
         {
@@ -1643,7 +1643,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 5,
+          "aufrufe": 6,
           "id": "ujowdUIgcjU"
         },
         {
@@ -1658,7 +1658,7 @@
           "datum": "2026-12-29",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 161
+          "aufrufe": 171
         },
         {
           "titel": "36 Jahre Krieg: Als Guatemala 1996 Frieden schloss",
@@ -1680,7 +1680,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 254
+          "aufrufe": 255
         },
         {
           "id": "wF-JE9_3lg8",
@@ -2042,7 +2042,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 15
+          "aufrufe": 16
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2339,14 +2339,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 64
+          "aufrufe": 92
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 156,
+          "aufrufe": 157,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2376,7 +2376,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 323
+          "aufrufe": 321
         },
         {
           "id": "hKGXmzuTc0I",
@@ -2915,7 +2915,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1298
+          "aufrufe": 1306
         },
         {
           "id": "XGgAoir2Vp0",
@@ -4743,7 +4743,7 @@
           "titel": "Der Riese atmet! | Riese unterm Rasen",
           "datum": "2026-12-30",
           "zeit": "14:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -4752,7 +4752,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 122
+          "aufrufe": 124
         },
         {
           "id": "R-NmEvUbszI",
@@ -4768,7 +4768,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 321
+          "aufrufe": 344
         },
         {
           "id": "F1DJee46IZs",
@@ -4776,7 +4776,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 922
+          "aufrufe": 924
         },
         {
           "id": "inW6DXuQx0o",
@@ -4784,7 +4784,7 @@
           "datum": "2026-12-29",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 738
+          "aufrufe": 737
         },
         {
           "id": "laktdIOMMy8",
@@ -4792,7 +4792,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 427
+          "aufrufe": 432
         },
         {
           "id": "Dk4_eJzP4no",
@@ -5305,7 +5305,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 8,
+          "aufrufe": 10,
           "id": "SmZ5e6XaiZ0"
         },
         {
@@ -5313,7 +5313,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 10,
+          "aufrufe": 12,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5596,7 +5596,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 31
+          "aufrufe": 171
         },
         {
           "id": "flfjP18Tp_E",
