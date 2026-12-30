@@ -3,6 +3,7 @@
 - Die ausführlichen Zahlen liegen nur in Supabase (`jarvis_daten`, Schlüssel `kanal_dashboard`, nur Pan liest), nicht im Repo. Warum: Das Repo ist öffentlich. Ohne Anmeldung zeigt die Seite keine Zahlen.
 - Quelle: `Jarvis-Cockpit/kanal_zahlen.py` (YouTube-Schnittstelle, TikTok-Profilseite, Buffer). Mit `--oeffnen` geht das Dashboard nur auf, wenn alle Prüfungen bestanden sind. Warum: Julius will nur sicher aktuelle Zahlen sehen.
 - Tages- und Stundenkurven bis 28.12. einmalig aus YouTube Studio gelesen, danach aus Differenzen eigener Messungen. Warum: Die Freigabe erlaubt keine Analytics-Daten. Bei seltenen Messungen ist die Verteilung auf Stunden geschätzt.
+- Kampagnen (nur Clip the World): je Video Aufrufe und Rest bis zum Ziel; bei erreichtem Ziel gelber Hinweis mit Ausrufezeichen ganz oben. Warum: Julius will Rewards nicht verpassen. Mit erfundenen Werten geprüft.
 - `data.json` bleibt für die Karten in `app.js`; Reihe Null und ExplainTheWorldHQ ergänzt. Alte Seite in `kanaele/alt/`.
 - Geprüft: Mac (headless Chrome 1920 px, Browser 375 px), keine JS-Fehler. Offen: nicht am iPhone geprüft; Freigabe für Analytics (`kanal_zahlen.py anmelden`) ungetestet.
 

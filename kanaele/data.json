@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T04:10:32+01:00",
+  "stand": "2026-12-30T04:15:23+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1494,7 +1494,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 522
+          "aufrufe": 523
         },
         {
           "id": "uF6Hy2p_AZ0",
@@ -1767,7 +1767,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 50
+          "aufrufe": 51
         },
         {
           "id": "ZqLqGojKT_o",
@@ -1783,7 +1783,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 139
+          "aufrufe": 142
         },
         {
           "id": "xBVP-borHE0",
@@ -2215,7 +2215,7 @@
           "datum": "2026-12-28",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 355
+          "aufrufe": 356
         },
         {
           "id": "VaPnoNk2DVs",
@@ -2247,7 +2247,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1435
+          "aufrufe": 1438
         },
         {
           "id": "2Yi_Jx7Zbss",
@@ -3313,7 +3313,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 91
+          "aufrufe": 92
         },
         {
           "id": "ZvwmBwAJVqw",
@@ -3321,7 +3321,7 @@
           "datum": "2026-12-28",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 54
+          "aufrufe": 52
         },
         {
           "id": "kdrd0y9CY5I",
@@ -3603,7 +3603,7 @@
       "kurz": "Blocks",
       "farbe": "#E5533D",
       "id": "UC__QQpgW3yy6zxv9ngoXKWw",
-      "abos": 2,
+      "abos": 1,
       "stunden28": 3.1,
       "videos": [
         {
@@ -3948,7 +3948,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 418
+          "aufrufe": 412
         },
         {
           "id": "Dk4_eJzP4no",

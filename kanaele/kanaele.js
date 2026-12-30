@@ -210,9 +210,12 @@
   }
   function kampagnen() {
     $('kampagnen-teil').hidden = !D.kampagnen.length;
+    const da = D.kampagnen.flatMap((c) => c.clips.filter((v) => !v.geplant && v.v >= c.ziel).map((v) => ({ c, v })));
+    $('ziel').hidden = !da.length;
+    $('ziel').replaceChildren(el('b', { 'aria-hidden': 'true' }, '!'), el('span', {}, da.map(({ c, v }) => `Ziel erreicht: „${v.titel}“ (${c.name}) hat ${zahl(v.v)} Aufrufe, nötig waren ${zahl(c.ziel)}.`).join(' ')));
     $('kampagnen').replaceChildren(...D.kampagnen.map((c) => { const k = finde(c.kanal);
       return el('div', { class: 'kampagne', f: k.farbe }, el('h3', {}, `${c.name} auf ${k.name}`), el('p', { class: 'leise' }, `${c.anbieter}, Geld gibt es ab ${zahl(c.ziel)} Aufrufen.` + (c.beigetreten ? '' : ' Noch nicht beigetreten.')), el('p', { class: 'warnung' }, c.hinweis),
-        ...c.clips.map((v) => el('div', {}, el('div', { class: 'oben' }, el('span', {}, v.titel), el('b', {}, v.geplant ? 'geplant: ' + tag(v.wann) + ', ' + uhr(v.wann) : v.v >= c.ziel ? '✓ Ziel erreicht: ' + zahl(v.v) : zahl(v.v) + ' von ' + zahl(c.ziel))), (() => { const i = el('i'); i.style.width = Math.min(100, v.v / c.ziel * 100) + '%'; return el('div', { class: 'spur' }, i); })()))); }));
+        ...c.clips.map((v) => el('div', {}, el('div', { class: 'oben' }, el('span', {}, v.titel), el('b', {}, v.geplant ? 'geplant: ' + tag(v.wann) + ', ' + uhr(v.wann) : v.v >= c.ziel ? '! Ziel erreicht: ' + zahl(v.v) : `${zahl(v.v)} von ${zahl(c.ziel)}, noch ${zahl(c.ziel - v.v)}`)), (() => { const i = el('i'); i.style.width = Math.min(100, v.v / c.ziel * 100) + '%'; return el('div', { class: 'spur' }, i); })()))); }));
   }
   function check() {
     const soll = new URLSearchParams(location.search).get('soll'), alt = Date.now() - new Date(D.stand) > 26 * 36e5, veraltet = soll && new Date(D.stand) < new Date(soll), gut = D.ok && !alt && !veraltet;
