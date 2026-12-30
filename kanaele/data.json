@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T08:24:01+01:00",
+  "stand": "2026-12-30T10:02:32+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1207,7 +1207,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 574,
+          "aufrufe": 576,
           "id": "gyoTDV485i8"
         },
         {
@@ -1229,7 +1229,7 @@
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 747,
+          "aufrufe": 775,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1522,8 +1522,8 @@
           "titel": "Bahn: 28.000 Baustellen. Was heißt das für dich?",
           "datum": "2026-12-30",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0,
+          "status": "oeffentlich",
+          "aufrufe": 4,
           "id": "ujowdUIgcjU"
         },
         {
@@ -1538,7 +1538,7 @@
           "datum": "2026-12-29",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 148
+          "aufrufe": 155
         },
         {
           "titel": "36 Jahre Krieg: Als Guatemala 1996 Frieden schloss",
@@ -1640,7 +1640,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 839
+          "aufrufe": 871
         },
         {
           "id": "n3ERLOk6f9Y",
@@ -1929,8 +1929,8 @@
           "titel": "Warum taut Salz das Eis auf dem Gehweg?",
           "datum": "2026-12-30",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 2
         },
         {
           "id": "yhwm_uR6NeE",
@@ -1946,7 +1946,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 44
+          "aufrufe": 46
         },
         {
           "id": "5_PxkjXuE1o",
@@ -1978,7 +1978,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 151
+          "aufrufe": 153
         },
         {
           "id": "xBVP-borHE0",
@@ -2217,8 +2217,8 @@
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0,
+          "status": "oeffentlich",
+          "aufrufe": 55,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2226,21 +2226,21 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 365
+          "aufrufe": 366
         },
         {
           "titel": "Watson oder Dumbledore? Jude Law wird 54",
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 30
+          "aufrufe": 32
         },
         {
           "titel": "Rilke: Tötete ihn wirklich eine Rose?",
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 157
+          "aufrufe": 158
         },
         {
           "id": "Vx0oPNAia58",
@@ -2248,7 +2248,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 317
+          "aufrufe": 320
         },
         {
           "id": "hKGXmzuTc0I",
@@ -2344,7 +2344,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 111
+          "aufrufe": 112
         },
         {
           "id": "_T0_gg6q8gU",
@@ -2352,7 +2352,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 178
+          "aufrufe": 179
         },
         {
           "id": "3n1gjgBHtIg",
@@ -2754,7 +2754,7 @@
           "titel": "Papaplatte holt den Fortnite-Sieg in letzter Sekunde",
           "datum": "2026-12-30",
           "zeit": "08:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -2763,7 +2763,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 424
+          "aufrufe": 432
         },
         {
           "id": "vptohcvhCSU",
@@ -2771,7 +2771,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 362
+          "aufrufe": 390
         },
         {
           "id": "fSeu-EjNyLk",
@@ -2787,7 +2787,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1295
+          "aufrufe": 1297
         },
         {
           "id": "XGgAoir2Vp0",
@@ -2843,7 +2843,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1439
+          "aufrufe": 1441
         },
         {
           "id": "2Yi_Jx7Zbss",
@@ -3876,8 +3876,8 @@
           "titel": "Over the Water at Night | Calm Lo-Fi to Breathe",
           "datum": "2026-12-30",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 8
         },
         {
           "id": "4FG8LoH76VE",
@@ -3917,7 +3917,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 92
+          "aufrufe": 93
         },
         {
           "id": "rsFCt0NqoPM",
@@ -3933,7 +3933,7 @@
           "datum": "2026-12-28",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 58
+          "aufrufe": 61
         },
         {
           "id": "LNbdClpIA6I",
@@ -3997,7 +3997,7 @@
           "datum": "2026-12-27",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 645
+          "aufrufe": 647
         },
         {
           "titel": "Coastal City at Golden Hour | Calm Lo-Fi to Breathe",
@@ -4012,7 +4012,7 @@
           "datum": "2026-12-26",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 46
+          "aufrufe": 48
         },
         {
           "titel": "Cruising in a Yellow Classic | Calm Lo-Fi to Breathe",
@@ -5184,8 +5184,8 @@
           "titel": "Haunted by your past? Turn around ☀️",
           "datum": "2026-12-30",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0,
+          "status": "oeffentlich",
+          "aufrufe": 3,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5193,7 +5193,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 9,
+          "aufrufe": 11,
           "id": "w2b5kFrmLcw"
         },
         {
@@ -5209,7 +5209,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 201,
+          "aufrufe": 206,
           "id": "ull8xm4yWaU"
         },
         {
@@ -5234,7 +5234,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 45
+          "aufrufe": 47
         },
         {
           "titel": "Bad day? Put on your hat 🌧️",
@@ -5476,7 +5476,7 @@
           "datum": "2026-12-30",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 21
+          "aufrufe": 301
         },
         {
           "id": "uDIh2xtiZcw",
