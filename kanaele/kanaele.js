@@ -74,22 +74,25 @@
   function ausSpeicher() { try { const w = JSON.parse(localStorage.getItem('jarvis.daten')).kanal_dashboard.wert; if (w) zeigen(w); } catch (e) { /* noch nichts gespeichert */ } }
 
   /* ---------- Zeitreihen ---------- */
-  const reihe = (k) => bereich === '48' ? k.std : k.tage.slice(-Number(bereich));
+  // Nur abgeschlossene Stunden und Tage: der laufende Tag sähe wie ein Absturz aus (Julius, 30.12.2026)
+  const tageBis = (k, n, davor = 0) => k.tage.slice(-n - 1 - davor, -1 - davor), heuteBisher = () => D.kanaele.reduce((s, k) => s + k.tage[k.tage.length - 1].v, 0);
+  const reihe = (k) => bereich === '48' ? k.std : tageBis(k, Number(bereich));
+  const gestern = (d) => { const g = new Date(); g.setDate(g.getDate() - 1); return d === iso(g) ? 'gestern' : tag(d + 'T12:00'); };
   // Ab 1.000 rundet die YouTube-Schnittstelle auf drei Stellen ab
-  const aboText = (k) => k.abos === 1 ? '1 Abo' : (k.abos >= 1000 ? 'rund ' : '') + zahl(k.abos) + ' Abos';
+  const aboText = (k) => k.abos === 1 ? '1 Abo' : zahl(k.abos) + (k.abos >= 1000 ? '+' : '') + ' Abos';
   const summe = (r) => r.reduce((s, x) => s + x.v, 0);
-  const punktName = (x) => x.h ? tag(x.h + ':00') + ', ' + Number(x.h.slice(11)) + ' Uhr' : (x.d === iso(new Date(D.stand)) ? 'Heute bis ' + uhr(D.stand) + ' Uhr' : tag(x.d + 'T12:00', true));
+  const punktName = (x) => x.h ? tag(x.h + ':00') + ', ' + Number(x.h.slice(11)) + ' Uhr' : tag(x.d + 'T12:00', true);
   // Weiche Kurve ohne Überschwingen: waagerechte Kontrollpunkte, dadurch nie höher als der echte Wert
   function pfad(w, max, b, h) {
     const p = w.map((v, i) => [i * b / (w.length - 1), h - v / (max || 1) * h]);
     const stueck = (a, n) => { let d = 'M' + p[a]; for (let i = a + 1; i <= n; i++) { const m = (p[i - 1][0] + p[i][0]) / 2; d += `C${m},${p[i - 1][1]} ${m},${p[i][1]} ${p[i]}`; } return d; };
     const n = p.length - 1;
-    return { voll: stueck(0, n) + `L${b},${h}L0,${h}Z`, fest: stueck(0, n - 1), heute: stueck(n - 1, n) };
+    return { voll: stueck(0, n) + `L${b},${h}L0,${h}Z`, linie: stueck(0, n) };
   }
   function kurve(s, w, h, decke) {
     s.setAttribute('viewBox', `0 0 1000 ${h}`);
     const p = pfad(w, Math.max(...w) * 1.04, 1000, h);
-    s.replaceChildren(...(decke ? [svg('path', { d: p.voll, class: 'grund' })] : []), svg('path', { d: p.voll, class: 'flaeche' }), svg('path', { d: p.fest, class: 'linie' }), ...(p.heute ? [svg('path', { d: p.heute, class: 'linie heute' })] : []));
+    s.replaceChildren(...(decke ? [svg('path', { d: p.voll, class: 'grund' })] : []), svg('path', { d: p.voll, class: 'flaeche' }), svg('path', { d: p.linie, class: 'linie' }));
   }
 
   /* ---------- Wand ---------- */
@@ -102,10 +105,11 @@
     const zeit = { 48: 'in 48 Stunden', 7: 'in 7 Tagen', 30: 'in 30 Tagen' }[bereich];
     let vergleich = '';
     if (bereich === '7') {
-      const davor = D.kanaele.reduce((s, k) => s + summe(k.tage.slice(-14, -7)), 0);
+      const davor = D.kanaele.reduce((s, k) => s + summe(tageBis(k, 7, 7)), 0);
       if (davor) vergleich = ` Das sind ${zahl(Math.abs(total - davor))} ${total >= davor ? 'mehr' : 'weniger'} als in den 7 Tagen davor.`;
     }
-    $('satz').textContent = `${zeit}. ${alle[0].k.name} liegt vorn mit ${zahl(alle[0].s)}.${vergleich}`;
+    const heute = heuteBisher();
+    $('satz').textContent = `${zeit}. ${alle[0].k.name} liegt vorn mit ${zahl(alle[0].s)}.${vergleich}` + (bereich !== '48' && heute > 0 ? ` Heute kamen schon ${zahl(heute)} dazu.` : '');
     const g = $('gesamt-kurve'); kurve(g, ges, 300);
     const defs = svg('defs', {}), lg = svg('linearGradient', { id: 'licht', x1: 0, y1: 0, x2: 0, y2: 1 });
     lg.append(svg('stop', { offset: 0, 'stop-color': '#5fd4ff', 'stop-opacity': .42 }), svg('stop', { offset: 1, 'stop-color': '#5fd4ff', 'stop-opacity': 0 })); defs.append(lg); g.prepend(defs);
@@ -122,31 +126,40 @@
       knopf.addEventListener('click', () => {
         const an = !offen.has(k.id); an ? offen.add(k.id) : offen.delete(k.id);
         if (an && !mehr.firstChild.children.length) mehr.firstChild.append(innen(k));
-        void mehr.offsetHeight; box.classList.toggle('offen', an); mehr.inert = !an; knopf.setAttribute('aria-expanded', String(an)); fadenWeg();
+        void mehr.offsetHeight; faden.mass = null; setTimeout(() => { faden.mass = null; }, 450); box.classList.toggle('offen', an); mehr.inert = !an; knopf.setAttribute('aria-expanded', String(an)); fadenWeg();
       });
-      return { box, w, s, r };
+      return { box, w: w.firstChild, s, r };
     });
     $('kanaele').replaceChildren(...zeilen.map((z) => z.box));
     const r0 = alle[0].r, marken = bereich === '48' ? [0, 12, 24, 36, 47] : bereich === '7' ? [0, 1, 2, 3, 4, 5, 6] : [0, 7, 14, 21, 29], schmal = innerWidth < 760;
-    $('achse').replaceChildren(...marken.filter((_, i) => !schmal || i % 2 === 0).map((i) => { const e = el('span', {}, i === n - 1 ? (bereich === '48' ? 'jetzt' : 'heute') : bereich === '48' ? Number(r0[i].h.slice(11)) + ' Uhr' : tag(r0[i].d + 'T12:00')); e.style.left = i / (n - 1) * 100 + '%'; return e; }));
-    faden.ges = ges; faden.total = total; faden.r = r0;
+    $('achse').replaceChildren(...marken.filter((_, i) => !schmal || i % 2 === 0).map((i) => { const e = el('span', {}, i === n - 1 ? (bereich === '48' ? (Number(r0[i].h.slice(11)) + 1) + ' Uhr' : gestern(r0[i].d)) : bereich === '48' ? Number(r0[i].h.slice(11)) + ' Uhr' : tag(r0[i].d + 'T12:00')); e.style.left = i / (n - 1) * 100 + '%'; return e; }));
+    faden.ges = ges; faden.total = total; faden.r = r0; faden.mass = null; faden.i = -1;
     if (erst) { $('wand').classList.add('neu'); setTimeout(() => $('wand').classList.remove('neu'), 2000); }
   }
   // Zeitfaden: läuft durch alle Kurven, die Zahlen rechts und oben zeigen den Wert an dieser Stelle
   const faden = {};
   function fadenWeg() {
+    faden.i = -1; if (faden.bild) { cancelAnimationFrame(faden.bild); faden.bild = 0; }
     if ($('faden').hidden) return; $('faden').hidden = true;
-    zeilen.forEach((z) => { z.w.textContent = zahl(z.s); }); $('summe').textContent = zahl(faden.total);
+    zeilen.forEach((z) => { z.w.data = zahl(z.s); }); $('summe').textContent = zahl(faden.total);
   }
+  // Maße nur neu lesen, wenn sich etwas verschoben hat. Warum: Bei jeder Mausbewegung neu zu messen hat geruckelt
+  ['scroll', 'resize'].forEach((e) => addEventListener(e, () => { faden.mass = null; }, { passive: true }));
   $('wand').addEventListener('pointermove', (ev) => {
     if (!D || ev.target.closest('.mehr')) return fadenWeg();
-    const a = $('achse').getBoundingClientRect(), w = $('wand').getBoundingClientRect(), n = faden.r.length;
+    faden.x = ev.clientX; faden.y = ev.clientY;
+    if (!faden.bild) faden.bild = requestAnimationFrame(fadenZeigen);
+  });
+  function fadenZeigen() {
+    faden.bild = 0; if (!faden.mass) faden.mass = [$('achse').getBoundingClientRect(), $('wand').getBoundingClientRect()];
+    const [a, w] = faden.mass, n = faden.r.length, ev = { clientX: faden.x, clientY: faden.y };
     if (ev.clientX < a.left - 12 || ev.clientX > a.right + 12 || ev.clientY > a.top) return fadenWeg();
     const i = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - a.left) / a.width * (n - 1)))), f = $('faden');
+    if (i === faden.i) return; faden.i = i;
     f.hidden = false; f.style.left = a.left - w.left + i / (n - 1) * a.width + 'px'; f.style.height = a.top - w.top + 'px';
     f.classList.toggle('links', i > n * .7); f.firstElementChild.textContent = punktName(faden.r[i]);
-    zeilen.forEach((z) => { z.w.textContent = zahl(z.r[i].v); }); $('summe').textContent = zahl(faden.ges[i]);
-  });
+    zeilen.forEach((z) => { z.w.data = zahl(z.r[i].v); }); $('summe').textContent = zahl(faden.ges[i]);
+  }
   $('wand').addEventListener('pointerleave', fadenWeg);
 
   /* ---------- Aufgeklappter Kanal ---------- */
@@ -158,10 +171,10 @@
     const max = Math.max(1, ...k.std.map((x) => x.v)), spitze = k.std.find((x) => x.v === max), t = k.tiktok;
     const balken = el('div', { class: 'stunden', role: 'img', 'aria-label': `Aufrufe je Stunde, Spitze ${zahl(max)}` }, ...k.std.map((x) => { const i = el('i', { class: x.geschaetzt ? 'g' : '', title: punktName(x) + ': ' + zahl(x.v) + (x.geschaetzt ? ' (geschätzt)' : '') }); i.style.height = x.v / max * 100 + '%'; return i; }));
     return el('div', { class: 'innen' },
-      el('dl', { class: 'werte breit' }, wert('48 Stunden', zahl(summe(k.std))), wert('7 Tage', zahl(summe(k.tage.slice(-7)))), wert('30 Tage', zahl(summe(k.tage.slice(-30)))), wert('Aufrufe gesamt', zahl(k.aufrufe)),
+      el('dl', { class: 'werte breit' }, wert('48 Stunden', zahl(summe(k.std))), wert('7 Tage', zahl(summe(tageBis(k, 7)))), wert('30 Tage', zahl(summe(tageBis(k, 30)))), wert('Aufrufe gesamt', zahl(k.aufrufe)),
         wert('Abos', zahl(k.abos)), wert('Clips online', zahl(k.online)), wert('Geplant', zahl(k.geplant)), wert('Likes', zahl(k.likes)), wert('Kommentare', zahl(k.kommentare)),
         k.stunden28 === null || k.stunden28 === undefined ? null : wert('Stunden geschaut, 28 Tage', k.stunden28.toLocaleString('de-DE'))),
-      el('div', { class: 'breit' }, el('h3', {}, 'Letzte 48 Stunden, Stunde für Stunde'), balken, el('div', { class: 'unter' }, el('span', {}, punktName(k.std[0])), spitze && spitze.v ? el('span', {}, `Spitze: ${zahl(max)} (${punktName(spitze)})`) : null, el('span', {}, 'jetzt')), k.std.some((x) => x.geschaetzt) ? el('p', { class: 'leise' }, 'Blasse Balken sind geschätzt: Dort lagen mehr als drei Stunden zwischen zwei Messungen.') : null),
+      el('div', { class: 'breit' }, el('h3', {}, 'Letzte 48 Stunden, Stunde für Stunde'), balken, el('div', { class: 'unter' }, el('span', {}, punktName(k.std[0])), spitze && spitze.v ? el('span', {}, `Spitze: ${zahl(max)} (${punktName(spitze)})`) : null, el('span', {}, (Number(k.std[k.std.length - 1].h.slice(11)) + 1) + ' Uhr')), k.std.some((x) => x.geschaetzt) ? el('p', { class: 'leise' }, 'Blasse Balken sind geschätzt: Dort lagen mehr als drei Stunden zwischen zwei Messungen.') : null),
       clipListe('Beste Clips', k.beste.slice(0, 5), (v) => zahl(v.v)), clipListe('Neueste Clips', k.neueste.slice(0, 5), (v) => zahl(v.v)),
       clipListe('Als Nächstes geplant', k.naechste.slice(0, 5), (v) => tag(v.wann) + ', ' + uhr(v.wann)),
       el('div', {}, el('h3', {}, 'TikTok'), t ? el('dl', { class: 'werte' }, wert('Follower', zahl(t.follower)), wert('Likes', zahl(t.likes)), wert('Videos', zahl(t.videos)), wert('Aufrufe über Buffer', t.gemessen ? zahl(t.aufrufe) : 'folgen'), wert('Geplant', zahl(t.geplant))) : el('p', { class: 'leise' }, 'Noch kein TikTok-Konto verbunden.')),
@@ -186,7 +199,7 @@
   }
   function clips() {
     $('heiss').replaceChildren(...D.heiss.map((v) => {
-      const k = finde(v.kanal), b = el('img', { src: `https://i.ytimg.com/vi/${v.id}/oardefault.jpg`, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
+      const k = finde(v.kanal), b = el('img', { src: `https://i.ytimg.com/vi/${v.id}/oardefault.jpg`, alt: '', width: 405, height: 720, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
       b.addEventListener('error', () => { b.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; }, { once: true });
       return el('a', { class: 'clip', href: clipLink(v), ...extern, f: k.farbe }, el('div', { class: 'foto' }, b, el('strong', {}, '+' + zahl(v.neu48))), el('p', {}, v.titel), el('small', {}, el('i', { class: 'punkt' }), k.name));
     }));
@@ -196,10 +209,10 @@
     const teile = [el('div', { class: 'kopf' }), ...tage.map((d, i) => el('div', { class: 'kopf' + (i ? '' : ' jetzt') }, i ? d.toLocaleDateString('de-DE', { weekday: 'short' }) + ' ' + d.getDate() : 'Heute'))];
     let luecken = 0, erste = 0;
     D.kanaele.filter((k) => k.menge || k.geplant).forEach((k) => {
-      teile.push(el('div', { class: 'n' }, k.kurz || k.name));
+      teile.push(el('div', { class: 'n' }, bild(k, 'bildchen'), el('span', {}, k.kurz || k.name)));
       tage.forEach((d, i) => {
         const [o, p] = k.plaene[iso(d)] || [0, 0], frei = k.pausiert ? 0 : Math.max(0, k.menge - o - p); luecken += frei; if (i < 2) erste += frei;
-        teile.push(el('div', { f: k.farbe, title: `${k.name}, ${tag(d)}: ${o} online, ${p} geplant, ${frei} frei`, 'aria-label': `${o} online, ${p} geplant, ${frei} frei` }, ...Array.from({ length: o }, () => el('s', { class: 'o' })), ...Array.from({ length: p }, () => el('s', { class: 'p' })), ...Array.from({ length: frei }, () => el('s'))));
+        teile.push(el('div', { class: 'tagfeld' + (i ? '' : ' jetzt'), style: '--s:' + (o + p + frei > 6 ? 5 : Math.max(4, o + p + frei)), role: 'img', title: `${k.name}, ${tag(d)}: ${o} online, ${p} geplant, ${frei} frei`, 'aria-label': `${o} online, ${p} geplant, ${frei} frei` }, ...Array.from({ length: o }, () => el('s', { class: 'o' })), ...Array.from({ length: p }, () => el('s', { class: 'p' })), ...Array.from({ length: frei }, () => el('s'))));
       });
     });
     teile.push(el('div', { class: 'legende' }, el('span', {}, el('s', { class: 'o' }), 'online'), el('span', {}, el('s', { class: 'p' }), 'geplant'), el('span', {}, el('s'), 'noch frei')));
@@ -212,10 +225,10 @@
     $('kampagnen-teil').hidden = !D.kampagnen.length;
     const da = D.kampagnen.flatMap((c) => c.clips.filter((v) => !v.geplant && v.v >= c.ziel).map((v) => ({ c, v })));
     $('ziel').hidden = !da.length;
-    $('ziel').replaceChildren(el('b', { 'aria-hidden': 'true' }, '!'), el('span', {}, da.map(({ c, v }) => `Ziel erreicht: „${v.titel}“ (${c.name}) hat ${zahl(v.v)} Aufrufe, nötig waren ${zahl(c.ziel)}.`).join(' ')));
+    $('ziel').replaceChildren(el('b', { 'aria-hidden': 'true' }, '!'), el('span', {}, da.map(({ c, v }) => `Ziel erreicht: „${v.titel}“ (${c.name}, ${v.wo}) hat ${zahl(v.v)} Aufrufe, nötig waren ${zahl(c.ziel)}.`).join(' ')));
     $('kampagnen').replaceChildren(...D.kampagnen.map((c) => { const k = finde(c.kanal);
       return el('div', { class: 'kampagne', f: k.farbe }, el('h3', {}, `${c.name} auf ${k.name}`), el('p', { class: 'leise' }, `${c.anbieter}, Geld gibt es ab ${zahl(c.ziel)} Aufrufen.` + (c.beigetreten ? '' : ' Noch nicht beigetreten.')), el('p', { class: 'warnung' }, c.hinweis),
-        ...c.clips.map((v) => el('div', {}, el('div', { class: 'oben' }, el('span', {}, v.titel), el('b', {}, v.geplant ? 'geplant: ' + tag(v.wann) + ', ' + uhr(v.wann) : v.v >= c.ziel ? '! Ziel erreicht: ' + zahl(v.v) : `${zahl(v.v)} von ${zahl(c.ziel)}, noch ${zahl(c.ziel - v.v)}`)), (() => { const i = el('i'); i.style.width = Math.min(100, v.v / c.ziel * 100) + '%'; return el('div', { class: 'spur' }, i); })()))); }));
+        ...['YouTube', 'TikTok'].map((wo) => [wo, c.clips.filter((v) => v.wo === wo).sort((a, b) => b.v - a.v || new Date(a.wann) - new Date(b.wann))]).filter((x) => x[1].length).map(([wo, l]) => el('div', { class: 'platz' }, el('h4', {}, `${wo}, ${l.length} ${l.length === 1 ? 'Clip' : 'Clips'}`), ...l.map((v) => el('div', {}, el('div', { class: 'oben' }, el('span', {}, v.titel, v.geplant ? el('small', {}, `kommt am ${tag(v.wann)} um ${uhr(v.wann)} Uhr`) : null), el('b', {}, v.v >= c.ziel ? '! Ziel erreicht: ' + zahl(v.v) : `${zahl(v.v)} von ${zahl(c.ziel)}, noch ${zahl(c.ziel - v.v)}`)), (() => { const i = el('i'); i.style.width = Math.min(100, v.v / c.ziel * 100) + '%'; return el('div', { class: 'spur' }, i); })()))))); }));
   }
   function check() {
     const soll = new URLSearchParams(location.search).get('soll'), alt = Date.now() - new Date(D.stand) > 26 * 36e5, veraltet = soll && new Date(D.stand) < new Date(soll), gut = D.ok && !alt && !veraltet;
@@ -226,23 +239,58 @@
     $('check-satz').textContent = `Gemessen ${wann}. ` + (f.length ? `${f.length} von ${D.pruefung.length} Prüfungen sind nicht bestanden: ${f.map((p) => p.was).join(', ')}.` : `Alle ${D.pruefung.length} Prüfungen bestanden. Tageswerte bis ${tag(D.kanaele.map((k) => k.tage.filter((t) => !t.vorlaeufig).pop()).filter(Boolean).map((t) => t.d + 'T12:00').sort().pop() || D.stand)} kommen direkt von YouTube, neuere aus eigenen Messungen.`);
     $('check-liste').replaceChildren(...D.pruefung.map((p) => el('li', {}, el('span', {}, p.ok ? '✓' : '✗'), el('span', {}, p.was), el('span', {}, p.text))));
     const kopf = ['Kanal', '48 Std.', '7 Tage', '30 Tage', 'Gesamt', 'Abos', 'Online', 'Geplant', 'TikTok-Follower'];
-    $('tabelle').replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...kopf.map((t) => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...D.kanaele.map((k) => el('tr', {}, el('th', { scope: 'row' }, k.name), ...[summe(k.std), summe(k.tage.slice(-7)), summe(k.tage.slice(-30)), k.aufrufe, k.abos, k.online, k.geplant, k.tiktok ? k.tiktok.follower : '–'].map((w) => el('td', {}, typeof w === 'number' ? zahl(w) : w)))))));
+    $('tabelle').replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...kopf.map((t) => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...D.kanaele.map((k) => el('tr', {}, el('th', { scope: 'row' }, k.name), ...[summe(k.std), summe(tageBis(k, 7)), summe(tageBis(k, 30)), k.aufrufe, k.abos, k.online, k.geplant, k.tiktok ? k.tiktok.follower : '–'].map((w) => el('td', {}, typeof w === 'number' ? zahl(w) : w)))))));
   }
   function eckdaten() {
     const s = (f) => D.kanaele.reduce((a, k) => a + f(k), 0);
-    $('eck').replaceChildren(...[['Abos', s((k) => k.abos)], ['TikTok-Follower', s((k) => (k.tiktok ? k.tiktok.follower : 0))], ['Clips online', s((k) => k.online)], ['Clips geplant', s((k) => k.geplant)], ['Aufrufe insgesamt', s((k) => k.aufrufe)]].map(([t, w]) => el('div', {}, el('dt', {}, t), el('dd', {}, zahl(w)))));
+    $('eck').replaceChildren(...[['YouTube-Abos', s((k) => k.abos)], ['Clips online', s((k) => k.online)], ['Clips geplant', s((k) => k.geplant)], ['Aufrufe insgesamt', s((k) => k.aufrufe)]].map(([t, w]) => el('div', {}, el('dt', {}, t), el('dd', {}, zahl(w)))));
+  }
+  function tiktok() {
+    const k = D.kanaele.filter((x) => x.tiktok).sort((a, b) => b.tiktok.follower - a.tiktok.follower || b.tiktok.aufrufe30 - a.tiktok.aufrufe30), s = (f) => k.reduce((a, x) => a + (x.tiktok[f] || 0), 0);
+    $('tt-teil').hidden = !k.length;
+    $('tt-eck').replaceChildren(...[['Follower', s('follower')], ['Aufrufe in 30 Tagen', s('aufrufe30')], ['Likes', s('likes')], ['Videos', s('videos')], ['Clips geplant', s('geplant')]].map(([t, w]) => el('div', {}, el('dt', {}, t), el('dd', {}, zahl(w)))));
+    const start = (t) => { const w = new Date(t.naechster), tg = iso(w) === iso(new Date()) ? 'heute' : 'am ' + tag(w); return `Erster Clip ${tg} um ${uhr(w)} Uhr`; };
+    $('tt').replaceChildren(...k.map((x) => { const t = x.tiktok, da = t.videos > 0;
+      return el('a', { class: 'tt', f: x.farbe, href: 'https://www.tiktok.com/@' + t.name, ...extern }, el('div', { class: 'wer' }, bild(x, 'bildchen'), el('span', {}, x.name, el('small', {}, '@' + t.name))),
+        ...(da ? [['Follower', t.follower], ['Aufrufe, 30 Tage', t.aufrufe30], ['Likes', t.likes], ['Videos', t.videos]].map(([n, w]) => el('div', { class: 'tw' }, el('b', {}, zahl(w)), el('small', {}, n))) : [el('p', { class: 'start' }, t.naechster ? start(t) : 'Bereit für den ersten Clip')]),
+        el('div', { class: 'tw' }, el('b', {}, zahl(t.geplant)), el('small', {}, 'geplant'))); }));
   }
   function zeigen(d) {
     const erst = !D; if (D && D.stand === d.stand) return; D = d;
     $('login').hidden = true; $('app').hidden = false;
-    wand(erst); eckdaten(); clips(); geld(); programm(); kampagnen(); check();
+    wand(erst); eckdaten(); tiktok(); clips(); geld(); programm(); kampagnen(); check();
   }
   document.querySelectorAll('[data-bereich]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.bereich === bereich));
     b.addEventListener('click', () => { bereich = b.dataset.bereich; localStorage.setItem('kanaele.bereich', bereich); document.querySelectorAll('[data-bereich]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('faden').hidden = true; if (D) wand(false); });
   });
   $('vollbild').addEventListener('click', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) laden(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) laden().then(() => altern(15)); });
+  /* ---------- Frisch messen: Auftrag an den Mac, ohne Claude. Beim Öffnen ab 15 Minuten Alter, offen einmal je Stunde (YouTube erlaubt nur begrenzt viele Abfragen am Tag) ---------- */
+  const AUFTRAG = 'kanaele.auftrag'; let misst = false;
+  async function rest(pfad, opt = {}) {
+    const t = await schluessel(); if (!t) throw new Error('abgemeldet');
+    const r = await fetch(C.url + '/rest/v1/' + pfad, { cache: 'no-store', ...opt, headers: { apikey: C.key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', Prefer: 'return=representation' } });
+    if (!r.ok) throw new Error(r.status); return r.json();
+  }
+  async function frisch(vonHand) {
+    if (misst || !D) return; misst = true; const k = $('frisch'); k.classList.add('dreht'); k.disabled = true; $('frisch-text').textContent = 'Misst gerade …';
+    let text = '';
+    try {
+      let a = null; try { a = JSON.parse(localStorage.getItem(AUFTRAG)); } catch (e) { /* leer */ }
+      if (a) { const z = (await rest('jarvis_auftraege?id=eq.' + a.id + '&select=status'))[0]; if (!z || z.status === 'fertig' || z.status === 'fehler' || Date.now() - a.zeit > 9e5) a = null; }   // nie Aufträge stapeln, während der Mac schläft
+      if (!a) { a = { id: (await rest('jarvis_auftraege', { method: 'POST', body: JSON.stringify({ art: 'aktualisieren', payload: { umfang: 'kanaele' } }) }))[0].id, zeit: Date.now() }; localStorage.setItem(AUFTRAG, JSON.stringify(a)); }
+      let z = null; const ende = Date.now() + 24e4;
+      while (Date.now() < ende) { await new Promise((r) => setTimeout(r, 3000)); z = (await rest('jarvis_auftraege?id=eq.' + a.id + '&select=status').catch(() => []))[0]; if (z && (z.status === 'fertig' || z.status === 'fehler')) break; }
+      if (z && z.status === 'fertig') { localStorage.removeItem(AUFTRAG); await laden(); }
+      else if (z && z.status === 'fehler') { localStorage.removeItem(AUFTRAG); text = 'Messen hat nicht geklappt'; }
+      else text = 'Der Mac antwortet gerade nicht';
+    } catch (e) { text = vonHand ? 'Keine Verbindung' : ''; }
+    misst = false; k.classList.remove('dreht'); k.disabled = false; $('frisch-text').textContent = text; if (text) setTimeout(() => { if (!misst) $('frisch-text').textContent = ''; }, 8000);
+  }
+  const altern = (min) => { if (D && !document.hidden && Date.now() - new Date(D.stand) > min * 6e4) frisch(false); };
+  $('frisch').addEventListener('click', () => frisch(true));
   setInterval(() => { if (!document.hidden && !$('app').hidden) laden(); }, 5 * 60000);   // läuft auch als Dauerbild am Fernseher
-  laden();
+  setInterval(() => altern(60), 5 * 60000);
+  laden().then(() => altern(15));
 })();
