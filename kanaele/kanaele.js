@@ -208,14 +208,28 @@
     const heute = new Date(), tage = Array.from({ length: 7 }, (_, i) => { const d = new Date(heute); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
     const teile = [el('div', { class: 'kopf' }), ...tage.map((d, i) => el('div', { class: 'kopf' + (i ? '' : ' jetzt') }, i ? d.toLocaleDateString('de-DE', { weekday: 'short' }) + ' ' + d.getDate() : 'Heute'))];
     let luecken = 0, erste = 0;
-    D.kanaele.filter((k) => k.menge || k.geplant).forEach((k) => {
+    const kurzTag = (d) => d.toLocaleDateString('de-DE', { weekday: 'long' });
+    D.kanaele.filter((k) => k.menge && !k.pausiert).forEach((k) => {
       teile.push(el('div', { class: 'n' }, bild(k, 'bildchen'), el('span', {}, k.kurz || k.name)));
+      // Gleiche Tage hintereinander werden ein Band: voll, teils belegt oder leer
+      const baender = [];
       tage.forEach((d, i) => {
-        const [o, p] = k.plaene[iso(d)] || [0, 0], frei = k.pausiert ? 0 : Math.max(0, k.menge - o - p); luecken += frei; if (i < 2) erste += frei;
-        teile.push(el('div', { class: 'tagfeld' + (i ? '' : ' jetzt'), style: '--s:' + (o + p + frei > 6 ? 5 : Math.max(4, o + p + frei)), role: 'img', title: `${k.name}, ${tag(d)}: ${o} online, ${p} geplant, ${frei} frei`, 'aria-label': `${o} online, ${p} geplant, ${frei} frei` }, ...Array.from({ length: o }, () => el('s', { class: 'o' })), ...Array.from({ length: p }, () => el('s', { class: 'p' })), ...Array.from({ length: frei }, () => el('s'))));
+        const [o, p] = k.plaene[iso(d)] || [0, 0], da = o + p, frei = Math.max(0, k.menge - da), art = !frei ? 'voll' : da ? 'teils' : 'leer';
+        luecken += frei; if (i < 2) erste += frei;
+        let b = baender[baender.length - 1];
+        if (!b || b.art !== art) baender.push(b = { art, von: i, tage: [], da: 0, frei: 0 });
+        b.tage.push(Math.min(1, da / k.menge)); b.da += da; b.frei += frei;
+      });
+      baender.forEach((b) => {
+        const bis = b.von + b.tage.length - 1, text = `${k.name}, ${kurzTag(tage[b.von])}${bis > b.von ? ' bis ' + kurzTag(tage[bis]) : ''}: ${b.da} belegt, ${b.frei} frei`;
+        teile.push(el('div', { class: 'band ' + b.art, style: `grid-column:${b.von + 2}/span ${b.tage.length}`, role: 'img', title: text, 'aria-label': text },
+          ...(b.art === 'teils' ? b.tage.map((h) => el('i', { style: `height:${Math.round(h * 100)}%` })) : []), ...(b.frei ? [el('b', {}, b.frei + ' frei')] : [])));
       });
     });
-    teile.push(el('div', { class: 'legende' }, el('span', {}, el('s', { class: 'o' }), 'online'), el('span', {}, el('s', { class: 'p' }), 'geplant'), el('span', {}, el('s'), 'noch frei')));
+    teile.push(el('div', { class: 'legende' }, el('span', {}, el('s', { class: 'voll' }), 'alles belegt'), el('span', {}, el('s', { class: 'teils' }), 'teils belegt'), el('span', {}, el('s', { class: 'leer' }), 'noch leer')));
+    // Pausierte Kanäle haben keine festen Plätze, einzelne Folgen stehen mit Titel darunter
+    D.kanaele.filter((k) => k.pausiert || !k.menge).forEach((k) => k.naechste.filter((v) => new Date(v.wann) > heute && iso(new Date(v.wann)) <= iso(tage[6])).forEach((v) =>
+      teile.push(el('div', { class: 'einzeln' }, bild(k, 'bildchen'), el('div', {}, v.titel, el('small', {}, `${k.name}, einzelne Folge am ${kurzTag(new Date(v.wann))} um ${uhr(v.wann)} Uhr`))))));
     $('programm').replaceChildren(...teile);
     $('programm-satz').textContent = luecken ? `${luecken} freie Plätze in den nächsten 7 Tagen, davon ${erste} heute und morgen.` : 'Alle Plätze der nächsten 7 Tage sind belegt.';
     const kommt = D.kanaele.flatMap((k) => k.naechste.map((v) => ({ k, v }))).filter((x) => new Date(x.v.wann) > heute).sort((a, b) => new Date(a.v.wann) - new Date(b.v.wann)).slice(0, 9);

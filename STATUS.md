@@ -1,3 +1,9 @@
+## 30.12.2026: Logik-Runde 1 (v117)
+- Dauerbetrieb: Tageswechsel auch ohne Netz, neue Versionen kommen alle 30 Minuten an (auch nach dem allerersten Öffnen), hängende Anfragen enden nach 25 Sekunden, ein abgelehntes Token wird erst erneuert statt abzumelden. Warum: Das Fenster bleibt tagelang offen.
+- „Alles aktualisieren“ wartet bis zu 30 Minuten, solange der Mac daran arbeitet. Warum: Die Festplatten-Prüfung dauert über 11 Minuten, nach 5 stand da fälschlich „Der Mac antwortet nicht“.
+- „und 3 weitere“ bei „Braucht dich“ öffnet ein Blatt mit allem; Details zeigen immer die neueste Antwort; alte Bot-Stände, Kanalzahlen und Prognosen sind als alt erkennbar.
+- Geprüft: Mac (headless Chrome, erfundene Daten, Zeitraffer), auch Sitzungen abhaken, Konten, Sichtbarkeit, Gruppen, Kacheln ziehen. Offen: iPhone, Safari, echtes Vollbild und echter Wake Lock.
+
 ## 30.12.2026: Oberfläche neu, Thema „Abend“ (v116)
 - Lo-Fi-Zimmer statt HUD: selbst gezeichnete Fensterszene (`szene.js`), nur noch dunkel. Der Himmel folgt der Sonne, die Lampe brennt, solange der Mac antwortet, der Bildschirm leuchtet bei Arbeit, die Katze ist wach, wenn etwas auf Julius wartet. Warum: Julius fand das Alte verwirrend und nicht schön und mag den Lo-Fi-Stil.
 - Ab 1100 px ist „Heute“ ein einziges Fenster ohne Scrollen, mit Vollbild und wachem Bildschirm. Was nicht passt, wird als „und 3 weitere“ gezählt. Warum: Es soll dauerhaft offen bleiben.
@@ -14,7 +20,8 @@
 - Tages- und Stundenkurven bis 28.12. einmalig aus YouTube Studio gelesen, danach aus Differenzen eigener Messungen. Warum: Die Freigabe erlaubt keine Analytics-Daten. Bei seltenen Messungen ist die Verteilung auf Stunden geschätzt.
 - Kampagnen (nur Clip the World): je Video Aufrufe und Rest bis zum Ziel; bei erreichtem Ziel gelber Hinweis mit Ausrufezeichen ganz oben. Warum: Julius will Rewards nicht verpassen. Mit erfundenen Werten geprüft.
 - Zweite Runde (Julius, 30.12.): Kurven enden am letzten vollen Tag und der letzten vollen Stunde; der laufende Tag steht nur als „Heute kamen schon … dazu“. Warum: Der gestrichelte Abfall wirkte deprimierend.
-- TikTok-Zahlen direkt unter YouTube; Kampagnen zeigen YouTube und TikTok ab 0 Aufrufen; Programm mit einer Farbsprache (blau belegt, rosa frei). Warum: Kanalfarben und freie Plätze waren nicht zu unterscheiden.
+- TikTok-Zahlen direkt unter YouTube; Kampagnen zeigen YouTube und TikTok ab 0 Aufrufen. Warum: Wunsch von Julius.
+- Programm (dritte Fassung, 30.12.): je Kanal ein durchgehendes Band statt einzelner Kästchen, hell = alles belegt, halb hoch = teils, dunkel mit Zahl = frei. Pausierte Kanäle haben keine Zeile, einzelne Folgen stehen mit Titel darunter. Warum: Julius fand die Kästchen hässlich und wunderte sich über den Einzelplatz bei „Wie war es wirklich?“.
 - Pfeil-Knopf und Öffnen (ab 15 Minuten Alter, offen einmal je Stunde) lassen den Mac neu messen: Auftrag `aktualisieren`, Umfang `kanaele`, in `jarvis_sync.py`. Kein Claude-Kontingent. Warum: Julius will beim Öffnen aktuelle Zahlen.
 - „YouTube Analytics API“ im Google-Projekt „Kanal Upload“ am 30.12. eingeschaltet (Julius’ Ja); es fehlt je Kanal seine Zustimmung: `kanal_zahlen.py anmelden alle`.
 - Tempo: Zeitfaden rechnet höchstens einmal je Bild, kein Unschärfe-Kopf. Warum: Es ruckelte. Gemessen bei vierfach gebremstem Rechner: Zeitfaden vorher bis 67 ms je Bild, danach rund 17 ms.
