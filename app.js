@@ -80,7 +80,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
     ['Das Fenster:', 'Lampe und Lichterkette brennen, solange der Mac antwortet. Der Bildschirm leuchtet, wenn dort etwas arbeitet. Hat die Katze die Augen offen, wartet etwas auf dich.'],
-    ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Jede Minute holt der Mac frische Daten, jede Stunde auch die Zahlen. Kostet kein Kontingent, und der Bildschirm bleibt an.'],
+    ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Jede Minute holt der Mac frische Daten, alle 2 Stunden auch die Zahlen. Kostet kein Kontingent, und der Bildschirm bleibt an.'],
     ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
@@ -911,8 +911,8 @@
         if (!z || z.status === 'fertig' || z.status === 'fehler' || haengt) a = null;
       }
       if (!a) {
-        // Im Dauerbild zusätzlich einmal pro Stunde der volle kostenlose Lauf (YouTube, Festplatte …). Nie mit Claude.
-        const voll = dauerbild() && Date.now() - lesen(STUNDE, 0) >= 60 * 60 * 1000;
+        // Im Dauerbild zusätzlich alle 2 Stunden der volle kostenlose Lauf (YouTube, Festplatte …). Nie mit Claude.
+        const voll = dauerbild() && Date.now() - lesen(STUNDE, 0) >= 2 * 60 * 60 * 1000;
         a = { id: await auftragSenden('aktualisieren', voll ? { umfang: 'bots', modus: 'kostenlos' } : { umfang: 'bots' }), zeit: Date.now() };
         merken(AUFTRAG, a); if (voll) merken(STUNDE, a.zeit);
       }

@@ -1,6 +1,9 @@
 ## 30.12.2026: Gegenprüfung, Runde 3 (v120)
 - Laufende Sachen bleiben auch bei 1100 px sichtbar, derselbe Aktualisieren-Auftrag geht nicht zweimal an den schlafenden Mac, gescheiterte Schritte werden beim Namen genannt, und die Texte der drei Knöpfe passen zum neuen Mac-Dienst. Warum: „Mit Claude“ hätte sonst mehrfach Kontingent gekostet, und „Fertig“ stand auch bei einem gescheiterten Tagesbot da.
 
+## 30.12.2026: Automatik alle 2 Stunden, Roblox-Knopf (v123)
+- Voller kostenloser Lauf im Dauerbild und Messung der Kanal-Seite alle 2 Stunden; Live-Stand weiter jede Minute. Roblox-Seite hat „Roblox aktualisieren“ (Dienst-Umfang `roblox`, braucht Neustart des Mac-Dienstes). Speicher eines kostenlosen Laufs gemessen: Spitze 75 MB. Warum: Julius' Wunsch. Roblox-Knopf nicht gegen den echten Dienst geprüft.
+
 ## 30.12.2026: Kanal-Kurven mit dem Finger
 - `kanaele/`: waagrechtes Wischen bewegt den Zeitfaden statt das Bild, senkrecht scrollt weiter, der Wert bleibt nach dem Loslassen stehen. Warum: Julius konnte am Handy die Zeitleiste nicht durchgehen. Geprüft mit nachgestellter Berührung in Chrome, nicht am iPhone.
 

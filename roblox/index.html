@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://xgutbeabqmyvmvlgqlwu.supabase.co; object-src 'none'; base-uri 'self'">
 <title>Roblox</title>
 <style>
 :root{--bg:#0f1218;--karte:#181d27;--text:#eef1f6;--leise:#93a0b4;--linie:#2a3242}
@@ -42,6 +42,7 @@ a.k{color:var(--leise);font-size:12px}
 @media (max-width:480px){.summe{grid-template-columns:repeat(2,1fr)}}
 
 .w{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}.w b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.neu{background:var(--karte);color:var(--text);border:1px solid var(--linie);border-radius:12px;min-height:44px;padding:0 18px;font:inherit;margin-bottom:8px}.neu:disabled{opacity:.6}
 .zur{display:inline-block;color:var(--leise);text-decoration:none;padding:10px 0}.kopf a{padding:6px 0}
 </style>
 </head>
@@ -49,10 +50,13 @@ a.k{color:var(--leise);font-size:12px}
 <a class="zur" href="../">‹ Jarvis</a>
 <h1>Roblox</h1>
 <div class="stand" id="stand">lädt …</div>
+<button type="button" class="neu" id="neu">Roblox aktualisieren</button>
+<div class="stand" id="neu-text" role="status"></div>
 <div class="summe" id="summe"></div>
 <div id="liste"></div>
 <p id="fehler"></p>
-<p class="klein">Öffentliche Zahlen von Roblox, nicht live. Sie kommen bei „Alles aktualisieren“ vom Mac und können bei Roblox nachhängen.</p>
-<script src="roblox.js"></script>
+<p class="klein">Öffentliche Zahlen von Roblox, nicht live. Sie kommen vom Mac (Knopf oben oder beim Aktualisieren in Jarvis) und können bei Roblox nachhängen.</p>
+<script src="../config.js"></script>
+<script src="roblox.js?v=2"></script>
 </body>
 </html>

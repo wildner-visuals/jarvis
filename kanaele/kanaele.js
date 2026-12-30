@@ -282,7 +282,7 @@
   });
   $('vollbild').addEventListener('click', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) laden().then(() => altern(15)); });
-  /* ---------- Frisch messen: Auftrag an den Mac, ohne Claude. Beim Öffnen ab 15 Minuten Alter, offen einmal je Stunde (YouTube erlaubt nur begrenzt viele Abfragen am Tag) ---------- */
+  /* ---------- Frisch messen: Auftrag an den Mac, ohne Claude. Beim Öffnen ab 15 Minuten Alter, offen alle 2 Stunden (YouTube erlaubt nur begrenzt viele Abfragen am Tag) ---------- */
   const AUFTRAG = 'kanaele.auftrag'; let misst = false;
   async function rest(pfad, opt = {}) {
     const t = await schluessel(); if (!t) throw new Error('abgemeldet');
@@ -307,6 +307,6 @@
   const altern = (min) => { if (D && !document.hidden && Date.now() - new Date(D.stand) > min * 6e4) frisch(false); };
   $('frisch').addEventListener('click', () => frisch(true));
   setInterval(() => { if (!document.hidden && !$('app').hidden) laden(); }, 5 * 60000);   // läuft auch als Dauerbild am Fernseher
-  setInterval(() => altern(60), 5 * 60000);
+  setInterval(() => altern(120), 5 * 60000);
   laden().then(() => altern(15));
 })();
