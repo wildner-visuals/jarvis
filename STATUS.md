@@ -1,3 +1,11 @@
+## 30.12.2026: Kanal-Dashboard neu gebaut
+- `kanaele/` ist jetzt eine eigene große Seite für Fernseher und Handy: 48 Stunden, 7 und 30 Tage, alle Kanäle als Kurven-Wand zum Aufklappen, beste Clips, Weg zur Monetarisierung (YouTube und TikTok), Programm mit freien Plätzen, Kampagnen, Zahlen-Check. Warum: Julius will nicht mehr in jedes Studio schauen.
+- Die ausführlichen Zahlen liegen nur in Supabase (`jarvis_daten`, Schlüssel `kanal_dashboard`, nur Pan liest), nicht im Repo. Warum: Das Repo ist öffentlich. Ohne Anmeldung zeigt die Seite keine Zahlen.
+- Quelle: `Jarvis-Cockpit/kanal_zahlen.py` (YouTube-Schnittstelle, TikTok-Profilseite, Buffer). Mit `--oeffnen` geht das Dashboard nur auf, wenn alle Prüfungen bestanden sind. Warum: Julius will nur sicher aktuelle Zahlen sehen.
+- Tages- und Stundenkurven bis 28.12. einmalig aus YouTube Studio gelesen, danach aus Differenzen eigener Messungen. Warum: Die Freigabe erlaubt keine Analytics-Daten. Bei seltenen Messungen ist die Verteilung auf Stunden geschätzt.
+- `data.json` bleibt für die Karten in `app.js`; Reihe Null und ExplainTheWorldHQ ergänzt. Alte Seite in `kanaele/alt/`.
+- Geprüft: Mac (headless Chrome 1920 px, Browser 375 px), keine JS-Fehler. Offen: nicht am iPhone geprüft; Freigabe für Analytics (`kanal_zahlen.py anmelden`) ungetestet.
+
 ## 29.12.2026: Kopien ohne Datenverlust beim Anmelden (v115)
 - `gruppe.js` der App-Kopien übernommen: Rückfrage vor dem Ersetzen eigener Daten, Netzausfall beim ersten Account löscht nichts. Warum: Kopie gleich Original.
 
