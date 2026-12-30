@@ -261,6 +261,12 @@
     const s = (f) => D.kanaele.reduce((a, k) => a + f(k), 0);
     $('eck').replaceChildren(...[['YouTube-Abos', s((k) => k.abos)], ['Clips online', s((k) => k.online)], ['Clips geplant', s((k) => k.geplant)], ['Aufrufe insgesamt', s((k) => k.aufrufe)]].map(([t, w]) => el('div', {}, el('dt', {}, t), el('dd', {}, zahl(w)))));
   }
+  // Gleiche Karten wie bei TikTok. Warum: Julius fand die YouTube-Zahlen nicht, sie standen nur klein an den Kurven
+  function youtube() {
+    $('yt').replaceChildren(...[...D.kanaele].sort((a, b) => b.abos - a.abos || b.aufrufe - a.aufrufe).map((k) =>
+      el('a', { class: 'tt', f: k.farbe, href: 'https://www.youtube.com/channel/' + k.yt, ...extern }, el('div', { class: 'wer' }, bild(k, 'bildchen'), el('span', {}, k.name, el('small', {}, k.handle))),
+        ...[['Abos', zahl(k.abos) + (k.abos >= 1000 ? '+' : '')], ['Aufrufe, 30 Tage', zahl(summe(tageBis(k, 30)))], ['Likes', zahl(k.likes)], ['Videos', zahl(k.online)], ['geplant', zahl(k.geplant)]].map(([n, w]) => el('div', { class: 'tw' }, el('b', {}, w), el('small', {}, n))))));
+  }
   function tiktok() {
     const k = D.kanaele.filter((x) => x.tiktok).sort((a, b) => b.tiktok.follower - a.tiktok.follower || b.tiktok.aufrufe30 - a.tiktok.aufrufe30), s = (f) => k.reduce((a, x) => a + (x.tiktok[f] || 0), 0);
     $('tt-teil').hidden = !k.length;
@@ -274,7 +280,7 @@
   function zeigen(d) {
     const erst = !D; if (D && D.stand === d.stand) return; D = d;
     $('login').hidden = true; $('app').hidden = false;
-    wand(erst); eckdaten(); tiktok(); clips(); geld(); programm(); kampagnen(); check();
+    wand(erst); eckdaten(); youtube(); tiktok(); clips(); geld(); programm(); kampagnen(); check();
   }
   document.querySelectorAll('[data-bereich]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.bereich === bereich));

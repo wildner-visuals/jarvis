@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://xgutbeabqmyvmvlgqlwu.supabase.co; object-src 'none'; base-uri 'self'">
 <meta name="description" content="Kanal-Dashboard in Jarvis, nur mit Anmeldung">
 <meta name="robots" content="noindex">
@@ -58,6 +58,8 @@
       <p class="leise fuss">Jede Kurve hat ihre eigene Höhe, damit auch kleine Kanäle eine Form zeigen. Vergleichen kannst du mit der Zahl und dem Balken rechts. Gezeigt werden nur abgeschlossene Tage und Stunden.</p>
     </section>
 
+    <section><h2>YouTube</h2><div id="yt"></div></section>
+
     <section id="tt-teil" hidden><h2>TikTok</h2><dl class="eck" id="tt-eck"></dl><div id="tt"></div></section>
 
     <section><h2>Was gerade zieht</h2><p class="leise">Zuwachs der letzten 48 Stunden</p><div class="clips" id="heiss"></div></section>
@@ -84,9 +86,10 @@
     </section>
   </main>
 </div>
+<script src="../zoomsperre.js"></script>
 <script src="../config.js"></script>
 <script src="../feinschliff.js" data-ohne="staffeln,ziffern,schliessen,einzeilig,schrift,welle,icon"></script>
 <script src="../szene.js?v=1"></script>
-<script src="kanaele.js?v=20"></script>
+<script src="kanaele.js?v=21"></script>
 </body>
 </html>

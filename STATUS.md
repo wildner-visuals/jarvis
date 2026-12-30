@@ -1,3 +1,8 @@
+## 30.12.2026: Kanal-Dashboard ohne Zoom, mit YouTube-Block (v127)
+- `kanaele/`: Zoom am Handy gesperrt (`zoomsperre.js`). Warum: Julius' Wunsch („Kanal-Dashboard“ aus der Spracheingabe gelesen).
+- Neuer Block „YouTube“ über „TikTok“, gleiche Karten. Warum: Die YouTube-Zahlen waren da, standen aber nur klein an den Kurven; nur TikTok hatte eine eigene Übersicht.
+- Geprüft in headless Chrome (390 px, echte Messdatei, Supabase abgefangen), nicht am iPhone.
+
 ## 30.12.2026: Sitzungszahl und Titel richtig (v126)
 - Mac (`Jarvis-Cockpit/sitzungen.py`, alte Fassung in `alt/`): Titel, „archiviert“ und „wartet auf dich“ kommen jetzt aus dem Verzeichnis der Claude-Desktop-App. Archivierte, „✅“ und „Archivieren:“ zählen nicht mehr. Warum: 14 von 17 angezeigten Sitzungen waren schon archiviert, und jedes Fragezeichen galt als „wartet“.
 - App: unter einer wartenden Sitzung steht, worauf sie wartet; in den Details „In Claude öffnen“ (nur Sitzungen mit Remote Control). Warum: Julius will von Jarvis aus hinspringen.
