@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T06:58:59+01:00",
+  "stand": "2026-12-30T08:24:01+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1560,7 +1560,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 249
+          "aufrufe": 253
         },
         {
           "id": "wF-JE9_3lg8",
@@ -1568,7 +1568,7 @@
           "datum": "2026-12-29",
           "zeit": "03:47",
           "status": "oeffentlich",
-          "aufrufe": 374
+          "aufrufe": 375
         },
         {
           "id": "qRg0ABcKxQo",
@@ -1624,7 +1624,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 522
+          "aufrufe": 523
         },
         {
           "id": "n6ZFB1-hz4Y",
@@ -2248,7 +2248,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 315
+          "aufrufe": 317
         },
         {
           "id": "hKGXmzuTc0I",
@@ -2352,7 +2352,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 179
+          "aufrufe": 178
         },
         {
           "id": "3n1gjgBHtIg",
@@ -2763,7 +2763,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 416
+          "aufrufe": 424
         },
         {
           "id": "vptohcvhCSU",
@@ -2771,7 +2771,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 334
+          "aufrufe": 362
         },
         {
           "id": "fSeu-EjNyLk",
@@ -2787,7 +2787,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1294
+          "aufrufe": 1295
         },
         {
           "id": "XGgAoir2Vp0",
@@ -2843,7 +2843,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1440
+          "aufrufe": 1439
         },
         {
           "id": "2Yi_Jx7Zbss",
@@ -3893,7 +3893,7 @@
           "datum": "2026-12-29",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 3
         },
         {
           "id": "34brhtQnRvg",
@@ -3901,7 +3901,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 97
+          "aufrufe": 98
         },
         {
           "id": "8IkeUB3qimg",
@@ -4640,7 +4640,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 302
+          "aufrufe": 312
         },
         {
           "id": "F1DJee46IZs",
@@ -4664,7 +4664,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 422
+          "aufrufe": 423
         },
         {
           "id": "Dk4_eJzP4no",
@@ -5354,7 +5354,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1002
+          "aufrufe": 1006
         },
         {
           "id": "Zps2I1kdTEc",
@@ -5362,7 +5362,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 937
+          "aufrufe": 957
         }
       ],
       "abos": 0,
@@ -5475,8 +5475,8 @@
           "titel": "What Happens Inside a Seed When It Rains",
           "datum": "2026-12-30",
           "zeit": "08:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 21
         },
         {
           "id": "uDIh2xtiZcw",
