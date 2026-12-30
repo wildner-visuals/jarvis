@@ -80,7 +80,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
     ['Das Fenster:', 'Lampe und Lichterkette brennen, solange der Mac antwortet. Der Bildschirm leuchtet, wenn dort etwas arbeitet. Hat die Katze die Augen offen, wartet etwas auf dich.'],
-    ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Alle 5 Minuten holt der Mac frische Daten, und der Bildschirm bleibt an.'],
+    ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Jede Minute holt der Mac frische Daten, jede Stunde auch die Zahlen. Kostet kein Kontingent, und der Bildschirm bleibt an.'],
     ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
@@ -91,7 +91,7 @@
   const NEWS_ID = '2026-12-30-abend';
   const NEWS = [
     ['Neuer Look:', 'ein warmes Lo-Fi-Zimmer mit Fenster, Lampe und Katze. Was darin leuchtet, zeigt den echten Stand vom Mac.'],
-    ['Ein Fenster für den großen Bildschirm:', 'alles Wichtige ohne Aufklappen, mit Vollbild und frischen Daten alle 5 Minuten.'],
+    ['Ein Fenster für den großen Bildschirm:', 'alles Wichtige ohne Aufklappen, mit Vollbild und frischen Daten jede Minute.'],
     ['Vier Reiter am Handy:', 'Heute, Kanäle, Apps und Mac. Selteneres liegt oben unter Mac.'],
     ['Kanäle:', 'je Kanal das nächste Video und bis wann geplant ist.']
   ];
@@ -777,7 +777,7 @@
   $('zurueck').addEventListener('click', () => tab(oben));
   document.addEventListener('click', (e) => { const z = e.target.closest('[data-ziel]'); if (z) tab(z.dataset.ziel); });
   function timerDatenStart() { if (timerDaten) clearInterval(timerDaten); timerDaten = setInterval(minutenTakt, 60000); }
-  /* Dauerbetrieb: Im großen Fenster alle 5 Minuten den Mac fragen, aber nur solange es sichtbar ist.
+  /* Dauerbetrieb: Im großen Fenster jede Minute den Mac fragen (nur Kostenloses), aber nur solange es sichtbar ist.
      Dazu alle 15 Minuten die Kanäle und, wenn sie zu sehen sind, die Karten der eigenen Apps. */
   let takte = 0;
   function minutenTaktHeute() { if (gross.matches && document.body.dataset.ansicht === 'heute') frischAnfordern(); }
@@ -892,15 +892,16 @@
     return null;
   }
 
-  /* Der Mac schickt Daten nur auf Anfrage: beim Öffnen und im großen Fenster höchstens alle 5 Minuten darum bitten.
+  /* Der Mac schickt Daten nur auf Anfrage: beim Öffnen höchstens alle 5 Minuten, im großen Fenster jede Minute darum bitten.
      Liegt der letzte Auftrag noch, wird auf ihn gewartet statt ein neuer gestellt. Warum: Schläft der Mac über Nacht,
      lägen sonst morgens über hundert Aufträge bereit, die er alle nacheinander abarbeitet. */
-  const AUFTRAG = 'jarvis.auftrag', LAUF = 'jarvis.lauf';
+  const AUFTRAG = 'jarvis.auftrag', LAUF = 'jarvis.lauf', STUNDE = 'jarvis.stundenlauf';
+  function dauerbild() { return gross.matches && document.body.dataset.ansicht === 'heute'; }
   let angefragt = 0, fragtGerade = false;
   async function frischAnfordern() {
-    if (fragtGerade || Date.now() - angefragt < 5 * 60 * 1000 - 5000 || $('neu-laden').disabled) return;
+    if (fragtGerade || Date.now() - angefragt < (dauerbild() ? 55 * 1000 : 5 * 60 * 1000 - 5000) || $('neu-laden').disabled) return;
     fragtGerade = true; angefragt = Date.now();
-    if (macAntwort !== 'stumm') macAntwort = 'fragt';   // bleibt „antwortet nicht“, bis er wirklich antwortet
+    if (macAntwort !== 'stumm' && macAntwort !== 'da') macAntwort = 'fragt';   // bleibt „antwortet nicht“, bis er wirklich antwortet
     standZeigen();
     try {
       let a = lesen(AUFTRAG, null);
@@ -909,7 +910,12 @@
         const haengt = z && z.status === 'laeuft' && Date.now() - a.zeit > 15 * 60 * 1000;
         if (!z || z.status === 'fertig' || z.status === 'fehler' || haengt) a = null;
       }
-      if (!a) { a = { id: await auftragSenden('aktualisieren', { umfang: 'bots' }), zeit: Date.now() }; merken(AUFTRAG, a); }
+      if (!a) {
+        // Im Dauerbild zusätzlich einmal pro Stunde der volle kostenlose Lauf (YouTube, Festplatte …). Nie mit Claude.
+        const voll = dauerbild() && Date.now() - lesen(STUNDE, 0) >= 60 * 60 * 1000;
+        a = { id: await auftragSenden('aktualisieren', voll ? { umfang: 'bots', modus: 'kostenlos' } : { umfang: 'bots' }), zeit: Date.now() };
+        merken(AUFTRAG, a); if (voll) merken(STUNDE, a.zeit);
+      }
       const e = await auftragAbwarten(a.id, 90);
       if (e) {
         localStorage.removeItem(AUFTRAG);
