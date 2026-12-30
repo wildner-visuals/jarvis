@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T04:42:43+01:00",
+  "stand": "2026-12-30T04:59:18+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -7,7 +7,7 @@
       "farbe": "#7A8F5A",
       "id": "UCmPkaFmgpSmvKLMbgNI3Xng",
       "abos": 1970,
-      "stunden28": 49.7,
+      "stunden28": 48.8,
       "hinweis": "Eigenes Google-Konto: Geplantes laut Notiz vom 23. Dezember, nicht neu im Studio geprüft.",
       "videos": [
         {
@@ -1625,7 +1625,7 @@
         }
       ],
       "abos": 3,
-      "stunden28": 23.8
+      "stunden28": 6.8
     },
     {
       "name": "Warum eigentlich?",
@@ -1783,7 +1783,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 139
+          "aufrufe": 142
         },
         {
           "id": "xBVP-borHE0",
@@ -1962,7 +1962,7 @@
         }
       ],
       "abos": 0,
-      "stunden28": 1.2
+      "stunden28": 0.9
     },
     {
       "name": "Promi-Kurier",
@@ -2160,7 +2160,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 170
+          "aufrufe": 167
         },
         {
           "id": "Vx0oPNAia58",
@@ -2168,7 +2168,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 315
+          "aufrufe": 317
         },
         {
           "titel": "Rilke: Tötete ihn wirklich eine Rose?",
@@ -2200,7 +2200,7 @@
         }
       ],
       "abos": 3,
-      "stunden28": 2.9,
+      "stunden28": 2.3,
       "hinweis": "Upload-Limit seit 29.12., 30.12. 13:00 noch offen."
     },
     {
@@ -2215,7 +2215,7 @@
           "datum": "2026-12-28",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 367
+          "aufrufe": 356
         },
         {
           "id": "VaPnoNk2DVs",
@@ -2247,7 +2247,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1439
+          "aufrufe": 1438
         },
         {
           "id": "2Yi_Jx7Zbss",
@@ -2371,7 +2371,7 @@
         }
       ],
       "abos": 6,
-      "stunden28": 41.2
+      "stunden28": 31.5
     },
     {
       "name": "Lo-Fi Visuals",
@@ -3562,7 +3562,7 @@
         }
       ],
       "abos": 0,
-      "stunden28": 13.3
+      "stunden28": 12.3
     },
     {
       "name": "Wie war es wirklich?",
@@ -3596,7 +3596,7 @@
         }
       ],
       "abos": 0,
-      "stunden28": 0
+      "stunden28": 0.0
     },
     {
       "name": "Blockfunk",
@@ -3604,7 +3604,7 @@
       "farbe": "#E5533D",
       "id": "UC__QQpgW3yy6zxv9ngoXKWw",
       "abos": 1,
-      "stunden28": 3.1,
+      "stunden28": 1.9,
       "videos": [
         {
           "id": "CrL3E0pOdqk",
@@ -4102,7 +4102,7 @@
       "farbe": "#8BC34A",
       "id": "UCyVvlQs6ZIaPgsPvzdrKA6g",
       "abos": 1,
-      "stunden28": 1.0,
+      "stunden28": 0.8,
       "videos": [
         {
           "titel": "Wisdom of the Day 002",
@@ -4446,7 +4446,8 @@
       "farbe": "#B9C2D0",
       "id": "UC-dNUMI3uYRITGyHrE-eTYQ",
       "videos": [],
-      "abos": 0
+      "abos": 0,
+      "stunden28": 0.0
     },
     {
       "name": "ExplainTheWorldHQ",
@@ -4455,7 +4456,7 @@
       "id": "UCtl-m1EI4QAsnmGu81VOvuA",
       "videos": [],
       "abos": 1,
-      "stunden28": 0.2
+      "stunden28": 0.0
     }
   ],
   "ziele": {

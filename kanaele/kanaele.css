@@ -82,14 +82,15 @@ path.flaeche{fill:var(--f);fill-opacity:.2}path.grund{fill:var(--bg);fill-opacit
 .fertig{grid-column:2/-1;color:var(--gut);font-weight:600}
 /* Programm */
 .paar{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(2rem,5vw,6rem)}
-.programm{display:grid;grid-template-columns:minmax(172px,1.7fr) repeat(7,minmax(0,1fr));gap:10px 4px;margin-top:1.4rem;font-size:.9rem;--frei:#ff9fd2}
-.programm>*{display:flex;align-items:center;min-height:40px}.programm .kopf{color:var(--leise);min-height:0;justify-content:center}.programm .kopf.jetzt{color:var(--text);font-weight:700}
+.titelzeile{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.4rem}.titelzeile .bereich{margin:0}
+.programm{display:grid;grid-template-columns:minmax(172px,1.7fr) repeat(7,minmax(0,1fr));margin-top:1rem;font-size:.9rem}
+.programm>*{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--linie)}.programm .kopf{border:0;color:var(--leise);min-height:2rem;justify-content:center}.programm .kopf.jetzt{color:var(--text);font-weight:700}
 .programm .n{font-weight:600;line-height:1.15;gap:.6rem;min-width:0;padding-right:.5rem}.programm .bildchen{width:32px;box-shadow:none;flex:none}
-.band{position:relative;overflow:hidden;border-radius:14px;justify-content:center;background:color-mix(in srgb,var(--frei) 11%,var(--bg))}
-.band.voll{background:#3f9fd0}.band i{align-self:flex-end;flex:1;background:#1f6f9f}
-.band b{position:absolute;inset:0;display:grid;place-items:center;color:var(--frei);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.band.teils b{color:#fff}
-.legende{grid-column:1/-1;gap:.4rem 1.2rem!important;color:var(--leise)}.legende span{display:flex;align-items:center;gap:.45rem}.legende s{width:22px;height:12px;border-radius:6px;background:#3f9fd0}.legende s.leer{background:color-mix(in srgb,var(--frei) 45%,var(--bg))}.legende s.teils{background:linear-gradient(0deg,#1f6f9f 50%,color-mix(in srgb,var(--frei) 30%,var(--bg)) 50%)}
-.einzeln{grid-column:1/-1;gap:.7rem;margin-top:.4rem;line-height:1.3}.einzeln small{display:block;color:var(--leise)}
+.programm .tagfeld{--k:16px;--sp:4;display:grid;grid-template-columns:repeat(var(--sp),var(--k));gap:4px;place-content:center;padding:.5rem 0}.programm .viele{--k:12px;--sp:5}.programm .jetzt.tagfeld{background:var(--flaeche)}
+.programm s{--c:color-mix(in oklab,var(--f,var(--akzent)) 82%,#fff);width:var(--k,16px);height:var(--k,16px);border-radius:4px;border:1.5px solid #6f809b;position:relative}
+.programm s.p{background:var(--c);border-color:var(--c)}.programm s.o{background:#fff;border-color:#fff}.programm s.o:after{content:"";position:absolute;left:32%;top:8%;width:24%;height:52%;border:solid #060b16;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.programm .legende{grid-column:1/-1;gap:.4rem 1.2rem;color:var(--leise);flex-wrap:wrap}.legende span{display:flex;align-items:center;gap:.45rem}
+.programm .einzeln{grid-column:1/-1;gap:.7rem;line-height:1.3;border:0;max-width:none}.einzeln small{display:block;color:var(--leise)}
 .naechste{list-style:none;margin-top:1.2rem}.naechste li{display:grid;grid-template-columns:5.6rem auto 1fr;gap:.8rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--linie);font-size:.95rem;line-height:1.3}.naechste li:first-child{border:0}
 .naechste time{font-weight:700;font-variant-numeric:tabular-nums}.naechste time small{display:block;color:var(--leise);font-weight:500;font-size:.78rem}.naechste .bildchen{width:32px}.naechste div small{color:var(--leise);display:block;font-size:.8rem}
 /* TikTok */
@@ -109,7 +110,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 @media(max-width:760px){
  :root{--name:112px;--zahl:80px}header{flex-wrap:wrap;gap:.2rem .6rem}.bereich{order:5;width:100%;margin:0}.bereich button{flex:1;padding:0 .3rem}.siegel{margin-left:auto}#vollbild{display:none}
  .gesamt{height:330px}.gesamt svg{left:0;right:0;width:100%;height:46%;top:auto;bottom:0}.reihe{height:66px}.reihe .wer{gap:.5rem}.reihe b{font-size:.84rem}.reihe .abo{font-size:.74rem}.reihe img{width:30px}
- .innen{margin-inline:0;border-radius:0;padding:1.3rem var(--rand)}.ziel{grid-template-columns:1fr;gap:.6rem}.fertig{grid-column:1}.paar{grid-template-columns:minmax(0,1fr)}.eck{gap:.3rem 1.4rem}.programm{grid-template-columns:78px repeat(7,minmax(0,1fr));font-size:.76rem;gap:8px 3px}.programm .n .bildchen{display:none}.band{border-radius:11px}
+ .innen{margin-inline:0;border-radius:0;padding:1.3rem var(--rand)}.ziel{grid-template-columns:1fr;gap:.6rem}.fertig{grid-column:1}.paar{grid-template-columns:minmax(0,1fr)}.eck{gap:.3rem 1.4rem}.programm{grid-template-columns:78px repeat(7,minmax(0,1fr));font-size:.76rem}.programm .n .bildchen{display:none}.programm .tagfeld{--k:14px;--sp:2}.programm .viele{--k:9px;--sp:3;gap:3px}
  .tt{grid-template-columns:repeat(5,auto);gap:.5rem .9rem;justify-content:space-between}.tt .wer{grid-column:1/-1}.tw b{font-size:1.1rem}.tt small{font-size:.72rem}#frisch-text{order:6;width:100%;text-align:center}#frisch-text:empty{display:none}
  .check li{grid-template-columns:1.6rem 1fr}.check span:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -17,16 +17,16 @@
 - `kanaele/` ist jetzt eine eigene große Seite für Fernseher und Handy: 48 Stunden, 7 und 30 Tage, alle Kanäle als Kurven-Wand zum Aufklappen, beste Clips, Weg zur Monetarisierung (YouTube und TikTok), Programm mit freien Plätzen, Kampagnen, Zahlen-Check. Warum: Julius will nicht mehr in jedes Studio schauen.
 - Die ausführlichen Zahlen liegen nur in Supabase (`jarvis_daten`, Schlüssel `kanal_dashboard`, nur Pan liest), nicht im Repo. Warum: Das Repo ist öffentlich. Ohne Anmeldung zeigt die Seite keine Zahlen.
 - Quelle: `Jarvis-Cockpit/kanal_zahlen.py` (YouTube-Schnittstelle, TikTok-Profilseite, Buffer). Mit `--oeffnen` geht das Dashboard nur auf, wenn alle Prüfungen bestanden sind. Warum: Julius will nur sicher aktuelle Zahlen sehen.
-- Tages- und Stundenkurven bis 28.12. einmalig aus YouTube Studio gelesen, danach aus Differenzen eigener Messungen. Warum: Die Freigabe erlaubt keine Analytics-Daten. Bei seltenen Messungen ist die Verteilung auf Stunden geschätzt.
+- Tageswerte: seit 30.12. aus der YouTube Analytics API (alle 11 Kanäle, etwa zwei Tage verzögert); an allen gemeinsamen Tagen bis 27.12. genau gleich wie die früher aus Studio gelesenen. Die Tage danach und die Stunden kommen weiter aus Differenzen eigener Messungen. Warum: Google liefert die letzten Tage noch nicht. Bei seltenen Messungen ist die Verteilung auf Stunden geschätzt.
 - Kampagnen (nur Clip the World): je Video Aufrufe und Rest bis zum Ziel; bei erreichtem Ziel gelber Hinweis mit Ausrufezeichen ganz oben. Warum: Julius will Rewards nicht verpassen. Mit erfundenen Werten geprüft.
 - Zweite Runde (Julius, 30.12.): Kurven enden am letzten vollen Tag und der letzten vollen Stunde; der laufende Tag steht nur als „Heute kamen schon … dazu“. Warum: Der gestrichelte Abfall wirkte deprimierend.
 - TikTok-Zahlen direkt unter YouTube; Kampagnen zeigen YouTube und TikTok ab 0 Aufrufen. Warum: Wunsch von Julius.
 - Programm (dritte Fassung, 30.12.): je Kanal ein durchgehendes Band statt einzelner Kästchen, hell = alles belegt, halb hoch = teils, dunkel mit Zahl = frei. Pausierte Kanäle haben keine Zeile, einzelne Folgen stehen mit Titel darunter. Warum: Julius fand die Kästchen hässlich und wunderte sich über den Einzelplatz bei „Wie war es wirklich?“.
 - Pfeil-Knopf und Öffnen (ab 15 Minuten Alter, offen einmal je Stunde) lassen den Mac neu messen: Auftrag `aktualisieren`, Umfang `kanaele`, in `jarvis_sync.py`. Kein Claude-Kontingent. Warum: Julius will beim Öffnen aktuelle Zahlen.
-- „YouTube Analytics API“ im Google-Projekt „Kanal Upload“ am 30.12. eingeschaltet (Julius’ Ja); es fehlt je Kanal seine Zustimmung: `kanal_zahlen.py anmelden alle`.
+- „YouTube Analytics API“ im Google-Projekt „Kanal Upload“ am 30.12. eingeschaltet (Julius’ Ja), Zustimmung für alle 11 Kanäle erteilt, nur Leserechte, getrennt vom Upload gespeichert. Warum: genaue Tageswerte, und der Upload darf davon nie abhängen. Wildner Visuals läuft über Julius’ privates Google-Konto, Lo-Fi ist der erste Eintrag der Kanalauswahl im Firmenkonto. „Stunden in 28 Tagen“ reicht seitdem nur bis zum letzten Google-Tag und wirkt bei neuen Kanälen zu klein.
 - Tempo: Zeitfaden rechnet höchstens einmal je Bild, kein Unschärfe-Kopf. Warum: Es ruckelte. Gemessen bei vierfach gebremstem Rechner: Zeitfaden vorher bis 67 ms je Bild, danach rund 17 ms.
 - `data.json` bleibt für die Karten in `app.js`; Reihe Null und ExplainTheWorldHQ ergänzt. Alte Seite in `kanaele/alt/`.
-- Geprüft: Mac (headless Chrome 1920 px, Browser 375 px), keine JS-Fehler. Offen: nicht am iPhone geprüft; Freigabe für Analytics (`kanal_zahlen.py anmelden`) ungetestet.
+- Geprüft: Mac (headless Chrome 1920 px, Browser 375 px), keine JS-Fehler. Offen: nicht am iPhone geprüft.
 
 ## 29.12.2026: Kopien ohne Datenverlust beim Anmelden (v115)
 - `gruppe.js` der App-Kopien übernommen: Rückfrage vor dem Ersetzen eigener Daten, Netzausfall beim ersten Account löscht nichts. Warum: Kopie gleich Original.
