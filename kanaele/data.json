@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T10:03:43+01:00",
+  "stand": "2026-12-30T11:32:43+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1207,7 +1207,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 575,
+          "aufrufe": 576,
           "id": "gyoTDV485i8"
         },
         {
@@ -1538,14 +1538,14 @@
           "datum": "2026-12-29",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 155
+          "aufrufe": 156
         },
         {
           "titel": "36 Jahre Krieg: Als Guatemala 1996 Frieden schloss",
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 56
+          "aufrufe": 57
         },
         {
           "titel": "Mord in der Kathedrale: Canterbury, 1170",
@@ -1994,7 +1994,7 @@
           "datum": "2026-12-28",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 40
+          "aufrufe": 41
         },
         {
           "id": "kqZ2hBPoGSs",
@@ -2198,6 +2198,14 @@
           "aufrufe": 0
         },
         {
+          "id": "kGh4kmKushs",
+          "titel": "Harry Potter bricht den HBO-Rekord",
+          "datum": "2026-12-30",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "WkIBD0oxVzg",
           "titel": "Emma Watson plant nach dem Oxford-Master ein eigenes Institut",
           "datum": "2026-12-30",
@@ -2218,7 +2226,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 56,
+          "aufrufe": 117,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2256,7 +2264,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 170
+          "aufrufe": 172
         },
         {
           "id": "RAjD2zvyjE4",
@@ -2264,7 +2272,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 107
+          "aufrufe": 109
         },
         {
           "id": "INWe9pD3Oos",
@@ -2360,7 +2368,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 97
+          "aufrufe": 98
         },
         {
           "id": "Zq6MX0s7o48",
@@ -2432,7 +2440,7 @@
           "datum": "2026-12-21",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 98
+          "aufrufe": 99
         },
         {
           "id": "WeXfpn7SI9U",
@@ -2443,7 +2451,7 @@
           "aufrufe": 133
         }
       ],
-      "abos": 3,
+      "abos": 4,
       "stunden28": 2.3,
       "hinweis": "Upload-Limit seit 29.12., 30.12. 13:00 noch offen."
     },
@@ -2755,7 +2763,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 3
         },
         {
           "id": "WC-zoR4Jl1U",
@@ -2771,7 +2779,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 390
+          "aufrufe": 405
         },
         {
           "id": "fSeu-EjNyLk",
@@ -2787,7 +2795,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1297
+          "aufrufe": 1298
         },
         {
           "id": "XGgAoir2Vp0",
@@ -2803,7 +2811,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 602
+          "aufrufe": 613
         },
         {
           "id": "1jKynG_gjvs",
@@ -2811,7 +2819,7 @@
           "datum": "2026-12-28",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 371
+          "aufrufe": 372
         },
         {
           "id": "VaPnoNk2DVs",
@@ -3925,7 +3933,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 109
+          "aufrufe": 110
         },
         {
           "id": "ZvwmBwAJVqw",
@@ -4050,7 +4058,7 @@
           "datum": "2026-12-25",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 84
+          "aufrufe": 85
         },
         {
           "id": "wwJ7f9NHIMY",
@@ -4640,7 +4648,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 312
+          "aufrufe": 321
         },
         {
           "id": "F1DJee46IZs",
@@ -4664,7 +4672,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 423
+          "aufrufe": 427
         },
         {
           "id": "Dk4_eJzP4no",
@@ -5185,7 +5193,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 3,
+          "aufrufe": 8,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5354,7 +5362,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1006
+          "aufrufe": 1007
         },
         {
           "id": "Zps2I1kdTEc",
@@ -5362,7 +5370,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 957
+          "aufrufe": 975
         }
       ],
       "abos": 0,
@@ -5476,7 +5484,7 @@
           "datum": "2026-12-30",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 305
+          "aufrufe": 738
         },
         {
           "id": "uDIh2xtiZcw",
