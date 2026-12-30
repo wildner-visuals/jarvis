@@ -86,7 +86,7 @@ path.flaeche{fill:var(--f);fill-opacity:.2}path.grund{fill:var(--bg);fill-opacit
 .programm{display:grid;grid-template-columns:minmax(172px,1.7fr) repeat(7,minmax(0,1fr));margin-top:1rem;font-size:.9rem}
 .programm>*{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--linie)}.programm .kopf{border:0;color:var(--leise);min-height:2rem;justify-content:center}.programm .kopf.jetzt{color:var(--text);font-weight:700}
 .programm .n{font-weight:600;line-height:1.15;gap:.6rem;min-width:0;padding-right:.5rem}.programm .bildchen{width:32px;box-shadow:none;flex:none}
-.programm .tagfeld{--k:16px;--sp:4;display:grid;grid-template-columns:repeat(var(--sp),var(--k));gap:4px;place-content:center;padding:.5rem 0}.programm .viele{--k:12px;--sp:5}.programm .jetzt.tagfeld{background:var(--flaeche)}
+.programm .tagfeld{--k:clamp(11px,.9vw,22px);--sp:4;display:grid;grid-template-columns:repeat(var(--sp),var(--k));gap:4px;place-content:center;padding:.5rem 0}.programm .viele{--k:clamp(8px,.66vw,16px);--sp:5}.programm .jetzt.tagfeld{background:var(--flaeche)}
 .programm s{--c:var(--f,var(--akzent));width:var(--k,16px);height:var(--k,16px);border-radius:4px;border:1.5px solid #6f809b;position:relative}
 .programm s.p{background:var(--c);border-color:transparent;background-clip:border-box}@supports (color:oklch(from red l c h)){.programm s{--c:oklch(from var(--f,var(--akzent)) max(l,.68) calc(c*1.25) h)}}.programm s.o{background:#fff;border-color:#fff}.programm s.o:after{content:"";position:absolute;left:32%;top:8%;width:24%;height:52%;border:solid #060b16;border-width:0 2px 2px 0;transform:rotate(42deg)}
 .programm .legende{grid-column:1/-1;gap:.4rem 1.2rem;color:var(--leise);flex-wrap:wrap}.legende span{display:flex;align-items:center;gap:.45rem}
