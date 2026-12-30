@@ -5,8 +5,9 @@
   <!-- Nur eigene Skripte; Verbindungen nur zur eigenen Seite und zur Datenbank -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#060b16" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f2f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#221d33">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Jarvis: alles Wichtige vom Mac auf einen Blick.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jarvis">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,7 +21,6 @@
   <!-- Anmeldung -->
   <section id="login" class="ansicht" hidden>
     <div class="login-karte">
-      <div class="ringe" aria-hidden="true"><span></span><span></span><span></span></div>
       <h1>Jarvis</h1>
       <p class="leise" id="login-text">Nur für Pan.</p>
       <form id="login-form" class="block">
@@ -36,38 +36,81 @@
 
   <!-- Hauptbereich -->
   <main id="app" hidden>
-    <header class="kopf">
-      <div class="marke">
-        <div class="ringe klein" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div>
-          <div class="titel">Jarvis</div>
-          <div class="leise" id="stand">Lade …</div>
-          <button type="button" id="aktual-mini" class="aktual-mini" hidden></button>
-        </div>
-      </div>
+    <header class="kopf" id="kopf">
+      <button type="button" class="zurueck" id="zurueck" hidden>‹ <span id="zurueck-text">Mac</span></button>
+      <h1 id="kopf-titel"></h1>
+      <button type="button" id="aktual-mini" class="aktual-mini" hidden></button>
       <div class="kopf-knoepfe">
         <button class="icon" id="suche-knopf" aria-label="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-        <button class="icon" id="hilfe-knopf" aria-label="Hilfe">?</button>
         <button class="icon" id="neu-laden" aria-label="Aktualisieren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+        <button class="icon" id="vollbild" aria-label="Vollbild" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
+      <nav class="tabs" aria-label="Bereiche">
+        <button data-tab="heute" class="aktiv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M2 20h20M12 4v16M4 12h16"/></svg><span>Heute</span></button>
+        <button data-tab="kanaele"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.500 9.500l4 2.500-4 2.500z"/></svg><span>Kanäle</span></button>
+        <button data-tab="start"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2.500"/><rect x="13" y="4" width="7" height="7" rx="2.500"/><rect x="4" y="13" width="7" height="7" rx="2.500"/><rect x="13" y="13" width="7" height="7" rx="2.500"/></svg><span>Apps</span></button>
+        <button data-tab="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.500"/><path d="M9 20h6M12 16v4"/></svg><span>Mac</span></button>
+      </nav>
     </header>
 
     <div id="meldung" class="meldung" role="status" hidden></div>
     <div id="aktual-stand" class="aktual-stand" role="status" aria-live="polite" hidden></div>
     <div id="aktual-wahl" class="aktual-stand aktual-wahl" hidden>
-      <h3>Was aktualisieren?</h3>
-      <button type="button" class="knopf klein-knopf" id="aktual-nur-bots">Nur Bots (was gerade läuft)</button>
-      <button type="button" class="knopf zweit klein-knopf" id="aktual-alles">Alles aktualisieren</button>
-      <button type="button" class="knopf zweit klein-knopf" id="aktual-abbruch">Abbrechen</button>
+      <h3>Was soll der Mac holen?</h3>
+      <button type="button" class="knopf" id="aktual-nur-bots">Nur, was gerade läuft</button>
+      <button type="button" class="knopf zweit" id="aktual-alles">Alles aktualisieren</button>
+      <button type="button" class="link ruhig" id="aktual-abbruch">Abbrechen</button>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-aktion" hidden></button></div>
 
-    <section class="ansicht" data-ansicht="start">
-      <div class="karte">
-        <h2>Heute <span class="leise klein" id="heute-datum"></span></h2>
-        <div id="heute-eintraege"></div>
-        <div id="naechster-termin" class="naechster" hidden></div>
+    <!-- Heute: am Handy untereinander, ab 1100 px das große Fenster -->
+    <section class="ansicht fenster" data-ansicht="heute">
+      <div class="szene" id="szene">
+        <div class="uhr">
+          <time id="uhr">–</time>
+          <p id="uhr-datum"></p>
+          <p id="stand" class="stand">Lade …</p>
+        </div>
       </div>
+      <div class="werkzeug">
+        <button type="button" class="pille" id="idee-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Idee</button>
+        <button type="button" class="pille" id="zeit-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Ich habe Zeit</button>
+        <button type="button" class="pille" id="fokus-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span id="fokus-text">Fokus</span></button>
+      </div>
+      <div class="spalten">
+        <div class="spalte">
+          <section class="tafel wichtig" id="t-braucht"><h2>Braucht dich<em id="braucht-zahl" class="marke warn" hidden></em></h2><div id="braucht"><span class="skelett"></span><span class="skelett kurz"></span></div></section>
+          <section class="tafel besuch" id="besuch-karte" hidden></section>
+          <section class="tafel nur-gross" id="t-ideen"><h2><button type="button" data-ziel="ideen">Ideen<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="ideen-kurzliste"></div></section>
+        </div>
+        <div class="spalte">
+          <section class="tafel" id="t-heute"><h2><button type="button" data-ziel="termine">Heute<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="tag"></div><div id="heute-eintraege"></div></section>
+        </div>
+        <div class="spalte">
+          <section class="tafel" id="t-mac"><h2><button type="button" data-ziel="mac">Mac<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="mac-jetzt"></div></section>
+          <section class="tafel" id="t-kontingent"><h2><button type="button" data-ziel="kontingent">Claude-Kontingent<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="kontingent-jetzt"></div></section>
+        </div>
+        <div class="spalte nur-gross">
+          <section class="tafel" id="t-kanaele"><h2><button type="button" data-ziel="kanaele">Kanäle<span class="pfeil" aria-hidden="true">›</span></button></h2><div id="kanal-tafel" class="kanal-plan"></div></section>
+        </div>
+      </div>
+      <div class="meine-apps" id="platz-handy">
+        <div id="vorne"></div>
+        <button type="button" class="link ruhig" id="anpassen-knopf">Karten auswählen</button>
+      </div>
+    </section>
+
+    <section class="ansicht" data-ansicht="kanaele" data-titel="Kanäle" hidden>
+      <div id="kanal-kopf"></div>
+      <a class="knopf breit" href="kanaele/">Kanal-Dashboard öffnen</a>
+      <p class="leise klein">Alle Kurven, beste Clips und das Programm. Auch für den Fernseher.</p>
+      <div id="kanal-liste" class="kanal-plan gross"></div>
+      <section class="tafel" id="kanal-ziele" hidden></section>
+      <p class="leise klein" id="kanal-stand"></p>
+      <a class="knopf zweit breit" href="roblox/">Roblox-Maps</a>
+    </section>
+
+    <section class="ansicht" data-ansicht="start" data-titel="Apps" hidden>
       <input type="search" id="app-suche" placeholder="App oder Seite suchen" aria-label="App oder Seite suchen" autocomplete="off">
       <p class="leise" id="suche-leer" role="status" hidden>Keine App oder Seite gefunden.</p>
       <section class="zuletzt-box" id="zuletzt-box" hidden>
@@ -76,7 +119,7 @@
       </section>
       <div id="dash-gruppen">
         <section class="gruppe" data-gruppe="apps">
-          <div class="apps-kopf"><h2 id="apps-titel">Deine Apps</h2><span class="apps-rechts"><span class="leise klein" id="apps-zahl"></span><select id="sortierung" class="sortierung" aria-label="Apps sortieren"><option value="hand">Manuell</option><option value="oft">Meist genutzt</option><option value="az">A–Z</option><option value="za">Z–A</option></select><button type="button" class="dichte" id="dichte" aria-label="Kompakte Ansicht" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.5"/><rect x="9.5" y="3" width="5" height="5" rx="1.5"/><rect x="16" y="3" width="5" height="5" rx="1.5"/><rect x="3" y="9.5" width="5" height="5" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.5"/><rect x="16" y="9.5" width="5" height="5" rx="1.5"/><rect x="3" y="16" width="5" height="5" rx="1.5"/><rect x="9.5" y="16" width="5" height="5" rx="1.5"/><rect x="16" y="16" width="5" height="5" rx="1.5"/></svg></button></span></div>
+          <div class="apps-kopf"><h2 id="apps-titel">Deine Apps</h2><span class="apps-rechts"><span class="leise klein" id="apps-zahl"></span><select id="sortierung" class="sortierung" aria-label="Apps sortieren"><option value="hand">Manuell</option><option value="oft">Meist genutzt</option><option value="az">A–Z</option><option value="za">Z–A</option></select><button type="button" class="icon" id="dichte" aria-label="Kompakte Ansicht" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.5"/><rect x="9.5" y="3" width="5" height="5" rx="1.5"/><rect x="16" y="3" width="5" height="5" rx="1.5"/><rect x="3" y="9.5" width="5" height="5" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.5"/><rect x="16" y="9.5" width="5" height="5" rx="1.5"/><rect x="3" y="16" width="5" height="5" rx="1.5"/><rect x="9.5" y="16" width="5" height="5" rx="1.5"/><rect x="16" y="16" width="5" height="5" rx="1.5"/></svg></button></span></div>
           <div id="kacheln" aria-labelledby="apps-titel" class="kacheln"></div>
         </section>
         <section class="gruppe" data-gruppe="web" id="gruppe-web">
@@ -90,15 +133,106 @@
         <button type="button" class="knopf zweit" id="einstellungen-knopf">Einstellungen</button>
         <button type="button" class="knopf zweit breit" id="konten-knopf" hidden>Kontoverwaltung</button>
       </div>
+      <div class="meine-apps" id="platz-gross"></div>
     </section>
 
-    <section class="ansicht" data-ansicht="einstellungen" hidden>
-      <button type="button" class="knopf zweit klein-knopf" id="einstellungen-zu">‹ Jarvis</button>
+    <section class="ansicht" data-ansicht="mac" data-titel="Mac" hidden>
+      <div class="mac-raster">
+        <div>
+          <p class="mac-lage" id="mac-lage"></p>
+          <div class="liste">
+            <button type="button" class="reihe" id="mac-alles"><span class="reihe-text"><b>Alles aktualisieren</b><small>YouTube, Festplatte, Sitzungen. Dauert ein paar Minuten.</small></span></button>
+            <button type="button" class="reihe" id="bots-pruefen"><span class="reihe-text"><b>Bots-Stand holen</b><small>Kurz nachsehen, Ergebnis auch per Telegram.</small></span></button>
+            <button type="button" class="reihe" id="push-an"><span class="reihe-text"><b>Benachrichtigungen einschalten</b><small>Meldungen vom Mac auf dieses Gerät.</small></span></button>
+          </div>
+        </div>
+        <section>
+          <h2>Sitzungen<em id="sitzungen-zahl" class="marke" hidden></em></h2>
+          <p class="leise klein" id="sitzungen-kurz"></p>
+          <div id="sitzungen-inhalt"></div>
+          <details class="einklapp" id="erledigt-karte" hidden>
+            <summary><h3>Heute erledigt</h3><small id="erledigt-kurz"></small><em id="erledigt-zahl" class="marke" hidden></em></summary>
+            <div id="erledigt-inhalt"></div>
+          </details>
+        </section>
+        <section>
+          <h2>Bots</h2>
+          <div id="bots-liste"></div>
+        </section>
+        <section>
+          <h2>Mehr</h2>
+          <div class="liste">
+        <button type="button" class="reihe" data-ziel="termine"><span class="reihe-text"><b>Termine</b><small id="termine-kurz"></small></span><em id="termine-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="ideen"><span class="reihe-text"><b>Ideen</b><small id="ideen-kurz"></small></span><em id="ideen-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="briefing"><span class="reihe-text"><b>Briefing</b><small id="briefing-kurz"></small></span><em id="briefing-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="projekte"><span class="reihe-text"><b>Projekte</b><small id="projekte-kurz"></small></span><em id="projekte-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="zahlen"><span class="reihe-text"><b>Zahlen</b><small id="zahlen-kurz"></small></span><em id="zahlen-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="woche"><span class="reihe-text"><b>Meine Woche</b><small id="woche-kurz"></small></span><em id="woche-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="waechter"><span class="reihe-text"><b>Wächter</b><small id="waechter-kurz"></small></span><em id="waechter-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="tagesbot"><span class="reihe-text"><b>Tagesbot</b><small id="tagesbot-kurz"></small></span><em id="tagesbot-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="kontingent"><span class="reihe-text"><b>Claude-Kontingent</b><small id="kontingent-kurz"></small></span><em id="kontingent-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" data-ziel="platte"><span class="reihe-text"><b>Festplatte</b><small id="platte-kurz"></small></span><em id="platte-zahl" class="marke" hidden></em><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" id="mac-einstellungen"><span class="reihe-text"><b>Einstellungen</b><small>Apps, Sichtbarkeit, Konten, Gruppen, Abmelden</small></span><span class="pfeil" aria-hidden="true">›</span></button>
+        <button type="button" class="reihe" id="hilfe-knopf"><span class="reihe-text"><b>Hilfe</b><small>So funktioniert Jarvis</small></span></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="termine" data-titel="Termine" hidden>
+      <div class="karte"><h2>Diese Woche</h2><div id="termine-woche"></div></div>
+      <div class="karte"><h2>Überfällig</h2><div id="termine-ueberfaellig"></div></div>
+      <div class="karte"><h2>Nächste Termine</h2><div id="termine-naechste"></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="zahlen" data-titel="Zahlen" hidden>
+      <div class="karte"><h2>YouTube</h2><div id="youtube-zahlen"></div><div id="youtube-balken"></div></div>
+      <div class="karte"><h2>Alle Kanäle</h2><div id="kanal-zahlen"></div></div>
+      <div class="karte"><h2>Krypto-Testdepot</h2><div id="krypto"></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="projekte" data-titel="Projekte" hidden>
+      <div class="karte"><h2 id="projekte-titel">Projekte</h2><div id="projekte-liste"></div></div>
+      <div class="karte"><h2>Letzter Lauf am Mac</h2><div id="fortschritt"></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="ideen" data-titel="Ideen" hidden>
+      <button type="button" class="knopf breit" id="idee-neu">Neue Idee</button>
+      <div class="karte"><div id="ideen-liste"></div></div>
+      <p class="leise klein">Lange auf eine Idee drücken kopiert sie.</p>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="briefing" data-titel="Briefing" hidden>
+      <div class="karte"><p id="briefing"></p>
+        <div class="knopf-reihe"><button type="button" class="knopf" id="vorlesen">Vorlesen</button><button type="button" class="knopf zweit" id="teilen">Teilen</button></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="woche" data-titel="Meine Woche" hidden>
+      <div class="karte"><div id="woche-inhalt"></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="waechter" data-titel="Wächter" hidden>
+      <div class="karte"><div id="waechter-inhalt"></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="tagesbot" data-titel="Tagesbot" hidden>
+      <div class="karte"><div id="tagesbot-inhalt"></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="kontingent" data-titel="Kontingent" hidden>
+      <div class="karte"><div id="kontingent-inhalt"></div></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="platte" data-titel="Festplatte" hidden>
+      <div class="karte" id="platte-karte"></div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="einstellungen" data-titel="Einstellungen" hidden>
       <details class="karte einklapp">
         <summary><h2>Apps wählen</h2><small>Was in Jarvis zu sehen ist</small></summary>
         <div id="auswahl"></div>
       </details>
-      <details class="karte einklapp" id="sicht-karte" hidden open>
+      <details class="karte einklapp" id="sicht-karte" hidden>
         <summary><h2>Sichtbarkeit der Apps</h2><small>Jarvis, Lu, User einzeln</small></summary>
         <div id="sichtbarkeit"></div>
         <button type="button" class="knopf breit" id="sicht-speichern" disabled>Gespeichert</button>
@@ -129,162 +263,6 @@
       </details>
     </section>
 
-    <section class="ansicht" data-ansicht="heute" hidden>
-      <h1 id="gruss" class="gruss"></h1>
-      <div class="faecher" id="fragen-box" hidden>
-        <details class="fach" id="fragen-karte" data-fach="fragen">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span class="fach-text"><b id="fragen-titel">Fragen an dich</b><small id="fragen-kurz"></small></span></summary>
-          <div class="fach-inhalt">
-            <div id="fragen-inhalt"></div>
-          </div>
-        </details>
-      </div>
-      <div class="karte jetzt" id="jetzt-karte">
-        <button type="button" class="reaktor" id="reaktor" aria-label="Ringe erklären"></button>
-        <div id="jetzt-inhalt" class="jetzt-inhalt"><span class="skelett kurz"></span><span class="skelett"></span></div>
-        <div class="jetzt-knoepfe">
-          <button type="button" class="knopf" id="idee-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Idee einsprechen</button>
-          <button type="button" class="knopf zweit" id="zeit-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Ich habe Zeit</button>
-          <button type="button" class="knopf zweit fokus-knopf" id="fokus-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span id="fokus-text">Fokus 25 Min</span></button>
-        </div>
-      </div>
-      <div class="karte besuch" id="besuch-karte" hidden></div>
-      <div id="vorne"></div>
-      <h2 class="abschnitt">Überblick</h2>
-      <div class="faecher">
-        <details class="fach" id="sitzungen-karte" data-fach="sitzungen">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="fach-text"><b>Sitzungen</b><small id="sitzungen-kurz"></small></span><em id="sitzungen-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="sitzungen-inhalt"></div>
-          </div>
-        </details>
-        <details class="fach" id="bots-karte" data-fach="bots" hidden>
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/></svg><span class="fach-text"><b>Gerade im Einsatz</b><small id="bots-kurz"></small></span><em id="bots-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="bots-live" class="bots-grid"></div>
-          </div>
-        </details>
-        <details class="fach" id="kontingent-karte" data-fach="kontingent">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/></svg><span class="fach-text"><b>Claude-Kontingent</b><small id="kontingent-kurz"></small></span><em id="kontingent-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="kontingent-inhalt"></div>
-          </div>
-        </details>
-        <details class="fach" id="briefing-karte" data-fach="briefing">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><span class="fach-text"><b>Briefing</b><small id="briefing-kurz"></small></span><em id="briefing-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <p id="briefing"></p>
-            <button type="button" class="knopf zweit klein-knopf" id="vorlesen">Vorlesen</button>
-            <button type="button" class="knopf zweit klein-knopf" id="teilen">Teilen</button>
-          </div>
-        </details>
-        <details class="fach" id="waechter-karte" data-fach="waechter">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span class="fach-text"><b>Wächter</b><small id="waechter-kurz"></small></span><em id="waechter-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="waechter-inhalt"></div>
-          </div>
-        </details>
-        <details class="fach" id="tagesbot-karte" data-fach="tagesbot">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="fach-text"><b>Tagesbot</b><small id="tagesbot-kurz"></small></span><em id="tagesbot-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="tagesbot-inhalt"></div>
-          </div>
-        </details>
-        <details class="fach" id="ideen-karte" data-fach="ideen">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="fach-text"><b>Ideen</b><small id="ideen-kurz"></small></span><em id="ideen-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="ideen-liste"></div>
-          </div>
-        </details>
-        <details class="fach" id="woche-karte" data-fach="woche">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg><span class="fach-text"><b>Meine Woche</b><small id="woche-kurz"></small></span><em id="woche-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="woche-inhalt"></div>
-          </div>
-        </details>
-        <details class="fach" id="erledigt-karte" data-fach="erledigt" hidden>
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span class="fach-text"><b>Heute erledigt</b><small id="erledigt-kurz"></small></span><em id="erledigt-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="erledigt-inhalt"></div>
-          </div>
-        </details>
-        <details class="fach" id="mac-bereich" data-fach="mac">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><span class="fach-text"><b>Mac, Bots und Konto</b><small id="mac-kurz"></small></span><em id="mac-zahl" class="fach-zahl" hidden></em></summary>
-          <div class="fach-inhalt">
-            <div id="platte-karte" class="block-teil"></div>
-            <div id="bots-karte" class="block-teil">
-              <h2>Bots</h2>
-              <div id="bots-liste" class="bots-grid"></div>
-              <button type="button" class="knopf zweit klein-knopf" id="bots-pruefen">Bots-Stand aktualisieren</button>
-            </div>
-            <div class="konto-knoepfe">
-              <button type="button" class="knopf zweit klein-knopf" id="push-an">Benachrichtigungen aufs Handy</button>
-              <button type="button" class="knopf zweit klein-knopf" id="abmelden">Abmelden</button>
-            </div>
-          </div>
-        </details>
-      </div>
-      <button type="button" class="knopf zweit anpassen" id="anpassen-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.5" cy="8" r="2.3"/><circle cx="8.5" cy="16" r="2.3"/></svg>Heute anpassen</button>
-    </section>
-
-    <section class="ansicht" data-ansicht="termine" hidden>
-      <div class="karte woche-karte">
-        <h2>Diese Woche</h2>
-        <div id="termine-woche"></div>
-      </div>
-      <div class="karte">
-        <h2>Nächste Termine</h2>
-        <div id="termine-naechste"></div>
-      </div>
-      <div class="karte">
-        <h2>Überfällig</h2>
-        <div id="termine-ueberfaellig"></div>
-      </div>
-    </section>
-
-    <section class="ansicht" data-ansicht="zahlen" hidden>
-      <div class="karte">
-        <h2>YouTube</h2>
-        <div id="youtube-zahlen"></div>
-        <div id="youtube-balken"></div>
-      </div>
-      <div class="karte">
-        <h2>Weitere Kanäle</h2>
-        <div id="kanal-zahlen"></div>
-      </div>
-      <div class="karte">
-        <h2>Krypto-Testdepot</h2>
-        <div id="krypto"></div>
-      </div>
-    </section>
-
-    <section class="ansicht" data-ansicht="projekte" hidden>
-      <div class="karte">
-        <h2 id="projekte-titel">Projekte</h2>
-        <div id="projekte-liste"></div>
-      </div>
-      <div class="karte">
-        <h2>Letzter Lauf am Mac</h2>
-        <div id="fortschritt"></div>
-      </div>
-    </section>
-
-    <section class="ansicht chat" data-ansicht="chat" hidden>
-      <div id="chat-verlauf" class="verlauf" aria-live="polite"></div>
-      <form id="chat-form" class="eingabe">
-        <textarea id="chat-text" rows="1" placeholder="Schreib Jarvis …" aria-label="Nachricht an Jarvis"></textarea>
-        <button type="submit" class="knopf senden" aria-label="Senden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-      </form>
-      <p class="leise klein" id="chat-hinweis"></p>
-    </section>
-
-    <nav class="tabs" aria-label="Bereiche">
-      <button data-tab="heute" class="aktiv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</button>
-      <button data-tab="start"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Dashboard</button>
-      <button data-tab="termine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Termine</button>
-      <button data-tab="zahlen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Zahlen</button>
-      <button data-tab="projekte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projekte</button>
-    </nav>
   </main>
 
   <!-- Hilfe und Neuigkeiten -->
@@ -336,17 +314,16 @@
   </div>
 
   <script src="update-sofort.js"></script>
-<script src="config.js"></script>
+  <script src="config.js"></script>
   <script src="feinschliff.js"></script>
-  <script src="hintergrund.js"></script>
   <script src="zoomsperre.js"></script>
   <script src="sprache.js"></script>
   <script src="plus.js"></script>
+  <script src="szene.js"></script>
   <script src="hub.js"></script>
   <script src="apps/kochbuch/mengen.js"></script>
   <script src="heute-apps.js"></script>
   <script src="app.js"></script>
-
-<script src="passwort-auge.js" defer></script>
+  <script src="passwort-auge.js" defer></script>
 </body>
 </html>

@@ -7,11 +7,9 @@
   const $ = (id) => document.getElementById(id);
   const P = window.JPlus;
   let daten = {};        // key -> { wert, stand }
-  let chatLetzteId = 0;
-  let chatZeilen = [];
   let admin = false;     // Julius: nur er sieht die Mac-Bereiche (die Daten schützt die Datenbank)
   let timerDaten = null;
-  let timerChat = null;
+  const gross = matchMedia('(min-width: 1100px)');   // ab hier ist „Heute“ das große Fenster
 
   /* ---------- Hilfen ---------- */
   function el(tag, attrs, kinder) {
@@ -81,76 +79,25 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
-    ['Meine Apps:', 'Karten aus deinen Apps. „⋯“ an der Karte oder „Heute anpassen“ ganz unten stellt ein, was du siehst. Antippen des Namens klappt zu.'],
-    ['Heute:', 'jede Zeile ist ein Bereich. Antippen klappt ihn auf oder zu.'],
-    ['Herunterziehen:', 'ganz oben nach unten ziehen lädt den neuesten Stand. Ein zweiter Tipp auf den aktiven Reiter springt nach oben.'],
-    ['Kopieren:', 'lange auf eine Idee oder Chat-Nachricht drücken.'],
-    ['Zahl am App-Symbol:', 'heute und überfällig. Braucht erlaubte Benachrichtigungen.'],
-    ['Fragen an dich:', 'Ja/Nein-Fragen deiner Claude-Sitzungen. Die Antwort geht über den Mac an die Sitzung.'],
-    ['Jetzt zählt:', 'zeigt den wichtigsten offenen Punkt. „Später“ blendet ihn bis morgen aus.'],
-    ['Ringe:', 'außen der Tag mit deinen Terminen, in der Mitte das 5-Stunden-Limit, innen das Wochenlimit. Antippen erklärt sie.'],
-    ['Ideen:', 'einsprechen oder tippen. Der Mac legt sie im Ideen-Eingang ab, umgesetzt wird nichts von allein.'],
-    ['Suche (Lupe oben):', 'findet Termine, Projekte, Ideen und Sitzungen.'],
-    ['Aktualisieren (Pfeil oben):', 'bittet den Mac, frische Daten zu holen. Das dauert ein paar Minuten, solange der Mac wach ist.'],
-    ['Wächter:', '„ausblenden“ versteckt eine Meldung auf diesem Gerät. Direkt danach kannst du es rückgängig machen.'],
-    ['Chat:', 'Enter sendet, Umschalt + Enter macht eine neue Zeile. Die Antwort kommt vom Mac, die drei Punkte zeigen, dass Jarvis noch arbeitet.'],
-    ['Festplatte:', 'leere Ordner ankreuzen und in den Prüfordner schieben. Es wird nichts gelöscht.']
+    ['Das Fenster:', 'Die Lampe brennt, solange der Mac antwortet. Der Bildschirm leuchtet, wenn dort etwas arbeitet. Hat die Katze die Augen offen, wartet etwas auf dich.'],
+    ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Alle 5 Minuten holt der Mac frische Daten, und der Bildschirm bleibt an.'],
+    ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
+    ['Aktualisieren (Pfeil oben):', 'bittet den Mac um neue Daten. Herunterziehen lädt nur neu, was schon da ist.'],
+    ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
+    ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps. „Karten auswählen“ stellt ein, was du siehst.'],
+    ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
+    ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du unter Mac bei „Mehr“. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-29-design';
+  const NEWS_ID = '2026-12-30-abend';
   const NEWS = [
-    ['Schöner in Bewegung:', 'Beim Anmelden und Speichern schließt sich ein Ring zum Haken, Karten kommen nacheinander, Zahlen rollen. Beim Aktualisieren leuchtet der Bildschirmrand. Ein Haken bei deinen Apps fliegt ins App-Symbol.'],
-    ['Feinschliff:', 'Hilfe öffnet oben, lange Namen passen, Kanäle und LDS haben einen Rückweg, und beim Anmelden siehst du, dass etwas passiert.'],
-    ['Fragen an dich:', 'Wenn eine Claude-Sitzung etwas wissen will, steht es oben auf Heute. Aufklappen, Ja oder Nein tippen, fertig.'],
-    ['Mac nur auf Anfrage:', 'Frische Daten kommen beim Öffnen und über ↻. Der Chat ist ausgeschaltet, Ideen kommen weiter an.'],
-    ['Lebendige Hintergründe:', 'Jede App hat jetzt ihr eigenes bewegtes Motiv, von Polarlicht bis Papierflieger. Bei „Bewegung reduzieren“ steht es still.'],
-    ['Daily Prompter:', 'Neue Kachel im Dashboard: Skript ablesen, Voiceover aufnehmen und an den Schnitt-Automaten senden.'],
-    ['Live-Hintergrund:', 'Hinter Jarvis dreht sich jetzt ein HUD mit Ringen, Kern und Datenbalken, am Handy und am Rechner.'],
-    ['Am Rechner bildschirmfüllend:', 'Reiter links, Karten in Spalten. Am Handy bleibt alles gleich.'],
-    ['Alle Kanäle unter Zahlen:', 'Neben deinem YouTube-Konto stehen dort jetzt Abos, Aufrufe und Videos der anderen Kanäle.'],
-    ['Nur noch Pan:', 'Andere Konten kommen nicht mehr in Jarvis, neue Konten lassen sich hier nicht anlegen.'],
-    ['Apps sortieren:', 'Im Dashboard neben dem Raster-Knopf: Manuell, Meist genutzt, A–Z oder Z–A. Deine eigene Reihenfolge bleibt gespeichert, bis du in einer anderen Sortierung selbst eine Kachel verschiebst.'],
-    ['Suche öffnet Apps:', 'Lupe antippen, „lag“ tippen, Lager öffnen. Bei Terminen von heute steht jetzt, in wie vielen Stunden.'],
-    ['Aufgeräumter:', '„Noch offen“ steht unter dem Datum, „Seit deinem letzten Besuch“ zeigt erst drei Punkte, in den Einstellungen sind Kästchen jetzt Schalter.'],
-    ['Neuer Look:', 'Begrüßung zweizeilig, drei gleiche Aktions-Kacheln, schlanker „Nächster Termin“, Termine nach Uhrzeit, Fortschrittsbalken bei Projekten und ein Chat mit Vorschlägen.'],
-    ['Kontoverwaltung:', 'Jedes User-Konto hat einen eigenen Reiter. Darunter schaltest du die Apps einzeln frei, oder mit „Alle an“ auf einmal.'],
-    ['Einstellungen aufgeräumt:', 'Alle Karten sind eingeklappt, Details erst beim Antippen. Die Sichtbarkeit der Apps hat drei Reiter (Jarvis, Lu, User) mit „Alle an / Alle aus“.'],
-    ['Fokus-Runden:', 'Fertige 25-Minuten-Runden zählt Jarvis jetzt in „Meine Woche“ mit.'],
-    ['Fokus-Timer:', 'Auf Heute startet ein Knopf eine 25-Minuten-Runde. Die Zeit läuft im Tab-Titel mit und überlebt ein Neuladen.'],
-    ['Meine Woche:', 'Neues Fach im Dashboard: sieben Balken mit deinen abgehakten Sitzungen, Serie und ein Knopf zum Teilen des Wochenrückblicks (zählt ab jetzt auf diesem Handy).'],
-    ['Tageszeit:', 'Der Schein oben im dunklen Look wechselt leise zwischen Morgen, Abend und Nacht.'],
-    ['Zuletzt genutzt:', 'Im Dashboard stehen deine vier letzten Apps ganz oben. Mit dem Raster-Knopf wechselst du zu kleinen Kacheln, vier pro Zeile.'],
-    ['Diese Woche:', 'Bei Termine zeigt ein Streifen die nächsten sieben Tage mit Punkten, Antippen zeigt die Termine des Tages.'],
-    ['Kontingent-Verlauf:', 'Unter Claude-Kontingent zeichnet Jarvis eine Linie der letzten 24 Stunden (gemessen vom Mac).'],
-    ['Befehle in der Suche:', 'Die Lupe zeigt bei leerem Feld Schnellbefehle: Idee einsprechen, Ich habe Zeit, Sitzungen durchlesen, Aktualisieren.'],
-    ['Meine Apps auf Heute:', 'Habits abhaken, To-Dos (Heute, Woche, Monat, Paar) und Einkaufsliste direkt auf der Heute-Seite. Alles landet sofort in der App.'],
-    ['Du bestimmst:', 'ganz unten „Heute anpassen“. Apps ein- und ausschalten, Teile und Listen wählen, Reihenfolge ändern.'],
-    ['Heute ist kompakter:', 'Jeder Bereich ist eine Zeile mit Kurzstand. Antippen klappt ihn auf, und er bleibt so.'],
-    ['Eigene Gruppen:', 'Im Dashboard unten „+ Neue Gruppe“, dann Kacheln lange drücken und hineinziehen.'],
-    ['Wächter:', 'Sind die YouTube-Zahlen veraltet, steht daneben „Aktualisieren“.'],
-    ['Webseiten dabei:', 'eigene Gruppe im Dashboard.'],
-    ['Teilen mit QR-Code:', 'in den Einstellungen bei jeder App „Teilen“, dann Link senden oder QR-Code zeigen.'],
-    ['Neu im Dashboard:', 'Suche über den Apps und der nächste Termin im Dashboard.'],
-    ['Apps verschieben:', 'Im Dashboard eine Kachel lange drücken und an ihren Platz ziehen.'],
-    ['Finanzrechner und Tagebuch:', 'liegen jetzt auch im Dashboard.'],
-    ['Aktualisieren im Hintergrund:', 'Tippe im Fenster auf „Minimieren“. Der Fortschritt läuft oben weiter, ein Tipp darauf öffnet es wieder.'],
-    ['Alle Apps im Dashboard:', 'Acht weitere sind dabei. Unter „Einstellungen“ steht bei jeder App ihre Adresse mit „Teilen“.'],
-    ['Stille Zeit:', 'Zwischen 22 und 7 Uhr bleibt die Zahl am Symbol aus. Ab 20 Uhr zeigt der Gruß, was noch offen ist.'],
-    ['Zehn neue Kleinigkeiten:', 'Herunterziehen lädt neu. Termine sind nach Heute, Woche und Später geordnet. Briefing und Sitzungen lassen sich teilen, Chat-Nachrichten durch langes Drücken kopieren. Am App-Symbol steht, wie viel ansteht, und beim Lesen bleibt der Bildschirm an.'],
-    ['Sieben Verbesserungen:', 'Eine nicht gesendete Chat-Nachricht bleibt stehen. Häkchen verschwinden beim Nachladen nicht mehr. Am Termine-Reiter steht, wie viel heute oder überfällig ist. Ohne Netz siehst du sofort einen Hinweis, und die App passt auch auf schmale Handys.'],
-    ['Neu:', 'Jarvis öffnet mit „Heute“, das Dashboard liegt daneben. Kacheln, Diagramme und Karten sehen frischer aus und bei schwachem Netz lädt die App schneller.'],
-    ['Start:', 'Jarvis ist jetzt dein Startbildschirm. Kachel antippen öffnet die App, „‹ Jarvis“ führt zurück.'],
-    ['Apps wählen und Gruppen:', 'unten auf der Startseite bei „Einstellungen“.'],
-    ['Jetzt zählt:', 'Oben steht immer der eine Punkt, der gerade am wichtigsten ist. „Später“ schiebt ihn auf morgen.'],
-    ['Ich habe Zeit:', 'Sag, ob du 5, 15, 30 oder 60 Minuten hast. Jarvis sucht dir genau zwei passende Sachen heraus.'],
-    ['Lebendige Ringe:', 'Die Jarvis-Ringe zeigen jetzt deinen Tag mit Terminen und dein Claude-Kontingent.'],
-    ['Seit deinem letzten Besuch:', 'Jarvis sagt dir, was in der Zwischenzeit passiert ist.'],
-    ['Reicht mein Kontingent?', 'Jarvis rechnet hoch, ob es bis zum Reset reicht oder wann es leer wäre.'],
-    ['Idee einsprechen und Suche:', 'Ideen gehen auch ohne Netz, sie werden später gesendet. Die Lupe oben durchsucht alles.'],
-    ['Behoben:', 'Termine zeigen Uhrzeit und Bereich. Ohne Internet bleibst du angemeldet und siehst den letzten Stand.']
+    ['Neuer Look:', 'ein warmes Lo-Fi-Zimmer mit Fenster, Lampe und Katze. Was darin leuchtet, zeigt den echten Stand vom Mac.'],
+    ['Ein Fenster für den großen Bildschirm:', 'alles Wichtige ohne Aufklappen, mit Vollbild und frischen Daten alle 5 Minuten.'],
+    ['Vier Reiter am Handy:', 'Heute, Kanäle, Apps und Mac. Selteneres liegt unter Mac bei „Mehr“.'],
+    ['Kanäle:', 'je Kanal das nächste Video und bis wann geplant ist.']
   ];
   function neuigkeitenZeigen() {
     try { if (localStorage.getItem('jarvis.news') === NEWS_ID) return; } catch (e) { return; }
-    blatt('Neu in Jarvis', NEWS.slice(0, 6), () => localStorage.setItem('jarvis.news', NEWS_ID));
+    blatt('Neu in Jarvis', NEWS, () => localStorage.setItem('jarvis.news', NEWS_ID));
   }
   function verborgeneLesen() { try { return JSON.parse(localStorage.getItem('jarvis.verborgen') || '[]'); } catch (e) { return []; } }
   function verborgeneSpeichern(liste) { localStorage.setItem('jarvis.verborgen', JSON.stringify(liste)); zeichneJetzt(); }
@@ -194,8 +141,8 @@
     if (timerDaten) { clearInterval(timerDaten); timerDaten = null; }   // sonst räumt der Minuten-Takt die Anmeldeseite leer
     sitzungSpeichern(null);
     symbolZahl(0);
-    ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf'].forEach((k) => localStorage.removeItem(k));
-    daten = {}; chatZeilen = []; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false;
+    ['jarvis.daten', 'jarvis.besuch', 'jarvis.spaeter', 'jarvis.chat-entwurf', AUFTRAG].forEach((k) => localStorage.removeItem(k));
+    daten = {}; macAntwort = ''; angefragt = 0; letzterStand = ''; vollGeladen = false; gezeichnet = false; admin = false;
     window.JHub.abmelden();
   }
 
@@ -262,26 +209,46 @@
   const w = (key) => (daten[key] && daten[key].wert) || null;
   let vollGeladen = false, gezeichnet = false;
   function neusterStand() { return Object.values(daten).reduce((n, z) => (z.stand > n ? z.stand : n), ''); }
-  // „· vor 5 Min.“, solange der Stand jünger als eine Stunde ist
+  const ALT_MS = 20 * 60 * 1000;
+  const uhrText = (d) => d.toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' });
+  // „vor 5 Min.“, „vor 3 Std.“, „vor 2 Tagen“
   function vorText(n) {
-    const min = Math.floor((Date.now() - new Date(n).getTime()) / 60000);
-    return min >= 1 && min < 60 ? ' · vor ' + min + ' Min.' : '';
+    const min = Math.max(0, Math.floor((Date.now() - new Date(n).getTime()) / 60000));
+    return min < 1 ? 'gerade eben' : min < 60 ? 'vor ' + min + ' Min.' : min < 48 * 60 ? 'vor ' + Math.floor(min / 60) + ' Std.' : 'vor ' + Math.floor(min / 1440) + ' Tagen';
+  }
+  /* Antwortet der Mac? Er sendet nur auf Auftrag, alte Daten allein heißen also noch nicht, dass er schläft.
+     '' = noch nicht gefragt, fragt, da, stumm (90 Sekunden keine Antwort), fehler, netz */
+  let macAntwort = '';
+  function lage() {
+    const n = neusterStand(), alt = !n || Date.now() - new Date(n).getTime() > ALT_MS;
+    const b = w('bots') || {};
+    const laufend = [
+      ...(b.bots || []).filter((x) => x.status === 'arbeitet').map((x) => ({ titel: x.name || 'Bot', sub: x.zeile || '', bot: x })),
+      ...sitzungenOffen().filter((x) => x.status === 'arbeitet').map((x) => ({ titel: x.titel || 'Sitzung', sub: 'Claude arbeitet daran', sitzung: x }))
+    ];
+    return { n, alt, laufend, wach: !!n && (!alt || macAntwort === 'da') };
+  }
+  function standSatz(l) {
+    if (!l.n) return macAntwort === 'stumm' ? 'Der Mac antwortet nicht.' : macAntwort === 'netz' ? 'Keine Verbindung.' : 'Noch keine Daten vom Mac.';
+    const d = new Date(l.n), heute = d.toDateString() === new Date().toDateString();
+    const stand = 'Stand ' + (heute ? '' : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) + ', ') + uhrText(d) + ' Uhr, ' + vorText(l.n);
+    if (!l.alt) return stand;
+    const satz = { fragt: 'Ich frage den Mac nach neuen Daten.', stumm: 'Der Mac antwortet nicht.', fehler: 'Der Mac konnte nichts Neues senden.', netz: 'Keine Verbindung.' }[macAntwort];
+    return (satz ? satz + ' ' : '') + stand;
   }
   function standZeigen() {
-    const n = neusterStand();
-    const alt = !n || Date.now() - new Date(n).getTime() > 20 * 60 * 1000;
-    const stand = n ? new Date(n).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
-    const heute = n && new Date(n).toDateString() === new Date().toDateString();
-    $('stand').textContent = !n ? 'Noch keine Mac-Daten' : 'Stand ' + (heute ? stand.split(', ')[1] : stand) + vorText(n);
-    $('stand').classList.toggle('warnung', !n);
-    return stand;
+    const l = lage();
+    $('stand').textContent = standSatz(l);
+    $('stand').classList.toggle('alt', l.alt);
+    $('mac-lage').textContent = standSatz(l);
+    $('mac-lage').classList.toggle('alt', l.alt);
+    return l.n ? new Date(l.n).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
   }
   let gezeichnetTag = '';
   function allesZeichnen() {
     gezeichnet = true;
     gezeichnetTag = new Date().toDateString();
-    gruss();
-    zeichneFragen(); zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
+    zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
   }
   // Letzten Stand sofort zeigen, das Netz liefert danach nach
   function schnellstart() {
@@ -290,30 +257,14 @@
   }
 
   /* ---------- Fragen der Claude-Sitzungen (nur Julius): Ja oder Nein, die Antwort geht als Auftrag an den Mac ---------- */
-  function zeichneFragen() {
-    const weg = lesen(BEANTWORTET, []);
-    const roh = w('fragen');
-    const offen = admin && Array.isArray(roh) ? roh.filter((f) => f && f.id && f.text && !weg.includes(f.id)) : [];
-    $('fragen-box').hidden = !offen.length;
-    $('fragen-titel').textContent = 'Fragen an dich (' + offen.length + ')';
-    $('fragen-kurz').textContent = offen.length ? offen[0].text : '';
-    $('fragen-inhalt').replaceChildren(...offen.map((f) => {
-      const knopf = (wort, klasse) => {
-        const b = el('button', { type: 'button', class: 'knopf' + klasse, text: wort, 'aria-label': wort + ': ' + f.text });
-        b.addEventListener('click', () => frageBeantworten(f, wort));
-        return b;
-      };
-      return el('div', { class: 'frage' }, [
-        el('p', { text: f.text }),
-        el('div', { class: 'leise klein', text: [f.von, f.zeit].filter(Boolean).join(' · ') }),
-        el('div', { class: 'frage-knoepfe' }, [knopf('Ja', ''), knopf('Nein', ' zweit')])
-      ]);
-    }));
+  function fragenOffen() {
+    const weg = lesen(BEANTWORTET, []), roh = w('fragen');
+    return admin && Array.isArray(roh) ? roh.filter((f) => f && f.id && f.text && !weg.includes(f.id)) : [];
   }
   async function frageBeantworten(f, wort) {
     merken(BEANTWORTET, [...lesen(BEANTWORTET, []), f.id].slice(-100));
-    zeichneFragen();
-    const zurueck = (text) => { merken(BEANTWORTET, lesen(BEANTWORTET, []).filter((x) => x !== f.id)); zeichneFragen(); toast(text, 'fehler'); };
+    zeichneJetzt();
+    const zurueck = (text) => { merken(BEANTWORTET, lesen(BEANTWORTET, []).filter((x) => x !== f.id)); zeichneJetzt(); toast(text, 'fehler'); };
     let id;
     try { id = await auftragSenden('bots', { aktion: 'antwort', id: f.id, antwort: wort.toLowerCase() }); }
     catch (e) { zurueck('Nicht gesendet, die Frage steht noch da. ' + (e.message || '')); return; }
@@ -326,24 +277,15 @@
   }
 
   /* ---------- Ansichten ---------- */
-  /* Kopfzeile eines Fachs auf „Heute“: eine Zeile Kurzstand und optional eine Zahl; art = gut | warn | schlecht */
+  /* Kurzstand einer Zeile unter „Mac“: eine Zeile Text und optional eine Zahl; art = gut | warn | schlecht */
   function kurz(name, text, zahlText, art) {
     $(name + '-kurz').textContent = text;
-    $(name + '-kurz').className = art === 'schlecht' || art === 'warn' ? art : '';
     const z = $(name + '-zahl');
+    if (!z) return;
     z.hidden = !zahlText;
     z.textContent = zahlText || '';
-    z.className = 'fach-zahl ' + (art || '');
+    z.className = 'marke ' + (art || '');
   }
-  /* Aufgeklappte Fächer bleiben aufgeklappt, auch nach dem Schließen der App */
-  document.querySelectorAll('.fach').forEach((d) => {
-    let offen = [];
-    try { offen = JSON.parse(localStorage.getItem('jarvis.offen') || '[]'); } catch (e) { offen = []; }
-    d.open = offen.includes(d.dataset.fach);
-    d.addEventListener('toggle', () => {
-      try { localStorage.setItem('jarvis.offen', JSON.stringify([...document.querySelectorAll('.fach[open]')].map((x) => x.dataset.fach))); } catch (e) { /* voll: nur nicht gemerkt */ }
-    });
-  });
 
   /* Kontingent-Verlauf: die Messpunkte kommen vom Mac ([Zeit in s, Rest 5 Std., Rest Woche]).
      Schläft der Mac, bleibt eine Lücke. */
@@ -392,7 +334,7 @@
     } else {
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
     }
-    kurz('kontingent', stände.join(' · ') || 'Noch keine Werte', knapp ? 'knapp' : '', knapp ? 'schlecht' : '');
+    kurz('kontingent', stände.join(', ') || 'Noch keine Werte', knapp ? 'knapp' : '', knapp ? 'schlecht' : '');
 
     const tb = w('tagesbot');
     const tk = $('tagesbot-inhalt');
@@ -403,7 +345,7 @@
       if (tb.zusammenfassung) tk.append(el('p', { text: tb.zusammenfassung }));
       (tb.zahlen || []).forEach((z) => tk.append(zeile([el('div', { text: z.name }), el('div', { class: 'sub', text: z.aenderung || '' })], zahl(z.wert))));
       if ((tb.entscheidungen || []).length) {
-        tk.append(el('h2', { text: 'Entscheidungen' }));
+        tk.append(el('h3', { text: 'Entscheidungen' }));
         tb.entscheidungen.forEach((e) => tk.append(zeile([el('div', { text: feld(e, ['was']) }), el('div', { class: 'sub', text: feld(e, ['vorschlag']) })])));
       }
       if ((tb.hinweise || []).length) {
@@ -445,7 +387,7 @@
       wk.append(z);
     });
     if (verborgen.length) {
-      const alle = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: verborgen.length + ' ausgeblendet · alle zeigen' });
+      const alle = el('button', { class: 'knopf zweit klein-knopf', type: 'button', text: verborgen.length + ' ausgeblendet, alle zeigen' });
       alle.addEventListener('click', () => { verborgeneSpeichern([]); zeichneHeute(); toast('Alle Meldungen wieder sichtbar.', 'ok'); });
       wk.append(alle);
     }
@@ -495,30 +437,16 @@
   }
   // Jede Minute prüfen, damit die Zahl um 22 Uhr verschwindet und um 7 Uhr wieder erscheint
   setInterval(() => symbolZahl(letzteSymbolZahl), 60 * 1000);
-  /* Zahl am Termine-Reiter: heute plus überfällig; Überfälliges steht dann zuerst */
-  function terminZaehler(t) {
-    const heute = (t.naechste || []).filter((x) => typeof x !== 'string' && P.terminZeit(x, new Date()).tage === 0).length;
-    const n = heute + (t.ueberfaellig || []).length;
-    const knopf = document.querySelector('.tabs [data-tab="termine"]');
-    let z = knopf.querySelector('.reiter-zahl');
-    if (!z) { z = el('span', { class: 'reiter-zahl' }); knopf.append(z); }
-    z.hidden = !n;
-    symbolZahl(n);
-    z.textContent = n > 9 ? '9+' : String(n);
-    knopf.setAttribute('aria-label', n ? 'Termine, ' + n + ' heute oder überfällig' : 'Termine');
-    const karte = $('termine-ueberfaellig').parentNode;
-    karte.hidden = !(t.ueberfaellig || []).length;
-    if (!karte.hidden && karte.parentNode.firstElementChild !== karte) karte.parentNode.prepend(karte);
+  /* Heute fällig und überfällig, selbst gerechnet, weil der Mac-Stand alt sein kann */
+  function terminZahlen() {
+    const t = w('termine') || {}, alle = [...(t.ueberfaellig || []), ...(t.naechste || [])].filter((x) => typeof x !== 'string').map((x) => P.terminZeit(x, new Date()).tage);
+    return { heute: alle.filter((n) => n === 0).length, ueber: alle.filter((n) => n !== null && n < 0).length };
   }
-  function naechsterTermin(t) {
-    const box = $('naechster-termin');
-    const jetzt = new Date(), min = jetzt.getHours() * 60 + jetzt.getMinutes();
-    // Heute schon vorbei zählt nicht; Termine ohne Uhrzeit kommen am Tag zuletzt
-    const x = (t.naechste || []).filter((n) => typeof n !== 'string').map((n) => { const z = P.terminZeit(n, jetzt); return [n, z.tage, z.min]; })
-      .filter(([, tage, um]) => tage !== null && (tage > 0 || (tage === 0 && (um === null || um >= min))))
-      .sort((a, b) => a[1] - b[1] || (a[2] ?? 1440) - (b[2] ?? 1440))[0];
-    box.hidden = !x;
-    if (x) box.replaceChildren(el('span', { class: 'leise klein', text: 'Nächster Termin' }), el('span', { text: feld(x[0], ['titel', 'text', 'name', 'was']) + ' · ' + P.tageText(x[1]) }));
+  function terminZaehler(t) {
+    const z = terminZahlen();
+    symbolZahl(z.heute + z.ueber);
+    $('termine-ueberfaellig').parentNode.hidden = !(t.ueberfaellig || []).length;
+    kurz('termine', z.heute ? z.heute + (z.heute === 1 ? ' Termin heute' : ' Termine heute') : 'Heute nichts', z.ueber ? z.ueber + ' überfällig' : '', 'warn');
   }
   /* Wochenstreifen: sieben Tage ab heute, Punkte = Termine, Tippen zeigt die Termine des Tages */
   let wocheTag = 0;
@@ -542,13 +470,12 @@
     const d0 = new Date(heute.getTime() + wocheTag * 86400000);
     const kopf = wocheTag === 0 ? 'Heute' : wocheTag === 1 ? 'Morgen' : d0.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
     box.replaceChildren(streifen, el('div', { class: 'woche-liste' }, tag.length
-      ? tag.map(({ n }) => zeile([el('div', { text: feld(n, ['titel', 'text', 'name', 'was']) }), el('div', { class: 'sub', text: [n.uhrzeit, n.bereich].filter(Boolean).join(' · ') })]))
+      ? tag.map(({ n }) => zeile([el('div', { text: feld(n, ['titel', 'text', 'name', 'was']) }), el('div', { class: 'sub', text: [n.uhrzeit, n.bereich].filter(Boolean).join(', ') })]))
       : [el('p', { class: 'leise klein', text: kopf + ': frei.' })]));
   }
   function zeichneTermine() {
     const t = w('termine') || {};
     terminZaehler(t);
-    naechsterTermin(t);
     zeichneWoche(t);
     for (const [id, liste] of [['termine-naechste', t.naechste], ['termine-ueberfaellig', t.ueberfaellig]]) {
       const box = $(id);
@@ -560,50 +487,121 @@
       [...liste].sort((a, c) => (tageVon(a) ?? 9999) - (tageVon(c) ?? 9999) || minVon(a) - minVon(c)).forEach((x) => {
         const g = tageVon(x);
         const neu = id !== 'termine-naechste' || g === null ? '' : g < 0 ? 'Vorbei' : g === 0 ? 'Heute' : g <= 7 ? 'Nächste 7 Tage' : 'Später';
-        if (neu && neu !== gruppe) box.append(el('div', { class: 'kleinbuchstaben gruppe', text: neu }));
+        if (neu && neu !== gruppe) box.append(el('div', { class: 'zwischen', text: neu }));
         gruppe = neu;
         const titel = typeof x === 'string' ? x : feld(x, ['titel', 'text', 'name', 'was']);
         const datum = typeof x === 'string' ? '' : feld(x, ['datum', 'zeit', 'frist', 'stand']);
         const tage = typeof x === 'string' ? null : P.terminZeit(x, new Date()).tage;
-        box.append(zeile([el('div', { text: titel }), el('div', { class: 'sub', text: [datumText(datum), x.uhrzeit, x.bereich].filter(Boolean).join(' · ') })],
+        box.append(zeile([el('div', { text: titel }), el('div', { class: 'sub', text: [datumText(datum), x.uhrzeit, x.bereich].filter(Boolean).join(', ') })],
           tage === null ? null : el('span', { class: 'wann' + (tage === 0 ? ' heute' : tage < 0 ? ' vorbei' : ''), text: (tage === 0 && P.inZeit(P.terminZeit(x, new Date()).min, new Date())) || P.tageText(tage) })));
       });
     }
   }
 
-  // Die anderen YouTube-Kanäle aus dem Kanal-Dashboard (kanaele/data.json)
-  async function zeichneKanaele() {
-    const box = $('kanal-zahlen');
-    let d;
-    try { d = await (await fetch('kanaele/data.json', { cache: 'no-cache' })).json(); }
-    catch (e) { if (!box.firstChild) box.append(leer('Kanal-Zahlen gerade nicht erreichbar.')); return; }
-    box.replaceChildren(...d.kanaele.map((k) => {
-      // Wie im Kanal-Dashboard: „geplant“ mit vergangener Uhrzeit ist noch nicht bestätigt und zählt nirgends mit
-      const online = k.videos.filter((v) => v.status === 'oeffentlich');
-      const geplant = k.videos.filter((v) => v.status === 'geplant' && new Date(v.datum + 'T' + (v.zeit || '23:59') + ':00') > new Date()).length;
+  /* Kanäle. Zwei Quellen, beide werden woanders gepflegt und hier nur gelesen:
+     kanal_dashboard (jarvis_daten, nur Pan): Aufrufe, Monetarisierung, Kampagnen, Plan. Steht nicht im öffentlichen Repo.
+     kanaele/data.json: Rückfall mit dem Plan, wenn der Schlüssel fehlt. */
+  let kanaele = null;
+  async function kanaeleLaden() {
+    try { kanaele = await (await fetch('kanaele/data.json', { cache: 'no-cache' })).json(); } catch (e) { /* letzter Stand bleibt */ }
+    zeichneKanaele();
+  }
+  const summeV = (r) => (r || []).reduce((s, x) => s + (x.v || 0), 0);
+  const isoTag = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  function kanalDaten() {
+    const d = w('kanal_dashboard'), jetzt = new Date();
+    if (d && Array.isArray(d.kanaele) && d.kanaele.length) {
+      return { stand: d.stand, voll: d, liste: d.kanaele.map((k) => {
+        const kommt = (k.naechste || []).map((v) => ({ titel: v.titel, wann: new Date(v.wann) })).filter((v) => v.wann > jetzt).sort((a, b) => a.wann - b.wann);
+        const bis = k.geplantBis && new Date(k.geplantBis) > jetzt ? new Date(k.geplantBis) : null;
+        return { name: k.name, farbe: k.farbe, abos: k.abos, aufrufe: k.aufrufe, online: k.online, stunden28: k.stunden28, naechstes: kommt[0] || null, bis, allein: !!bis && kommt.length === 1 && +bis === +kommt[0].wann, geplant: k.geplant || 0, v48: summeV(k.std) };
+      }) };
+    }
+    if (!kanaele || !Array.isArray(kanaele.kanaele)) return null;
+    // Wie im Kanal-Dashboard: „geplant“ mit vergangener Uhrzeit ist noch nicht bestätigt und zählt nicht mit
+    return { stand: kanaele.stand, voll: null, liste: kanaele.kanaele.map((k) => {
+      const g = k.videos.filter((v) => v.status === 'geplant').map((v) => ({ titel: v.titel, wann: new Date(v.datum + 'T' + (v.zeit || '23:59') + ':00'), ohneZeit: !v.zeit })).filter((v) => v.wann > jetzt).sort((a, b) => a.wann - b.wann);
+      return { name: k.name, farbe: k.farbe, abos: k.abos, aufrufe: k.videos.reduce((s, v) => s + (v.aufrufe || 0), 0), online: k.videos.filter((v) => v.status === 'oeffentlich').length, stunden28: k.stunden28, naechstes: g[0] || null, bis: g.length ? g[g.length - 1].wann : null, allein: g.length === 1, geplant: g.length, v48: null };
+    }) };
+  }
+  const tageAb = (d) => Math.round((new Date(isoTag(d) + 'T12:00:00') - new Date(isoTag(new Date()) + 'T12:00:00')) / 86400000);
+  function tagKurz(d) {
+    const n = tageAb(d);
+    return n === 0 ? 'heute' : n === 1 ? 'morgen' : n > 1 && n < 7 ? d.toLocaleDateString('de-DE', { weekday: 'long' }) : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+  }
+  function kanalZeile(k) {
+    const v = k.naechstes, bis = !k.bis ? 'nichts geplant' : k.allein ? 'danach nichts mehr' : 'geplant bis ' + tagKurz(k.bis);
+    const z = el('a', { class: 'eintrag kanal', href: 'kanaele/' }, [
+      el('span', { class: 'kanal-name' }, [el('i', { 'aria-hidden': 'true' }), el('b', { text: k.name }), k.v48 ? el('span', { class: 'kanal-plus', text: '+' + zahl(k.v48), title: zahl(k.v48) + ' Aufrufe in 48 Stunden' }) : null]),
+      el('span', { class: 'kanal-wann', text: v ? tagKurz(v.wann) + (v.ohneZeit ? '' : ', ' + uhrText(v.wann)) : '' }),
+      el('span', { class: 'kanal-titel', text: v ? v.titel || 'Titel fehlt' : 'Kein kommendes Video' }),
+      el('span', { class: 'kanal-bis' + (!k.bis || tageAb(k.bis) < 2 ? ' knapp' : ''), text: bis })
+    ]);
+    z.style.setProperty('--c', k.farbe);
+    return z;
+  }
+  const gemessen = (iso) => { const d = new Date(iso), n = tageAb(d); return (n === 0 ? 'heute' : n === -1 ? 'gestern' : 'am ' + d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })) + ' um ' + uhrText(d) + ' Uhr'; };
+  // Kanäle ohne Plan stehen in einer gemeinsamen Zeile, damit im großen Fenster alle Platz haben
+  function kanalPause(liste) {
+    if (!liste.length) return null;
+    return el('a', { class: 'eintrag kanal-pause', href: 'kanaele/' }, [el('b', { text: 'Nichts geplant' }), el('small', { text: liste.map((k) => k.name + (k.v48 ? ' (+' + zahl(k.v48) + ')' : '')).join(', ') })]);
+  }
+  /* Kopf mit den Aufrufen aller Kanäle */
+  function kanalSumme(d) {
+    const s = (f) => zahl(d.voll.kanaele.reduce((a, k) => a + f(k), 0)), t = (n) => (k) => summeV((k.tage || []).slice(-n));
+    return el('div', { class: 'kanal-summe' }, [
+      el('div', { class: 'haupt' }, [el('b', { text: s((k) => summeV(k.std)) }), el('span', { text: 'Aufrufe in 48 Stunden' })]),
+      el('div', null, [el('b', { text: s(t(7)) }), el('span', { text: 'in 7 Tagen' })]),
+      el('div', null, [el('b', { text: s(t(30)) }), el('span', { text: 'in 30 Tagen' })])
+    ]);
+  }
+  /* Ziele: Kampagnen und YouTube-Partnerprogramm (1.000 Abos und 10 Mio. Shorts-Aufrufe in 90 Tagen). Nächstes Ziel zuerst. */
+  function kanalZiele(d) {
+    const aus = [];
+    (d.voll.kampagnen || []).forEach((c) => {
+      const beste = (c.clips || []).filter((v) => !v.geplant).sort((a, b) => b.v - a.v)[0], v = beste ? beste.v || 0 : 0;
+      aus.push({ titel: 'Kampagne ' + c.name, kurz: v >= c.ziel ? 'Ziel erreicht' : zahl(v) + ' von ' + zahl(c.ziel), text: v >= c.ziel ? 'Ziel erreicht: ' + zahl(v) + ' Aufrufe' : beste ? 'Bester Clip ' + zahl(v) + ' von ' + zahl(c.ziel) + ' Aufrufen' : 'Noch kein Clip online', anteil: v / c.ziel });
+    });
+    d.voll.kanaele.filter((k) => !k.partner).map((k) => ({ k, a: Math.min(1, k.abos / 1000), s: Math.min(1, (k.shorts90 || 0) / 1e7) })).sort((x, y) => y.a + y.s - x.a - x.s)
+      .forEach(({ k, a, s }) => aus.push({ titel: k.name, text: zahl(k.abos) + ' von 1.000 Abos, ' + zahl(k.shorts90 || 0) + ' von 10 Mio. Shorts-Aufrufen', anteil: Math.min(a, s) }));
+    return aus;
+  }
+  function zielZeile(z) { return el('div', { class: 'eintrag ziel' + (z.anteil >= 1 ? ' da' : '') }, [el('span', { class: 'eintrag-titel', text: z.titel }), el('small', { text: z.text }), balken(z.anteil * 100)]); }
+  function zeichneKanaele() {
+    const d = kanalDaten();
+    if (!d) {
+      ['kanal-tafel', 'kanal-liste', 'kanal-zahlen'].forEach((id) => { gezeigt.delete(id); $(id).replaceChildren(leer('Kanäle gerade nicht erreichbar.')); });
+      $('kanal-ziele').hidden = true; $('kanal-kopf').replaceChildren();
+      return;
+    }
+    const plan = [...d.liste].sort((a, b) => (a.naechstes ? +a.naechstes.wann : 9e15) - (b.naechstes ? +b.naechstes.wann : 9e15));
+    const kampagne = d.voll ? kanalZiele(d).find((z) => z.titel.startsWith('Kampagne')) : null;
+    listeFuellen('kanal-tafel', [d.voll ? kanalSumme(d) : null, ...plan.filter((k) => k.bis).map(kanalZeile), kanalPause(plan.filter((k) => !k.bis))].filter(Boolean),
+      el('a', { class: 'fuss', href: 'kanaele/' }, [el('span', { text: kampagne ? kampagne.titel + ': ' + kampagne.kurz : 'Großes Kanal-Dashboard' }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]));
+    $('kanal-kopf').replaceChildren(...(d.voll ? [kanalSumme(d)] : []));
+    $('kanal-liste').replaceChildren(...plan.map(kanalZeile));
+    $('kanal-ziele').hidden = !d.voll;
+    if (d.voll) {
+      const partner = d.voll.kanaele.filter((k) => k.partner).map((k) => k.name), ziele = kanalZiele(d);
+      $('kanal-ziele').replaceChildren(el('h2', { text: 'Geld verdienen' }), ...(partner.length ? [el('p', { class: 'leise', text: 'Verdient schon: ' + partner.join(', ') })] : []), ...ziele.slice(0, 4).map(zielZeile));
+    }
+    $('kanal-stand').textContent = (d.voll ? 'Gemessen ' : 'Nur der Plan, ohne Aufrufe. Stand ') + gemessen(d.stand) + '.';
+    $('kanal-zahlen').replaceChildren(...d.liste.map((k) => {
       const wert = (titel, x) => el('div', null, [el('div', { class: 'leise klein', text: titel }), el('b', { text: x })]);
-      const block = el('div', { class: 'kanal-block' }, [
-        el('h3', { text: k.name }),
-        el('div', { class: 'kanal-werte' }, [
-          wert('Abos', zahl(k.abos || 0)),
-          wert('Aufrufe', zahl(k.videos.reduce((s, v) => s + (v.aufrufe || 0), 0))),
-          wert('Online', zahl(online.length)),
-          wert('Geplant', zahl(geplant)),
-          wert('Std. 28 T.', zahl(k.stunden28 || 0))
-        ])
-      ]);
-      block.style.borderLeftColor = k.farbe;
+      const block = el('div', { class: 'kanal-block' }, [el('h3', { text: k.name }), el('div', { class: 'kanal-werte' }, [
+        wert('Abos', zahl(k.abos || 0)), wert('Aufrufe', zahl(k.aufrufe || 0)), wert('Online', zahl(k.online || 0)), wert('Geplant', zahl(k.geplant)), wert('Std. 28 T.', zahl(k.stunden28 || 0))])]);
+      block.style.setProperty('--c', k.farbe);
       return block;
-    }), el('p', { class: 'leise klein', text: 'Stand ' + new Date(d.stand).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) }),
-      el('a', { class: 'knopf zweit klein-knopf kanal-link', href: 'kanaele/', text: 'Kanal-Dashboard öffnen' }),
-      el('a', { class: 'knopf zweit klein-knopf kanal-link', href: 'roblox/', text: 'Roblox-Maps öffnen' }));
+    }), el('p', { class: 'leise klein', text: 'Gemessen ' + gemessen(d.stand) }));
+    einpassen();
   }
 
   function zeichneZahlen() {
-    zeichneKanaele();
+    if (kanaele || w('kanal_dashboard')) zeichneKanaele();
     const c = w('content') || {};
     const v = c.verlauf || [];
     const summe = v.reduce((s, x) => s + (x.aufrufe || 0), 0);
+    kurz('zahlen', v.length ? zahl(summe) + ' Aufrufe bei ' + v.length + ' Videos' : 'YouTube, Kanäle, Testdepot');
     const yz = $('youtube-zahlen');
     yz.replaceChildren();
     yz.append(el('div', { class: 'raster' }, [
@@ -618,7 +616,7 @@
       v.slice(-14).forEach((x) => {
         const h = Math.max(2, Math.round(((x.aufrufe || 0) / max) * 100));
         const best = (x.aufrufe || 0) === max && max > 1;
-        balken.append(el('div', { class: best ? 'best' : '', style: 'height:' + h + '%', 'data-wert': (x.aufrufe || 0) + ' · ' + (x.datum || '') }));
+        balken.append(el('div', { class: best ? 'best' : '', style: 'height:' + h + '%', 'data-wert': (x.aufrufe || 0) + ', ' + (x.datum || '') }));
       });
       const teil = v.slice(-14);
       const schnitt = teil.reduce((s, x) => s + (x.aufrufe || 0), 0) / teil.length;
@@ -652,6 +650,7 @@
   function zeichneProjekte() {
     const p = w('projekte') || {};
     $('projekte-titel').textContent = 'Projekte (' + (p.anzahl ?? 0) + ')';
+    kurz('projekte', (p.zuletzt || []).length ? 'Zuletzt: ' + p.zuletzt[0].name : 'Keine Projekte', p.anzahl ? String(p.anzahl) : '');
     const pl = $('projekte-liste');
     pl.replaceChildren();
     ((allesOffen.projekte && p.alle) || p.zuletzt || []).forEach((x) => pl.append(zeile([el('div', { text: x.name || '' })], el('span', { class: 'sub', text: x.stand || '' }))));
@@ -670,7 +669,7 @@
     });
     const alleSchritte = f.schritte || [];
     const fertig = alleSchritte.filter((x) => x.status === 'fertig').length;
-    fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ' · ' + f.stand : '') }));
+    fb.append(el('p', { class: 'leise klein', text: (f.titel || '') + (f.stand ? ', ' + f.stand : '') }));
     if (alleSchritte.length) {
       const bar = el('i', null); bar.style.width = Math.round((fertig / alleSchritte.length) * 100) + '%';
       fb.append(el('div', { class: 'fortschritt-kopf' }, [el('b', { text: fertig + ' von ' + alleSchritte.length + ' fertig' }), el('div', { class: 'fortschritt-bar', 'aria-hidden': 'true' }, [bar])]));
@@ -684,116 +683,68 @@
     });
   }
 
-  /* ---------- Chat ---------- */
-  let chatGezeigt = -1, chatKennung = '';
-  function chatZeichnen() {
-    const v = $('chat-verlauf');
-    const nahe = v.scrollHeight - v.scrollTop - v.clientHeight < 80;
-    v.replaceChildren();
-    if (!chatZeilen.length) {
-      const vorschlaege = ['Was ist heute offen?', 'Fasse meine Woche zusammen', 'Was wartet auf mich?'].map((t) => {
-        const b = el('button', { type: 'button', class: 'chip', text: t });
-        b.addEventListener('click', () => { const f = $('chat-text'); f.value = t; f.focus(); });
-        return b;
-      });
-      v.append(el('div', { class: 'chat-leer' }, [
-        el('div', { class: 'ringe', 'aria-hidden': 'true' }, [el('span'), el('span'), el('span')]),
-        el('h2', { text: 'Frag Jarvis etwas' }),
-        el('p', { class: 'leise', text: 'Die Antwort kommt, sobald dein Mac wach ist und der Sync läuft.' }),
-        el('div', { class: 'chat-vorschlaege' }, vorschlaege)
-      ]));
-    }
-    chatZeilen.forEach((z) => {
-      let klasse = 'blase ' + z.rolle;
-      if (z.rolle === 'user' && !z.erledigt) klasse += ' wartet';
-      if (z.rolle === 'assistant' && z.fehler) klasse += ' fehler';
-      if (chatGezeigt >= 0 && z.id > chatGezeigt) klasse += ' neu';
-      const blase = el('div', { class: klasse, text: z.text });
-      langDruck(blase, async () => {
-        try { await navigator.clipboard.writeText(z.text); toast('Nachricht kopiert.', 'ok'); }
-        catch (err) { toast('Kopieren hat nicht geklappt.', 'warn'); }
-      });
-      v.append(blase);
-    });
-    const letzte = chatZeilen[chatZeilen.length - 1];
-    if (letzte && letzte.rolle === 'user' && !letzte.erledigt) v.append(el('div', { class: 'tippt', 'aria-label': 'Jarvis antwortet gleich' }, [el('i'), el('i'), el('i')]));
-    chatGezeigt = letzte ? letzte.id : 0;
-    if (nahe) v.scrollTop = v.scrollHeight;
-  }
-  async function chatLaden() {
-    try {
-      const zeilen = await api('jarvis_chat?select=id,rolle,text,erledigt,fehler&order=id.desc&limit=60');
-      const kennung = JSON.stringify(zeilen);
-      if (kennung === chatKennung && chatZeilen.length) return;
-      chatKennung = kennung;
-      chatZeilen = zeilen.reverse();
-      chatLetzteId = chatZeilen.length ? chatZeilen[chatZeilen.length - 1].id : 0;
-      chatZeichnen();
-    } catch (e) { if (e.message) meldung(e.message); }
-  }
-  let sendet = false;
-  async function chatSenden(text) {
-    if (sendet) return;
-    sendet = true;
-    $('chat-form').querySelector('button').disabled = true;
-    try {
-      await api('jarvis_chat', { methode: 'POST', kopf: { Prefer: 'return=minimal' }, body: { rolle: 'user', text: text } });
-      await chatLaden();
-      toast('Gesendet. Die Antwort kommt, sobald der Mac wach ist.', 'ok');
-    } finally {
-      sendet = false;
-      $('chat-form').querySelector('button').disabled = false;
-    }
-  }
-
   /* ---------- Ablauf ---------- */
-  function gruss() {
-    const h = new Date().getHours();
-    document.body.dataset.zeit = h < 5 ? 'nacht' : h < 11 ? 'morgen' : h < 17 ? 'tag' : h < 22 ? 'abend' : 'nacht';
-    const wort = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Guten Tag' : h < 22 ? 'Guten Abend' : 'Gute Nacht';
-    let offen = 0;
-    // Ab 20 Uhr: wie viel vom Tag noch offen ist, ohne Druck
-    if (h >= 20) { try { offen = punkteOffen().length; } catch (e) { offen = 0; } }
-    const g = $('gruss');
-    g.replaceChildren(el('span', { class: 'gruss-wort', text: wort }), el('span', { class: 'gruss-datum', text: new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) }), ...(offen ? [el('span', { class: 'gruss-offen', text: offen === 1 ? 'Noch 1 offen' : `Noch ${offen} offen` })] : []));
+  /* Uhr: tickt genau zur vollen Minute und rechnet dabei alles Zeitabhängige neu */
+  function uhrZeigen() {
+    const d = new Date();
+    $('uhr').textContent = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    $('uhr-datum').textContent = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   }
+  (function ticken() {
+    uhrZeigen();
+    if (gezeichnet && !document.hidden && !$('app').hidden) { zeichneJetzt(); if (kanaele || w('kanal_dashboard')) zeichneKanaele(); }
+    setTimeout(ticken, 60000 - (Date.now() % 60000) + 40);
+  })();
+  const HAUPT = ['heute', 'kanaele', 'start', 'mac'];
+  let oben = 'mac';   // von welchem Reiter eine Unterseite geöffnet wurde
   const reiterStelle = {};   // wo man in jedem Reiter war
   function tab(name) {
-    if (name === 'chat') name = 'heute';   // Chat ist ausgeschaltet
-    const vorher = sessionStorage.getItem('jarvis.tab');
-    const sichtbar = document.querySelector('[data-ansicht="' + name + '"]');
-    const derselbe = vorher === name && sichtbar && !sichtbar.hidden && !!document.querySelector('.tabs button.aktiv[data-tab="' + name + '"]');
-    if (derselbe) { window.scrollTo(0, 0); return; }   // zweiter Tipp: nach oben
+    const ansicht = document.querySelector('.ansicht[data-ansicht="' + name + '"]');
+    if (!ansicht) return tab('heute');   // alte Reiternamen, z. B. „chat“
+    const vorher = document.body.dataset.ansicht;
+    if (vorher === name) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }   // zweiter Tipp: nach oben
     if (vorher) reiterStelle[vorher] = window.scrollY;
-    if (name === 'heute') gruss();
-    document.querySelectorAll('[data-ansicht]').forEach((s) => {
-      s.hidden = s.dataset.ansicht !== name;
-      if (!s.hidden) {
-        s.classList.remove('auftritt');
-        [...s.children].forEach((k, i) => k.style.setProperty('--i', i));
-        void s.offsetWidth; s.classList.add('auftritt');
-      }
-    });
+    const haupt = HAUPT.includes(name);
+    if (haupt) oben = name; else if (HAUPT.includes(vorher)) oben = vorher;
+    document.body.dataset.ansicht = name;
+    document.querySelectorAll('.ansicht').forEach((s) => { s.hidden = s !== ansicht; });
     document.querySelectorAll('.tabs button').forEach((b) => {
-      b.classList.toggle('aktiv', b.dataset.tab === name);
-      if (b.dataset.tab === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      const an = b.dataset.tab === oben;
+      b.classList.toggle('aktiv', an);
+      if (an) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    $('kopf-titel').textContent = ansicht.dataset.titel || '';
+    $('zurueck').hidden = haupt;
+    $('zurueck-text').textContent = { heute: 'Heute', kanaele: 'Kanäle', start: 'Apps', mac: 'Mac' }[oben];
     sessionStorage.setItem('jarvis.tab', name);
-    if (name === 'chat') { chatLaden(); timerChatStart(); } else { timerChatStop(); }
-    window.scrollTo(0, reiterStelle[name] || 0);
+    window.scrollTo(0, haupt ? reiterStelle[name] || 0 : 0);
+    if (name === 'einstellungen') window.JHub.einstellungen();
+    einpassen(); wachPruefen();
   }
-  function timerChatStart() { timerChatStop(); timerChat = setInterval(() => { if (!document.hidden) chatLaden(); }, 5000); }
-  function timerChatStop() { if (timerChat) clearInterval(timerChat); timerChat = null; }
-  function timerDatenStart() { if (timerDaten) clearInterval(timerDaten); timerDaten = setInterval(() => { if (!document.hidden) datenLaden(); }, 60000); }
+  $('zurueck').addEventListener('click', () => tab(oben));
+  document.addEventListener('click', (e) => { const z = e.target.closest('[data-ziel]'); if (z) tab(z.dataset.ziel); });
+  function timerDatenStart() { if (timerDaten) clearInterval(timerDaten); timerDaten = setInterval(minutenTakt, 60000); }
+  /* Dauerbetrieb: Im großen Fenster alle 5 Minuten den Mac fragen, aber nur solange es sichtbar ist.
+     Dazu alle 15 Minuten die Kanäle und jede Stunde nach einer neuen Jarvis-Version sehen (das Fenster lädt sonst wochenlang nicht neu). */
+  let takte = 0;
+  function minutenTakt() {
+    if (document.hidden) return;
+    takte++;
+    datenLaden();
+    if (gross.matches && document.body.dataset.ansicht === 'heute') frischAnfordern();
+    if (takte % 15 === 0) kanaeleLaden();
+    if (takte % 60 === 0 && 'serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then((reg) => reg && reg.update()).catch(() => {});
+  }
 
   function ansichtAnmelden() {
-    timerChatStop();
     // Offene Blätter dürfen nicht über der Anmeldung liegen bleiben
     ['blatt-hg', 'plus-hg', 'detail-hg', 'karten-hg', 'aktual-wahl'].forEach((id) => { $(id).hidden = true; });
     document.body.classList.remove('blatt-offen', 'karten-offen');
     sprechenStop();
     $('app').hidden = true;
     $('login').hidden = false;
+    delete document.body.dataset.ansicht;
+    wachPruefen();
     $('login-fehler').textContent = '';
   }
   async function ansichtApp() {
@@ -806,26 +757,18 @@
     if (!ich.admin) { aussperren(); return; }
     rolle(ich.admin);
     if (!navigator.onLine) meldung(KEIN_NETZ);
-    tab(ich.admin ? sessionStorage.getItem('jarvis.tab') || 'heute' : 'start');
+    tab(sessionStorage.getItem('jarvis.tab') || 'heute');
     ich = await window.JHub.abgleichen();
     if (!ich) return;    // inzwischen abgemeldet
     if (!ich.admin) { aussperren(); return; }
-    // Nach einem Neuladen auf den Einstellungen: Listen auch wirklich füllen
-    if (sessionStorage.getItem('jarvis.tab') === 'einstellungen') window.JHub.einstellungen();
     if (admin) setTimeout(neuigkeitenZeigen, 600);
   }
   // Mac-Bereiche, Suche und Aktualisieren nur für Julius
   function rolle(istAdmin) {
     admin = istAdmin;
     if (admin) window.JVorne.laden();
-    document.querySelector('.tabs').hidden = !admin;
-    document.querySelector('.kopf-knoepfe').hidden = !admin;
-    if (admin) { schnellstart(); datenLaden(); timerDatenStart(); frischAnfordern(); return; }
-    if (timerDaten) clearInterval(timerDaten);
-    timerChatStop();
-    meldung('');
-    $('stand').textContent = 'Deine Apps';
-    $('stand').classList.remove('warnung');
+    if (!admin) return;
+    schnellstart(); zeichneJetzt(); datenLaden(); kanaeleLaden(); timerDatenStart(); frischAnfordern();
   }
 
   const NUR_PAN = 'Jarvis ist nur für Pan.';
@@ -865,9 +808,8 @@
 
   function abmeldenFragen() { if (!confirm('Von Jarvis abmelden?')) return; abmelden(); ansichtAnmelden(); toast('Abgemeldet.', 'info'); }
   $('hub-abmelden').addEventListener('click', abmeldenFragen);
-  $('einstellungen-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); });
-  $('konten-knopf').addEventListener('click', () => { tab('einstellungen'); window.JHub.einstellungen(); $('konten-karte').open = true; $('konten-karte').scrollIntoView(); });
-  $('einstellungen-zu').addEventListener('click', () => tab('start'));
+  ['einstellungen-knopf', 'mac-einstellungen'].forEach((id) => $(id).addEventListener('click', () => tab('einstellungen')));
+  $('konten-knopf').addEventListener('click', () => { tab('einstellungen'); $('konten-karte').open = true; $('konten-karte').scrollIntoView(); });
   window.JHub.init({ api, konto, el, toast, blatt });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
@@ -877,7 +819,9 @@
     if (!z || !z[0]) throw new Error('Auftrag nicht angekommen.');
     return z[0].id;
   }
+  let auftragStatus = '';   // zuletzt gesehener Stand, auch wenn das Warten ohne Ergebnis endet
   async function auftragAbwarten(id, maxSek, beiStand) {
+    auftragStatus = '';
     const ende = Date.now() + maxSek * 1000;
     while (Date.now() < ende) {
       await new Promise((r) => setTimeout(r, 3000));
@@ -885,22 +829,39 @@
       try { z = await api('jarvis_auftraege?id=eq.' + id + '&select=status,ergebnis'); }
       catch (e) { if (e.netz) continue; throw e; }   // kurzer Netzausfall (z. B. Handy gesperrt): weiter warten
       if (!z[0]) continue;
+      auftragStatus = z[0].status;
       if (beiStand && z[0].ergebnis && z[0].ergebnis.schritte) beiStand(z[0].ergebnis);
       if (z[0].status === 'fertig' || z[0].status === 'fehler') return z[0];
     }
     return null;
   }
 
-  // Der Mac schickt Daten nur auf Anfrage: beim Öffnen der App höchstens alle 5 Minuten darum bitten
-  let angefragt = 0;
+  /* Der Mac schickt Daten nur auf Anfrage: beim Öffnen und im großen Fenster höchstens alle 5 Minuten darum bitten.
+     Liegt der letzte Auftrag noch, wird auf ihn gewartet statt ein neuer gestellt. Warum: Schläft der Mac über Nacht,
+     lägen sonst morgens über hundert Aufträge bereit, die er alle nacheinander abarbeitet. */
+  const AUFTRAG = 'jarvis.auftrag';
+  let angefragt = 0, fragtGerade = false;
   async function frischAnfordern() {
-    if (Date.now() - angefragt < 5 * 60 * 1000 || $('neu-laden').disabled) return;
-    angefragt = Date.now();
+    if (fragtGerade || Date.now() - angefragt < 5 * 60 * 1000 - 5000 || $('neu-laden').disabled) return;
+    fragtGerade = true; angefragt = Date.now();
+    if (macAntwort !== 'stumm') macAntwort = 'fragt';   // bleibt „antwortet nicht“, bis er wirklich antwortet
+    standZeigen();
     try {
-      const id = await auftragSenden('aktualisieren', { umfang: 'bots' });
-      const e = await auftragAbwarten(id, 90);
-      if (e && e.status === 'fertig') await datenLaden();
-    } catch (err) { angefragt = 0; }   // kein Netz: beim nächsten Öffnen neu versuchen
+      let a = lesen(AUFTRAG, null);
+      if (a) {
+        const z = (await api('jarvis_auftraege?id=eq.' + a.id + '&select=status'))[0];
+        const haengt = z && z.status === 'laeuft' && Date.now() - a.zeit > 15 * 60 * 1000;
+        if (!z || z.status === 'fertig' || z.status === 'fehler' || haengt) a = null;
+      }
+      if (!a) { a = { id: await auftragSenden('aktualisieren', { umfang: 'bots' }), zeit: Date.now() }; merken(AUFTRAG, a); }
+      const e = await auftragAbwarten(a.id, 90);
+      if (e) {
+        localStorage.removeItem(AUFTRAG);
+        macAntwort = e.status === 'fertig' ? 'da' : 'fehler';
+        await datenLaden();
+      } else macAntwort = auftragStatus === 'laeuft' ? 'fragt' : 'stumm';
+    } catch (err) { angefragt = 0; macAntwort = err.netz || err.message === KEIN_NETZ ? 'netz' : ''; }   // beim nächsten Öffnen oder Takt neu versuchen
+    finally { fragtGerade = false; if (!$('app').hidden) zeichneJetzt(); }
   }
 
   /* Zeigt, welcher Schritt des Mac-Aktualisierens gerade läuft (○ wartet, ● läuft, ✓ fertig, ✗ Fehler) */
@@ -924,13 +885,13 @@
     miniZeigen();
     box.replaceChildren(
       el('div', { class: 'aktual-kopf' }, [
-        el('h3', { text: 'Aktualisieren' + (p !== null ? ' · ca. ' + p + ' %' : '') }),
+        el('h3', { text: 'Aktualisieren' + (p !== null ? ', ca. ' + p + ' %' : '') }),
         kleinKnopf]),
       el('div', { class: 'bot-bar', 'aria-label': 'Fortschritt ' + (p ?? 0) + ' Prozent' }, [fuellung]),
       el('p', { class: 'leise klein', id: 'aktual-zeit', text: zeitText(sek) }),
       ...schritte.map((s) => el('div', { class: 'schritt ' + s.status }, [
         el('span', { class: 'zeichen', text: SCHRITT_ZEICHEN[s.status] || '○', 'aria-hidden': 'true' }),
-        el('span', { text: s.text + ' · ' + (SCHRITT_WORT[s.status] || s.status) }),
+        el('span', { text: s.text + ', ' + (SCHRITT_WORT[s.status] || s.status) }),
       ])));
     if (!restTimer) restTimer = setInterval(() => {
       const z = $('aktual-zeit');
@@ -944,7 +905,7 @@
   let klein = false, miniKopf = 'Aktualisiert';
   function miniZeigen() {
     const rest = restAnker ? restAnker.rest - Math.round((Date.now() - restAnker.zeit) / 1000) : 0;
-    $('aktual-mini').textContent = miniKopf + (rest > 0 ? ' · noch ' + (rest >= 60 ? Math.ceil(rest / 60) + ' Min' : rest + ' s') : ' …');
+    $('aktual-mini').textContent = miniKopf + (rest > 0 ? ', noch ' + (rest >= 60 ? Math.ceil(rest / 60) + ' Min' : rest + ' s') : ' …');
   }
   function klappen(zu) {
     klein = zu;
@@ -953,7 +914,7 @@
     $('aktual-mini').hidden = !zu;
   }
   $('aktual-mini').addEventListener('click', () => klappen(false));
-  /* „Bisher 1 Min 05 s · noch ca. 3 Min 10 s“, die Restzeit zählt jede Sekunde herunter */
+  /* „Bisher 1 Min 05 s, noch ca. 3 Min 10 s“, die Restzeit zählt jede Sekunde herunter */
   function zeitText(sek) {
     bisherSek = sek;
     const fmt = (s) => (s >= 60 ? Math.floor(s / 60) + ' Min ' + String(s % 60).padStart(2, '0') + ' s' : s + ' s');
@@ -963,7 +924,7 @@
       const rest = restAnker.rest - Math.round((Date.now() - restAnker.zeit) / 1000);
       teile.push(rest > 0 ? 'noch ca. ' + fmt(rest) : 'dauert etwas länger als sonst');
     }
-    return teile.join(' · ');
+    return teile.join(', ');
   }
   function verbergeAktualisieren() {
     const box = $('aktual-stand');
@@ -975,8 +936,10 @@
   }
 
   /* Aktualisieren fragt zuerst: nur die Bots (was gerade läuft) oder alles */
-  function wahlZeigen(an) { $('aktual-wahl').hidden = !an; }
-  $('neu-laden').addEventListener('click', () => wahlZeigen(true));
+  function wahlZeigen(an) { $('aktual-wahl').hidden = !an; if (an) $('aktual-nur-bots').focus({ preventScroll: true }); }
+  $('neu-laden').addEventListener('click', () => wahlZeigen($('aktual-wahl').hidden));
+  $('mac-alles').addEventListener('click', () => { if ($('neu-laden').disabled) toast('Es wird schon aktualisiert.', 'info'); else aktualisieren('alles'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') wahlZeigen(false); });
   $('aktual-abbruch').addEventListener('click', () => wahlZeigen(false));
   $('aktual-nur-bots').addEventListener('click', () => { wahlZeigen(false); aktualisieren('bots'); });
   $('aktual-alles').addEventListener('click', () => { wahlZeigen(false); aktualisieren('alles'); });
@@ -995,18 +958,19 @@
         ergebnis = await auftragAbwarten(id, 300, zeigeAktualisieren);
       } catch (e) { grund = e.message; }
       r = await datenLaden();
-      if (!$('app').hidden && sessionStorage.getItem('jarvis.tab') === 'chat') await chatLaden();
     } finally { if (window.Feinschliff) Feinschliff.leuchten(false); k.classList.remove('busy'); k.disabled = false; if (klein) verbergeAktualisieren(); }
     if (ergebnis) setTimeout(verbergeAktualisieren, 6000);   // auch bei „fehler“, sonst zählt die Anzeige weiter
     if (!ergebnis) verbergeAktualisieren();   // keine Antwort: keine Anzeige, die endlos weiterzählt
+    if (ergebnis) macAntwort = ergebnis.status === 'fertig' ? 'da' : 'fehler'; else if (!grund) macAntwort = 'stumm';
+    zeichneJetzt();
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
-    if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig · Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
+    if (ergebnis && ergebnis.status === 'fertig') return toast('Fertig, Mac-Stand ' + ((ergebnis.ergebnis || {}).stand || r.stand), 'ok');
     if (ergebnis && ergebnis.status === 'fehler') return toast('Der Mac konnte nicht aktualisieren. Daten sind vom letzten Stand.', 'fehler');
     if (!ergebnis && !grund) return toast('Der Mac antwortet noch nicht. Daten vom letzten Stand (' + r.stand + ').', 'warn');
     if (grund) return toast(grund + ' Daten wurden nur neu geladen.', 'warn');
     if (r.leer) return toast('Der Mac hat noch keine Daten gesendet.', 'warn');
     if (r.alt) return toast('Keine frischen Daten. Letzter Stand: ' + r.stand + '. Mac schläft oder Sync läuft nicht.', 'warn');
-    toast((r.geaendert ? 'Neue Daten geladen' : 'Schon aktuell') + ' · Stand ' + r.stand, 'ok');
+    toast((r.geaendert ? 'Neue Daten geladen' : 'Schon aktuell') + ', Stand ' + r.stand, 'ok');
   }
 
   const ordnerGewaehlt = new Set();   // Häkchen überleben das Nachladen
@@ -1014,9 +978,10 @@
   function zeichnePlatte() {
     const p = w('platte');
     const k = $('platte-karte');
-    k.replaceChildren(el('h2', { text: 'Festplatte' }));
+    k.replaceChildren();
+    kurz('platte', p ? zahl(Math.round(p.frei_gb)) + ' GB frei' : 'Noch keine Daten');
     if (!p) { k.append(leer('Noch keine Platten-Daten vom Mac.')); return; }
-    k.append(el('p', { class: 'leise klein', text: 'Stand ' + (p.stand || '?') + ' · ' + zahl(p.frei_gb) + ' GB frei von ' + zahl(p.gesamt_gb) + ' GB' }));
+    k.append(el('p', { class: 'leise klein', text: 'Stand ' + (p.stand || '?') + ', ' + zahl(p.frei_gb) + ' GB frei von ' + zahl(p.gesamt_gb) + ' GB' }));
     (p.groesste || []).slice(0, 4).forEach((g) => k.append(zeile([el('div', { text: g.name })], zahl(g.gb) + ' GB')));
     const leere = (p.leere_ordner || {}).beispiele || [];
     const anzahl = (p.leere_ordner || {}).anzahl || 0;
@@ -1044,7 +1009,7 @@
         const v = ((e.ergebnis || {}).verschoben || []).length;
         const u = ((e.ergebnis || {}).uebersprungen || []).length;
         ordnerGewaehlt.clear();
-        toast(v + ' verschoben' + (u ? ' · ' + u + ' übersprungen' : ''), u ? 'warn' : 'ok');
+        toast(v + ' verschoben' + (u ? ', ' + u + ' übersprungen' : ''), u ? 'warn' : 'ok');
         datenLaden();
       } catch (err) { toast(err.message || 'Verschieben hat nicht geklappt.', 'fehler'); }
       finally { los.classList.remove('busy'); los.disabled = false; }
@@ -1052,16 +1017,7 @@
     k.append(los);
   }
 
-  /* Bots: letzter Stand vom Mac, Knopf schickt Auftrag „bots“ (Mac schreibt auch die Telegram-Nachricht) */
-  /* Bots: oben ein Live-Bereich (nur wenn etwas arbeitet), darunter die komplette Liste */
   const BOT_TAG = { arbeitet: 'arbeitet', wartet: 'wartet', bereit: 'bereit', ruht: 'ruht', fehler: 'Fehler' };
-  const BOT_KOPF = {
-    arbeitet: '<line class="bot-antenne" x1="40" y1="12" x2="40" y2="4" stroke="#7af0a8" stroke-width="3"/><circle cx="40" cy="3" r="3" fill="#7af0a8"/><rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#7af0a8" stroke-width="2"/><circle class="bot-auge" cx="30" cy="34" r="5" fill="#7af0a8"/><circle class="bot-auge" cx="50" cy="34" r="5" fill="#7af0a8"/><rect x="30" y="46" width="20" height="4" rx="2" fill="#4cd4ff"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
-    wartet: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#ffcf6b" stroke-width="2"/><circle cx="40" cy="36" r="14" fill="#1b2540" stroke="#ffcf6b" stroke-width="2"/><line x1="40" y1="36" x2="40" y2="28" stroke="#ffcf6b" stroke-width="2"/><line x1="40" y1="36" x2="46" y2="36" stroke="#ffcf6b" stroke-width="2"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
-    bereit: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#6f7aa8" stroke-width="2"/><circle cx="30" cy="34" r="4" fill="#6f7aa8"/><circle cx="50" cy="34" r="4" fill="#6f7aa8"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
-    ruht: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#6f7aa8" stroke-width="2"/><path d="M28 34 q5 4 10 0 M42 34 q5 4 10 0" stroke="#6f7aa8" stroke-width="2.5" fill="none"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/><text class="bot-schlaf" x="58" y="16" fill="#b8c1e6" font-size="12">z</text>',
-    fehler: '<rect x="14" y="14" width="52" height="44" rx="12" fill="#2a3557" stroke="#ff7a7a" stroke-width="2"/><path d="M26 30 l8 8 M34 30 l-8 8 M46 30 l8 8 M54 30 l-8 8" stroke="#ff7a7a" stroke-width="2.5"/><rect x="22" y="62" width="36" height="12" rx="6" fill="#2a3557"/>',
-  };
   /* Laufzeit und grobe Restzeit: Stand vom Mac plus die Zeit seit dem Laden, alle 30 s neu gerechnet */
   let botsGeladenUm = Date.now();
   function minText(s) {
@@ -1072,36 +1028,30 @@
   }
   function zeitBot(laeuft, rest) {
     const v = (Date.now() - botsGeladenUm) / 1000;
-    return 'Läuft seit ' + minText(laeuft + v) + (rest == null ? ' · Schätzung folgt, sobald ein Clip fertig ist' : ' · noch ca. ' + minText(rest - v));
+    return 'Läuft seit ' + minText(laeuft + v) + (rest == null ? '' : ', noch etwa ' + minText(rest - v));
   }
   setInterval(() => document.querySelectorAll('.bot-zeit').forEach((z) => {
     z.textContent = zeitBot(Number(z.dataset.laeuft), z.dataset.rest === '' ? null : Number(z.dataset.rest));
   }), 30000);
 
-  function botKarte(x) {
-    const st = BOT_KOPF[x.status] ? x.status : 'ruht';
-    const kopf = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    kopf.setAttribute('viewBox', '0 0 80 80');
-    kopf.setAttribute('class', 'bot-kopf');
-    kopf.setAttribute('aria-hidden', 'true');
-    kopf.innerHTML = BOT_KOPF[st];
-    const k = el('div', { class: 'bot ' + st }, [el('span', { class: 'bot-tag', text: BOT_TAG[st] }), kopf, el('h3', { text: x.name || 'Bot' }), el('div', { class: 'bot-text', text: x.zeile || '' })]);
-    if (typeof x.fortschritt === 'number') {
-      const fuellung = el('i', null);
-      fuellung.style.width = Math.max(0, Math.min(100, x.fortschritt)) + '%';
-      k.append(el('div', { class: 'bot-bar', 'aria-label': 'Fortschritt ' + x.fortschritt + ' Prozent' }, [fuellung]));
-    } else if (st === 'arbeitet') {
-      k.append(el('div', { class: 'bot-dots', 'aria-hidden': 'true' }, [el('span', null), el('span', null), el('span', null)]));
-    }
-    if (typeof x.laeuft_s === 'number' && st === 'arbeitet') {
+  function balken(p) {
+    const i = el('i', null); i.style.width = Math.max(0, Math.min(100, p)) + '%';
+    return el('div', { class: 'bot-bar', role: 'img', 'aria-label': Math.round(p) + ' Prozent' }, [i]);
+  }
+  function botZusatz(x) {
+    const aus = [];
+    if (typeof x.fortschritt === 'number') aus.push(balken(x.fortschritt));
+    if (typeof x.laeuft_s === 'number' && x.status === 'arbeitet') {
       const rest = typeof x.rest_s === 'number' ? x.rest_s : null;
-      const zeit = el('div', { class: 'bot-text bot-zeit', text: zeitBot(x.laeuft_s, rest) });
-      zeit.dataset.laeuft = x.laeuft_s;
-      zeit.dataset.rest = rest == null ? '' : rest;
-      k.append(zeit);
+      const zeit = el('small', { class: 'bot-zeit', text: zeitBot(x.laeuft_s, rest) });
+      zeit.dataset.laeuft = x.laeuft_s; zeit.dataset.rest = rest == null ? '' : rest;
+      aus.push(zeit);
     }
-    k.append(el('div', { class: 'bot-stand', text: 'Stand ' + (x.stand || '?') }));
-    return k;
+    return aus;
+  }
+  function botKarte(x) {
+    const st = BOT_TAG[x.status] ? x.status : 'ruht';
+    return el('div', { class: 'bot' }, [el('div', { class: 'bot-kopf' }, [el('b', { text: x.name || 'Bot' }), el('span', { class: 'badge ' + st, text: BOT_TAG[st] })]), x.zeile ? el('small', { text: x.zeile }) : null, ...botZusatz(x)]);
   }
   function zeichneBots() {
     botsGeladenUm = Date.parse((daten.bots || {}).stand) || Date.now();   // Laufzeiten gelten für den Moment, in dem der Mac gemessen hat
@@ -1109,10 +1059,6 @@
     const liste = b && Array.isArray(b.bots) ? b.bots : null;
     const hatSitzungen = !!(b && Array.isArray(b.sitzungen));
     const offen = sitzungenOffen();
-    const laufend = (liste || []).filter((x) => x.status === 'arbeitet');
-    $('bots-karte').closest('.faecher').querySelector('[data-fach="bots"]').hidden = !laufend.length;
-    $('bots-live').replaceChildren(...laufend.map(botKarte));
-    kurz('bots', laufend.map((x) => x.name || 'Bot').join(', '), laufend.length ? String(laufend.length) : '', 'gut');
     const wartend = hatSitzungen ? 0 : (b && typeof b.warten === 'number' ? b.warten : 0);
     kurz('sitzungen', hatSitzungen ? '' : 'Liste kommt mit dem nächsten Mac-Lauf', wartend ? wartend + ' warten' : '', 'warn');
     zeichneSitzungen(b, hatSitzungen, offen);
@@ -1168,8 +1114,8 @@
     if (!liste.length) { kurz('sitzungen', 'Keine offenen Sitzungen'); k.append(leer('Keine offenen Sitzungen.')); return; }
     const warten = liste.filter((x) => x.status === 'wartet').length;
     const arbeiten = liste.filter((x) => x.status === 'arbeitet').length;
-    kurz('sitzungen', liste.length + ' offen' + (arbeiten ? ' · ' + arbeiten + ' arbeiten' : ''), warten ? warten + (warten === 1 ? ' wartet' : ' warten') : '', 'warn');
-    const alle = el('button', { class: 'knopf', type: 'button', id: 'alle-lesen', text: 'Alle durchlesen (' + liste.length + ')' });
+    kurz('sitzungen', liste.length + ' offen' + (arbeiten ? ', ' + arbeiten + ' arbeiten' : ''), warten ? warten + (warten === 1 ? ' wartet' : ' warten') : '', 'warn');
+    const alle = el('button', { class: 'knopf breit', type: 'button', id: 'alle-lesen', text: 'Alle ' + liste.length + ' durchlesen' });
     alle.addEventListener('click', kartenStart);
     k.append(alle);
     const ul = el('div', { class: 'sitzungen' });
@@ -1244,7 +1190,7 @@
       inhalt.append(zeile([el('div', { text: x.titel || x.id })], zurueck));
     });
     if (fertig.length) {
-      inhalt.append(el('h2', { text: 'Fertig in den letzten 24 Std.' }));
+      inhalt.append(el('h3', { text: 'Fertig in den letzten 24 Std.' }));
       fertig.forEach((x) => {
         const z = el('button', { class: 'sitzung', type: 'button' }, [el('span', { class: 'sitzung-titel', text: x.titel || '' }), el('span', { class: 'sub', text: x.stand || '' })]);
         z.addEventListener('click', () => detailZeigen({ id: x.id, titel: x.titel, status: 'fertig', stand: x.stand, antwort: x.antwort || '', antwort_laenge: x.antwort_laenge || 0 }));
@@ -1289,19 +1235,20 @@
     } catch (err) { if (err.name !== 'AbortError') toast('Teilen hat nicht geklappt.', 'warn'); }
   }
   /* Bildschirm bleibt an, solange gelesen oder vorgelesen wird (iPhone ab iOS 18.4) */
-  let wachSperre = null, wachWunsch = false;
-  async function wachBleiben(an) {
-    wachWunsch = an;
+  let wachSperre = null, liest = false;
+  const wachWunsch = () => !$('app').hidden && (liest || (gross.matches && document.body.dataset.ansicht === 'heute'));   // großes Fenster: Bildschirm bleibt an
+  function wachBleiben(an) { liest = an; return wachPruefen(); }
+  async function wachPruefen() {
     try {
-      if (an && !wachSperre && navigator.wakeLock) {
+      if (wachWunsch() && !wachSperre && navigator.wakeLock && !document.hidden) {
         const s = await navigator.wakeLock.request('screen');
-        if (!wachWunsch || wachSperre) return void s.release();
+        if (!wachWunsch() || wachSperre) return void s.release();
         wachSperre = s;
         s.addEventListener('release', () => { if (wachSperre === s) wachSperre = null; });
-      } else if (!an && wachSperre) { const s = wachSperre; wachSperre = null; await s.release(); }
+      } else if (!wachWunsch() && wachSperre) { const s = wachSperre; wachSperre = null; await s.release(); }
     } catch (e) { /* nicht möglich: Bildschirm geht wie gewohnt aus */ }
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && wachWunsch) wachBleiben(true); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wachPruefen(); });
   /* Vorlesen mit der Sprachausgabe des Handys (wie beim Briefing); erneutes Tippen stoppt */
   function sprich(text) {
     if (!text) return toast('Nichts zum Vorlesen.', 'warn');
@@ -1417,7 +1364,7 @@
       if (e.status === 'fehler') return toast('Bots-Stand hat nicht geklappt.', 'fehler');
       const erg = e.ergebnis || {};
       await datenLaden();
-      toast('Bots-Stand ' + (erg.stand || '') + ' · Telegram ' + (erg.telegram || '?'), erg.telegram === 'gesendet' ? 'ok' : 'warn');
+      toast('Bots-Stand ' + (erg.stand || '') + ', Telegram ' + (erg.telegram || '?'), erg.telegram === 'gesendet' ? 'ok' : 'warn');
     } catch (err) { toast(err.message || 'Bots-Stand hat nicht geklappt.', 'fehler'); }
     finally { k.classList.remove('busy'); k.disabled = false; }
   });
@@ -1443,7 +1390,6 @@
   }
   $('push-an').addEventListener('click', pushAnmelden);
   $('hilfe-knopf').addEventListener('click', () => blatt('So funktioniert Jarvis', HILFE));
-  $('abmelden').addEventListener('click', abmeldenFragen);
   $('teilen').addEventListener('click', () => { const t = $('briefing').textContent; teilen('Briefing', t === '–' ? '' : t); });
   $('detail-teilen').addEventListener('click', () => detailSitzung && teilen(detailSitzung.titel || 'Sitzung', (detailSitzung.titel || '') + '\n\n' + (detailSitzung.antwort || '')));
   $('vorlesen').addEventListener('click', () => {
@@ -1452,32 +1398,7 @@
     sprich(t);
   });
 
-  const text = $('chat-text');
-  // Angefangene Nachricht bleibt erhalten, auch wenn die App neu lädt (Update) oder das Senden scheitert
-  function chatHoehe() { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight, 140) + 'px'; }
-  text.value = lesen('jarvis.chat-entwurf', '');
-  text.addEventListener('input', () => { chatHoehe(); merken('jarvis.chat-entwurf', text.value); });
-  text.addEventListener('focus', chatHoehe);
-  text.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
-      e.preventDefault();
-      $('chat-form').requestSubmit();
-    }
-  });
-  $('chat-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const t = text.value.trim();
-    if (!t || sendet) return;
-    text.value = ''; text.style.height = 'auto';
-    try { await chatSenden(t); merken('jarvis.chat-entwurf', text.value); }
-    catch (err) {
-      text.value = text.value ? t + '\n' + text.value : t;
-      chatHoehe(); merken('jarvis.chat-entwurf', text.value);
-      toast('Nicht gesendet, dein Text steht noch da. ' + (err.message || ''), 'fehler');
-    }
-  });
-
-  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) { window.JVorne.laden(); datenLaden(); frischAnfordern(); } }
+  function zurueckImBild() { window.JHub.heuteLaden(); if (admin) { window.JVorne.laden(); datenLaden(); kanaeleLaden(); frischAnfordern(); } }
   document.addEventListener('visibilitychange', () => { if (!$('app').hidden) { if (document.hidden) { if (admin) besuchMerken(); } else zurueckImBild(); } });
   window.addEventListener('online', () => { if (!$('app').hidden) { meldung(''); zurueckImBild(); } });
   // Netz weg: sofort sagen, nicht erst beim nächsten Abgleich
@@ -1500,10 +1421,10 @@
   function prognoseText(p) {
     if (!p) return '';
     if (p.art === 'neu') return 'Wurde inzwischen zurückgesetzt';
-    const reset = 'Reset ' + wannText(p.reset);
-    if (p.art === 'leer') return 'Aufgebraucht · ' + reset;
-    if (p.art === 'knapp') return 'Bei diesem Tempo leer ' + wannText(p.leer) + ' · ' + reset;
-    return (p.art === 'reicht' ? 'Reicht bei diesem Tempo · ' : '') + reset;
+    const reset = 'neu ' + wannText(p.reset);
+    if (p.art === 'leer') return 'Aufgebraucht, ' + reset;
+    if (p.art === 'knapp') return 'Bei diesem Tempo leer ' + wannText(p.leer) + ', ' + reset;
+    return p.art === 'reicht' ? 'Reicht bei diesem Tempo, ' + reset : reset.replace(/^n/, 'N');
   }
 
   // Blatt mit freiem Inhalt; der Fokus kehrt beim Schließen zum auslösenden Knopf zurück
@@ -1538,16 +1459,15 @@
   function springen(x) {
     plusZu();
     if (x.sitzung) return detailZeigen(x.sitzung);
-    const reiter = document.querySelector('[data-ansicht="' + x.ziel + '"]');
+    const ziel = x.ziel === 'sitzungen-karte' ? 'mac' : String(x.ziel || '').replace(/-karte$/, '');   // plus.js nennt noch die alten Karten
+    const reiter = document.querySelector('.ansicht[data-ansicht="' + ziel + '"]');
     if (x.art === 'Projekte') { allesOffen.projekte = true; zeichneProjekte(); }
     if (x.art === 'Ideen') { allesOffen.ideen = true; zeichneHeute(); }
-    tab(reiter ? x.ziel : 'heute');
-    const eintrag = x.titel && [...(reiter || $(x.ziel) || document).querySelectorAll('.zeile > div:first-child > div:first-child')].find((z) => z.textContent === x.titel);
-    const k = eintrag ? eintrag.closest('.zeile') : reiter ? null : $(x.ziel);
+    if (document.body.dataset.ansicht !== ziel) tab(reiter ? ziel : 'heute');
+    const eintrag = x.titel && reiter && [...reiter.querySelectorAll('.zeile > div:first-child > div:first-child')].find((z) => z.textContent === x.titel);
+    const k = eintrag ? eintrag.closest('.zeile') : null;
     if (!k) return;
-    const fachDazu = k.closest('.fach');
-    if (fachDazu) fachDazu.open = true;
-    k.scrollIntoView({ block: eintrag ? 'center' : 'start' });
+    k.scrollIntoView({ block: 'center' });
     k.classList.remove('gezeigt'); void k.offsetWidth; k.classList.add('gezeigt');
   }
 
@@ -1560,64 +1480,189 @@
     const weg = [...spaeterLesen(), ...verborgeneLesen().map((t) => 'waechter:' + t)];   // ausgeblendete Meldungen auch hier nicht zeigen
     return P.offenePunkte(w, sitzungenOffen(), new Date()).filter((x) => !weg.includes(x.id));
   }
-  function zeichneJetzt() {
-    zeichneRinge();
-    const alle = punkteOffen();
-    const x = alle.find((p) => p.rang >= 45);
-    const box = $('jetzt-inhalt');
-    if (!x) {
-      box.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Jetzt zählt' }), el('h2', { class: 'jetzt-titel', text: Object.keys(daten).length ? 'Nichts Dringendes' : 'Noch keine Daten' }),
-        el('p', { class: 'sub', text: Object.keys(daten).length ? 'Alles Wichtige ist erledigt oder verschoben.' : 'Der Mac hat noch nichts gesendet.' }));
-      return;
-    }
-    const los = el('button', { class: 'link', type: 'button', text: x.sitzung ? 'Lesen' : 'Ansehen' });
-    los.addEventListener('click', () => springen(x));
-    const sp = el('button', { class: 'link ruhig', type: 'button', text: 'Später' });
-    sp.addEventListener('click', () => {
-      const ids = [...spaeterLesen(), x.id];
-      merken('jarvis.spaeter', { tag: P.datum(new Date()), ids });
-      zeichneJetzt();
-      toast('Bis morgen ausgeblendet.', 'info', { text: 'Rückgängig', tun: () => { merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: spaeterLesen().filter((i) => i !== x.id) }); zeichneJetzt(); } });
+  /* Der Wächter meldet auch Termine. Die stehen schon als Zahl da, doppelt soll nichts sein. */
+  const TERMIN_MELDUNG = /^(Datum vorbei|Heute:|Morgen:|In \d+ Tagen:)/;
+  function brauchtDich() {
+    const weg = spaeterLesen(), verborgen = verborgeneLesen();
+    const meld = (w('waechter') || []).filter((x) => x.stufe !== 'ok' && x.text && !TERMIN_MELDUNG.test(x.text) && !verborgen.includes(x.text))
+      .map((x) => ({ id: 'waechter:' + x.text, titel: x.text, sub: 'Meldung vom Wächter', rot: x.stufe === 'bad' || x.stufe === 'fehler', ziel: 'waechter' }));
+    const sitz = sitzungenListe().filter((s) => s.status === 'wartet').map((s) => ({ id: 'sitzung:' + s.id, titel: s.titel || 'Sitzung', sub: 'Claude wartet auf dich', sitzung: s }));
+    const ents = ((w('tagesbot') || {}).entscheidungen || []).filter((e) => e.was).map((e) => ({ id: 'entscheidung:' + e.was, titel: e.was, sub: e.vorschlag || 'Deine Entscheidung', ziel: 'tagesbot' }));
+    return [...meld.filter((x) => x.rot), ...sitz, ...ents, ...meld.filter((x) => !x.rot)].filter((x) => !weg.includes(x.id));
+  }
+  function spaeter(x) {
+    merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: [...spaeterLesen(), x.id] });
+    zeichneJetzt();
+    toast('Bis morgen ausgeblendet.', 'info', { text: 'Rückgängig', tun: () => { merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: spaeterLesen().filter((i) => i !== x.id) }); zeichneJetzt(); } });
+  }
+  function frageKarte(f) {
+    const knopf = (wort, klasse) => {
+      const b = el('button', { type: 'button', class: 'knopf' + klasse, text: wort, 'aria-label': wort + ': ' + f.text });
+      b.addEventListener('click', () => frageBeantworten(f, wort));
+      return b;
+    };
+    return el('div', { class: 'eintrag frage' }, [el('p', { text: f.text }), f.von ? el('small', { text: 'Fragt: ' + f.von }) : null, el('div', { class: 'frage-knoepfe' }, [knopf('Ja', ''), knopf('Nein', ' zweit')])]);
+  }
+  /* Eine Zeile zum Antippen. tun: Funktion oder nichts (dann nur Text) */
+  function eintrag(titel, sub, tun, extra) {
+    const innen = [el('span', { class: 'eintrag-titel', text: titel }), sub ? el('small', { text: sub }) : null, ...(extra || [])];
+    if (!tun) return el('div', { class: 'eintrag' }, innen);
+    const b = el('button', { type: 'button', class: 'eintrag' }, innen);
+    b.addEventListener('click', tun);
+    return b;
+  }
+  function brauchtZeile(x) {
+    const s = el('button', { type: 'button', class: 'link ruhig spaeter', text: 'Später', 'aria-label': 'Später: ' + x.titel });
+    s.addEventListener('click', () => spaeter(x));
+    const b = eintrag(x.titel, x.sub, () => (x.sitzung ? detailZeigen(x.sitzung) : tab(x.ziel)));
+    b.className = 'eintrag-innen';
+    return el('div', { class: 'eintrag mit-spaeter' + (x.rot ? ' rot' : '') }, [b, s]);
+  }
+  function zeichneBraucht() {
+    const fragen = fragenOffen(), rest = brauchtDich(), n = fragen.length + rest.length, z = terminZahlen();
+    const m = $('braucht-zahl'); m.hidden = !n; m.textContent = String(n);
+    const reiter = document.querySelector('.tabs [data-tab="heute"]');
+    let r = reiter.querySelector('.reiter-zahl');
+    if (!r) { r = el('em', { class: 'reiter-zahl' }); reiter.append(r); }
+    r.hidden = !n; r.textContent = n > 9 ? '9+' : String(n);
+    reiter.setAttribute('aria-label', n ? 'Heute, ' + n + (n === 1 ? ' Sache braucht dich' : ' Sachen brauchen dich') : 'Heute');
+    const zeilen = [...fragen.map(frageKarte), ...rest.map(brauchtZeile)];
+    if (!n) zeilen.push(el('p', { class: 'ruhig-satz', text: !Object.keys(daten).length ? 'Der Mac hat noch nichts gesendet.' : 'Alles ruhig. Die Katze schläft.' }));
+    const teile = [z.ueber ? z.ueber + ' überfällig' : '', z.heute ? z.heute + ' heute fällig' : ''].filter(Boolean);
+    const fuss = teile.length ? el('button', { type: 'button', class: 'fuss', 'data-ziel': 'termine' }, [el('span', { text: teile.join(', ') }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]) : null;
+    listeFuellen('braucht', zeilen, fuss, 4);
+    return n;
+  }
+  function zeichneTag() {
+    const j = new Date(), jetztMin = j.getHours() * 60 + j.getMinutes();
+    const alle = (((w('termine') || {}).naechste) || []).filter((x) => typeof x !== 'string').map((x) => ({ x, z: P.terminZeit(x, j) })).filter((t) => t.z.tage !== null && t.z.tage >= 0)
+      .sort((a, b) => a.z.tage - b.z.tage || (a.z.min ?? 1440) - (b.z.min ?? 1440));
+    const name = (x) => feld(x, ['text', 'titel', 'name', 'was']);
+    const zeile = (wann, x, sub, klasse) => el('div', { class: 'eintrag termin ' + (klasse || '') }, [el('time', { text: wann }), el('div', null, [el('span', { class: 'eintrag-titel', text: name(x) }), sub ? el('small', { text: sub }) : null])]);
+    const heute = alle.filter((t) => t.z.tage === 0), danach = alle.filter((t) => t.z.tage > 0);
+    const zeilen = heute.map(({ x, z }) => {
+      const vorbei = z.min !== null && z.min < jetztMin;
+      return zeile(z.min === null ? 'Heute' : x.uhrzeit.replace(' Uhr', ''), x, [x.bereich, vorbei ? 'vorbei' : z.min === null ? '' : P.inZeit(z.min, j)].filter(Boolean).join(', '), vorbei ? 'vorbei' : 'jetzt');
     });
-    box.replaceChildren(el('div', { class: 'kleinbuchstaben', text: 'Jetzt zählt · ' + x.art }), el('h2', { class: 'jetzt-titel', text: x.titel }), el('p', { class: 'sub', text: x.sub + (P.inZeit(x.uhr, new Date()) ? ' · ' + P.inZeit(x.uhr, new Date()) : '') }), el('div', { class: 'link-reihe' }, [los, sp]));
+    if (!heute.length) zeilen.push(el('p', { class: 'ruhig-satz', text: w('termine') ? 'Heute steht nichts an.' : 'Noch keine Termine vom Mac.' }));
+    danach.slice(0, gross.matches ? 6 : 2).forEach(({ x, z }) => {
+      const d = new Date(j.getFullYear(), j.getMonth(), j.getDate() + z.tage);
+      zeilen.push(zeile(z.tage === 1 ? 'Morgen' : d.toLocaleDateString('de-DE', z.tage < 7 ? { weekday: 'long' } : { day: 'numeric', month: 'short' }), x, [x.uhrzeit, x.bereich].filter(Boolean).join(', ')));
+    });
+    listeFuellen('tag', zeilen);
+  }
+  function zeichneMac(l) {
+    const zeilen = [], k = l.laufend.length;
+    const satz = !l.n ? (macAntwort === 'stumm' ? 'Der Mac antwortet nicht.' : 'Noch keine Daten vom Mac.') : l.alt && macAntwort === 'stumm' ? 'Der Mac antwortet nicht.' : !k ? (l.alt ? 'Zuletzt lief nichts.' : 'Gerade läuft nichts.')
+      : l.alt ? 'Zuletzt ' + (k === 1 ? 'lief 1 Sache.' : 'liefen ' + k + ' Sachen.') : k === 1 ? '1 Sache läuft.' : k + ' Sachen laufen.';
+    zeilen.push(el('p', { class: 'mac-satz' + (l.alt ? ' alt' : k ? ' laeuft' : ''), text: satz }));
+    if (l.alt && l.n) zeilen.push(el('small', { class: 'mac-alter', text: 'Letzte Daten ' + vorText(l.n) }));
+    if (macAntwort === 'stumm') zeilen.push(el('small', { class: 'mac-alter', text: 'Schau, ob er an ist und Netz hat.' }));
+    l.laufend.forEach((x) => { const z = eintrag(x.titel, x.sub, x.sitzung ? () => detailZeigen(x.sitzung) : () => tab('mac'), x.bot && !l.alt ? botZusatz(x.bot) : []); if (l.alt) z.classList.add('vorbei'); zeilen.push(z); });
+    const p = w('platte');
+    let fuss = null;
+    if (p && p.gesamt_gb) {
+      const belegt = 100 - (p.frei_gb / p.gesamt_gb) * 100;
+      fuss = el('button', { type: 'button', class: 'fuss platte' + (belegt > 90 ? ' knapp' : ''), 'data-ziel': 'platte' }, [el('span', { text: 'Festplatte' }), el('b', { text: zahl(Math.round(p.frei_gb)) + ' GB frei' }), balken(belegt)]);
+    }
+    listeFuellen('mac-jetzt', zeilen, fuss, 5);
+  }
+  function zeichneKontingent() {
+    const ko = w('kontingent'), box = $('kontingent-jetzt');
+    if (!ko || !(ko.fenster || []).length) { box.replaceChildren(leer('Noch keine Werte vom Mac.')); return; }
+    box.replaceChildren(...ko.fenster.map((f) => {
+      const p = P.prognose(f, ko.stand, new Date()), rest = p && p.art === 'neu' ? 100 : Math.max(0, Math.round(100 - f.verbraucht)), eng = (!!p && (p.art === 'knapp' || p.art === 'leer')) || rest < 15;
+      const sub = !p ? '' : p.art === 'neu' ? 'Inzwischen zurückgesetzt' : p.art === 'knapp' ? ('Leer ' + wannText(p.leer) + ', neu ' + wannText(p.reset)).replace(/heute | Uhr/g, '') : (p.art === 'leer' ? 'Aufgebraucht, neu ' : 'Neu ') + wannText(p.reset);
+      const i = el('i', null); i.style.width = rest + '%';
+      return el('div', { class: 'meter' + (eng ? ' knapp' : '') }, [el('div', { class: 'meter-kopf' }, [el('span', { text: /woche/i.test(f.label) ? 'Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label }), el('b', { text: rest + ' %' }), el('span', { class: 'leise', text: 'übrig' })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i]), el('small', { text: sub })]);
+    }));
+    if (ko.stand && Date.now() / 1000 - ko.stand > 3600) box.append(el('small', { class: 'leise', text: 'Gemessen ' + vorText(ko.stand * 1000) }));
+  }
+  function zeichneIdeenKurz() {
+    const id = w('ideen') || {};
+    const zeilen = (id.neueste || []).slice(0, 4).map((x) => eintrag(x.titel || '', '', () => springen({ art: 'Ideen', titel: x.titel, ziel: 'ideen' })));
+    listeFuellen('ideen-kurzliste', zeilen.length ? zeilen : [el('p', { class: 'ruhig-satz', text: w('ideen') ? 'Noch keine Ideen. Oben auf „Idee“ tippen.' : 'Noch keine Ideen vom Mac.' })]);
+  }
+  /* Alles, was auf „Heute“ steht, samt Szene */
+  function zeichneJetzt() {
+    const l = lage(), n = zeichneBraucht();
+    zeichneTag(); zeichneMac(l); zeichneKontingent(); zeichneIdeenKurz(); standZeigen();
+    window.JSzene.setzen({ wach: l.wach, arbeitet: l.wach && !l.alt && l.laufend.length > 0, ruft: n > 0 });
+    einpassen();
   }
 
-  /* Ringe: außen der Tag (Punkte = Termine heute), Mitte 5-Stunden-Limit, innen Wochenlimit */
-  function limitRest(teil) {
-    const ko = w('kontingent');
-    const f = ko && (ko.fenster || []).find((x) => teil.test(x.label));
-    if (!f) return null;
-    const p = P.prognose(f, ko.stand, new Date());
-    return p && p.art === 'neu' ? 100 : Math.max(0, 100 - f.verbraucht);
+  /* Listen im Fenster: am Handy höchstens max Zeilen mit „Alle zeigen“, im großen Fenster so viele, wie in die Spalte passen */
+  const ganz = new Set(), gezeigt = new Map();
+  function listeFuellen(id, zeilen, fuss, max) {
+    const box = $(id), mehr = el('button', { type: 'button', class: 'link mehr-zeile', hidden: '' });
+    if (max && !gross.matches && zeilen.length > max) {
+      if (!ganz.has(id)) zeilen.slice(max).forEach((z) => { z.hidden = true; });
+      mehr.hidden = false; mehr.textContent = ganz.has(id) ? 'Weniger zeigen' : 'Alle zeigen';
+      mehr.addEventListener('click', () => { if (ganz.has(id)) ganz.delete(id); else ganz.add(id); zeichneJetzt(); });
+    }
+    // Unverändert: stehen lassen, sonst verliert eine Zeile alle Minute Fokus und Zeiger
+    const neu = [...zeilen, mehr, ...(fuss ? [fuss] : [])], kennung = gross.matches + '|' + neu.map((z) => z.outerHTML).join('');
+    if (gezeigt.get(id) === kennung) return;
+    gezeigt.set(id, kennung);
+    box.classList.add('passt');
+    box.replaceChildren(...neu);
   }
+  const MEHR_ZIEL = { braucht: 'mac', tag: 'termine', 'ideen-kurzliste': 'ideen', 'mac-jetzt': 'mac', 'kanal-tafel': 'kanaele' };
+  let passtGeplant = false;
+  function einpassen() {
+    if (passtGeplant) return;
+    passtGeplant = true;
+    requestAnimationFrame(() => {
+      passtGeplant = false;
+      if (!gross.matches || document.body.dataset.ansicht !== 'heute') return;
+      document.querySelectorAll('.spalte').forEach((s) => {
+        const boxen = [...s.querySelectorAll('.passt')];
+        const zeilen = (b) => [...b.children].filter((z) => z.matches('.eintrag:not(.kanal-pause)'));
+        boxen.forEach((b) => { zeilen(b).forEach((z) => { z.hidden = false; }); b.querySelector('.mehr-zeile').hidden = true; });
+        for (let i = 0; i < 80 && s.scrollHeight > s.clientHeight + 1; i++) {
+          const offen = boxen.map((x) => [x, zeilen(x).filter((z) => !z.hidden)]), idee = offen.find((x) => x[0].id === 'ideen-kurzliste' && x[1].length > 1);   // Ideen geben zuerst nach
+          const b = idee ? idee : (offen.some((x) => x[1].length > 1) ? offen.filter((x) => x[1].length > 1) : offen.filter((x) => x[1].length && x[0].id !== 'braucht')).sort((a, c) => c[1].length - a[1].length)[0];
+          if (!b) break;
+          b[1][b[1].length - 1].hidden = true;
+          const m = b[0].querySelector('.mehr-zeile'), n = zeilen(b[0]).filter((z) => z.hidden).length;
+          m.hidden = false; m.textContent = n === 1 ? 'und 1 weiterer Eintrag' : 'und ' + n + ' weitere'; m.dataset.ziel = MEHR_ZIEL[b[0].id];
+        }
+      });
+    });
+  }
+  window.addEventListener('resize', einpassen);
+
+  /* „Meine Apps“ liegt am Handy unter Heute, am großen Bildschirm unter Apps */
+  function platzieren() {
+    const hin = $(gross.matches ? 'platz-gross' : 'platz-handy');
+    if ($('vorne').parentNode !== hin) hin.append($('vorne'), $('anpassen-knopf'));
+    if (gezeichnet) zeichneJetzt();
+    if (kanaele || w('kanal_dashboard')) zeichneKanaele();
+    wachPruefen();
+  }
+  gross.addEventListener('change', platzieren);
+
+  /* Vollbild; in Ruhe verschwinden Zeiger und Leiste */
+  const voll = () => !!document.fullscreenElement;
+  const vollKnopf = () => { $('vollbild').hidden = !document.fullscreenEnabled || !gross.matches; };
+  vollKnopf(); gross.addEventListener('change', vollKnopf);
+  $('vollbild').addEventListener('click', () => (voll() ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => toast('Vollbild ist hier nicht möglich.', 'warn')));
+  document.addEventListener('fullscreenchange', () => {
+    $('vollbild').setAttribute('aria-pressed', String(voll()));
+    $('vollbild').setAttribute('aria-label', voll() ? 'Vollbild beenden' : 'Vollbild');
+    document.body.classList.toggle('voll', voll());
+    einpassen();
+  });
+  let ruheUhr = null;
+  ['pointermove', 'pointerdown', 'keydown'].forEach((n) => document.addEventListener(n, () => {
+    document.body.classList.remove('ruhe'); clearTimeout(ruheUhr);
+    ruheUhr = setTimeout(() => document.body.classList.add('ruhe'), 4000);
+  }, { passive: true }));
+
   function termineHeute() {
     const j = new Date();
     return (((w('termine') || {}).naechste) || []).map((x) => ({ x, z: P.terminZeit(x, j) })).filter((t) => t.z.tage === 0);
   }
-  function zeichneRinge() {
-    const j = new Date(), tag = (j.getHours() * 60 + j.getMinutes()) / 1440;
-    const bogen = (r, anteil, klasse) => {
-      const u = 2 * Math.PI * r;
-      return '<circle class="spur" cx="50" cy="50" r="' + r + '"/>' + (anteil > 0 ? '<circle class="' + klasse + '" cx="50" cy="50" r="' + r + '" stroke-dasharray="' + (u * anteil).toFixed(1) + ' ' + u.toFixed(1) + '"/>' : '');
-    };
-    const punkte = termineHeute().filter((t) => t.z.min !== null).map((t) => {
-      const a = (t.z.min / 1440) * 2 * Math.PI;
-      return '<circle class="termin" cx="' + (50 + 44 * Math.cos(a)).toFixed(1) + '" cy="' + (50 + 44 * Math.sin(a)).toFixed(1) + '" r="4.5"/>';
-    }).join('');
-    const f = limitRest(/stunden/i), wo = limitRest(/woche/i);
-    $('reaktor').innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)">' + bogen(44, tag, 'r-tag') + bogen(33, (f ?? 0) / 100, 'r-fuenf' + (f !== null && f < 15 ? ' knapp' : '')) + bogen(22, (wo ?? 0) / 100, 'r-woche' + (wo !== null && wo < 15 ? ' knapp' : '')) + punkte + '</g><circle class="kern" cx="50" cy="50" r="7"/></svg>';
-  }
-  $('reaktor').addEventListener('click', () => {
-    const f = limitRest(/stunden/i), wo = limitRest(/woche/i), t = termineHeute();
-    const reihe = (klasse, kopf, sub) => el('div', { class: 'ring-zeile' }, [el('span', { class: 'ring-probe ' + klasse }), el('div', null, [el('b', { text: kopf }), el('div', { class: 'sub', text: sub })])]);
-    plusZeigen('Deine Ringe', [
-      reihe('r-tag', 'Außen: dein Tag', t.length ? t.map(({ x }) => (x.uhrzeit ? x.uhrzeit + ' ' : '') + x.text).join(' · ') : 'Mitternacht ist oben. Heute keine Termine.'),
-      reihe('r-fuenf', 'Mitte: 5-Stunden-Limit', f === null ? 'Noch keine Werte' : f + ' % übrig'),
-      reihe('r-woche', 'Innen: Wochenlimit', wo === null ? 'Noch keine Werte' : wo + ' % übrig')
-    ]);
-    $('plus-zu').focus();
-  });
-
   /* Ich habe Zeit: genau zwei Vorschläge */
   let zeitRunde = 0;
   function zeitZeigen(minuten) {
@@ -1629,7 +1674,7 @@
     const punkte = punkteOffen();
     const zwei = P.zeitfenster(punkte, minuten, zeitRunde);
     const karten = zwei.map((x) => {
-      const b = el('button', { class: 'vorschlag', type: 'button' }, [el('span', { class: 'kleinbuchstaben', text: x.art + ' · ca. ' + x.min + ' Min.' }), el('b', { text: x.titel }), el('span', { class: 'sub', text: x.sub })]);
+      const b = el('button', { class: 'vorschlag', type: 'button' }, [el('span', { class: 'zwischen', text: x.art + ', etwa ' + x.min + ' Min.' }), el('b', { text: x.titel }), el('span', { class: 'sub', text: x.sub })]);
       b.addEventListener('click', () => springen(x));
       return b;
     });
@@ -1721,6 +1766,7 @@
     if (sofort) start();
   }
   $('idee-knopf').addEventListener('click', () => ideeZeigen(true));
+  $('idee-neu').addEventListener('click', () => ideeZeigen(false));
 
   /* Fokus-Timer: 25 Minuten, überlebt ein Neuladen, Zeit steht auch im Tab-Titel */
   const FOKUS_ENDE = 'jarvis.fokusEnde', TITEL0 = document.title;
@@ -1728,7 +1774,7 @@
   function fokusTick() {
     const ende = Number(localStorage.getItem(FOKUS_ENDE) || 0), rest = ende - Date.now();
     const t = $('fokus-text'), k = $('fokus-knopf');
-    if (!ende) { clearInterval(fokusTakt); fokusTakt = 0; t.textContent = 'Fokus 25 Min'; k.classList.remove('laeuft'); document.title = TITEL0; return; }
+    if (!ende) { clearInterval(fokusTakt); fokusTakt = 0; t.textContent = 'Fokus'; k.classList.remove('laeuft'); document.title = TITEL0; return; }
     if (rest <= 0) {
       localStorage.removeItem(FOKUS_ENDE); fokusTick();
       try { const o = JSON.parse(localStorage.getItem('jarvis.fokusRunden') || '{}'), k = tagKey(new Date(ende)); o[k] = (o[k] || 0) + 1; Object.keys(o).sort().slice(0, -45).forEach((x) => delete o[x]); localStorage.setItem('jarvis.fokusRunden', JSON.stringify(o)); zeichneWocheBilanz(); } catch (e) { /* ohne Zähler */ }
@@ -1737,12 +1783,12 @@
       return;
     }
     const m = Math.floor(rest / 60000), s = Math.floor((rest % 60000) / 1000);
-    t.textContent = 'Fokus ' + m + ':' + String(s).padStart(2, '0') + ' · Stopp';
+    t.textContent = m + ':' + String(s).padStart(2, '0') + ' Stopp';
     k.classList.add('laeuft'); document.title = m + ':' + String(s).padStart(2, '0') + ' Fokus';
     if (!fokusTakt) fokusTakt = setInterval(fokusTick, 1000);
   }
   $('fokus-knopf').addEventListener('click', () => {
-    if (localStorage.getItem(FOKUS_ENDE)) { localStorage.removeItem(FOKUS_ENDE); toast('Fokus gestoppt'); } else localStorage.setItem(FOKUS_ENDE, String(Date.now() + 25 * 60000));
+    if (localStorage.getItem(FOKUS_ENDE)) { localStorage.removeItem(FOKUS_ENDE); toast('Fokus gestoppt.'); } else { localStorage.setItem(FOKUS_ENDE, String(Date.now() + 25 * 60000)); toast('25 Minuten Fokus laufen.', 'info'); }
     fokusTick();
   });
   fokusTick();
@@ -1757,7 +1803,7 @@
       ['Alle Sitzungen durchlesen', sitzungenOffen().length + ' offen', sym('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), () => { if (sitzungenOffen().length) kartenStart(); else toast('Keine offenen Sitzungen.', 'info'); }],
       ['Aktualisieren', 'Mac-Stand neu holen', sym('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>'), () => $('neu-laden').click()],
     ];
-    return [el('div', { class: 'kleinbuchstaben', text: 'Befehle' }), ...liste.map(([t, s, svg, tun]) => {
+    return [el('div', { class: 'zwischen', text: 'Befehle' }), ...liste.map(([t, s, svg, tun]) => {
       const sy = el('span', { class: 'befehl-sym' }); sy.innerHTML = svg;
       const b = el('button', { class: 'treffer-zeile befehl', type: 'button' }, [sy, el('span', null, [el('span', { text: t }), el('span', { class: 'sub', text: s })])]);
       b.addEventListener('click', () => { plusZu(); tun(); });
@@ -1777,9 +1823,9 @@
         return b;
       });
       if (!liste.length && !apps.length) return treffer.replaceChildren(leer('Nichts gefunden. Versuch ein kürzeres Wort.'));
-      treffer.replaceChildren(...(apps.length ? [el('div', { class: 'kleinbuchstaben', text: 'Apps' }), ...apps] : []), ...['Termine', 'Projekte', 'Ideen', 'Sitzungen'].flatMap((art) => {
+      treffer.replaceChildren(...(apps.length ? [el('div', { class: 'zwischen', text: 'Apps' }), ...apps] : []), ...['Termine', 'Projekte', 'Ideen', 'Sitzungen'].flatMap((art) => {
         const t = liste.filter((x) => x.art === art);
-        return t.length ? [el('div', { class: 'kleinbuchstaben', text: art + ' (' + t.length + ')' }), ...t.slice(0, 8).map((x) => {
+        return t.length ? [el('div', { class: 'zwischen', text: art + ' (' + t.length + ')' }), ...t.slice(0, 8).map((x) => {
           const b = el('button', { class: 'treffer-zeile', type: 'button' }, [el('span', { text: x.titel }), el('span', { class: 'sub', text: x.sub })]);
           b.addEventListener('click', () => springen(x));
           return b;
@@ -1797,7 +1843,7 @@
   (function ziehen() {
     let y0 = null, x0 = 0, laeuft = false;
     document.addEventListener('touchstart', (ev) => {
-      const gesperrt = $('app').hidden || window.scrollY > 0 || ev.touches.length > 1 || ev.target.closest('.blatt-hg, .karten-hg, .chat, textarea, .antwort');
+      const gesperrt = $('app').hidden || window.scrollY > 0 || ev.touches.length > 1 || ev.target.closest('.blatt-hg, .karten-hg, textarea, .antwort');
       y0 = gesperrt ? null : ev.touches[0].clientY; x0 = gesperrt ? 0 : ev.touches[0].clientX;
     }, { passive: true });
     document.addEventListener('touchend', async (ev) => {
@@ -1817,7 +1863,9 @@
     }, { passive: true });
   })();
 
+  window.JSzene.init($('szene'));
   window.JVorne.init({ el, toast, blatt: plusZeigen });
+  platzieren();
 
   // Start
   (async () => {

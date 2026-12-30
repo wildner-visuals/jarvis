@@ -1,3 +1,12 @@
+## 30.12.2026: Oberfläche neu, Thema „Abend“ (v116)
+- Lo-Fi-Zimmer statt HUD: selbst gezeichnete Fensterszene (`szene.js`), nur noch dunkel. Der Himmel folgt der Sonne, die Lampe brennt, solange der Mac antwortet, der Bildschirm leuchtet bei Arbeit, die Katze ist wach, wenn etwas auf Julius wartet. Warum: Julius fand das Alte verwirrend und nicht schön und mag den Lo-Fi-Stil.
+- Ab 1100 px ist „Heute“ ein einziges Fenster ohne Scrollen, mit Vollbild und wachem Bildschirm. Was nicht passt, wird als „und 3 weitere“ gezählt. Warum: Es soll dauerhaft offen bleiben.
+- Dauerbetrieb: im großen Fenster, nur sichtbar, alle 5 Minuten ein Auftrag `aktualisieren` mit `umfang: bots`. Liegt der letzte noch, kommt kein neuer dazu. Warum: Sonst stauen sich über Nacht über hundert Aufträge für den schlafenden Mac.
+- Handy: 4 Reiter (Heute, Kanäle, Apps, Mac). Termine, Ideen, Briefing, Projekte, Zahlen, Woche, Wächter, Tagesbot, Kontingent, Festplatte und Einstellungen liegen unter Mac bei „Mehr“. „Meine Apps“ steht am Handy unter Heute, am großen Bildschirm unter Apps.
+- Kanäle: Zahlen aus `kanal_dashboard`; fehlt der Schlüssel, nur der Plan aus `kanaele/data.json`.
+- Entfernt: heller Modus, HUD (liegt in `alt/`), Reaktor-Ringe, der schon ausgeschaltete Chat-Code.
+- Geprüft: Mac (headless Chrome, 390, 1100, 1440 und 1920 px, erfundene Daten, nachgebaute Datenbank). Offen: nicht am iPhone, nicht in Safari, nicht mit echten Daten; Vollbild und wacher Bildschirm nicht geprüft.
+
 ## 30.12.2026: Kanal-Dashboard neu gebaut
 - `kanaele/` ist jetzt eine eigene große Seite für Fernseher und Handy: 48 Stunden, 7 und 30 Tage, alle Kanäle als Kurven-Wand zum Aufklappen, beste Clips, Weg zur Monetarisierung (YouTube und TikTok), Programm mit freien Plätzen, Kampagnen, Zahlen-Check. Warum: Julius will nicht mehr in jedes Studio schauen.
 - Die ausführlichen Zahlen liegen nur in Supabase (`jarvis_daten`, Schlüssel `kanal_dashboard`, nur Pan liest), nicht im Repo. Warum: Das Repo ist öffentlich. Ohne Anmeldung zeigt die Seite keine Zahlen.

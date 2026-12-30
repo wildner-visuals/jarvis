@@ -5,7 +5,7 @@
   const css = document.createElement('style');
   css.textContent = 'body{padding-top:44px!important}' +
     '#jarvis-zurueck{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:2147483000;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;' +
-    'background:#060b16f2;color:#5fd4ff;border:1px solid #1f3050;font:600 15px -apple-system,system-ui,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}';
+    'background:#2e2745f2;color:#f5b971;border:1px solid #5a4d78;font:600 15px -apple-system,system-ui,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}';
   const a = document.createElement('a');
   a.id = 'jarvis-zurueck';
   a.href = '../../';

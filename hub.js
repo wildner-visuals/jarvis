@@ -494,7 +494,6 @@
     });
   }
   async function heuteLaden() {
-    $('heute-datum').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' });
     // Die Tabelle "eintraege" gibt es nur mit supabase-super-app.sql, die nie ausgeführt wurde: nicht mehr bei jedem Start anfragen
     if (!SUPER_APP_SQL) { dbFehlt = true; return heuteZeichnen(null); }
     try {
