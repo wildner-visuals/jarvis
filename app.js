@@ -309,11 +309,11 @@
     const B = 300, H = 64, x = (t) => ((t - von) / (Date.now() - von)) * B, y = (v) => H - (v / 100) * (H - 4) - 2;
     // Beim Zurücksetzen des Fensters springt der Wert nach oben: dort die Linie unterbrechen
     let d = '';
-    p.forEach((q, i) => { const v = p[i - 1]; d += (!v || q[1] > v[1] + 8 || q[0] - v[0] > 3600000 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1) + ' h0.1 '; });
-    const svg = '<svg viewBox="0 0 ' + B + ' ' + H + '" class="kv-linie" role="img" aria-label="Verlauf des 5-Stunden-Limits, 24 Stunden"><line x1="0" y1="' + y(15) + '" x2="' + B + '" y2="' + y(15) + '" class="kv-knapp"/><path d="' + d + '"/></svg>';
+    p.forEach((q, i) => { const v = p[i - 1]; d += (!v || q[1] > v[1] + 8 || q[0] - v[0] > 3600000 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(100 - q[1]).toFixed(1) + ' h0.1 '; });
+    const svg = '<svg viewBox="0 0 ' + B + ' ' + H + '" class="kv-linie" role="img" aria-label="Verlauf des 5-Stunden-Limits, 24 Stunden"><line x1="0" y1="' + y(85) + '" x2="' + B + '" y2="' + y(85) + '" class="kv-knapp"/><path d="' + d + '"/></svg>';
     const box = el('div', { class: 'kv' });
     box.innerHTML = svg;
-    box.append(el('div', { class: 'kv-fuss' }, [el('span', { text: '24 Std. zurück' }), el('span', { text: '5-Std.-Limit, Rest in %' }), el('span', { text: 'jetzt' })]));
+    box.append(el('div', { class: 'kv-fuss' }, [el('span', { text: '24 Std. zurück' }), el('span', { text: '5-Std.-Limit, verbraucht in %' }), el('span', { text: 'jetzt' })]));
     return box;
   }
 
@@ -338,12 +338,12 @@
         const p = P.prognose(f, ko.stand, new Date());
         const rest = p && p.art === 'neu' ? 100 : Math.max(0, 100 - f.verbraucht);
         const fuell = el('i', null);
-        fuell.style.width = rest + '%';
+        fuell.style.width = (100 - rest) + '%';
         const eng = !!p && (p.art === 'knapp' || p.art === 'leer');
-        stände.push((/woche/i.test(f.label) ? 'Wo. ' : /stunden/i.test(f.label) ? '5 Std. ' : f.label + ' ') + rest + ' %');
+        stände.push((/woche/i.test(f.label) ? 'Wo. ' : /stunden/i.test(f.label) ? '5 Std. ' : f.label + ' ') + (100 - rest) + ' %');
         if (eng && !knapp) knapp = p.art === 'leer' ? 'Aufgebraucht' : p.leer <= Date.now() ? 'Wohl leer' : 'Leer ' + wannText(p.leer).replace('heute ', '').replace(' Uhr', '');
         kk.append(el('div', { class: 'limit' + (p && (p.art === 'knapp' || p.art === 'leer') ? ' knapp' : '') }, [
-          el('div', { class: 'limit-kopf' }, [el('span', { text: f.label }), el('b', { text: rest + ' % übrig' })]),
+          el('div', { class: 'limit-kopf' }, [el('span', { text: f.label }), el('b', { text: (100 - rest) + ' % verbraucht' })]),
           el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [fuell]),
           el('div', { class: 'sub', text: prognoseText(p) })
         ]));
@@ -1318,7 +1318,7 @@
     teile.addEventListener('click', () => {
       const ko = w('kontingent'), f = ko && (ko.fenster || []).find((x) => /woche/i.test(x.label));
       const termine = termineHeute().length;
-      teilen('Meine Woche', ['Meine Woche', summe + ' Sitzungen abgehakt' + (runden ? ', ' + runden + ' Fokus-Runden' : '') + (serie > 1 ? ' (' + serie + ' Tage in Folge)' : ''), aufrufe ? 'YouTube: ' + zahl(aufrufe) + ' Aufrufe (letzte 7 Videos)' : '', f ? 'Claude-Wochenlimit: ' + Math.max(0, 100 - f.verbraucht) + ' % übrig' : '', ((w('ideen') || {}).anzahl) ? ((w('ideen') || {}).anzahl) + ' Ideen gesammelt' : '', termine ? termine + ' Termine heute' : ''].filter(Boolean).join('\n'));
+      teilen('Meine Woche', ['Meine Woche', summe + ' Sitzungen abgehakt' + (runden ? ', ' + runden + ' Fokus-Runden' : '') + (serie > 1 ? ' (' + serie + ' Tage in Folge)' : ''), aufrufe ? 'YouTube: ' + zahl(aufrufe) + ' Aufrufe (letzte 7 Videos)' : '', f ? 'Claude-Wochenlimit: ' + Math.round(f.verbraucht) + ' % verbraucht' : '', ((w('ideen') || {}).anzahl) ? ((w('ideen') || {}).anzahl) + ' Ideen gesammelt' : '', termine ? termine + ' Termine heute' : ''].filter(Boolean).join('\n'));
     });
     box.replaceChildren(balken, el('p', { class: 'leise klein', text: (Object.keys(o).length < 2 ? 'Gezählt wird ab heute auf diesem Handy. ' : '') + (runden ? runden + (runden === 1 ? ' Fokus-Runde' : ' Fokus-Runden') + ' (je 25 Min). ' : '') + (serie > 1 ? 'Serie: ' + serie + ' Tage in Folge mit mindestens einer abgehakten Sitzung.' : 'Jeder Tag mit mindestens einer abgehakten Sitzung zählt für die Serie.') }), teile);
   }
@@ -1751,8 +1751,8 @@
     box.replaceChildren(...ko.fenster.map((f) => {
       const p = P.prognose(f, ko.stand, new Date()), rest = p && p.art === 'neu' ? 100 : Math.max(0, Math.round(100 - f.verbraucht)), eng = (!!p && (p.art === 'knapp' || p.art === 'leer')) || rest < 15;
       const sub = !p ? '' : p.art === 'neu' ? 'Inzwischen zurückgesetzt' : p.art === 'knapp' ? ((p.leer <= Date.now() ? 'Wohl schon leer' : 'Leer ' + wannText(p.leer)) + ', neu ' + wannText(p.reset)).replace(/heute | Uhr/g, '') : (p.art === 'leer' ? 'Aufgebraucht, neu ' : 'Neu ') + wannText(p.reset);
-      const i = el('i', null); i.style.width = rest + '%';
-      return el('div', { class: 'meter' + (eng ? ' knapp' : '') }, [el('div', { class: 'meter-kopf' }, [el('span', { text: /woche/i.test(f.label) ? 'Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label }), el('b', { text: rest + ' %' }), el('span', { class: 'leise', text: 'übrig' })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i]), el('small', { text: sub })]);
+      const i = el('i', null); i.style.width = (100 - rest) + '%';
+      return el('div', { class: 'meter' + (eng ? ' knapp' : '') }, [el('div', { class: 'meter-kopf' }, [el('span', { text: /woche/i.test(f.label) ? 'Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label }), el('b', { text: (100 - rest) + ' %' }), el('span', { class: 'leise', text: 'verbraucht' })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i]), el('small', { text: sub })]);
     }));
     if (ko.stand && Date.now() / 1000 - ko.stand > 3600) box.append(el('small', { class: 'leise', text: 'Gemessen ' + vorText(ko.stand * 1000) }));
   }
@@ -1802,10 +1802,10 @@
     const ko = w('kontingent');
     const frei = ((ko && ko.fenster) || []).map((f) => {
       const p = P.prognose(f, ko.stand, new Date()), rest = p && p.art === 'neu' ? 100 : Math.max(0, Math.round(100 - f.verbraucht));
-      const i = el('i', null); i.style.width = rest + '%';
-      return el('div', { class: 'meter' + ((p && (p.art === 'knapp' || p.art === 'leer')) || rest < 15 ? ' knapp' : '') }, [el('p', null, [el('b', { text: rest + ' %' }), el('span', { text: /woche/i.test(f.label) ? 'diese Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i])]);
+      const i = el('i', null); i.style.width = (100 - rest) + '%';
+      return el('div', { class: 'meter' + ((p && (p.art === 'knapp' || p.art === 'leer')) || rest < 15 ? ' knapp' : '') }, [el('p', null, [el('b', { text: (100 - rest) + ' %' }), el('span', { text: /woche/i.test(f.label) ? 'diese Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i])]);
     });
-    handyFuellen('h-kontingent', [handyKopf('Frei bei Claude', 'kontingent'), frei.length ? el('div', { class: 'frei' }, frei) : leer('Noch keine Werte vom Mac.'),
+    handyFuellen('h-kontingent', [handyKopf('Verbraucht bei Claude', 'kontingent'), frei.length ? el('div', { class: 'frei' }, frei) : leer('Noch keine Werte vom Mac.'),
       ...(frei.length && ko.stand && Date.now() / 1000 - ko.stand > 3600 ? [el('small', { class: 'leise', text: 'Gemessen ' + vorText(ko.stand * 1000) })] : [])]);
     const j = new Date(), min = j.getHours() * 60 + j.getMinutes(), z = terminZahlen();
     const heute = (((w('termine') || {}).naechste) || []).filter((x) => typeof x !== 'string').map((x) => ({ x, z: P.terminZeit(x, j) })).filter((t) => t.z.tage === 0 && (t.z.min === null || t.z.min >= min))

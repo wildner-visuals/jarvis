@@ -1,3 +1,6 @@
+## 30.12.2026: Kontingent zeigt „verbraucht“ (v129)
+- Überall in Jarvis Verbrauch statt Rest, Balken füllen sich. Warum: Julius will sehen, was schon verbraucht ist. Geprüft in headless Chrome, nicht am iPhone.
+
 ## 30.12.2026: Heute am Handy umgebaut (v128)
 - Unter 1100 px: kleines Fensterbild, „Heute online“ (Zeitleiste aus `kanaele/data.json`), „Frei bei Claude“, je eine Zeile für Termine, Braucht dich, Vorschläge vom Tagesbot, Sitzungen, Mac; Knöpfe, Apps und „Seite anpassen“ darunter. „Braucht dich“ zeigt nur Fragen, wartende Sitzungen und rote Meldungen (höchstens 3). Großes Fenster unverändert. Warum: Julius war die Seite zu unübersichtlich und hat die Vorschau bestätigt.
 - Gelbe Wächter-Meldungen stehen am Handy nur noch unter Mac → Wächter.
