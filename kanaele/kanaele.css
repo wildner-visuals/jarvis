@@ -35,7 +35,7 @@ main{padding:0 0 5rem}main>section:not(.wand),.paar{padding:0 var(--rand);margin
 .reihe .abo{color:var(--leise);font-size:.8rem;white-space:nowrap}
 .reihe .wer span{min-width:0}
 .reihe .bild{align-self:stretch;position:relative}
-.reihe .bild svg{position:absolute;left:0;bottom:0;width:100%;height:155%;overflow:visible}
+.reihe .bild svg{position:absolute;left:0;bottom:0;width:100%;height:115%;overflow:visible}
 .reihe::after{content:"";position:absolute;left:var(--rand);right:var(--rand);bottom:0;height:1px;background:var(--linie)}
 .mehr>div{contain:paint}
 .reihe .wert{contain:layout;padding:0 0 .3rem .9rem;z-index:2;min-width:0}
