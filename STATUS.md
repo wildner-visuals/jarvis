@@ -1,3 +1,9 @@
+## 30.12.2026: Sitzungszahl und Titel richtig (v126)
+- Mac (`Jarvis-Cockpit/sitzungen.py`, alte Fassung in `alt/`): Titel, „archiviert“ und „wartet auf dich“ kommen jetzt aus dem Verzeichnis der Claude-Desktop-App. Archivierte, „✅“ und „Archivieren:“ zählen nicht mehr. Warum: 14 von 17 angezeigten Sitzungen waren schon archiviert, und jedes Fragezeichen galt als „wartet“.
+- App: unter einer wartenden Sitzung steht, worauf sie wartet; in den Details „In Claude öffnen“ (nur Sitzungen mit Remote Control). Warum: Julius will von Jarvis aus hinspringen.
+- Geprüft: Mac-Teil mit echten Daten, ohne hochzuladen; App in headless Chrome. Offen: Link am iPhone; Mac-Dienst neu starten, sonst rechnet der Minuten-Lauf noch alt.
+- Offen: Umbau Heute am Handy, Vorschau liegt Julius vor, wartet auf sein Ja.
+
 ## 30.12.2026: „Seite anpassen“ (v125)
 - Unten auf Heute und unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe, Zeilen bei „Braucht dich“, Karten an/aus und Reihenfolge, je Gerät. Ohne Auswahl wie vorher. Warum: Julius will die Seite stärker selbst einstellen. Geprüft in headless Chrome ohne Daten, nicht am iPhone.
 - Offen (Julius, 30.12.): Heute am Handy zu unübersichtlich, Sitzungen erschlagen; Zahl der Sitzungen passt nicht zu den am Handy offenen; großes Fenster am Rechner gemeinsam ansehen.

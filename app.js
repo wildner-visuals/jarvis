@@ -1418,6 +1418,8 @@
     return [
       el('div', { class: 'detail-kopf' }, [badge(s.status), el('span', { class: 'leise klein', text: standText(s) })]),
       el('h2', { class: 'detail-titel', id: 'detail-titel', text: s.titel || 'Sitzung' }),
+      // Nur Adressen der eigenen Claude-Sitzungen; am iPhone öffnet sich damit die Claude-App
+      String(s.url || '').startsWith('https://claude.ai/code/') ? el('a', { class: 'knopf in-claude', href: s.url, target: '_blank', rel: 'noopener', text: 'In Claude öffnen' }) : null,
       el('div', { class: 'antwort' }, antwortTeile(s.antwort || 'Noch keine Antwort von Claude.')),
       gekuerzt ? el('p', { class: 'leise klein', text: 'Gekürzt: die ersten ' + s.antwort.length + ' von ' + s.antwort_laenge + ' Zeichen. Den Rest findest du in der Desktop-App.' }) : null
     ];
@@ -1630,7 +1632,7 @@
     const weg = spaeterLesen(), verborgen = verborgeneLesen();
     const meld = (w('waechter') || []).filter((x) => x.stufe !== 'ok' && x.text && !TERMIN_MELDUNG.test(x.text) && !verborgen.includes(x.text))
       .map((x) => ({ id: 'waechter:' + x.text, titel: x.text, sub: 'Meldung vom Wächter', rot: x.stufe === 'bad' || x.stufe === 'fehler', ziel: 'waechter' }));
-    const sitz = sitzungenListe().filter((s) => s.status === 'wartet').map((s) => ({ id: 'sitzung:' + s.id, titel: s.titel || 'Sitzung', sub: 'Claude wartet auf dich', sitzung: s }));
+    const sitz = sitzungenListe().filter((s) => s.status === 'wartet').map((s) => ({ id: 'sitzung:' + s.id, titel: s.titel || 'Sitzung', sub: s.braucht || 'Claude wartet auf dich', sitzung: s }));
     const ents = ((w('tagesbot') || {}).entscheidungen || []).filter((e) => e.was).map((e) => ({ id: 'entscheidung:' + e.was, titel: e.was, sub: e.vorschlag || 'Deine Entscheidung', ziel: 'tagesbot' }));
     return [...meld.filter((x) => x.rot), ...sitz, ...ents, ...meld.filter((x) => !x.rot)].filter((x) => !weg.includes(x.id));
   }
