@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T12:08:44+01:00",
+  "stand": "2026-12-30T14:11:17+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -763,6 +763,14 @@
           "id": "qCoSeYptjZA"
         },
         {
+          "id": "AYM_L8p6m80",
+          "titel": "Was stört am Rand? Prüf die Ecken",
+          "datum": "2027-01-17",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Lichterglanz: mein Foto erwacht",
           "datum": "2027-01-17",
           "zeit": "12:00",
@@ -785,6 +793,14 @@
           "status": "geplant",
           "aufrufe": 0,
           "id": "c6-Uq42D31Y"
+        },
+        {
+          "id": "50vrjIsmcsc",
+          "titel": "Halb Haus, halb Himmel? Füll mit Muster",
+          "datum": "2027-01-16",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Leerer Waggon: mein Foto erwacht",
@@ -811,6 +827,14 @@
           "id": "bVNAnCIiz78"
         },
         {
+          "id": "e3e9ndyPsps",
+          "titel": "Nur Lichter? Gib dem Blick ein Ziel",
+          "datum": "2027-01-15",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Rote Beeren im Schnee: mein Foto erwacht",
           "datum": "2027-01-15",
           "zeit": "12:00",
@@ -833,6 +857,14 @@
           "status": "geplant",
           "aufrufe": 0,
           "id": "g4TnARf5ANo"
+        },
+        {
+          "id": "K3sJ8KLqFf0",
+          "titel": "Weißer Himmel? Zeig weniger davon",
+          "datum": "2027-01-14",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Rote Sitze am grauen Meer: mein Foto erwacht",
@@ -859,6 +891,14 @@
           "id": "Jq2tvmwbTUE"
         },
         {
+          "id": "hvaxRwOGmwA",
+          "titel": "Oben abgeschnitten? Geh ein Stück zurück",
+          "datum": "2027-01-13",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Reling in der Abendsonne: mein Foto erwacht",
           "datum": "2027-01-13",
           "zeit": "12:00",
@@ -881,6 +921,14 @@
           "status": "geplant",
           "aufrufe": 0,
           "id": "m3dcOHT6xCQ"
+        },
+        {
+          "id": "288fV415DXY",
+          "titel": "Wirkt dein Berg klein? Gib ihm Vergleich",
+          "datum": "2027-01-12",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Obstmarkt: mein Foto erwacht",
@@ -907,6 +955,14 @@
           "id": "0Sf_buLx70c"
         },
         {
+          "id": "Z5AgcEz93MQ",
+          "titel": "Flaches Foto? Zeig den Vordergrund",
+          "datum": "2027-01-11",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Strohdachhaus mit Palmen: mein Foto erwacht",
           "datum": "2027-01-11",
           "zeit": "12:00",
@@ -929,6 +985,14 @@
           "status": "geplant",
           "aufrufe": 0,
           "id": "fBIxPR3KAUA"
+        },
+        {
+          "id": "7vGteIqryQY",
+          "titel": "Motiv in der Mitte? Probier das Drittel",
+          "datum": "2027-01-10",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Treppe im roten Licht: mein Foto erwacht",
@@ -955,6 +1019,14 @@
           "id": "hrPuRIh59ks"
         },
         {
+          "id": "JUlIHgo6Ogk",
+          "titel": "Mehr Tiefe mit einem Rahmen im Bild",
+          "datum": "2027-01-09",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Rote Fenster: mein Foto erwacht",
           "datum": "2027-01-09",
           "zeit": "12:00",
@@ -977,6 +1049,14 @@
           "status": "geplant",
           "aufrufe": 0,
           "id": "dUltPt9QA6I"
+        },
+        {
+          "id": "1jylK1zEiF4",
+          "titel": "Diese Linie führt den Blick ins Bild",
+          "datum": "2027-01-08",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Brücken über den Fluss: mein Foto erwacht",
@@ -1003,6 +1083,14 @@
           "id": "GDw8CujnLDI"
         },
         {
+          "id": "THUdhn8pm4k",
+          "titel": "Motiv zu klein? Geh näher ran",
+          "datum": "2027-01-07",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Aussichtsturm am Morgen: mein Foto erwacht",
           "datum": "2027-01-07",
           "zeit": "12:00",
@@ -1025,6 +1113,14 @@
           "status": "geplant",
           "aufrufe": 0,
           "id": "5KAPg7NkDrg"
+        },
+        {
+          "id": "20zaKJDqO3s",
+          "titel": "Schiefes Meer? So wird dein Foto ruhig",
+          "datum": "2027-01-06",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Radfahrer am See: mein Foto erwacht",
@@ -1051,6 +1147,14 @@
           "id": "f4BlJvgKthI"
         },
         {
+          "id": "VIImv2vh4qE",
+          "titel": "Horizont in der Mitte? Gib dem Himmel Platz",
+          "datum": "2027-01-05",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "titel": "Leuchtturm unter Wolken: mein Foto erwacht",
           "datum": "2027-01-05",
           "zeit": "12:00",
@@ -1073,6 +1177,14 @@
           "status": "geplant",
           "aufrufe": 0,
           "id": "EIlKXOB6Iw4"
+        },
+        {
+          "id": "CcinIqz9DQ0",
+          "titel": "Wann dein Motiv doch in die Mitte gehört",
+          "datum": "2027-01-04",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
         },
         {
           "titel": "Fähre im Abendlicht: mein Foto erwacht",
@@ -1187,19 +1299,27 @@
           "id": "_xAzDWeorc8"
         },
         {
-          "titel": "Turm über der Spree: mein Foto erwacht",
+          "titel": "Turm über der Spree: bis Berlin leuchtet",
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "geplant",
           "aufrufe": 0,
-          "id": "96Cw6w9FcE0"
+          "id": "K7-bjKlmkJU"
+        },
+        {
+          "titel": "Berg im Nebel: warte auf den Mond",
+          "datum": "2026-12-30",
+          "zeit": "14:00",
+          "status": "oeffentlich",
+          "aufrufe": 3,
+          "id": "b4qUaOdmV7g"
         },
         {
           "titel": "Berg im Nebel: mein Foto erwacht",
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 2,
+          "aufrufe": 8,
           "id": "SzyChVnAgMc"
         },
         {
@@ -1207,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 576,
+          "aufrufe": 578,
           "id": "gyoTDV485i8"
         },
         {
@@ -1222,14 +1342,14 @@
           "datum": "2026-12-29",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 65
+          "aufrufe": 66
         },
         {
           "titel": "Palmenallee vor dem Pavillon im Sonnenlicht",
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 775,
+          "aufrufe": 886,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1237,7 +1357,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 44
+          "aufrufe": 45
         },
         {
           "titel": "Meeresbecken von oben: mein Foto erwacht",
@@ -1514,8 +1634,8 @@
           "titel": "Serbien: Studenten-Kandidat wird Präsident",
           "datum": "2026-12-30",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0,
+          "status": "oeffentlich",
+          "aufrufe": 462,
           "id": "aOsdDee1jJY"
         },
         {
@@ -1523,7 +1643,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 4,
+          "aufrufe": 5,
           "id": "ujowdUIgcjU"
         },
         {
@@ -1531,7 +1651,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 31
+          "aufrufe": 32
         },
         {
           "titel": "Die Zinsen essen zuerst (Karikatur)",
@@ -1560,7 +1680,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 253
+          "aufrufe": 254
         },
         {
           "id": "wF-JE9_3lg8",
@@ -1592,7 +1712,7 @@
           "datum": "2026-12-28",
           "zeit": "22:39",
           "status": "oeffentlich",
-          "aufrufe": 1003
+          "aufrufe": 1004
         },
         {
           "id": "rkHuulBbdbg",
@@ -1624,7 +1744,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 523
+          "aufrufe": 525
         },
         {
           "id": "n6ZFB1-hz4Y",
@@ -1811,7 +1931,7 @@
           "aufrufe": 114
         }
       ],
-      "abos": 3,
+      "abos": 4,
       "stunden28": 6.8
     },
     {
@@ -1921,8 +2041,8 @@
           "titel": "Wärmt Alkohol wirklich von innen?",
           "datum": "2026-12-30",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 15
         },
         {
           "id": "ycVuxoFeOF8",
@@ -1930,7 +2050,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 19
         },
         {
           "id": "yhwm_uR6NeE",
@@ -1946,7 +2066,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 46
+          "aufrufe": 48
         },
         {
           "id": "5_PxkjXuE1o",
@@ -1978,7 +2098,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 153
+          "aufrufe": 154
         },
         {
           "id": "xBVP-borHE0",
@@ -2218,15 +2338,15 @@
           "titel": "Patti Smith wird 80: Die Godmother of Punk hat noch viel vor",
           "datum": "2026-12-30",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 64
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 137,
+          "aufrufe": 156,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2248,7 +2368,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 158
+          "aufrufe": 163
         },
         {
           "id": "Vx0oPNAia58",
@@ -2256,7 +2376,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 320
+          "aufrufe": 323
         },
         {
           "id": "hKGXmzuTc0I",
@@ -2272,7 +2392,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 109
+          "aufrufe": 112
         },
         {
           "id": "INWe9pD3Oos",
@@ -2754,8 +2874,8 @@
           "titel": "Papaplatte jagt den seltensten Drachen in WoW",
           "datum": "2026-12-30",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 15
         },
         {
           "id": "PRNFvEcZmSs",
@@ -2763,7 +2883,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 8
         },
         {
           "id": "WC-zoR4Jl1U",
@@ -2771,7 +2891,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 432
+          "aufrufe": 459
         },
         {
           "id": "vptohcvhCSU",
@@ -2779,7 +2899,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 491
+          "aufrufe": 556
         },
         {
           "id": "fSeu-EjNyLk",
@@ -2811,7 +2931,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 613
+          "aufrufe": 623
         },
         {
           "id": "1jKynG_gjvs",
@@ -2851,7 +2971,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1444
+          "aufrufe": 1445
         },
         {
           "id": "2Yi_Jx7Zbss",
@@ -3876,8 +3996,8 @@
           "titel": "Shady Avenues, Slow Evening | Calm Lo-Fi to Breathe",
           "datum": "2026-12-30",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 90
         },
         {
           "id": "fYCIUnk16nA",
@@ -3885,7 +4005,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 8
+          "aufrufe": 80
         },
         {
           "id": "4FG8LoH76VE",
@@ -3933,7 +4053,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 111
+          "aufrufe": 112
         },
         {
           "id": "ZvwmBwAJVqw",
@@ -3941,7 +4061,7 @@
           "datum": "2026-12-28",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 62
         },
         {
           "id": "LNbdClpIA6I",
@@ -4632,7 +4752,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 8
+          "aufrufe": 122
         },
         {
           "id": "R-NmEvUbszI",
@@ -4664,7 +4784,7 @@
           "datum": "2026-12-29",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 737
+          "aufrufe": 738
         },
         {
           "id": "laktdIOMMy8",
@@ -5184,8 +5304,8 @@
           "titel": "Afraid to fall? Trust your wings 🐦",
           "datum": "2026-12-30",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0,
+          "status": "oeffentlich",
+          "aufrufe": 8,
           "id": "SmZ5e6XaiZ0"
         },
         {
@@ -5193,7 +5313,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 8,
+          "aufrufe": 10,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5217,7 +5337,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 206,
+          "aufrufe": 207,
           "id": "ull8xm4yWaU"
         },
         {
@@ -5242,7 +5362,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 47
+          "aufrufe": 48
         },
         {
           "titel": "Bad day? Put on your hat 🌧️",
@@ -5345,8 +5465,8 @@
           "titel": "Avengers knackt 1,5 Milliarden",
           "datum": "2026-12-30",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 76
         },
         {
           "id": "aWLpAADJRAc",
@@ -5354,7 +5474,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 445
+          "aufrufe": 446
         },
         {
           "id": "n93ZqK7Up4k",
@@ -5370,7 +5490,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 975
+          "aufrufe": 977
         }
       ],
       "abos": 0,
@@ -5475,8 +5595,8 @@
           "titel": "What Happens Inside Popcorn Before It Pops",
           "datum": "2026-12-30",
           "zeit": "14:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 31
         },
         {
           "id": "flfjP18Tp_E",
@@ -5484,7 +5604,7 @@
           "datum": "2026-12-30",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 802
+          "aufrufe": 1185
         },
         {
           "id": "uDIh2xtiZcw",
@@ -5508,7 +5628,7 @@
           "datum": "2026-12-29",
           "zeit": "09:30",
           "status": "oeffentlich",
-          "aufrufe": 1069
+          "aufrufe": 1070
         },
         {
           "id": "lnzS3D75eEw",
@@ -5519,7 +5639,7 @@
           "aufrufe": 1240
         }
       ],
-      "abos": 1,
+      "abos": 2,
       "stunden28": 0.0
     }
   ],
