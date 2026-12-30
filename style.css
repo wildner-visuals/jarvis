@@ -417,3 +417,11 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
   [data-bild="klein"] .fenster .szene { height: calc(140px + var(--oben) * .7); }
   [data-bild="aus"] .fenster .szene { height: calc(130px + var(--oben)); background: none; } [data-bild="aus"] .fenster .szene > svg, [data-bild="aus"] .szene::after { display: none; }
 }
+/* Haken „Erledigt“ an jeder Idee (30.12.2026) */
+.haken { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--leise); cursor: pointer; }
+.haken svg { box-sizing: content-box; width: 18px; height: 18px; padding: 5px; border: 1.5px solid var(--linie); border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.haken:active svg { color: var(--salbei); border-color: var(--salbei); }
+@media (hover: hover) { .haken:hover svg { color: var(--salbei); border-color: var(--salbei); } }
+.zeile .wert + .haken, .zeile > .haken { margin: -6px -8px -6px 0; }
+.eintrag.mit-haken, .fenster .eintrag.mit-haken { display: flex; align-items: center; gap: 8px; padding: 0; }
+.eintrag.mit-haken[hidden] { display: none; }

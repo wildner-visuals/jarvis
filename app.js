@@ -205,13 +205,15 @@
       if (!neuerTag()) { if (zeilen.length || !gezeichnet) allesZeichnen(); else zeichneJetzt(); }
       besuchPruefen();
       ideenNachsenden();
+      ideenPruefen();
       return { stand: stand, alt: alt, geaendert: geaendert, leer: !neuster };
     } catch (e) {
       if (e.message) meldung(e.message);
       return null;
     }
   }
-  const w = (key) => (daten[key] && daten[key].wert) || null;
+  // Abgehakte Ideen bleiben verborgen, bis der Mac sie aus den Daten genommen hat
+  const w = (key) => { const v = (daten[key] && daten[key].wert) || null; return v && key === 'ideen' ? ideenOhneErledigte(v) : v; };
   let vollGeladen = false, gezeichnet = false;
   function neusterStand() { return Object.values(daten).reduce((n, z) => (z.stand > n ? z.stand : n), ''); }
   const ALT_MS = 20 * 60 * 1000;
@@ -422,9 +424,83 @@
     neueste.forEach((x) => {
       const z = zeile([el('div', { text: x.titel || '' }), el('div', { class: 'sub', text: datumText((x.datum || '').split('-').reverse().join('.')) })]);
       ideeKopierbar(z, x);
+      if (x.id) z.append(ideeHaken(x));
       il.append(z);
     });
     if ((id.alle || []).length > 6) il.append(alleKnopf('ideen', id.alle.length, zeichneHeute));
+  }
+
+  /* Haken „Erledigt“: die Idee verschwindet sofort, der Mac überträgt sie in seine Ablage (nichts wird gelöscht).
+     Gemerkt wird je Idee-Nummer { auftrag, zeit, titel }, bis die Daten vom Mac sie nicht mehr enthalten. */
+  const IDEEN_WEG = 'jarvis.ideen.weg';
+  function ideenOhneErledigte(v) {
+    const weg = lesen(IDEEN_WEG, {});
+    if (!Object.keys(weg).length) return v;
+    const bleibt = (x) => !weg[x.id], neueste = (v.neueste || []).filter(bleibt);
+    if (!v.alle) return Object.assign({}, v, { neueste: neueste });
+    const alle = v.alle.filter(bleibt);
+    return Object.assign({}, v, { alle: alle, anzahl: (v.anzahl || v.alle.length) - (v.alle.length - alle.length), neueste: alle.slice(0, (v.neueste || []).length).map((x) => neueste.find((n) => n.id === x.id) || x) });
+  }
+  function ideeMerken(id, wert) {
+    const weg = lesen(IDEEN_WEG, {});
+    if (wert) weg[id] = wert; else delete weg[id];
+    merken(IDEEN_WEG, weg);
+    zeichneMeldungen(); zeichneJetzt();
+  }
+  function ideeWiederDa(id, titel) {
+    ideeMerken(id, null);
+    toast('Nicht abgehakt, „' + String(titel || 'die Idee').slice(0, 60) + '“ ist wieder da.', 'fehler');
+  }
+  function ideeHaken(x) {
+    const b = el('button', { type: 'button', class: 'haken', 'aria-label': 'Erledigt: ' + (x.titel || 'Idee'), title: 'Erledigt' });
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    b.addEventListener('pointerdown', (e) => e.stopPropagation());   // kein Kopieren beim langen Druck auf den Haken
+    b.addEventListener('click', () => ideeAbhaken(x));
+    return b;
+  }
+  function ideeAbhaken(x) {
+    const eintrag = { zeit: Date.now(), titel: x.titel || '' };
+    ideeMerken(x.id, eintrag);
+    const gesendet = auftragSenden('bots', { aktion: 'idee_erledigt', id: x.id, titel: String(x.titel || '').slice(0, 120) }).then((nr) => {
+      const jetzt = lesen(IDEEN_WEG, {})[x.id];
+      if (jetzt && jetzt.zeit === eintrag.zeit) { ideeMerken(x.id, Object.assign({ auftrag: nr }, eintrag)); ideeAbwarten(x.id, nr); }
+      return nr;
+    }, () => { if (lesen(IDEEN_WEG, {})[x.id]) ideeWiederDa(x.id, x.titel); return null; });
+    toast('Idee abgehakt.', 'ok', { text: 'Rückgängig', tun: () => ideeZurueck(x, gesendet) });
+  }
+  async function ideeAbwarten(id, nr) {
+    try {
+      const z = await auftragAbwarten(nr, 60), e = lesen(IDEEN_WEG, {})[id];
+      if (!z || !e || e.auftrag !== nr) return;   // Mac schläft, oder inzwischen rückgängig gemacht
+      if (z.status === 'fehler') ideeWiederDa(id, e.titel); else await datenLaden();
+    } catch (err) { /* abgemeldet oder kein Netz: beim nächsten Laden wird nachgesehen */ }
+  }
+  // Der Auftrag liegt in der Reihenfolge hinter dem Abhaken, ein schlafender Mac arbeitet also beide richtig ab
+  async function ideeZurueck(x, gesendet) {
+    ideeMerken(x.id, null);
+    if (!await gesendet) return;
+    try {
+      const z = await auftragAbwarten(await auftragSenden('bots', { aktion: 'idee_zurueck', id: x.id }), 60);
+      if (z && z.status === 'fehler') toast('Der Mac konnte die Idee nicht zurückholen. Sie liegt in „Erledigte Ideen“.', 'fehler');
+      else if (z) await datenLaden();
+    } catch (e) { toast('Rückgängig ist nicht angekommen. Die Idee liegt in „Erledigte Ideen“ auf dem Mac.', 'fehler'); }
+  }
+  let ideenPruefung = false;
+  async function ideenPruefen() {
+    if (ideenPruefung) return;
+    ideenPruefung = true;
+    try {
+      for (const [id, e] of Object.entries(lesen(IDEEN_WEG, {}))) {
+        if (!e.auftrag) { if (Date.now() - e.zeit > 60000) ideeWiederDa(id, e.titel); continue; }   // App ging beim Senden zu
+        const z = (await api('jarvis_auftraege?id=eq.' + e.auftrag + '&select=status'))[0];
+        if ((lesen(IDEEN_WEG, {})[id] || {}).auftrag !== e.auftrag) continue;
+        const v = daten.ideen && daten.ideen.wert, noch = !!v && (v.alle || v.neueste || []).some((x) => x.id === id);
+        if (z && z.status === 'fehler') ideeWiederDa(id, e.titel);
+        else if (!noch && (!z || z.status === 'fertig')) ideeMerken(id, null);
+        else if (!z && Date.now() - e.zeit > 7 * 864e5) ideeMerken(id, null);
+      }
+    } catch (err) { /* kein Netz: später */ }
+    finally { ideenPruefung = false; }
   }
 
   /* Lang drücken (etwa 0,6 Sekunden) kopiert Titel und Text der Idee, zum Einfügen in Claude Code */
@@ -1758,7 +1834,12 @@
   }
   function zeichneIdeenKurz() {
     const id = w('ideen') || {};
-    const zeilen = (id.neueste || []).slice(0, 4).map((x) => eintrag(x.titel || '', '', () => springen({ art: 'Ideen', titel: x.titel, ziel: 'ideen' })));
+    const zeilen = (id.neueste || []).slice(0, 4).map((x) => {
+      const b = eintrag(x.titel || '', '', () => springen({ art: 'Ideen', titel: x.titel, ziel: 'ideen' }));
+      if (!x.id) return b;
+      b.className = 'eintrag-innen';
+      return el('div', { class: 'eintrag mit-haken', 'data-id': x.id }, [b, ideeHaken(x)]);
+    });
     listeFuellen('ideen-kurzliste', zeilen.length ? zeilen : [el('p', { class: 'ruhig-satz', text: w('ideen') ? 'Noch keine Ideen. Oben auf „Idee“ tippen.' : 'Noch keine Ideen vom Mac.' })]);
   }
   /* Am Handy (unter 1100 px): Zeitleiste, freies Kontingent und je eine Zeile zum Antippen. Im großen Fenster unsichtbar. */

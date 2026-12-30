@@ -1,3 +1,9 @@
+## 30.12.2026: Ideen abhaken (v130)
+- Haken „Erledigt“ je Idee (Ideen-Ansicht und Kachel im großen Fenster) mit „Rückgängig“. Warum: Julius will schon gemachte Ideen aus der Liste haben.
+- Mac (`server.py`, `jarvis_sync.py`, alte Fassungen in `alt/`): der Abschnitt wandert aus `Ideen/Eingang *.md` nach `Ideen/alt/Erledigte Ideen.md`, nichts wird gelöscht. Jede Idee hat eine Nummer aus Datei, Titel und erster Zeile, damit gleiche Titel nicht verwechselt werden.
+- Offen: Mac-Dienst `de.julius.jarvis-sync` neu starten, vorher meldet er den Auftrag als Fehler und die Idee erscheint wieder.
+- Geprüft an Kopien der Eingangsdateien und in headless Chrome (390 und 1440 px, Aufträge abgefangen), nicht am iPhone.
+
 ## 30.12.2026: Kontingent zeigt „verbraucht“ (v129)
 - Überall in Jarvis Verbrauch statt Rest, Balken füllen sich. Warum: Julius will sehen, was schon verbraucht ist. Geprüft in headless Chrome, nicht am iPhone.
 
