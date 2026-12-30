@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T20:14:12+01:00",
+  "stand": "2026-12-30T20:34:50+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1295,7 +1295,7 @@
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 126,
+          "aufrufe": 152,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 284,
+          "aufrufe": 300,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1311,7 +1311,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 29,
+          "aufrufe": 30,
           "id": "b4qUaOdmV7g"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 597,
+          "aufrufe": 592,
           "id": "gyoTDV485i8"
         },
         {
@@ -1583,6 +1583,14 @@
           "aufrufe": 0
         },
         {
+          "id": "TloAFZk4gNw",
+          "titel": "Voll getankt ins neue Jahr? Der Rabatt ist weg (Karikatur)",
+          "datum": "2026-12-31",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "yyTKy_leWSU",
           "titel": "1600: Diese Firma bekam später eine eigene Armee",
           "datum": "2026-12-31",
@@ -1611,7 +1619,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 566,
+          "aufrufe": 760,
           "id": "cBm_Stf2bFo"
         },
         {
@@ -1627,7 +1635,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 272,
+          "aufrufe": 290,
           "id": "4skPKiVTcDk"
         },
         {
@@ -1658,7 +1666,7 @@
           "datum": "2026-12-29",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 179
+          "aufrufe": 181
         },
         {
           "titel": "36 Jahre Krieg: Als Guatemala 1996 Frieden schloss",
@@ -1744,7 +1752,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 528
+          "aufrufe": 527
         },
         {
           "id": "n6ZFB1-hz4Y",
@@ -1949,6 +1957,78 @@
           "aufrufe": 0
         },
         {
+          "id": "hMsooDMSrvs",
+          "titel": "Hat ein Goldfisch wirklich nur drei Sekunden Gedächtnis?",
+          "datum": "2027-01-04",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "JkRI146L2k0",
+          "titel": "Ratespiel: Woher weiß der Schneehase, wann er weiß wird?",
+          "datum": "2027-01-04",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "rVa2S7XyAwo",
+          "titel": "Warum friert ein See von oben zu?",
+          "datum": "2027-01-03",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "EvKeE-bIfoI",
+          "titel": "Motor im Stand warmlaufen lassen: gut oder schlecht?",
+          "datum": "2027-01-03",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "LIJhiJ3XL-0",
+          "titel": "Ratespiel: Warum bleibt die Tanne im Winter grün?",
+          "datum": "2027-01-03",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "xdmmleCLSFg",
+          "titel": "Warum haben Schneeflocken sechs Ecken?",
+          "datum": "2027-01-03",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "Dc6LaFT9E8M",
+          "titel": "Erfrorene Finger mit Schnee abreiben? Bitte nicht",
+          "datum": "2027-01-02",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "9TgUE4ejzPY",
+          "titel": "Warum zitterst du, wenn dir kalt ist?",
+          "datum": "2027-01-02",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "H1jUG_W2gKI",
+          "titel": "Ratespiel: Warum hat der Februar nur 28 Tage?",
+          "datum": "2027-01-02",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "x1Fvb-XgTNY",
           "titel": "Machen Karotten wirklich bessere Augen?",
           "datum": "2027-01-02",
@@ -2058,7 +2138,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 66
+          "aufrufe": 69
         },
         {
           "id": "7FG_1v4zE1Q",
@@ -2331,7 +2411,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 350
+          "aufrufe": 372
         },
         {
           "id": "EcYdWrZQafU",
@@ -2835,7 +2915,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 157
+          "aufrufe": 187
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -2851,7 +2931,7 @@
           "datum": "2026-12-30",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 1
         },
         {
           "id": "MPqb6Crx1x4",
@@ -2859,7 +2939,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 202
+          "aufrufe": 232
         },
         {
           "id": "qsuVy_reGMM",
@@ -2867,7 +2947,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 269
+          "aufrufe": 284
         },
         {
           "id": "Gj16CxjqO6U",
@@ -2891,7 +2971,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 524
+          "aufrufe": 514
         },
         {
           "id": "vptohcvhCSU",
@@ -2915,7 +2995,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1320
+          "aufrufe": 1324
         },
         {
           "id": "XGgAoir2Vp0",
@@ -4728,7 +4808,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 97
+          "aufrufe": 127
         },
         {
           "id": "Dct61OXMkY0",
@@ -4736,7 +4816,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 687
+          "aufrufe": 804
         },
         {
           "id": "T8w0TaAbHQw",
@@ -4752,7 +4832,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 227
+          "aufrufe": 238
         },
         {
           "id": "R-NmEvUbszI",
@@ -4792,7 +4872,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 476
+          "aufrufe": 479
         },
         {
           "id": "Dk4_eJzP4no",
@@ -5297,7 +5377,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 0,
+          "aufrufe": 1,
           "id": "dYBxXMzg7Ow"
         },
         {
@@ -5321,7 +5401,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 12,
+          "aufrufe": 13,
           "id": "w2b5kFrmLcw"
         },
         {
@@ -5450,7 +5530,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 108
+          "aufrufe": 144
         },
         {
           "id": "sI9RefCGRNA",
@@ -5458,7 +5538,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 568
+          "aufrufe": 656
         },
         {
           "id": "k9Mv2815PgA",
@@ -5474,7 +5554,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 435
+          "aufrufe": 446
         },
         {
           "id": "n93ZqK7Up4k",
@@ -5588,7 +5668,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 53
+          "aufrufe": 101
         },
         {
           "id": "T0FpPN_mco4",
