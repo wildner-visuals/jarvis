@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30T16:12:05+01:00",
+  "stand": "2026-12-30T17:33:59+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 2,
+          "aufrufe": 64,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 585,
+          "aufrufe": 592,
           "id": "gyoTDV485i8"
         },
         {
@@ -1349,7 +1349,7 @@
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 888,
+          "aufrufe": 884,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1618,7 +1618,7 @@
           "titel": "PlayStation-Daten für KI: Wo ist der Aus-Schalter? (Karikatur)",
           "datum": "2026-12-30",
           "zeit": "17:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0,
           "id": "VPVdcP69ulM"
         },
@@ -1627,7 +1627,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 18,
+          "aufrufe": 148,
           "id": "4skPKiVTcDk"
         },
         {
@@ -1635,7 +1635,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 749,
+          "aufrufe": 982,
           "id": "aOsdDee1jJY"
         },
         {
@@ -1728,7 +1728,7 @@
           "datum": "2026-12-28",
           "zeit": "20:50",
           "status": "oeffentlich",
-          "aufrufe": 1052
+          "aufrufe": 1053
         },
         {
           "id": "uF6Hy2p_AZ0",
@@ -1744,7 +1744,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 525
+          "aufrufe": 526
         },
         {
           "id": "n6ZFB1-hz4Y",
@@ -2034,7 +2034,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 1
         },
         {
           "id": "lbMoawEGe64",
@@ -2042,7 +2042,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 25
+          "aufrufe": 28
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2066,7 +2066,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 50
+          "aufrufe": 49
         },
         {
           "id": "5_PxkjXuE1o",
@@ -2098,7 +2098,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 154
+          "aufrufe": 157
         },
         {
           "id": "xBVP-borHE0",
@@ -2331,7 +2331,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 23
+          "aufrufe": 231
         },
         {
           "id": "EcYdWrZQafU",
@@ -2339,14 +2339,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 167
+          "aufrufe": 197
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 156,
+          "aufrufe": 194,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2376,7 +2376,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 329
+          "aufrufe": 330
         },
         {
           "id": "hKGXmzuTc0I",
@@ -2384,7 +2384,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 174
+          "aufrufe": 175
         },
         {
           "id": "RAjD2zvyjE4",
@@ -2867,7 +2867,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 4
+          "aufrufe": 134
         },
         {
           "id": "Gj16CxjqO6U",
@@ -2875,7 +2875,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 255
+          "aufrufe": 281
         },
         {
           "id": "PRNFvEcZmSs",
@@ -2883,7 +2883,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 8
+          "aufrufe": 12
         },
         {
           "id": "WC-zoR4Jl1U",
@@ -2891,7 +2891,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 459
+          "aufrufe": 485
         },
         {
           "id": "vptohcvhCSU",
@@ -2915,7 +2915,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1306
+          "aufrufe": 1318
         },
         {
           "id": "XGgAoir2Vp0",
@@ -2923,7 +2923,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1446
+          "aufrufe": 1447
         },
         {
           "id": "HEaYqLxgnt8",
@@ -2931,7 +2931,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 619
+          "aufrufe": 624
         },
         {
           "id": "1jKynG_gjvs",
@@ -2947,7 +2947,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 948
+          "aufrufe": 949
         },
         {
           "id": "q75EixWwZws",
@@ -3997,7 +3997,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 90
+          "aufrufe": 94
         },
         {
           "id": "fYCIUnk16nA",
@@ -4013,7 +4013,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 42
+          "aufrufe": 41
         },
         {
           "id": "UgjfA9_jASE",
@@ -4045,7 +4045,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 94
+          "aufrufe": 95
         },
         {
           "id": "rsFCt0NqoPM",
@@ -4053,7 +4053,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 113
+          "aufrufe": 114
         },
         {
           "id": "ZvwmBwAJVqw",
@@ -4367,7 +4367,7 @@
       "kurz": "Blocks",
       "farbe": "#E5533D",
       "id": "UC__QQpgW3yy6zxv9ngoXKWw",
-      "abos": 1,
+      "abos": 2,
       "stunden28": 1.9,
       "videos": [
         {
@@ -4735,8 +4735,8 @@
           "titel": "Diese Hand ist größer als du | Riese unterm Rasen",
           "datum": "2026-12-30",
           "zeit": "17:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 192
         },
         {
           "id": "T8w0TaAbHQw",
@@ -4744,7 +4744,7 @@
           "datum": "2026-12-30",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 719
+          "aufrufe": 760
         },
         {
           "id": "suYemDvWDyY",
@@ -4768,7 +4768,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 344
+          "aufrufe": 357
         },
         {
           "id": "F1DJee46IZs",
@@ -4776,7 +4776,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 924
+          "aufrufe": 927
         },
         {
           "id": "inW6DXuQx0o",
@@ -4792,7 +4792,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 464
+          "aufrufe": 463
         },
         {
           "id": "Dk4_eJzP4no",
@@ -4816,7 +4816,7 @@
           "datum": "2026-12-28",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 146
+          "aufrufe": 147
         },
         {
           "id": "hgE6o1MyYD0",
@@ -5305,7 +5305,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 8,
+          "aufrufe": 65,
           "id": "SmZ5e6XaiZ0"
         },
         {
@@ -5457,8 +5457,8 @@
           "titel": "Jumanji startet mit 114 Millionen",
           "datum": "2026-12-30",
           "zeit": "17:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 84
         },
         {
           "id": "k9Mv2815PgA",
@@ -5490,7 +5490,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 977
+          "aufrufe": 978
         }
       ],
       "abos": 0,
@@ -5596,7 +5596,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 489
+          "aufrufe": 800
         },
         {
           "id": "flfjP18Tp_E",
@@ -5636,7 +5636,7 @@
           "datum": "2026-12-29",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1240
+          "aufrufe": 1239
         }
       ],
       "abos": 2,
