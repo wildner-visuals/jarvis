@@ -259,6 +259,8 @@
     return { hoehe, vormittag: winkel < 0 };
   }
   function himmel(d) {
+    const fest = window.JAnpassen && window.JAnpassen.himmel();
+    if (fest) return fest;
     const s = sonne(d);
     return s.hoehe < -9 ? 'nacht' : s.hoehe < -2 ? 'daemmerung' : s.hoehe < 7 ? (s.vormittag ? 'morgen' : 'abend') : 'tag';
   }

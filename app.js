@@ -84,12 +84,14 @@
     ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
-    ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps. „Karten auswählen“ stellt ein, was du siehst.'],
+    ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps.'],
+    ['Seite anpassen:', 'unten auf Heute oder unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten. Gilt nur für dieses Gerät.'],
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-30-abend';
+  const NEWS_ID = '2026-12-30-anpassen';
   const NEWS = [
+    ['Seite anpassen:', 'unten auf Heute oder unter Mac stellst du Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten selbst ein.'],
     ['Neuer Look:', 'ein warmes Lo-Fi-Zimmer mit Fenster, Lampe und Katze. Was darin leuchtet, zeigt den echten Stand vom Mac.'],
     ['Ein Fenster für den großen Bildschirm:', 'alles Wichtige ohne Aufklappen, mit Vollbild und frischen Daten jede Minute.'],
     ['Vier Reiter am Handy:', 'Heute, Kanäle, Apps und Mac. Selteneres liegt oben unter Mac.'],
@@ -1698,7 +1700,7 @@
     $('t-braucht').classList.toggle('ruht', !n);
     const teile = [z.ueber ? z.ueber + ' überfällig' : '', z.heute ? z.heute + ' heute fällig' : ''].filter(Boolean);
     const fuss = teile.length ? el('button', { type: 'button', class: 'fuss', 'data-ziel': 'termine' }, [el('span', { text: teile.join(', ') }), el('span', { class: 'pfeil', 'aria-hidden': 'true', text: '›' })]) : null;
-    const neu = listeFuellen('braucht', zeilen, fuss, 4);
+    const neu = listeFuellen('braucht', zeilen, fuss, window.JAnpassen.zeilen());
     if (neu && brauchtOffen) brauchtBlatt();
     return n;
   }
@@ -2043,6 +2045,7 @@
 
   window.JSzene.init($('szene'));
   window.JVorne.init({ el, toast, blatt: plusZeigen });
+  window.JAnpassen.init({ el, toast, blatt: plusZeigen, neu: zeichneJetzt, apps: () => window.JVorne.einstellen() });
   platzieren();
 
   // Start

@@ -384,3 +384,15 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 @media (min-width: 1900px) { body:not([data-ansicht="heute"]) #app { max-width: 1475px; } body:not([data-ansicht="heute"]) .kopf, .ansicht:not(.fenster), .blatt, .karten-hg > * { zoom: 1.25; } .horizont { height: 300px; } }
 @media (min-width: 2400px) { body:not([data-ansicht="heute"]) #app { max-width: 1770px; } body:not([data-ansicht="heute"]) .kopf, .ansicht:not(.fenster), .blatt, .karten-hg > * { zoom: 1.5; } .horizont { height: 380px; } }
 @media (min-width: 1100px) and (max-width: 1300px) { .kamera, .fenster .kanal-plus { display: none; } .fenster .meter-kopf b { font-size: 1.35em; } }
+/* ---------- 11 Seite anpassen ---------- */
+.anp-aus { display: none !important; }
+.anp-zeile { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--linie); } .anp-zeile label { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 48px; } .anp-zeile .chip { min-width: 44px; }
+@media (max-width: 1099px) {
+  .spalten .spalte { display: contents; }
+  #t-kanaele:not(.anp-dazu) { display: none; }
+  #t-ideen.anp-dazu { display: block; }
+  [data-schrift="gross"] :is(.spalten, .werkzeug, .meine-apps) { zoom: 1.12; }
+  [data-bild="klein"] .fenster .szene { height: calc(200px + var(--oben) * .7); }
+  [data-bild="aus"] .fenster .szene { height: calc(150px + var(--oben)); background: none; } [data-bild="aus"] .fenster .szene > svg, [data-bild="aus"] .szene::after { display: none; }
+  [data-bild="aus"] .werkzeug { margin-top: 0; }
+}

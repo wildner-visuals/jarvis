@@ -1,3 +1,7 @@
+## 30.12.2026: „Seite anpassen“ (v125)
+- Unten auf Heute und unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe, Zeilen bei „Braucht dich“, Karten an/aus und Reihenfolge, je Gerät. Ohne Auswahl wie vorher. Warum: Julius will die Seite stärker selbst einstellen. Geprüft in headless Chrome ohne Daten, nicht am iPhone.
+- Offen (Julius, 30.12.): Heute am Handy zu unübersichtlich, Sitzungen erschlagen; Zahl der Sitzungen passt nicht zu den am Handy offenen; großes Fenster am Rechner gemeinsam ansehen.
+
 ## 30.12.2026: Kachel „Lokale KI“ (v124)
 - Seite `lokal/` führt zum Studio auf dem Mac, nur über das private Tailscale-Netz; die Adresse wird je Gerät gespeichert, nicht im Repo. Warum: Julius will die lokale KI vom Handy bedienen, das Repo ist öffentlich. Vom Handy noch nicht geprüft (Tailscale war aus).
 

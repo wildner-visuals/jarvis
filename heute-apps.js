@@ -899,10 +899,9 @@
   window.JVorne = {
     init(hilfen) {
       H = hilfen;
-      $('anpassen-knopf').addEventListener('click', () => { einstellen(); $('plus-zu').focus(); });
       // Geändert in einem anderen Tab (App offen nebenan)
       window.addEventListener('storage', () => { if (!$('app').hidden) zeichnen(); });
     },
-    laden, zeichnen
+    laden, zeichnen, einstellen: () => einstellen()
   };
 })();
