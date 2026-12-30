@@ -1,3 +1,9 @@
+## 30.12.2026: Zu sichten (v131)
+- Neuer Bereich „Zu sichten“ (unter Mac und bei „Braucht dich“), zuerst nur Fotos für „Foto erwacht“: Kartenstapel, rechts Ja, links Nein, Zurück, Wunsch je Foto, Übersicht, „Urteil abschicken“. Warum: Julius will sichten, ohne eine Claude-Sitzung zu öffnen.
+- Daten: `jarvis_daten` (Schlüssel `sichten` und `sichten_bild_<Nr>`, kein neues SQL); Mac-Seite `Jarvis-Cockpit/sichten.py`, Urteil kommt als Auftrag `bots` / `sichten_urteil` und landet in `Videos/Foto erwacht/Fotopool.md`.
+- Offen: Mac-Dienst `de.julius.jarvis-sync` neu starten, vorher meldet er das Urteil als Fehler (die App behält die Auswahl). Noch nie ein echter Stapel: erster am 05.01.2027.
+- Geprüft mit Beispieldaten und nachgebauter Datenbank im Handyformat, nicht am iPhone.
+
 ## 30.12.2026: Ideen abhaken (v130)
 - Haken „Erledigt“ je Idee (Ideen-Ansicht und Kachel im großen Fenster) mit „Rückgängig“. Warum: Julius will schon gemachte Ideen aus der Liste haben.
 - Mac (`server.py`, `jarvis_sync.py`, alte Fassungen in `alt/`): der Abschnitt wandert aus `Ideen/Eingang *.md` nach `Ideen/alt/Erledigte Ideen.md`, nichts wird gelöscht. Jede Idee hat eine Nummer aus Datei, Titel und erster Zeile, damit gleiche Titel nicht verwechselt werden.

@@ -425,3 +425,26 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 .zeile .wert + .haken, .zeile > .haken { margin: -6px -8px -6px 0; }
 .eintrag.mit-haken, .fenster .eintrag.mit-haken { display: flex; align-items: center; gap: 8px; padding: 0; }
 .eintrag.mit-haken[hidden] { display: none; }
+
+/* ---------- Zu sichten (30. Dezember 2026) ---------- */
+#sicht { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 0 auto; }
+.sicht-kopf { display: flex; justify-content: space-between; gap: 12px; color: var(--leise); font-variant-numeric: tabular-nums; }
+.sicht-balken { height: 6px; border-radius: 9px; background: var(--flaeche); overflow: hidden; }
+.sicht-balken i { display: block; height: 100%; background: var(--lampe); }
+.sicht-stapel { position: relative; height: max(300px, calc(100svh - 355px - var(--oben))); }
+.sicht-karte { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; background: var(--tief); border: 1px solid var(--linie); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .28s var(--weich), opacity .28s; cursor: grab; }
+.sicht-karte img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sicht-karte.hinten { transform: scale(.95) translateY(10px); opacity: .6; }
+.sicht-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(12, 17, 22, .92)); }
+.sicht-info b { display: block; font-size: 17px; } .sicht-info span { color: var(--leise); font-size: 14px; }
+.stempel { position: absolute; z-index: 1; top: 18px; padding: 4px 16px; border: 3px solid; border-radius: var(--r-innen); background: rgba(12, 17, 22, .65); font-weight: 700; font-size: 26px; opacity: 0; }
+.stempel.ja { left: 16px; color: var(--salbei); transform: rotate(-10deg); } .stempel.nein { right: 16px; color: var(--rost); transform: rotate(10deg); }
+.sicht-wunsch { width: 100%; height: 48px; resize: none; border: 1px solid var(--linie); border-radius: var(--r-innen); background: var(--tief); color: var(--text); font: inherit; padding: 11px 14px; }
+.sicht-knoepfe { display: grid; grid-template-columns: 1fr 72px 1fr; gap: 10px; }
+.sicht-knoepfe .knopf { min-height: 56px; padding: 8px; } .sicht-knoepfe .ja { color: var(--salbei); } .sicht-knoepfe .nein { color: var(--rost); }
+.sicht-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sicht-raster button { display: grid; gap: 2px; padding: 0 0 4px; border: 3px solid var(--salbei); border-radius: var(--r-innen); background: var(--tief); color: var(--text); overflow: hidden; font-size: 13px; font-weight: 700; }
+.sicht-raster button.aus { border-color: var(--rost); } .sicht-raster button.aus img { opacity: .4; }
+.sicht-raster img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.sicht-wuensche { margin: 0; padding-left: 20px; }
+@media (prefers-reduced-motion: reduce) { .sicht-karte { transition: opacity .2s; } }

@@ -83,14 +83,16 @@
     ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Jede Minute holt der Mac frische Daten, alle 2 Stunden auch die Zahlen. Kostet kein Kontingent, und der Bildschirm bleibt an.'],
     ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
+    ['Zu sichten:', 'Fotos mit Ja oder Nein durchwischen. Erst „Urteil abschicken“ zählt, ohne Urteil ist nichts freigegeben. Liegt unter Mac.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
     ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps.'],
     ['Seite anpassen:', 'unten auf Heute oder unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten. Gilt nur für dieses Gerät.'],
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-30-anpassen';
+  const NEWS_ID = '2026-12-30-sichten';
   const NEWS = [
+    ['Zu sichten:', 'Fotos für „Foto erwacht“ wischst du jetzt hier durch, rechts Ja, links Nein. Unter Mac oder oben bei „Braucht dich“.'],
     ['Seite anpassen:', 'unten auf Heute oder unter Mac stellst du Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten selbst ein.'],
     ['Neuer Look:', 'ein warmes Lo-Fi-Zimmer mit Fenster, Lampe und Katze. Was darin leuchtet, zeigt den echten Stand vom Mac.'],
     ['Ein Fenster für den großen Bildschirm:', 'alles Wichtige ohne Aufklappen, mit Vollbild und frischen Daten jede Minute.'],
@@ -190,7 +192,7 @@
   async function datenLaden() {
     try {
       // Nach dem ersten Laden nur holen, was der Mac seitdem neu geschickt hat
-      const zeilen = await api('jarvis_daten?select=key,wert,stand' + (vollGeladen ? '&stand=gt.' + encodeURIComponent(letzterStand) : ''));
+      const zeilen = await api('jarvis_daten?select=key,wert,stand&key=not.like.sichten_bild_*' + (vollGeladen ? '&stand=gt.' + encodeURIComponent(letzterStand) : ''));
       if (!sitzungLesen()) return null;   // inzwischen abgemeldet: nichts mehr auf dem Gerät ablegen
       if (!vollGeladen) daten = {};
       vollGeladen = zeilen.length > 0 || vollGeladen;
@@ -255,7 +257,7 @@
   function allesZeichnen() {
     gezeichnet = true;
     gezeichnetTag = new Date().toDateString();
-    zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneJetzt();
+    zeichneHeute(); zeichneTermine(); zeichneZahlen(); zeichneProjekte(); zeichnePlatte(); zeichneBots(); zeichneSichten(); zeichneJetzt();
   }
   // Neuer Tag: auch ohne Netz und ohne neue Daten alles neu rechnen (heute, morgen, Woche)
   function neuerTag() {
@@ -292,6 +294,11 @@
   }
 
   /* ---------- Ansichten ---------- */
+  function zeichneSichten() {
+    window.JSichten.setze(w('sichten'));
+    const n = window.JSichten.offen();
+    kurz('sichten', n ? n + ' Fotos warten' : 'Nichts zu sichten', n ? String(n) : '', n ? 'warn' : '');
+  }
   /* Kurzstand einer Zeile unter „Mac“: eine Zeile Text und optional eine Zahl; art = gut | warn | schlecht */
   function kurz(name, text, zahlText, art) {
     $(name + '-kurz').textContent = text;
@@ -849,6 +856,7 @@
     sessionStorage.setItem('jarvis.tab', name);
     window.scrollTo(0, haupt ? reiterStelle[name] || 0 : 0);
     if (name === 'einstellungen') window.JHub.einstellungen();
+    if (name === 'sichten') window.JSichten.zeichne();
     if (name === 'start' && gross.matches && vorher) window.JVorne.laden();   // hier liegen die Karten der eigenen Apps, sonst stünde ein Stand vom Öffnen da
     if (name === 'heute' && admin && vorher) minutenTaktHeute();
     einpassen(); wachPruefen();
@@ -944,6 +952,7 @@
   ['einstellungen-knopf', 'mac-einstellungen'].forEach((id) => $(id).addEventListener('click', () => tab('einstellungen')));
   $('konten-knopf').addEventListener('click', () => { tab('einstellungen'); $('konten-karte').open = true; $('konten-karte').scrollIntoView(); });
   window.JHub.init({ api, konto, el, toast, blatt });
+  window.JSichten.init({ api, el, toast, senden: auftragSenden, neu: () => { zeichneSichten(); zeichneJetzt(); } });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
   /* Aufträge an den Mac: Stand wird abgefragt, bis der Mac fertig meldet */
@@ -1712,7 +1721,8 @@
       .map((x) => ({ id: 'waechter:' + x.text, titel: x.text, sub: 'Meldung vom Wächter', rot: x.stufe === 'bad' || x.stufe === 'fehler', ziel: 'waechter' }));
     const sitz = sitzungenListe().filter((s) => s.status === 'wartet').map((s) => ({ id: 'sitzung:' + s.id, titel: s.titel || 'Sitzung', sub: s.braucht || 'Claude wartet auf dich', sitzung: s }));
     const ents = (handy ? [] : (w('tagesbot') || {}).entscheidungen || []).filter((e) => e.was).map((e) => ({ id: 'entscheidung:' + e.was, titel: e.was, sub: e.vorschlag || 'Deine Entscheidung', ziel: 'tagesbot' }));
-    return [...meld.filter((x) => x.rot), ...sitz, ...ents, ...meld.filter((x) => !x.rot)].filter((x) => !weg.includes(x.id));
+    const n = window.JSichten.offen(), sicht = n ? [{ id: 'sichten:' + (w('sichten') || {}).stapel, titel: n + ' Fotos zu sichten', sub: 'Foto erwacht, wischen: Ja oder Nein', ziel: 'sichten' }] : [];
+    return [...meld.filter((x) => x.rot), ...sicht, ...sitz, ...ents, ...meld.filter((x) => !x.rot)].filter((x) => !weg.includes(x.id));
   }
   function spaeter(x) {
     merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: [...spaeterLesen(), x.id] });
@@ -2174,7 +2184,7 @@
   (function ziehen() {
     let y0 = null, x0 = 0, laeuft = false;
     document.addEventListener('touchstart', (ev) => {
-      const gesperrt = $('app').hidden || window.scrollY > 0 || ev.touches.length > 1 || ev.target.closest('.blatt-hg, .karten-hg, textarea, .antwort');
+      const gesperrt = $('app').hidden || window.scrollY > 0 || ev.touches.length > 1 || ev.target.closest('.blatt-hg, .karten-hg, textarea, .antwort, .sicht-stapel');
       y0 = gesperrt ? null : ev.touches[0].clientY; x0 = gesperrt ? 0 : ev.touches[0].clientX;
     }, { passive: true });
     document.addEventListener('touchend', async (ev) => {

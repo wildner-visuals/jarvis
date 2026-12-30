@@ -150,6 +150,7 @@
         <div class="mac-spalte">
           <section class="m1" aria-label="Seiten">
             <div class="liste mac-kacheln">
+            <button type="button" class="reihe" data-ziel="sichten"><span class="reihe-text"><b>Zu sichten</b><small id="sichten-kurz"></small></span><em id="sichten-zahl" class="marke" hidden></em></button>
             <button type="button" class="reihe" data-ziel="termine"><span class="reihe-text"><b>Termine</b><small id="termine-kurz"></small></span><em id="termine-zahl" class="marke" hidden></em></button>
             <button type="button" class="reihe" data-ziel="ideen"><span class="reihe-text"><b>Ideen</b><small id="ideen-kurz"></small></span><em id="ideen-zahl" class="marke" hidden></em></button>
             <button type="button" class="reihe" data-ziel="briefing"><span class="reihe-text"><b>Briefing</b><small id="briefing-kurz"></small></span><em id="briefing-zahl" class="marke" hidden></em></button>
@@ -196,6 +197,10 @@
           </section>
         </div>
       </div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="sichten" data-titel="Zu sichten" hidden>
+      <div id="sicht"></div>
     </section>
 
     <section class="ansicht unter" data-ansicht="termine" data-titel="Termine" hidden>
@@ -343,6 +348,7 @@
   <script src="hub.js"></script>
   <script src="apps/kochbuch/mengen.js"></script>
   <script src="heute-apps.js"></script>
+  <script src="sichten.js"></script>
   <script src="app.js"></script>
   <script src="passwort-auge.js" defer></script>
 </body>
