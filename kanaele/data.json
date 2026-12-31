@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T08:23:14+01:00",
+  "stand": "2026-12-31T08:47:38+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 515,
+          "aufrufe": 516,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1651,8 +1651,8 @@
           "titel": "1999: Jelzin tritt zurück, Putin übernimmt an Silvester",
           "datum": "2026-12-31",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 1
         },
         {
           "titel": "Russische Rakete über Finnland: Was Putin dazu sagt",
@@ -2137,7 +2137,7 @@
           "titel": "Warum platzt eine Flasche im Gefrierfach?",
           "datum": "2026-12-31",
           "zeit": "08:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -2466,8 +2466,8 @@
           "titel": "Anthony Hopkins wird 89: geboren am 31. Dezember 1937",
           "datum": "2026-12-31",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 11
         },
         {
           "id": "kGh4kmKushs",
@@ -3082,8 +3082,8 @@
           "titel": "Papaplatte vergisst in Minecraft genau einen Knopf",
           "datum": "2026-12-31",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 31
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 823
+          "aufrufe": 821
         },
         {
           "id": "qsuVy_reGMM",
@@ -3203,7 +3203,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 950
+          "aufrufe": 951
         },
         {
           "id": "q75EixWwZws",
@@ -4228,8 +4228,8 @@
           "titel": "The Glowing Tower Far Away | Calm Lo-Fi to Breathe",
           "datum": "2026-12-31",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 1
         },
         {
           "id": "pAG55dqftMQ",
@@ -4245,7 +4245,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 90
+          "aufrufe": 91
         },
         {
           "id": "xTeYGyaKXeE",
@@ -4277,7 +4277,7 @@
           "datum": "2026-12-29",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 7
+          "aufrufe": 9
         },
         {
           "id": "34brhtQnRvg",
@@ -4317,7 +4317,7 @@
           "datum": "2026-12-28",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 65
+          "aufrufe": 66
         },
         {
           "id": "LNbdClpIA6I",
@@ -5008,7 +5008,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 327
+          "aufrufe": 328
         },
         {
           "id": "R-NmEvUbszI",
@@ -5032,7 +5032,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 972
+          "aufrufe": 1018
         },
         {
           "id": "inW6DXuQx0o",
@@ -5536,7 +5536,7 @@
           "titel": "Stuck behind a rock? Flow like water ⛵",
           "datum": "2026-12-31",
           "zeit": "08:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0,
           "id": "b4EfSmkjnHs"
         },
@@ -5569,7 +5569,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 28,
+          "aufrufe": 25,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5738,7 +5738,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1014
+          "aufrufe": 1015
         },
         {
           "id": "k9Mv2815PgA",
@@ -5770,7 +5770,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 977
+          "aufrufe": 1008
         }
       ],
       "abos": 0,
@@ -5972,7 +5972,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 18
+          "aufrufe": 30
         },
         {
           "id": "mmdrEL1OP80",
@@ -6020,7 +6020,7 @@
           "datum": "2026-12-29",
           "zeit": "09:30",
           "status": "oeffentlich",
-          "aufrufe": 1137
+          "aufrufe": 1365
         },
         {
           "id": "lnzS3D75eEw",
