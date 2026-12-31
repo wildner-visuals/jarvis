@@ -90,13 +90,15 @@
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
     ['Zu sichten:', 'Fotos mit Ja oder Nein durchwischen. Erst „Urteil abschicken“ zählt, ohne Urteil ist nichts freigegeben. Liegt unter Mac.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
+    ['Upload-Kalender:', 'auf Heute zwischen Programm und Zahlen wechseln, beim Programm auch die Plattform. „Kanal-Dashboard“ darunter zeigt alles.'],
     ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps.'],
     ['Seite anpassen:', 'unten auf Heute oder unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten. Gilt nur für dieses Gerät.'],
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-31-bericht';
+  const NEWS_ID = '2026-12-31-kalender';
   const NEWS = [
+    ['Upload-Kalender:', 'Auf Heute steht jetzt das Programm für YouTube, TikTok und Instagram, daneben die Kurven der letzten 7 Tage. Ausblenden unter „Seite anpassen“.'],
     ['Aktualisieren mit Bericht:', 'Nach „Kostenlos aktualisieren“ siehst du, was neu ist, ob die Kanal-Zahlen geprüft sind und was jeder Rechner gemeldet hat.'],
     ['Deine zwei Rechner:', 'Ganz oben auf Heute steht, ob Mac mini und MacBook arbeiten und ab wann sie frei sind. Antippen zeigt Schlange, Geplantes und Lücken.'],
     ['Zu sichten:', 'Fotos für „Foto erwacht“ wischst du jetzt hier durch, rechts Ja, links Nein. Unter Mac oder oben bei „Braucht dich“.'],
@@ -684,6 +686,7 @@
   function zeichneKanaele() {
     zeichneOnline();
     const d = kanalDaten();
+    if (window.JProgramm) window.JProgramm($('programm-kachel'), d && d.voll);
     if (!d) {
       ['kanal-tafel', 'kanal-liste', 'kanal-zahlen'].forEach((id) => { gezeigt.delete(id); $(id).replaceChildren(leer('Kanäle gerade nicht erreichbar.')); });
       $('kanal-ziele').hidden = true; $('kanal-kopf').replaceChildren();

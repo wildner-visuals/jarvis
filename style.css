@@ -493,3 +493,34 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
   .rechner .r-kopf { grid-area: kopf; } .rechner strong { grid-area: gross; } .rechner .r-klein { grid-area: klein; -webkit-line-clamp: 2; } .rechner .r-aus { grid-area: aus; } .rechner .r-leiste { grid-area: leiste; margin: 0; padding: 0; align-self: center; }
   .rechner .r-spur { height: 1.3em; } .rechner .r-skala { height: 1.4em; font-size: .7em; } .rechner .r-kopf svg { width: 1.6em; height: 1.1em; }
 }
+
+/* ---------- Upload-Kalender (31.12.2026) ---------- */
+#programm-kachel { margin-top: 10px; }
+.ka-wahl { display: flex; gap: 4px; padding: 4px; margin-bottom: 8px; border-radius: 999px; background: var(--tief); }
+.ka-wahl button { flex: 1; min-width: 0; min-height: 40px; padding: 0 4px; border: 0; border-radius: 999px; background: none; color: var(--leise); font: 600 14px/1.2 var(--schrift); cursor: pointer; }
+.ka-wahl button[aria-pressed=true] { background: var(--flaeche2); color: var(--lampe); }
+.ka-satz { margin: 6px 2px; color: var(--leise); font-size: 14px; } .ka-satz.alt { color: var(--lampe); }
+.ka-gitter { display: grid; grid-template-columns: 84px repeat(7, minmax(0, 1fr)); align-items: stretch; }
+.ka-gitter > span { display: flex; align-items: center; justify-content: center; min-width: 0; border-top: 1px solid var(--linie); }
+.ka-gitter .ka-tag, .ka-gitter > span:first-child { border: 0; color: var(--leise); font-size: 12px; min-height: 22px; } .ka-gitter .ka-tag.jetzt { color: var(--text); font-weight: 700; }
+.ka-gitter .ka-name { justify-content: flex-start; font-size: 12px; font-weight: 600; line-height: 1.15; overflow: hidden; overflow-wrap: anywhere; padding-right: 2px; }
+.ka-gitter .ka-feld { --k: 8px; --sp: 2; display: grid; grid-template-columns: repeat(var(--sp), var(--k)); gap: 2px; place-content: center; padding: 6px 0; }
+.ka-gitter .ka-feld.viele { --k: 6px; --sp: 4; gap: 1.5px; } .ka-gitter .jetzt.ka-feld { background: var(--flaeche2); }
+.ka-feld s, .ka-legende s { display: block; width: var(--k, 9px); height: var(--k, 9px); border: 1px solid #6d7b85; border-radius: 2px; }
+.ka-feld s.p, .ka-legende s.p { border-color: transparent; background: var(--f, var(--lampe)); }
+.ka-feld s.o, .ka-legende s.o { border-color: var(--kreide); background: var(--kreide); }
+.ka-legende { display: flex; align-items: center; gap: 5px; margin: 8px 2px 0; color: var(--leise); font-size: 12px; } .ka-legende s:not(:first-child) { margin-left: 9px; }
+.ka-haupt b { display: block; font-size: 30px; line-height: 1.15; color: var(--salbei); font-variant-numeric: tabular-nums; } .ka-haupt span { color: var(--leise); font-size: 14px; }
+#programm-kachel svg { display: block; width: 100%; overflow: visible; } #programm-kachel polyline { fill: none; stroke: var(--f, var(--salbei)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ka-gross svg { height: 72px; margin-top: 10px; } .ka-tage { display: flex; justify-content: space-between; color: var(--leise); font-size: 12px; margin: 4px 0 8px; }
+.ka-liste { margin: 0; padding: 0; list-style: none; } .ka-liste li { display: grid; grid-template-columns: minmax(0, 1fr) 38% 4.6em; align-items: center; gap: 10px; min-height: 36px; border-top: 1px solid var(--linie); }
+.ka-liste .ka-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; } .ka-liste svg { height: 24px; } .ka-liste b { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ka-mehr { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; color: var(--lampe); font-weight: 600; text-decoration: none; }
+@media (max-width: 1099px) { .spalten #t-programm { padding: 14px 12px 6px; margin: 10px 0; border: 0; border-radius: var(--r); background: var(--flaeche); } }
+/* Großer Bildschirm: der Kalender übernimmt die Kanal-Spalte (er zeigt denselben Plan) und scrollt in sich */
+@media (min-width: 1100px) {
+  .fenster .spalte > #t-programm:not([hidden]) { display: block; flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  .fenster .spalte:has(> #t-programm:not([hidden]):not(.anp-aus)) > #t-kanaele { display: none; }
+  .fenster .spalte > #t-programm.anp-aus { display: none; }
+  .fenster #t-programm .ka-wahl button { min-height: 32px; }
+}

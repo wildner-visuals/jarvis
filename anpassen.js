@@ -3,7 +3,7 @@
   const KEY = 'jarvis.aussehen';
   const lies = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const schreib = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* Speicher voll */ } };
-  const KARTEN = [['kanaele', 'Heute online', 't-kanaele'], ['kontingent', 'Verbraucht bei Claude', 't-kontingent'], ['heute', 'Termine', 't-heute'], ['braucht', 'Braucht dich', 't-braucht'],
+  const KARTEN = [['programm', 'Upload-Kalender', 't-programm'], ['kanaele', 'Heute online', 't-kanaele'], ['kontingent', 'Verbraucht bei Claude', 't-kontingent'], ['heute', 'Termine', 't-heute'], ['braucht', 'Braucht dich', 't-braucht'],
     ['vorschlaege', 'Vorschläge vom Tagesbot', 't-vorschlaege'], ['sitzungen', 'Sitzungen', 't-sitzungen'], ['mac', 'Mac', 't-mac'], ['besuch', 'Besuch', 'besuch-karte'], ['ideen', 'Ideen', 't-ideen', true]]; // true: am Handy erst auf Wunsch
   const KNOEPFE = [['idee-knopf', 'Idee'], ['zeit-knopf', 'Ich habe Zeit'], ['fokus-knopf', 'Fokus']];
   const FARBEN = [['', 'Bernstein', '#e8a24a'], ['petrol', 'Petrol', '#5fa8a0'], ['stahl', 'Stahlblau', '#7f9fc6'], ['moos', 'Moos', '#9db884'], ['eis', 'Eis', '#cfd9df']];

@@ -1,3 +1,6 @@
+## 31.12.2026: Upload-Kalender auf Heute (v143)
+- Neue Karte `programm.js`: Programm (YouTube/TikTok/Instagram) und 7-Tage-Kurven, Link ins Kanal-Dashboard, abschaltbar unter „Seite anpassen“. Am großen Bildschirm ersetzt sie die Kanal-Spalte und scrollt in sich. Warum: Julius will den Kalender sofort beim Öffnen sehen, Zahlen als 7-Tage-Tendenz.
+
 ## 31.12.2026: Kanäle „Programm“ mit Instagram (v141)
 - Dritter Umschalter Instagram neben YouTube und TikTok, 3 Plätze am Tag (Entscheidung 31.12.). Verbunden ist nur Wildner Visuals, die anderen stehen darunter. Warum: Julius will auch Instagram vorgeplant sehen.
 
