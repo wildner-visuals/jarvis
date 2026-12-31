@@ -1,3 +1,6 @@
+## 31.12.2026: „Serverfehler 400“ beim Aktualisieren behoben (v136)
+- Die App fragte beim zweiten Tipp eine Spalte `aktualisiert` ab, die es in der echten Datenbank nicht gibt. Der gemerkte Auftrag blieb liegen, deshalb kam der Fehler bei jedem Tipp. Warum wichtig: `supabase-auftraege.sql` beschreibt nicht den Live-Stand.
+
 ## 31.12.2026: Rechner-Karten zeigen den ganzen Tag (v135)
 - Balken 0 bis 24 Uhr statt nächste 12 Stunden: links, was gearbeitet wurde, weißer Strich = jetzt, rechts Geplantes als einzelne Striche. Antippen: Leerlauf heute und die letzten 7 Tage. Warum: Julius will am Tagesende auf einen Blick den Leerlauf sehen.
 - Verlauf führt jeder Mac selbst (`~/.claude/rechner-status/verlauf.json`, 8 Tage), geschickt als `verlauf` mit der Meldung. Die ersten Tage sind aus den Chat-Protokollen geschätzt. Aus oder Ruhezustand zählt als Leerlauf.

@@ -1167,8 +1167,8 @@
   async function laufSenden(umfang) {
     const a = lesen(LAUF, null);
     if (a && a.umfang === umfang) {
-      const z = (await api('jarvis_auftraege?id=eq.' + a.id + '&select=status,aktualisiert'))[0];
-      if (z && (z.status === 'offen' || (z.status === 'laeuft' && Date.now() - (Date.parse(z.aktualisiert) || a.zeit) < 30 * 60000))) return { id: a.id, schonDa: true };
+      const z = (await api('jarvis_auftraege?id=eq.' + a.id + '&select=status'))[0];
+      if (z && (z.status === 'offen' || (z.status === 'laeuft' && Date.now() - a.zeit < 30 * 60000))) return { id: a.id, schonDa: true };
     }
     const id = await auftragSenden('aktualisieren', umfang === 'kostenlos' ? { umfang: 'bots', modus: 'kostenlos' } : { umfang: umfang });
     merken(LAUF, { id, umfang, zeit: Date.now() });
