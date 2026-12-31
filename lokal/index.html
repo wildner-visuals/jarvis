@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#12181f">
 <link rel="icon" href="../icons/icon-192.png">
 <title>Lokale KI</title>
-<link rel="stylesheet" href="lokal.css?v=1">
+<link rel="stylesheet" href="lokal.css?v=2">
 </head>
 <body>
 <main>
@@ -30,6 +30,13 @@
     <p class="leise">Keine Bewohnernamen eintragen.</p>
     <button id="los" type="submit">An Qwen schicken</button>
     <p id="meldung" role="status"></p>
+    <details class="kasten" id="tests">
+      <summary>Qwen testen</summary>
+      <p>Aufgabe antippen, abschicken, Antwort benoten.</p>
+      <div id="aufgaben"></div>
+      <p id="bilanz" role="status"></p>
+      <button id="ergebnis" type="button" hidden>Ergebnis kopieren</button>
+    </details>
   </form>
 
   <section id="liste" aria-live="polite"></section>
@@ -51,6 +58,6 @@
 </main>
 <script src="../zoomsperre.js"></script>
 <script src="../config.js"></script>
-<script src="lokal.js?v=1"></script>
+<script src="lokal.js?v=2"></script>
 </body>
 </html>

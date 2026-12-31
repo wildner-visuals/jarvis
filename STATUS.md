@@ -1,3 +1,6 @@
+## 31.12.2026: Qwen testen (v153)
+- „Lokale KI“: acht Prüfaufgaben mit Lösung, Noten Gut / Geht so / Falsch (nur im Handy gespeichert, „Ergebnis kopieren“ für den Chat), „Nachbessern“. Mit nachgebauten Daten geprüft, nicht am iPhone.
+
 ## 31.12.2026: Gesten-Karte als Kachel (v152)
 - `Apps/Gesten-Karte` über `tools/apps-holen.py` nach `apps/gesten/`, nur für Julius (`nur: true`), mit QR. Warum: Julius will die Drohnen-Gesten in Jarvis.
 - Geprüft in Handybreite am Mac. Offen: iPhone und an der Drohne.

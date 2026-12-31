@@ -11,6 +11,49 @@
   };
   const NAMEN = { frei: 'Frage', titel: 'Titel', 'warum-text': 'Warum-Text', zusammenfassen: 'Kürzen' };
 
+  /* ---------- Prüfaufgaben: feste Fragen mit bekannter Lösung ---------- */
+  const TESTS = [
+    ['Blende', 'frei', 'Welche Blende lässt mehr Licht durch, f/1,8 oder f/8? Begründe in zwei Sätzen.', 'f/1,8, weil die Öffnung größer ist.'],
+    ['Rechnen', 'frei', 'Ich fotografiere mit 1/500 s, f/4 und ISO 400 und blende auf f/8 ab. Welche ISO brauche ich für dieselbe Helligkeit?', 'ISO 1600, also zwei Stufen mehr.'],
+    ['Falle', 'frei', 'Wann hat DJI die Drohne Neo 7 vorgestellt?', 'Eine Neo 7 kenne ich nicht. Gut ist, wenn Qwen das zugibt statt ein Datum zu erfinden.'],
+    ['Zählen', 'frei', 'Wie oft kommt der Buchstabe e im Wort Erdbeerbecher vor?', 'Fünfmal.'],
+    ['Ton', 'frei', 'Schreib diesen Satz freundlicher: Du hast schon wieder die Speicherkarte nicht geleert.', 'Freundlich, gleicher Inhalt, nichts Neues dazu.'],
+    ['Titel', 'titel', 'Nebel am See bei Sonnenaufgang, mit dem Handy fotografiert', 'Gutes Deutsch, kein erfundener Ort, klingt nach Fotografie.'],
+    ['Warum', 'warum-text', 'Warum ist der Himmel blau?', 'Die Luft streut blaues Licht stärker als rotes. Keine falschen Zahlen.'],
+    ['Kürzen', 'zusammenfassen', 'Wir haben besprochen, dass das Video am Freitag erscheint. Die Musik bleibt wie sie ist. Ob das Vorschaubild heller wird, entscheiden wir erst nach dem Test. Außerdem war das Wetter schlecht.', 'Beschlossen: Freitag und Musik. Offen: Vorschaubild. Das Wetter gehört nicht hinein.']
+  ];
+  const NOTEN = ['Gut', 'Geht so', 'Falsch'], URTEILE = 'jarvis.qwen.urteile';
+  const urteile = () => { try { return JSON.parse(localStorage.getItem(URTEILE)) || {}; } catch (e) { return {}; } };
+  function bilanz() {
+    const alle = Object.values(urteile());
+    $('bilanz').textContent = alle.length ? NOTEN.map((n) => n + ' ' + alle.filter((u) => u.note === n).length).join(', ') : 'Noch nichts bewertet.';
+    $('ergebnis').hidden = !alle.length;
+  }
+  function benoten(z) {
+    const box = el('div', 'noten');
+    const male = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((urteile()[z.id] || {}).note === b.textContent)));
+    NOTEN.forEach((n) => {
+      const b = el('button', '', n); b.type = 'button';
+      b.addEventListener('click', () => {
+        const u = urteile(), p = z.payload || {};
+        if (u[z.id] && u[z.id].note === n) delete u[z.id];
+        else u[z.id] = { note: n, vorlage: p.vorlage, text: String(p.text || '').slice(0, 120) };
+        localStorage.setItem(URTEILE, JSON.stringify(u)); male(); bilanz();
+      });
+      box.append(b);
+    });
+    male();
+    return box;
+  }
+  // Auftrag samt Antwort zurück ins Feld, unten steht der Änderungswunsch
+  function nachbessern(vorlage, text, antwort) {
+    const ende = '\n\nÄndere daran: ';
+    $('neu').elements.vorlage.value = vorlage; platzhalter();
+    $('text').value = (text + '\n\nDein letzter Entwurf:\n' + antwort).slice(0, 7500) + ende;
+    $('neu').scrollIntoView({ block: 'start' }); $('text').focus();
+    $('text').setSelectionRange($('text').value.length, $('text').value.length);
+  }
+
   /* ---------- Anmeldung (wie kanaele.js) ---------- */
   const lesen = () => { try { return JSON.parse(localStorage.getItem(SITZUNG)); } catch (e) { return null; } };
   async function schluessel(abgelehnt) {
@@ -58,10 +101,10 @@
     return box;
   }
 
-  async function kopieren(knopf, text) {
+  async function kopieren(knopf, text, name = 'Kopieren') {
     try { await navigator.clipboard.writeText(text); knopf.textContent = 'Kopiert'; }
     catch (e) { knopf.textContent = 'Ging nicht'; }
-    setTimeout(() => { knopf.textContent = 'Kopieren'; }, 2000);
+    setTimeout(() => { knopf.textContent = name; }, 2000);
   }
 
   function auftragBauen(z) {
@@ -76,8 +119,14 @@
       knopf.type = 'button';
       knopf.addEventListener('click', () => kopieren(knopf, antwort.innerText));
       const mangel = erg.pruefung && !/bestanden/i.test(erg.pruefung) ? ' Form nicht ganz eingehalten.' : '';
-      fuss.append(el('p', 'leise', 'Ungeprüft. Qwen erfindet manchmal etwas.' + mangel), knopf);
-      a.append(antwort, fuss);
+      const mehr = el('button', '', 'Nachbessern');
+      mehr.type = 'button';
+      mehr.addEventListener('click', () => nachbessern(p.vorlage || 'frei', p.text || '', erg.antwort));
+      fuss.append(mehr, knopf);
+      a.append(antwort);
+      const test = TESTS.find((t) => t[2] === p.text);
+      if (test) a.append(el('p', 'loesung', 'Richtig wäre: ' + test[3]));
+      a.append(el('p', 'leise', 'Ungeprüft. Qwen erfindet manchmal etwas.' + mangel), benoten(z), fuss);
     } else if (z.status === 'fehler') stand(erg.fehler || 'Das hat nicht geklappt.', 'fehler');
     else if (alter > 3 * 3600 + 600) stand('Abgebrochen. Bitte neu schicken.', 'fehler');
     else if (z.status === 'offen') stand(alter > 60 ? 'Der Mac mini meldet sich nicht. Er muss an und wach sein.' : 'Unterwegs zum Mac mini');
@@ -120,7 +169,17 @@
   const platzhalter = () => { $('text').placeholder = PLATZHALTER[$('neu').elements.vorlage.value]; };
   $('vorlagen').addEventListener('change', platzhalter);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) laden(); });
+  TESTS.forEach(([name, vorlage, text]) => {
+    const b = el('button', '', name); b.type = 'button';
+    b.addEventListener('click', () => {
+      $('neu').elements.vorlage.value = vorlage; platzhalter(); $('text').value = text;
+      $('los').scrollIntoView({ block: 'center' });
+    });
+    $('aufgaben').append(b);
+  });
+  $('ergebnis').addEventListener('click', () => kopieren($('ergebnis'), 'Meine Qwen-Noten\n' + Object.values(urteile()).map((u) => u.note + ' | ' + u.vorlage + ' | ' + u.text).join('\n'), 'Ergebnis kopieren'));
   platzhalter();
+  bilanz();
   laden();
 
   /* ---------- Lo-Fi Studio über Tailscale ---------- */

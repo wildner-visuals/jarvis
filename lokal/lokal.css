@@ -36,6 +36,11 @@ summary{cursor:pointer;font-weight:600;min-height:28px}li{margin:6px 0}
 .antwort{white-space:pre-wrap;overflow-wrap:anywhere}
 .antwort h3{font-size:15px;margin:14px 0 4px;color:var(--salbei)}.antwort h3:first-child{margin-top:0}
 .antwort p{margin:4px 0}.antwort ol,.antwort ul{margin:4px 0;padding-left:22px}
-.fuss{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
-.fuss .leise{margin:0}
-.fuss button{width:auto;min-height:44px;margin:0;padding:0 18px;font-size:15px;flex:none}
+.fuss,.noten{display:flex;gap:8px;margin-top:8px}
+.fuss button,.noten button{min-height:44px;margin:0;padding:0 8px;font-size:15px}
+.noten button{background:transparent;border:1px solid var(--linie);color:var(--leise)}
+.noten button[aria-pressed=true]{background:var(--flaeche2);border-color:var(--salbei);color:var(--kreide)}
+.loesung{margin:10px 0 0;color:var(--salbei);font-size:15px}
+#tests{margin-top:8px}
+#aufgaben{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#aufgaben button{margin:0;min-height:44px;padding:0 4px;font-size:14px}
