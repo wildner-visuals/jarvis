@@ -125,7 +125,6 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
  .innen{margin-inline:0;border-radius:0;padding:1.3rem var(--rand)}.ziel{grid-template-columns:1fr;gap:.6rem}.fertig{grid-column:1}.paar{grid-template-columns:minmax(0,1fr)}.eck{gap:.3rem 1.4rem}.programm{grid-template-columns:78px repeat(7,minmax(0,1fr));font-size:.76rem}.programm .n .bildchen{display:none}.programm .tagfeld{--k:14px;--sp:2}.programm .viele{--k:9px;--sp:3;gap:3px}
  .tt{grid-template-columns:repeat(5,auto);gap:.5rem .9rem;justify-content:space-between}.tt .wer{grid-column:1/-1}.tw b{font-size:1.1rem}.tt small{font-size:.72rem}#frisch-text{order:6;width:100%;text-align:center}#frisch-text:empty{display:none}
  .check li{grid-template-columns:1.6rem 1fr}.check span:last-child{grid-column:2}}
-@media(max-width:400px){.titelzeile .bereich button{padding:0 .6rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Je Plattform: eine Zeile je Kanal */
