@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T17:49:34+01:00",
+  "stand": "2026-12-31T18:43:15+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1280,7 +1280,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 63
+          "aufrufe": 100
         },
         {
           "id": "9cE7LwYyzA0",
@@ -1295,7 +1295,7 @@
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 657,
+          "aufrufe": 659,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1349,7 +1349,7 @@
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 889,
+          "aufrufe": 890,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1628,7 +1628,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 14
+          "aufrufe": 32
         },
         {
           "id": "yyTKy_leWSU",
@@ -1652,7 +1652,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 14
+          "aufrufe": 13
         },
         {
           "titel": "Russische Rakete über Finnland: Was Putin dazu sagt",
@@ -2130,7 +2130,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 4
+          "aufrufe": 8
         },
         {
           "id": "LD5SLnt5Gx4",
@@ -2162,7 +2162,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 39
+          "aufrufe": 40
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2459,7 +2459,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 154
+          "aufrufe": 165
         },
         {
           "id": "z8g-a2RK7ts",
@@ -2475,7 +2475,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 65
+          "aufrufe": 64
         },
         {
           "id": "WkIBD0oxVzg",
@@ -2483,7 +2483,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 443
+          "aufrufe": 440
         },
         {
           "id": "EcYdWrZQafU",
@@ -2498,7 +2498,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 260,
+          "aufrufe": 261,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -3018,47 +3018,47 @@
           "titel": "Yusuf7n Explains His Stream to an AI",
           "datum": "2026-12-31",
           "zeit": "18:10",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 2
         },
         {
           "id": "16bUwVDMjKs",
           "titel": "YourRAGE Takes On Creed With a Gold Glove",
           "datum": "2026-12-31",
           "zeit": "18:08",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 3
         },
         {
           "id": "2wagk9rlJjA",
           "titel": "GTA 6 NPC Snaps: \"Get Away From Me\"",
           "datum": "2026-12-31",
           "zeit": "18:06",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 45
         },
         {
           "id": "9CQLRFojuY8",
           "titel": "Was that a compliment? Sort of",
           "datum": "2026-12-31",
           "zeit": "18:04",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 5
         },
         {
           "id": "Rx7McS3txKg",
           "titel": "Friendly advice about his hairline",
           "datum": "2026-12-31",
           "zeit": "18:02",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 18
         },
         {
           "id": "vWucHvYfYKY",
           "titel": "Best $15 he ever spent on Facebook?",
           "datum": "2026-12-31",
           "zeit": "18:00",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -3067,7 +3067,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 142
+          "aufrufe": 228
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3075,7 +3075,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 538
+          "aufrufe": 551
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 442
+          "aufrufe": 449
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 828
+          "aufrufe": 815
         },
         {
           "id": "qsuVy_reGMM",
@@ -3123,7 +3123,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 848
+          "aufrufe": 884
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3139,7 +3139,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 17
+          "aufrufe": 18
         },
         {
           "id": "WC-zoR4Jl1U",
@@ -4212,8 +4212,8 @@
           "titel": "Rainy Plant Café 🌧️ When day turns to night · Full hour January 1",
           "datum": "2026-12-31",
           "zeit": "18:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 2
         },
         {
           "id": "wwUhdIRgR3c",
@@ -4293,7 +4293,7 @@
           "datum": "2026-12-29",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 7
+          "aufrufe": 8
         },
         {
           "id": "x7EAOG_NxVg",
@@ -4960,7 +4960,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 71
+          "aufrufe": 134
         },
         {
           "id": "kVTRyuvFvfU",
@@ -4968,7 +4968,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 7
+          "aufrufe": 19
         },
         {
           "id": "-0kJ85n84gw",
@@ -5008,7 +5008,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 353
+          "aufrufe": 363
         },
         {
           "id": "R-NmEvUbszI",
@@ -5024,7 +5024,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 505
+          "aufrufe": 509
         },
         {
           "id": "F1DJee46IZs",
@@ -5032,7 +5032,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 1032
+          "aufrufe": 1035
         },
         {
           "id": "inW6DXuQx0o",
@@ -5569,7 +5569,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 32,
+          "aufrufe": 33,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5714,7 +5714,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 182
+          "aufrufe": 252
         },
         {
           "id": "1HRKbQQMZpA",
@@ -5722,7 +5722,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 152
+          "aufrufe": 155
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5730,7 +5730,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 728
+          "aufrufe": 721
         },
         {
           "id": "sI9RefCGRNA",
@@ -5746,7 +5746,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 107
+          "aufrufe": 105
         },
         {
           "id": "aWLpAADJRAc",
@@ -5770,7 +5770,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1203
+          "aufrufe": 1204
         }
       ],
       "abos": 0,
@@ -5988,7 +5988,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1110
+          "aufrufe": 1100
         },
         {
           "id": "flfjP18Tp_E",
