@@ -1,3 +1,6 @@
+## 31.12.2026: Habit Tracker nachgezogen (v154)
+- Kopie auf habit-v40 (neue Heute-Seite, Kommas im „Neu“-Fenster weg). Nicht am iPhone geprüft.
+
 ## 31.12.2026: Qwen testen (v153)
 - „Lokale KI“: acht Prüfaufgaben mit Lösung, Noten Gut / Geht so / Falsch (nur im Handy gespeichert, „Ergebnis kopieren“ für den Chat), „Nachbessern“. Mit nachgebauten Daten geprüft, nicht am iPhone.
 

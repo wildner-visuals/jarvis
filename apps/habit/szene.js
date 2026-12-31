@@ -306,7 +306,8 @@
   function takt(ms) {
     lauf = requestAnimationFrame(takt);
     // 30 Bilder pro Sekunde reichen; beim Scrollen kurz still, damit die Liste flüssig bleibt
-    if (ms - zuletzt < 32 || ms - scrollt < 120) return;
+    // Heute-Seite der App deckt das Motiv ab: dann nicht zeichnen (Akku)
+    if (ms - zuletzt < 32 || ms - scrollt < 120 || (c.parentElement === document.body && document.body.classList.contains('hd-seite'))) return;
     zuletzt = ms; bild(ms / 1000 + 40);
   }
   function start() { cancelAnimationFrame(lauf); if (!bauen()) return; bild(performance.now() / 1000 + 40); if (!ruhe.matches) lauf = requestAnimationFrame(takt); }

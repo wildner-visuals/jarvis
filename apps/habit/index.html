@@ -12,6 +12,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="held.css">
 <style>html,body{touch-action:pan-x pan-y}</style>
 <script src="update-sofort.js"></script>
 <script src="zoomsperre.js"></script>
@@ -26,7 +27,7 @@
 <script src="feinschliff.js" defer></script>
 <script src="../../zurueck.js" defer></script>
 </head>
-<body>
+<body class="hd-seite">
 <div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <header class="top">
@@ -40,45 +41,7 @@
 <main>
   <!-- HEUTE -->
   <section id="view-heute" class="view active">
-    <p class="hinweis-abend" id="abend-habit" hidden></p>
-    <div class="tagwahl">
-      <button id="tag-zurueck" class="pfeil" aria-label="Einen Tag zurück">‹</button>
-      <label class="tagwahl-mitte">
-        <b id="tag-titel">Heute</b>
-        <span id="tag-hinweis">Tippen für einen anderen Tag</span>
-        <input id="tag-datum" type="date" aria-label="Tag auswählen">
-      </label>
-      <button id="tag-vor" class="pfeil" aria-label="Einen Tag vor">›</button>
-    </div>
-    <button id="tag-heute" class="heute-btn" hidden>Zurück zu heute</button>
-
-    <div id="woche" class="woche" aria-label="Die 7 Tage bis zum angezeigten Tag"></div>
-
-    <div class="ring-card">
-      <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
-        <circle class="spur" cx="60" cy="60" r="52"/>
-        <circle id="ring-fg" class="fg" cx="60" cy="60" r="52"/>
-        <path class="ring-haken" d="M40 62l14 14 27-30" pathLength="100" transform="rotate(90 60 60)"/>
-      </svg>
-      <div class="ring-text">
-        <b id="ring-pct">0%</b>
-        <span id="ring-sub">Noch nichts angelegt</span>
-      </div>
-    </div>
-
-    <button id="ruhe" class="ruhe-btn" type="button" hidden></button>
-    <div id="liste" class="liste"></div>
-    <p id="pause" class="hint pause" hidden></p>
-    <details class="tagesnotiz" id="tagesnotiz">
-      <summary>📝 Notiz zu diesem Tag</summary>
-      <textarea id="tag-notiz" rows="3" maxlength="400" placeholder="Wie war der Tag? Was lief gut, was nicht?"></textarea>
-    </details>
-
-    <div id="leer" class="leer" hidden>
-      <p class="leer-emo">🌱</p>
-      <p>Noch keine Routinen. Such dir unter „Routinen“ eine Idee aus oder leg selbst eine an, dein Begleiter wartet.</p>
-      <button class="cta" data-goto="routinen">Erste Routine anlegen</button>
-    </div>
+    <div id="held"></div>
     <div class="push-platz" data-push-platz></div>
   </section>
 
@@ -268,6 +231,7 @@
 
 <div id="toast" class="toast" hidden></div>
 
+<script src="held.js"></script>
 <script src="app.js"></script>
 <script src="hilfe.js" data-app="Habit-Tracker" data-accent="#5ef2c2" data-bottom="90" defer></script>
 <script src="push.js" data-app="Habit-Tracker" defer></script>

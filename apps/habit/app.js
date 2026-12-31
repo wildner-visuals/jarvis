@@ -4,16 +4,16 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = '2026-12-29-design';
+  const NEWS_ID = '2026-12-31-heute';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
-    ['Ruhiger:', 'Nur noch eine Leuchtfarbe, deine Routinen behalten ihre eigenen Farben.'],
-    ['Geschafft:', 'Sind alle Routinen erledigt, zeichnet sich ein Haken in den Ring.'],
-    ['Abhaken:', 'Ein Punkt fliegt zu deinem Tagesstand, die Zahl rollt mit.'],
+    ['Heute neu:', 'Glaskugel und Stadt aus deinen letzten 28 Tagen, Wasserglas, Serien und Münzen.'],
+    ['Schreib einfach:', 'Zum Beispiel „Lesen, 500 ml Wasser“, und es landet an der richtigen Stelle.'],
+    ['Direkt ändern:', 'Ziele, Namen und neue Gewohnheiten gehen jetzt auch unten auf der Heute-Seite.'],
   ];
-  const FARBEN = ['#5ef2c2', '#8f7bff', '#b8ec7c', '#7aa2ff', '#38d6ff', '#c49bff'];
+  const FARBEN = ['#5ef2c2', '#5aa9ff', '#b8ec7c', '#7aa2ff', '#38d6ff', '#9db8ff'];
   // Frühere Farben (Rosa, Gelb, Orange) auf die neue Palette umstellen, eins zu eins
-  const FARBE_NEU = { '#ff6fb5': '#8f7bff', '#ffc857': '#b8ec7c', '#ff8a5b': '#38d6ff' };
+  const FARBE_NEU = { '#ff6fb5': '#5aa9ff', '#ffc857': '#b8ec7c', '#ff8a5b': '#38d6ff' };
   const EMOJIS = ['💪', '💊', '📚', '🧘', '🏃', '💧', '🎸', '🥗', '😴', '✍️', '🧹', '🌱', '🎯', '🧠'];
   const STUFEN = [
     { name: 'Baby-Capybara', min: 0 },
@@ -22,10 +22,8 @@
     { name: 'Erwachsen', min: 380 },
     { name: 'Legende', min: 800 },
   ];
-  const RING_U = 2 * Math.PI * 52;
   const KATS = [['routine', 'Routinen'], ['wasser', 'Wasser'], ['essen', 'Essen'], ['supp', 'Supplements'], ['rauchen', 'Rauchen']];
   const KAT_NAME = Object.fromEntries(KATS);
-  const FLAMME = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.6 2.5c.5 3.6-1.6 5.1-3.2 7C7.9 11.2 6.5 12.9 6.5 15.3A5.7 5.7 0 0 0 12.2 21a5.7 5.7 0 0 0 5.7-5.8c0-2.5-1.2-4.3-2.3-5.6-.2 1.500-.8 2.400-1.700 3 .6-3.700.3-7.500-1.300-10.100z"/></svg>';
   const WOCHENTAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
   const $ = (id) => document.getElementById(id);
@@ -117,9 +115,6 @@
   /* ---------- Tage ---------- */
   // Der „heutige“ Tag endet um die eingestellte Tagesgrenze, nicht unbedingt um Mitternacht
   const heuteKey = () => dkey(new Date(Date.now() - db.grenze * 3600e3));
-  // Angezeigter Tag: null = heute (wechselt automatisch), sonst ein vergangener Tag
-  let ansicht = null;
-  const tag = () => ansicht || heuteKey();
   let aktuelleSeite = 'heute';
 
   const zahl = (k, id) => (db.log[k] && db.log[k][id]) || 0;
@@ -132,11 +127,6 @@
       return c <= r.ziel ? 1 : Math.max(0, 1 - (c - r.ziel) / r.ziel);
     }
     return Math.min(c, r.ziel) / r.ziel;
-  }
-  function setzen(k, id, v) {
-    db.log[k] = db.log[k] || {};
-    if (v > 0) db.log[k][id] = v; else delete db.log[k][id];
-    speichern();
   }
   /* ---------- Ruhetage ---------- */
   // r.tage: Wochentage, an denen die Routine dran ist (0 = Montag); fehlt = jeden Tag.
@@ -282,7 +272,7 @@
       ? '<g class="vogel"><ellipse cx="146" cy="46" rx="9" ry="6" fill="#7fdcff"/><circle cx="154" cy="41" r="4.5" fill="#7fdcff"/><path d="M158 41 l6 2 l-6 2z" fill="#a9bcff"/><circle cx="155" cy="40" r="1.2" fill="#1a100a"/><path d="M138 46 q-6 -6 -2 -12 q6 4 6 12z" fill="#7fdcff"/></g>'
       : '';
     const blume = stage >= 3
-      ? '<g transform="translate(70 46)"><circle cx="0" cy="-7" r="5" fill="#b9a6ff"/><circle cx="6.5" cy="-2" r="5" fill="#b9a6ff"/><circle cx="4" cy="5.5" r="5" fill="#b9a6ff"/><circle cx="-4" cy="5.5" r="5" fill="#b9a6ff"/><circle cx="-6.5" cy="-2" r="5" fill="#b9a6ff"/><circle r="3.5" fill="#7fdcff"/></g>'
+      ? '<g transform="translate(70 46)"><circle cx="0" cy="-7" r="5" fill="#8fc4ff"/><circle cx="6.5" cy="-2" r="5" fill="#8fc4ff"/><circle cx="4" cy="5.5" r="5" fill="#8fc4ff"/><circle cx="-4" cy="5.5" r="5" fill="#8fc4ff"/><circle cx="-6.5" cy="-2" r="5" fill="#8fc4ff"/><circle r="3.5" fill="#7fdcff"/></g>'
       : '';
     const orange = stage >= 4
       ? '<g class="orange" transform="translate(100 40)"><circle r="15" fill="#ff9f43"/><circle r="11" fill="#ffd08a"/><path d="M0 -11 V11 M-11 0 H11 M-8 -8 L8 8 M8 -8 L-8 8" stroke="#ff9f43" stroke-width="2"/><path d="M0 -15 q4 -8 12 -6 q-4 6 -12 6z" fill="#5ef2c2"/></g>'
@@ -325,220 +315,18 @@
 </svg>`;
   }
 
-  /* ---------- Heute ---------- */
-  let ringVorher = null, ringTag = null;
+  /* ---------- Heute: eigener Baustein (held.js), hier nur der Anschluss an die Daten ---------- */
+  let held = null;
   function renderHeute() {
-    const k = tag();
-    const istHeute = k === heuteKey();
-    // Ab 20 Uhr: offene Routinen des heutigen Tages als sanfter Hinweis
-    const offenAbend = istHeute && new Date().getHours() >= 20 ? db.routines.filter((r) => zaehlt(k, r) && !erfuellt(k, r)).length : 0;
-    $('abend-habit').hidden = !offenAbend;
-    $('abend-habit').textContent = `Es wird spät: noch ${offenAbend} ${offenAbend === 1 ? 'Routine' : 'Routinen'} offen. Ein Haken reicht.`;
-    if (!istHeute && k > heuteKey()) ansicht = null;
-    const T = tag();
-    const datum = keyZuDatum(T);
-    $('datum').textContent = datum.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-    $('tag-titel').textContent = istHeute ? 'Letzte 7 Tage' : datum.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
-    $('tag-hinweis').textContent = istHeute ? 'Tippen für einen anderen Tag' : 'Nachtrag für diesen Tag';
-    $('tag-datum').max = heuteKey();
-    $('tag-datum').value = T;
-    // Tagesnotiz: wird pro Tag gespeichert (db.notizen[Tag])
-    const notiz = $('tag-notiz');
-    if (document.activeElement !== notiz) notiz.value = (db.notizen && db.notizen[T]) || '';
-    $('tagesnotiz').open = !!(db.notizen && db.notizen[T]);
-    $('tag-vor').disabled = istHeute;
-    $('tag-heute').hidden = istHeute;
-    if (aktuelleSeite === 'heute') $('titel').textContent = istHeute ? 'Heute' : 'Nachtrag';
-
-    // Woche: die 7 Tage bis zum angezeigten Tag
-    $('woche').innerHTML = [6, 5, 4, 3, 2, 1, 0].map((i) => {
-      const d = addTage(datum, -i);
-      const schluessel = dkey(d);
-      const p = Math.round(anteil(schluessel) * 100);
-      const kurz = WOCHENTAGE[(d.getDay() + 6) % 7];
-      const gewaehlt = schluessel === T;
-      return `<button class="tag ${gewaehlt ? 'heute' : ''}${frei(schluessel) ? ' ruhe' : ''}" data-tag="${schluessel}" aria-label="${kurz}, ${frei(schluessel) ? 'Ruhetag' : p + ' Prozent'}"><span>${i === 0 && istHeute ? 'Heute' : esc(kurz)}</span><div class="kreis" style="--p:${p}"><b>${frei(schluessel) ? '☾' : p >= 100 ? '✓' : ''}</b></div></button>`;
-    }).join('');
-
-    // Ring
-    const f = anteil(T);
-    $('ring-fg').style.strokeDashoffset = String(RING_U * (1 - f));
-    $('ring-pct').textContent = Math.round(f * 100) + ' %';
-    const rc = document.querySelector('.ring-card');
-    const komplett = db.routines.length > 0 && f >= 1;
-    if (komplett && ringVorher !== null && ringVorher < 1 && ringTag === T) {
-      rc.classList.remove('feier'); void rc.offsetWidth; rc.classList.add('feier');
-      setTimeout(() => toast('🎉 Alles für heute geschafft!'), 700);
-    }
-    rc.classList.toggle('komplett', komplett);
-    ringVorher = f; ringTag = T;
-    const heuteDran = db.routines.filter((r) => dran(T, r));
-    const fertig = heuteDran.filter((r) => fertigAm(T, r)).length;
-    const ruht = !!(db.ruhe && db.ruhe[T]);
-    const ganzFrei = db.routines.length > 0 && !heuteDran.length;
-    rc.classList.toggle('ruhe', ruht || ganzFrei);
-    if (ruht || ganzFrei) $('ring-pct').textContent = 'Ruhetag';
-    $('ruhe').hidden = !db.routines.length || ganzFrei;
-    $('ruhe').textContent = ruht ? 'Doch kein Ruhetag' : istHeute ? '☾ Heute Ruhetag' : '☾ Als Ruhetag eintragen';
-    $('ruhe').setAttribute('aria-pressed', String(ruht));
-    const pause = db.routines.filter((r) => !dran(T, r));
-    $('pause').hidden = !pause.length;
-    $('pause').textContent = `Heute frei: ${pause.map((r) => `${r.emoji} ${r.name}`).join(', ')}`.replace('Heute', istHeute ? 'Heute' : 'An diesem Tag');
-    $('ring-sub').textContent = ruht || ganzFrei ? 'Deine Serie bleibt bestehen' : db.routines.length
-      ? komplett ? `Alles geschafft${serie() > 1 ? `, ${serie()} Tage in Folge` : ''}` : `${fertig} von ${heuteDran.length} Routinen erledigt`
-      : 'Noch nichts angelegt';
-
-    // Serie
-    const s = serie();
-    const serieEl = $('serie');
-    serieEl.hidden = s === 0;
-    serieEl.innerHTML = `${FLAMME}<span>${s} ${s === 1 ? 'Tag' : 'Tage'}</span>`;
-    serieEl.setAttribute('aria-label', `Serie: ${s} ${s === 1 ? 'Tag' : 'Tage'}`);
-
-    // Liste
-    $('leer').hidden = db.routines.length > 0;
-    rc.hidden = $('tagesnotiz').hidden = !db.routines.length;
-    $('liste').innerHTML = KATS.map(([kat, titel]) => {
-      const rs = heuteDran.filter((r) => (r.kat || 'routine') === kat);
-      return rs.length ? `<h3 class="gruppe">${titel}</h3>` + rs.map((r) => {
-        const c = zahl(T, r.id);
-        if (r.limit) {
-          const ueber = c > r.ziel;
-          const kaestchen = Array.from({ length: Math.max(r.ziel, c) }, (_, i) =>
-            `<span class="zig ${i < c ? (i >= r.ziel ? 'ueber' : 'an') : ''}"></span>`).join('');
-          const rest = r.ziel - c;
-          return `<article class="karte limit ${ueber ? 'ueber' : ''}" style="--c:${esc(r.farbe)}" data-id="${esc(r.id)}">
-            <div class="karte-kopf">
-              <div class="emo">${esc(r.emoji)}</div>
-              <div class="info">
-                <h3>${esc(r.name)}</h3>
-                <p><b>${fmt(c)}</b> / ${fmt(r.ziel)} max.${r.einheit ? ' ' + esc(r.einheit) : ''} · ${ueber ? `${fmt(c - r.ziel)} über der Grenze` : rest === 0 ? 'Grenze erreicht, keine mehr' : `noch ${fmt(rest)} erlaubt`}</p>
-              </div>
-            </div>
-            <div class="zigs" aria-label="${fmt(c)} von ${fmt(r.ziel)}">${kaestchen}</div>
-            <div class="schritte">
-              <button data-act="zmin" ${c <= 0 ? 'disabled' : ''}>−1</button>
-              <button class="plus" data-act="zplus">+1</button>
-            </div>
-          </article>`;
-        }
-        const p = Math.min(100, Math.round((c / r.ziel) * 100));
-        const done = c >= r.ziel;
-        const folge = reihe(r, T);
-        const kopf = `
-          <div class="karte-kopf">
-            <div class="emo">${esc(r.emoji)}</div>
-            <div class="info">
-              <h3>${esc(r.name)}</h3>
-              <p>${r.ziel > 1 ? `<b>${fmt(c)}</b> / ${fmt(r.ziel)}${r.einheit ? ' ' + esc(r.einheit) : ''}` : done ? 'Erledigt' : 'Noch offen'}${folge >= 2 ? ` · <span class="folge">🔥 ${folge} Tage</span>` : ''}</p>
-            </div>
-            ${r.ziel > 1
-              ? `<button class="fertig-btn" data-act="voll" aria-label="${esc(r.name)} direkt auf Ziel setzen">✓</button>`
-              : `<button class="fertig-btn" data-act="toggle" aria-pressed="${done}" aria-label="${esc(r.name)} abhaken">✓</button>`}
-          </div>`;
-        const aktion = r.ziel === 1
-          ? ''
-          : `<div class="bar"><i style="width:${p}%"></i></div>
-             <div class="schritte">
-               <button data-act="minus" ${c <= 0 ? 'disabled' : ''}>−${fmt(r.schritt)}</button>
-               <button class="plus" data-act="plus" ${done ? 'disabled' : ''}>+${fmt(r.schritt)}</button>
-             </div>`;
-        return `<article class="karte ${done ? 'fertig' : ''}" style="--c:${esc(r.farbe)}" data-id="${esc(r.id)}">${kopf}${aktion}</article>`;
-      }).join('') : '';
-    }).join('');
-
+    if (held) held.zeichne();
+    else held = window.Held.ein($('held'), {
+      lesen: () => db,
+      aendern: (tun) => { tun(db); speichern(); render(); },
+      hinweis: (text, zurueck) => toast(text, zurueck),
+      mehr: (id) => oeffneForm(db.routines.find((x) => x.id === id)),
+    });
     renderPet();
   }
-
-  $('ruhe').addEventListener('click', () => {
-    const k = tag();
-    db.ruhe = db.ruhe || {};
-    if (db.ruhe[k]) delete db.ruhe[k]; else { db.ruhe[k] = true; toast('☾ Ruhetag eingetragen. Deine Serie bleibt.'); }
-    speichern();
-    render();
-  });
-
-  function wechsle(delta) {
-    const neu = dkey(addTage(keyZuDatum(tag()), delta));
-    if (neu > heuteKey()) return;
-    ansicht = neu >= heuteKey() ? null : neu;
-    render();
-  }
-  // Tagesnotiz: beim Tippen sichern (nichts geht verloren, wenn die App zugeht); leer löscht sie
-  function notizSichern(e) {
-    const t = e.target.value.trim().slice(0, 400);
-    db.notizen = db.notizen || {};
-    if (t) db.notizen[tag()] = t; else delete db.notizen[tag()];
-    speichern();
-  }
-  $('tag-notiz').addEventListener('input', notizSichern);
-  $('tag-notiz').addEventListener('change', (e) => { notizSichern(e); toast('Notiz gespeichert'); });
-  $('tag-zurueck').addEventListener('click', () => wechsle(-1));
-  $('tag-vor').addEventListener('click', () => wechsle(1));
-  $('tag-heute').addEventListener('click', () => { ansicht = null; render(); });
-  $('tag-datum').addEventListener('change', (e) => {
-    const v = e.target.value;
-    if (!v) return;
-    ansicht = v >= heuteKey() ? null : v;
-    render();
-  });
-  $('woche').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tag]');
-    if (!b) return;
-    const v = b.dataset.tag;
-    ansicht = v >= heuteKey() ? null : v;
-    render();
-  });
-
-  function veraendern(id, dir, voll = false) {
-    const r = db.routines.find((x) => x.id === id);
-    if (!r) return;
-    const k = tag();
-    const c = zahl(k, r.id);
-    let nv;
-    if (voll) nv = r.ziel;
-    else nv = Math.max(0, Math.min(r.ziel, c + dir * r.schritt));
-    if (nv === c) return;
-    setzen(k, r.id, nv);
-    if (nv >= r.ziel && c < r.ziel) toast(`${r.emoji} ${r.name}: geschafft!`);
-    if (navigator.vibrate) navigator.vibrate(12);
-    const ab = document.querySelector(`.karte[data-id="${CSS.escape(r.id)}"] [data-act="${r.ziel > 1 && !voll ? 'plus' : 'voll'}"], .karte[data-id="${CSS.escape(r.id)}"] .fertig-btn`)?.getBoundingClientRect();
-    render();
-    // Punkt fliegt zum Tagesstand, wenn der zu sehen ist (feinschliff.js)
-    const pct = $('ring-pct').getBoundingClientRect();
-    if (ab && nv >= r.ziel && c < r.ziel && pct.top > 40) window.Feinschliff?.bogen({ getBoundingClientRect: () => ab }, $('ring-pct'));
-    // Animation nur für die gerade geänderte Karte
-    const karte = document.querySelector(`.karte[data-id="${CSS.escape(r.id)}"]`);
-    const geschafft = nv >= r.ziel && c < r.ziel;
-    if (karte) { const k = geschafft ? 'geschafft' : 'pop'; karte.classList.add(k); setTimeout(() => karte.classList.remove(k), 650); }
-    if (geschafft && navigator.vibrate) navigator.vibrate([12, 40, 18]);
-  }
-
-  $('liste').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-act]');
-    if (!btn) return;
-    const id = btn.closest('.karte').dataset.id;
-    const act = btn.dataset.act;
-    if (act === 'plus') veraendern(id, +1);
-    else if (act === 'minus') veraendern(id, -1);
-    else if (act === 'voll') veraendern(id, 0, true);
-    else if (act === 'zplus' || act === 'zmin') {
-      const r = db.routines.find((x) => x.id === id);
-      if (!r) return;
-      const k = tag();
-      const c = zahl(k, id);
-      const nv = Math.max(0, c + (act === 'zplus' ? 1 : -1));
-      setzen(k, id, nv);
-      if (act === 'zplus' && nv === r.ziel) toast(`${r.emoji} Grenze erreicht. Für heute reicht es, du schaffst das.`);
-      else if (act === 'zplus' && nv > r.ziel) toast('Über der Grenze. Morgen neu, bleib dran.');
-      if (navigator.vibrate) navigator.vibrate(12);
-      render();
-    }
-    else if (act === 'toggle') {
-      const r = db.routines.find((x) => x.id === id);
-      if (r) veraendern(id, fertigAm(tag(), r) ? -1 : +1);
-    }
-  });
 
   /* ---------- Capybara ---------- */
   function renderPet() {
@@ -653,7 +441,7 @@
       const links = 90 + i * 132;
       const h = Math.max(14, Math.round(q * 420));
       x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(links, 600, 108, 420);
-      x.fillStyle = k && frei(k) ? '#3a4270' : '#8f7bff'; if (k) x.fillRect(links, 1020 - h, 108, h);
+      x.fillStyle = k && frei(k) ? '#3a4270' : '#5aa9ff'; if (k) x.fillRect(links, 1020 - h, 108, h);
       schrift(34); x.fillStyle = '#a9bcff'; x.fillText(name, links + 54, 1070);
     });
     text(`${w.voll} von ${w.gezaehlt} Tagen ganz geschafft`, 46, '#ffffff', 1170, true);
@@ -974,10 +762,14 @@
   /* ---------- Navigation ---------- */
   const TITEL = { heute: 'Heute', pet: 'Capybara', statistik: 'Statistik', routinen: 'Routinen' };
   function zeige(view) {
+    const neu = view !== aktuelleSeite;
     aktuelleSeite = view;
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
     document.querySelectorAll('.nav').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
-    $('titel').textContent = view === 'heute' && tag() !== heuteKey() ? 'Nachtrag' : TITEL[view];
+    // Heute bringt seinen eigenen Kopf und Himmel mit
+    document.body.classList.toggle('hd-seite', view === 'heute');
+    $('titel').textContent = TITEL[view];
+    if (view === 'heute' && neu && held) held.auftritt();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('.nav').forEach((b) => b.addEventListener('click', () => zeige(b.dataset.view)));
@@ -1013,7 +805,7 @@
   /* ---------- Neuigkeiten ---------- */
   function zeigeNeuigkeiten() {
     if (localStorage.getItem(NEWS_KEY) === NEWS_ID) return;
-    $('news-liste').innerHTML = NEWS.map((t) => `<li>${esc(t)}</li>`).join('');
+    $('news-liste').innerHTML = NEWS.map(([kopf, text]) => `<li><b>${esc(kopf)}</b> ${esc(text)}</li>`).join('');
     $('news').hidden = false;
   }
   $('btn-news').addEventListener('click', () => {
@@ -1028,11 +820,10 @@
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
-  // Tageswechsel (z. B. App über Nacht offen): neu zeichnen, solange kein Nachtrag angezeigt wird
-  // Auch der Abend-Hinweis ab 20 Uhr soll ohne Antippen erscheinen
-  const stand = () => heuteKey() + (new Date().getHours() >= 20 ? ' abend' : '');
-  let letzterStand = stand();
-  const nachsehen = () => { if (stand() !== letzterStand) { letzterStand = stand(); render(); } };
+  // Tageswechsel (z. B. App über Nacht offen): Capybara, Statistik und Datum neu zeichnen
+  let letzterStand = heuteKey();
+  const nachsehen = () => { $('datum').textContent = keyZuDatum(heuteKey()).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); if (heuteKey() !== letzterStand) { letzterStand = heuteKey(); render(); } };
+  nachsehen();
   setInterval(nachsehen, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) nachsehen(); });
 })();

@@ -8,7 +8,7 @@
   --muted:#9aa0c8;
   --line:rgba(255,255,255,.12);
   --accent:#5ef2c2;
-  --accent-2:#8f7bff;
+  --accent-2:#5aa9ff;
   --gold:#a9bcff;
   --font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
   --display:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
@@ -29,10 +29,10 @@ input{font:inherit;color:var(--text)}
 input,select,textarea{font-size:16px}
 
 /* Hintergrund: schwebende Lichtflecken */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#241b4d 0%,var(--bg) 55%)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#14275c 0%,var(--bg) 55%)}
 .bg span{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
 .bg span:nth-child(1){background:#5ef2c2;left:-20vmax;top:-18vmax}
-.bg span:nth-child(2){background:#8f7bff;right:-22vmax;top:20vh;animation-duration:28s}
+.bg span:nth-child(2){background:#38a8ff;right:-22vmax;top:20vh;animation-duration:28s}
 .bg span:nth-child(3){background:#7aa2ff;left:10vw;bottom:-30vmax;animation-duration:30s}
 @keyframes drift{to{transform:translate(6vw,4vh) scale(1.08)}}
 
@@ -269,12 +269,12 @@ select{width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px
 
 /* Ruhetage und Wochenrückblick */
 .ruhe-btn{display:block;min-height:44px;margin:-4px auto 12px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-family:var(--display);font-weight:700;font-size:14px}
-.ruhe-btn[aria-pressed="true"]{color:#c9b8ff;border-color:rgba(196,155,255,.5);background:rgba(196,155,255,.12)}
-.tag.ruhe .kreis{background:rgba(196,155,255,.55)}
-.ring-card.ruhe{border-color:rgba(196,155,255,.45);box-shadow:none}
-.ring-card.ruhe #ring-pct{font-size:30px;color:#c9b8ff;background:none}
-.ring-card.ruhe .ring .fg{stroke:#c49bff}
-.kalender i.ruhe{background:rgba(196,155,255,.4)}
+.ruhe-btn[aria-pressed="true"]{color:#b8d0ff;border-color:rgba(122,162,255,.5);background:rgba(122,162,255,.12)}
+.tag.ruhe .kreis{background:rgba(122,162,255,.55)}
+.ring-card.ruhe{border-color:rgba(122,162,255,.45);box-shadow:none}
+.ring-card.ruhe #ring-pct{font-size:30px;color:#b8d0ff;background:none}
+.ring-card.ruhe .ring .fg{stroke:#7aa2ff}
+.kalender i.ruhe{background:rgba(122,162,255,.4)}
 .wt-wahl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
 .wt-wahl button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font-family:var(--display);font-weight:700;font-size:14px}
 .wt-wahl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0b0d1e}
@@ -288,7 +288,7 @@ select{width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1px
 .rb-balken{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:92px;margin:12px 0}
 .rb-balken div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;min-height:0}
 .rb-balken i{width:100%;height:calc(var(--h)*.74);min-height:4px;border-radius:6px;background:linear-gradient(180deg,#38d6ff,var(--accent))}
-.rb-balken i.ruhe{background:rgba(196,155,255,.3)}
+.rb-balken i.ruhe{background:rgba(122,162,255,.3)}
 .rb-balken span{font-size:12px;color:var(--muted)}
 .rueckblick p{margin:4px 0;font-size:15px}
 .rueckblick .ghost{width:100%;min-height:48px;margin-top:12px}
@@ -345,10 +345,21 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 /* Wochenringe ohne Loch in Hintergrundfarbe */
 .tag .kreis,.woche .tag.ruhe .kreis{background:none}
 .tag .kreis::after{inset:0;background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.13) 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
-.tag.ruhe .kreis::after{background:rgba(196,155,255,.55)}
+.tag.ruhe .kreis::after{background:rgba(122,162,255,.55)}
 .woche .tag.heute .kreis{box-shadow:0 0 0 3px rgba(255,255,255,.28)}
 .stat-leer,.rueckblick{background:rgba(255,255,255,.05);border-color:var(--line)}
 .rb-balken i:not(.ruhe,.kommt){background:var(--accent)}
 .leer .cta{margin-top:8px}
 #view-routinen>.cta{margin-top:12px}
 .karte.fertig .info p,.karte.fertig .folge{color:color-mix(in srgb,var(--text) 82%,transparent)}
+
+/* ---------- Heute: held.js bringt Kopf, Karten und Himmel mit, die App gibt nur den Platz ---------- */
+body.hd-seite .top{display:none}
+body.hd-seite .bg{background:linear-gradient(168deg,#06102e,#0d2f7d 55%,#14598f)}
+body.hd-seite .bg span,body.hd-seite>#szene{display:none}
+body.hd-seite::before{background:linear-gradient(#06102e 60%,transparent)}
+#view-heute{animation:none}
+#held.held{background:none;border-radius:0;padding:calc(48px + env(safe-area-inset-top)) 0 0}
+#held .hd-kopf{padding-right:98px;min-height:66px}
+#held .hd-innen{container-name:heute}
+@container heute (min-width:680px){#held .hd-kopf{padding-left:98px}}

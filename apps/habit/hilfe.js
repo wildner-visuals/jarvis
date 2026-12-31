@@ -93,7 +93,7 @@
     card.append(
       el('div', { className: 'hh-grab' }),
       head,
-      el('p', {}, `Deine Nachricht geht direkt an Julius. App: ${APP}`),
+      el('p', {}, `Deine Nachricht geht direkt an den Support. App: ${APP}`),
       name, text, hp, row, status
     );
     back.append(card);
