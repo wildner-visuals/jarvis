@@ -107,7 +107,7 @@
 - Offen (Julius, 30.12.): Heute am Handy zu unübersichtlich, Sitzungen erschlagen; Zahl der Sitzungen passt nicht zu den am Handy offenen; großes Fenster am Rechner gemeinsam ansehen.
 
 ## 30.12.2026: Kachel „Lokale KI“ (v124)
-- Seite `lokal/` führt zum Studio auf dem Mac, nur über das private Tailscale-Netz; die Adresse wird je Gerät gespeichert, nicht im Repo. Warum: Julius will die lokale KI vom Handy bedienen, das Repo ist öffentlich. Vom Handy noch nicht geprüft (Tailscale war aus).
+- Seite `lokal/` führt zum Studio auf dem Mac, nur über das private Tailscale-Netz; die Adresse wird je Gerät gespeichert, nicht im Repo. Warum: Julius will die lokale KI vom Handy bedienen, das Repo ist öffentlich. Vom Handy geprüft am 01.01.2027: Seite geht auf.
 
 ## 30.12.2026: Gegenprüfung, Runde 3 (v120)
 - Laufende Sachen bleiben auch bei 1100 px sichtbar, derselbe Aktualisieren-Auftrag geht nicht zweimal an den schlafenden Mac, gescheiterte Schritte werden beim Namen genannt, und die Texte der drei Knöpfe passen zum neuen Mac-Dienst. Warum: „Mit Claude“ hätte sonst mehrfach Kontingent gekostet, und „Fertig“ stand auch bei einem gescheiterten Tagesbot da.
