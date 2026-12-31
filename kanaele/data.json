@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T10:27:17+01:00",
+  "stand": "2026-12-31T11:48:23+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 530,
+          "aufrufe": 540,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1675,7 +1675,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 396,
+          "aufrufe": 397,
           "id": "4skPKiVTcDk"
         },
         {
@@ -2138,7 +2138,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 6
         },
         {
           "id": "_Y3RbDLeSLs",
@@ -2162,7 +2162,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 36
+          "aufrufe": 37
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2467,7 +2467,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 16
+          "aufrufe": 56
         },
         {
           "id": "kGh4kmKushs",
@@ -2483,7 +2483,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 439
+          "aufrufe": 440
         },
         {
           "id": "EcYdWrZQafU",
@@ -2498,7 +2498,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 247,
+          "aufrufe": 250,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2616,7 +2616,7 @@
           "datum": "2026-12-25",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 39
+          "aufrufe": 40
         },
         {
           "id": "SOmYFhdDU1Q",
@@ -3083,7 +3083,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 208
+          "aufrufe": 293
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 393
+          "aufrufe": 404
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3107,7 +3107,7 @@
           "datum": "2026-12-30",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 969
+          "aufrufe": 970
         },
         {
           "id": "MPqb6Crx1x4",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 612
+          "aufrufe": 634
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3147,7 +3147,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 613
+          "aufrufe": 615
         },
         {
           "id": "vptohcvhCSU",
@@ -3155,7 +3155,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 686
+          "aufrufe": 700
         },
         {
           "id": "fSeu-EjNyLk",
@@ -3203,7 +3203,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 951
+          "aufrufe": 952
         },
         {
           "id": "q75EixWwZws",
@@ -4623,7 +4623,7 @@
       "kurz": "Blocks",
       "farbe": "#E5533D",
       "id": "UC__QQpgW3yy6zxv9ngoXKWw",
-      "abos": 2,
+      "abos": 3,
       "stunden28": 3.1,
       "videos": [
         {
@@ -5032,7 +5032,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 1018
+          "aufrufe": 1034
         },
         {
           "id": "inW6DXuQx0o",
@@ -5569,7 +5569,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 28,
+          "aufrufe": 29,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5730,7 +5730,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 712
+          "aufrufe": 709
         },
         {
           "id": "sI9RefCGRNA",
@@ -5746,7 +5746,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 104
+          "aufrufe": 105
         },
         {
           "id": "aWLpAADJRAc",
@@ -5762,7 +5762,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1007
+          "aufrufe": 1009
         },
         {
           "id": "Zps2I1kdTEc",
@@ -5980,7 +5980,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1028
+          "aufrufe": 1029
         },
         {
           "id": "T0FpPN_mco4",
@@ -6012,7 +6012,7 @@
           "datum": "2026-12-29",
           "zeit": "11:00",
           "status": "oeffentlich",
-          "aufrufe": 1243
+          "aufrufe": 1260
         },
         {
           "id": "_Z3KabNljZU",
@@ -6020,7 +6020,7 @@
           "datum": "2026-12-29",
           "zeit": "09:30",
           "status": "oeffentlich",
-          "aufrufe": 1364
+          "aufrufe": 1367
         },
         {
           "id": "lnzS3D75eEw",
