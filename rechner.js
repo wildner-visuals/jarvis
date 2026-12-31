@@ -5,7 +5,7 @@
   'use strict';
   const RECHNER = [['rechner_mini', 'Mac mini', 'mini'], ['rechner_macbook', 'MacBook', 'macbook']];
   const STUMM_S = 12 * 60;      // gemeldet wird spätestens alle 5 Minuten
-  const FENSTER_S = 12 * 3600;  // so weit reicht die Zeitleiste
+  const FENSTER_S = 12 * 3600;  // so weit reicht die Lückensuche
   const NAH_S = 10 * 60;        // kleinere Lücken zählen als belegt
   const SVG = {
     mini: '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="4" y="9" width="40" height="16" rx="5"/><path d="M9 25v2h30v-2"/><circle cx="36" cy="17" r="1.6"/></svg>',
@@ -55,29 +55,49 @@
     };
   }
 
-  function leiste(l, jetzt, gross) {
+  /* ---------- Tagesbalken 0 bis 24 Uhr: links, was war, rechts, was kommt ---------- */
+  const tagName = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  function grenzen(zurueck) {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - zurueck);
+    const e = new Date(d); e.setDate(e.getDate() + 1);
+    return { name: tagName(d), datum: d, von: d.getTime() / 1000, bis: e.getTime() / 1000 };
+  }
+
+  function balken(tag, war, kommt, jetzt, gross) {
     const box = el('div', 'r-leiste' + (gross ? ' gross' : ''));
     const spur = el('div', 'r-spur');
-    const anteil = (s) => Math.max(0, Math.min(100, (s - jetzt) / FENSTER_S * 100));
-    // geplante zuunterst, laufende obenauf
-    ['geplant', 'wartet', 'laeuft'].forEach((art) => (l.bloecke || []).filter((b) => b.status === art && b.von < jetzt + FENSTER_S && b.bis > jetzt).forEach((b) => {
-      const i = el('i', 'r-' + art);
-      i.style.left = anteil(b.von) + '%';
-      i.style.width = Math.max(1.2, anteil(b.bis) - anteil(b.von)) + '%';
+    const anteil = (s) => Math.max(0, Math.min(100, (s - tag.von) / (tag.bis - tag.von) * 100));
+    const strich = (klasse, von, bis, titel) => {
+      if (bis <= tag.von || von >= tag.bis || bis <= von) return;
+      const i = el('i', klasse);
+      i.style.left = anteil(von) + '%';
+      i.style.width = Math.max(.7, anteil(bis) - anteil(von)) + '%';
+      if (titel) i.title = titel;
       spur.append(i);
-    }));
+    };
+    (war || []).forEach(([von, bis]) => strich('r-war', von, bis));
+    // jede geplante Aufgabe als eigener Strich; laufende obenauf, alles erst ab jetzt
+    ['geplant', 'wartet', 'laeuft'].forEach((art) => kommt.filter((b) => b.status === art)
+      .forEach((b) => strich('r-' + art, Math.max(b.von, jetzt), b.bis, b.titel)));
     const skala = el('div', 'r-skala');
-    const erste = new Date(jetzt * 1000); erste.setMinutes(0, 0, 0);
-    for (let t = erste.getTime() / 1000 + 3600; t < jetzt + FENSTER_S; t += 3600) {
-      const h = new Date(t * 1000).getHours(), p = anteil(t);
-      if (h % 3 || p < 7 || p > 95) continue;
-      const m = el('span', '', String(h)); m.style.left = p + '%'; skala.append(m);
-      const strich = el('b'); strich.style.left = p + '%'; spur.append(strich);
-    }
-    const nun = el('span', 'r-nun', 'jetzt'); skala.prepend(nun);
+    [0, 6, 12, 18, 24].forEach((h) => {
+      const m = el('span', h === 0 ? 'r-anfang' : h === 24 ? 'r-ende' : '', String(h)); m.style.left = h / 24 * 100 + '%'; skala.append(m);
+      if (h % 24) { const b = el('b'); b.style.left = h / 24 * 100 + '%'; spur.append(b); }
+    });
+    if (jetzt > tag.von && jetzt < tag.bis) { const n = el('u'); n.style.left = anteil(jetzt) + '%'; spur.append(n); }
     box.append(spur, skala);
     return box;
   }
+
+  const belegtS = (strecken2, bis) => (strecken2 || []).reduce((n, [a, b]) => n + Math.max(0, Math.min(b, bis) - a), 0);
+  function bilanz(tag, war, bis) {
+    const belegt = belegtS(war, bis), leer = Math.max(0, bis - tag.von - belegt);
+    return (belegt >= 150 ? dauer(belegt) : '0 Min.') + ' belegt · ' + (leer >= 150 ? dauer(leer) : '0 Min.') + ' Leerlauf';
+  }
+  const heuteBalken = (wert, l, jetzt, gross) => {
+    const tag = grenzen(0);
+    return balken(tag, wert && wert.verlauf && wert.verlauf[tag.name], l.bloecke || [], jetzt, gross);
+  };
 
   function satz(l) {
     if (l.art === 'nie') return ['Noch keine Meldung', 'Das Skript läuft dort noch nicht.'];
@@ -105,12 +125,16 @@
     return z;
   }
 
-  function einzelheiten(name, l) {
+  function einzelheiten(name, l, wert) {
     const jetzt = Date.now() / 1000, box = el('div', 'r-blatt');
     const [gross, klein] = satz(l);
     box.append(el('p', 'r-gross', gross), el('p', 'leise', l.art === 'belegt' || l.art === 'frei' ? 'Stand ' + uhr(l.stand) + ' Uhr, Zeiten grob' : klein));
+    const verlauf = (wert && wert.verlauf) || {}, heute = grenzen(0);
+    box.append(el('h3', '', 'Heute'), heuteBalken(wert, l, jetzt, true));
+    // Nach dem letzten Lebenszeichen ist nichts bekannt, deshalb zählt die Bilanz nur bis dahin
+    box.append(el('p', 'leise', verlauf[heute.name] ? 'Bis ' + uhr(wert.stand) + ' Uhr: ' + bilanz(heute, verlauf[heute.name], wert.stand) : 'Für diesen Rechner gibt es noch keinen Tagesverlauf.'));
+    const frueher = [1, 2, 3, 4, 5, 6, 7].map(grenzen).filter((t) => verlauf[t.name]);
     if (l.bloecke) {
-      box.append(leiste(l, jetzt, true));
       const teil = (kopf, liste, leerText, bau) => {
         box.append(el('h3', '', kopf));
         if (!liste.length) box.append(el('p', 'leise', leerText)); else liste.forEach((x) => box.append(bau(x)));
@@ -121,6 +145,15 @@
         const z = el('div', 'r-zeile r-luecke'); z.append(el('b', '', (von <= jetzt + 60 ? 'jetzt' : uhr(von)) + ' bis ' + uhr(bis)), el('span', 'r-zeit', dauer(bis - von))); return z;
       });
       teil('Geplant (24 Std.)', l.geplant, 'Keine geplanten Aufgaben.', (b) => zeile(b, true));
+    }
+    if (frueher.length) {
+      box.append(el('h3', '', 'Letzte Tage'));
+      frueher.forEach((t) => {
+        const z = el('div', 'r-tag');
+        z.append(el('b', '', t.datum.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })),
+          el('small', '', bilanz(t, verlauf[t.name], Math.min(t.bis, wert.stand))), balken(t, verlauf[t.name], [], jetzt, false));
+        box.append(z);
+      });
     }
     window.JBlatt(name, box);
   }
@@ -139,7 +172,7 @@
       kopf.insertAdjacentHTML('beforeend', SVG[art]);
       kopf.append(el('span', 'r-name', name), el('em', 'r-marke', { belegt: 'arbeitet', frei: 'frei', stumm: 'aus', nie: 'fehlt' }[l.art]));
       k.append(kopf, el('strong', '', gross), el('span', 'r-klein', klein));
-      if (l.bloecke) k.append(leiste(l, jetzt, false));
+      if (l.bloecke || (zuletzt[i] && zuletzt[i].verlauf)) k.append(heuteBalken(zuletzt[i], l, jetzt, false));
       return k;
     });
     const kennung = karten.map((k) => k.outerHTML).join('');
@@ -152,7 +185,7 @@
     const k = e.target.closest('[data-rechner]');
     if (!k) return;
     const i = Number(k.dataset.rechner);
-    einzelheiten(RECHNER[i][1], lage(zuletzt[i], Math.floor(Date.now() / 1000)));
+    einzelheiten(RECHNER[i][1], lage(zuletzt[i], Math.floor(Date.now() / 1000)), zuletzt[i]);
   });
 
   window.JRechner = { zeichnen };

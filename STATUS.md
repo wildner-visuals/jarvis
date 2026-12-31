@@ -1,3 +1,7 @@
+## 31.12.2026: Rechner-Karten zeigen den ganzen Tag (v135)
+- Balken 0 bis 24 Uhr statt nächste 12 Stunden: links, was gearbeitet wurde, weißer Strich = jetzt, rechts Geplantes als einzelne Striche. Antippen: Leerlauf heute und die letzten 7 Tage. Warum: Julius will am Tagesende auf einen Blick den Leerlauf sehen.
+- Verlauf führt jeder Mac selbst (`~/.claude/rechner-status/verlauf.json`, 8 Tage), geschickt als `verlauf` mit der Meldung. Die ersten Tage sind aus den Chat-Protokollen geschätzt. Aus oder Ruhezustand zählt als Leerlauf.
+
 ## 31.12.2026: Zwei Rechner auf Heute (v132)
 - Oben auf „Heute“ je eine Karte für Mac mini und MacBook (`rechner.js`): arbeitet oder frei, ab wann frei, Zeitleiste 12 Stunden; antippen zeigt Jetzt, Schlange, Lücken und Geplantes. Warum: Julius will ohne Nachfragen im Chat sehen, wann er dem nächsten Rechner etwas geben kann.
 - Daten: `jarvis_daten` `rechner_mini` / `rechner_macbook`; jeder Mac meldet selbst jede Minute ohne Claude (`Jarvis-Cockpit/rechner-status/`, LaunchAgent `de.julius.rechner-status`). Schätzungen sagen die Chats an (`rechner_status.py start MINUTEN "Titel"`).
