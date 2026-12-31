@@ -96,8 +96,9 @@
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-31-kalender';
+  const NEWS_ID = '2026-12-31-klappen';
   const NEWS = [
+    ['Auf- und zuklappen:', 'Am Handy stehen auf Heute nur noch die Namen mit Kurzwert. Antippen klappt auf, Jarvis merkt sich, was offen war.'],
     ['Upload-Kalender:', 'Auf Heute steht jetzt das Programm für YouTube, TikTok und Instagram, daneben die Kurven der letzten 7 Tage. Ausblenden unter „Seite anpassen“.'],
     ['Aktualisieren mit Bericht:', 'Nach „Kostenlos aktualisieren“ siehst du, was neu ist, ob die Kanal-Zahlen geprüft sind und was jeder Rechner gemeldet hat.'],
     ['Deine zwei Rechner:', 'Ganz oben auf Heute steht, ob Mac mini und MacBook arbeiten und ab wann sie frei sind. Antippen zeigt Schlange, Geplantes und Lücken.'],
@@ -1821,7 +1822,7 @@
     r.hidden = !n; r.textContent = n > 9 ? '9+' : String(n);
     reiter.setAttribute('aria-label', n ? 'Heute, ' + n + (n === 1 ? ' Sache braucht dich' : ' Sachen brauchen dich') : 'Heute');
     const zeilen = [...fragen.map(frageKarte), ...rest.map(brauchtZeile)];
-    if (!n && gross.matches) zeilen.push(!Object.keys(daten).length ? el('p', { class: 'ruhig-satz', text: 'Der Mac hat noch nichts gesendet.' }) : ruheBild());
+    if (!n) zeilen.push(!Object.keys(daten).length ? el('p', { class: 'ruhig-satz', text: 'Der Mac hat noch nichts gesendet.' }) : ruheBild());
     $('t-braucht').classList.toggle('ruht', !n);
     const teile = [z.ueber ? z.ueber + ' überfällig' : '', z.heute ? z.heute + ' heute fällig' : ''].filter(Boolean);
     handyFuellen('h-braucht', n ? [] : [tippZeile('Braucht dich', Object.keys(daten).length ? 'nichts Dringendes' : 'noch nichts vom Mac')]);
@@ -1945,10 +1946,11 @@
     const termine = !w('termine') ? 'noch kein Stand' : [heute.length ? heute.length + ' heute' + (heute[0].z.min === null ? '' : ', ab ' + heute[0].x.uhrzeit.replace(' Uhr', '')) : 'heute keine', z.ueber ? z.ueber + ' überfällig' : ''].filter(Boolean).join(', ');
     handyFuellen('h-heute', [tippZeile('Termine', termine, 'termine')]);
     const v = (((w('tagesbot') || {}).entscheidungen) || []).filter((e) => e.was).length;
-    handyFuellen('h-vorschlaege', [tippZeile('Vorschläge vom Tagesbot', v ? v + ' ansehen' : 'keine', 'tagesbot')]);
+    const vorschlaege = (((w('tagesbot') || {}).entscheidungen) || []).filter((e) => e.was).slice(0, 4);
+    handyFuellen('h-vorschlaege', [tippZeile('Vorschläge vom Tagesbot', v ? v + ' ansehen' : 'keine', 'tagesbot'), ...(vorschlaege.length ? vorschlaege.map((e) => el('p', { class: 'klapp-zeile', text: e.was })) : [el('p', { class: 'klapp-zeile', text: 'Gerade keine Vorschläge.' })])]);
     const s = sitzungenListe(), a = s.filter((x) => x.status === 'arbeitet').length, warten = s.filter((x) => x.status === 'wartet').length;
     const sitz = [a ? a + (a === 1 ? ' arbeitet' : ' arbeiten') : '', warten ? warten + (warten === 1 ? ' wartet' : ' warten') : ''].filter(Boolean).join(' / ');
-    handyFuellen('h-sitzungen', [tippZeile('Sitzungen', sitz || (w('bots') ? 'keine arbeitet' : 'noch kein Stand'), 'mac')]);
+    handyFuellen('h-sitzungen', [tippZeile('Sitzungen', sitz || (w('bots') ? 'keine arbeitet' : 'noch kein Stand'), 'mac'), ...(s.length ? s.slice(0, 5).map((x) => el('p', { class: 'klapp-zeile' }, [el('span', { text: feld(x, ['titel', 'name', 'text']) }), badge(x.status)])) : [el('p', { class: 'klapp-zeile', text: 'Keine offenen Sitzungen.' })])]);
     let mac = 'noch keine Daten';
     if (l.n) {
       const d = new Date(l.n), stand = 'Stand ' + (d.toDateString() === j.toDateString() ? uhrText(d) : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }));

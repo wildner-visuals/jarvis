@@ -1,3 +1,6 @@
+## 31.12.2026: Heute klappbar (v145)
+- `klappen.js`: am Handy jeder Bereich (auch Rechner und Meine Apps) zugeklappt mit Name und Kurzwert, federnde Höhe, Inhalte nacheinander; ab 1100 px wie bisher. Warum: Julius findet Heute am Handy sonst zu voll.
+
 ## 31.12.2026: Fehlersuche (v144)
 - Rechner-Karten zeigen am schmalen Handy wieder den ganzen Namen; im Kanal-Dashboard meldet ein einzelnes 401 nicht mehr ganz Jarvis ab; große Zahlen in „Alle Kanäle“ brechen nicht mehr um.
 

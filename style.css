@@ -518,7 +518,6 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 .ka-liste { margin: 0; padding: 0; list-style: none; } .ka-liste li { display: grid; grid-template-columns: minmax(0, 1fr) 38% 4.6em; align-items: center; gap: 10px; min-height: 36px; border-top: 1px solid var(--linie); }
 .ka-liste .ka-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; } .ka-liste svg { height: 24px; } .ka-liste b { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
 .ka-mehr { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; color: var(--lampe); font-weight: 600; text-decoration: none; }
-@media (max-width: 1099px) { .spalten #t-programm { padding: 14px 12px 6px; margin: 10px 0; border: 0; border-radius: var(--r); background: var(--flaeche); } }
 /* Großer Bildschirm: der Kalender übernimmt die Kanal-Spalte (er zeigt denselben Plan) und scrollt in sich */
 @media (min-width: 1100px) {
   .fenster .spalte > #t-programm:not([hidden]) { display: block; flex: 1 1 0; min-height: 0; overflow-y: auto; }
@@ -526,3 +525,40 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
   .fenster .spalte > #t-programm.anp-aus { display: none; }
   .fenster #t-programm .ka-wahl button { min-height: 32px; }
 }
+
+/* ---------- Auf- und Zuklappen auf Heute, nur Handy (31.12.2026), siehe klappen.js ---------- */
+.klapp-kopf, .klapp-mehr, .klapp-zeile { display: none; }
+.rechner-huelle { min-width: 0; } .rechner-huelle:has(> .rechner:empty) { display: none; }
+@media (max-width: 1099px) {
+  .fenster { overflow-anchor: none; }   /* sonst schiebt der Browser beim Aufklappen die Seite, und die Karte wächst nach oben */
+  .klapp-zeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; min-height: 40px; border-top: 1px solid var(--linie); font-size: 15px; }
+  .fenster .rechner-huelle { order: 0; margin: 4px 0; }
+  .spalten .tafel.klapp, .rechner-huelle.klapp { position: relative; display: block; overflow: hidden; margin: 4px 0; padding: 0 14px !important; border: 0; border-radius: var(--r); background: var(--flaeche); box-shadow: inset 0 0 0 1px rgba(232, 226, 212, .06); }
+  .spalten .tafel.klapp[hidden], .spalten .tafel.klapp.anp-aus { display: none; }
+  .spalten .tafel.klapp.nur-gross:not(.anp-dazu), .spalten .tafel.klapp#t-ideen:not(.anp-dazu) { display: none; }
+  .spalten #t-braucht.klapp { background: var(--flaeche); box-shadow: inset 0 0 0 1px rgba(232, 226, 212, .06); }
+  .spalten #t-braucht.klapp.klapp-ruft { background: #22303b; box-shadow: inset 0 0 0 1px rgba(232, 162, 74, .35); }
+  .klapp > :not(.klapp-kopf):not(.klapp-teil):not(.klapp-mehr) { display: none !important; }
+  .klapp:not(.auf) > .klapp-teil, .klapp:not(.auf) > .klapp-mehr { display: none !important; }
+  .klapp.auf > .klapp-teil { display: block !important; padding-bottom: 10px; }
+  .klapp.auf > .rechner.klapp-teil { display: grid !important; margin: 0; padding-bottom: 12px; }
+  .klapp .klapp-teil > h2, .klapp .klapp-teil > .tipp { display: none; }
+  .klapp.auf > .klapp-mehr { display: block !important; width: 100%; min-height: 44px; border-top: 1px solid var(--linie); }
+  .klapp > .klapp-kopf { display: flex !important; }
+  .klapp-kopf { display: flex; align-items: center; gap: 10px; width: calc(100% + 28px); min-height: 56px; margin: 0 -14px; padding: 0 16px 0 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+  .klapp-kopf:active { transform: scale(.975); }
+  .klapp-titel { flex: none; font-weight: 700; font-size: 17px; }
+  .klapp-wert { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; color: var(--leise); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .klapp-ruft .klapp-wert { color: var(--lampe); font-weight: 700; }
+  .klapp-pfeil { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(232, 226, 212, .07); transition: transform .55s cubic-bezier(.3, 1.9, .45, 1), background-color .3s; }
+  .klapp-pfeil::before { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid var(--leise); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .klapp.auf:not(.klapp-geht) .klapp-pfeil { transform: rotate(180deg); background: color-mix(in srgb, var(--lampe) 22%, transparent); }
+  .klapp.auf:not(.klapp-geht) .klapp-pfeil::before { border-color: var(--lampe); }
+  /* Lichtstreif beim Öffnen: läuft einmal über die Karte */
+  .klapp::after { content: ""; position: absolute; inset: 0 0 auto; height: 56px; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--lampe) 22%, transparent) 50%, transparent 70%) 120% 0 / 250% 100%; }
+  .klapp.auf.klapp-bewegt:not(.klapp-geht)::after { animation: klapp-licht .8s ease-out; }
+  .klapp-teil :is(h2.abschnitt) { display: none; }
+  .vk.klapp-bewegt { overflow: hidden; }
+  .vk-titel small { transition: color .2s; }
+}
+@keyframes klapp-licht { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 0; background-position: -20% 0; } }

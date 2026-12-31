@@ -811,17 +811,25 @@
     let r;
     try { r = k ? k.zeichne(an) : { kurz: 'Antippen zum Öffnen', inhalt: [] }; }
     catch (err) { r = { kurz: 'Daten nicht lesbar', inhalt: [hinweis('Diese Karte konnte nicht gezeichnet werden. Die App selbst öffnen.')] }; }
-    const geschlossen = zu().includes(e.id);
+    // Am Handy standardmäßig zu (Julius, 31.12.2026: nur die Namen), am großen Bildschirm wie bisher offen
+    const eng = !!(window.JKlappen && window.JKlappen.eng()), auf = () => L('jarvis.vk-auf') || [];
+    const geschlossen = eng ? !auf().includes(e.id) : zu().includes(e.id);
     const kopf = el('header', { class: 'vk-kopf' }, [
       el('a', { href: a.repo ? window.JHub.adresse(a) : 'apps/' + a.ordner + '/', 'aria-label': a.name + ' öffnen' }, [bildVon(a)]),
       el('button', { type: 'button', class: 'vk-titel', 'aria-expanded': String(!geschlossen) }, [el('b', { text: a.name }), el('small', { class: r.art || '', text: r.kurz || '' })]),
       knopf('vk-mehrknopf', '⋯', () => einstellen(e.id), a.name + ' einstellen')
     ]);
     kopf.querySelector('.vk-titel').addEventListener('click', () => {
-      S('jarvis.vk-zu', geschlossen ? zu().filter((x) => x !== e.id) : [...zu(), e.id]); zeichnen();
+      const von = s.offsetHeight;
+      if (eng) S('jarvis.vk-auf', geschlossen ? [...auf(), e.id] : auf().filter((x) => x !== e.id));
+      else S('jarvis.vk-zu', geschlossen ? zu().filter((x) => x !== e.id) : [...zu(), e.id]);
+      zeichnen();
+      const neu = document.querySelector('#vorne [data-vk="' + e.id + '"]');
+      if (neu && window.JKlappen) window.JKlappen.karte(neu, von, geschlossen);
     });
     const s = el('section', { class: 'vk' + (geschlossen ? ' zu' : '') }, [kopf]);
     s.style.setProperty('--c', a.farbe);
+    s.dataset.vk = e.id;
     if (r.anteil !== undefined && r.anteil !== null) { const b = el('i', null); b.style.width = Math.round(r.anteil * 100) + '%'; s.append(el('div', { class: 'vk-fortschritt', 'aria-hidden': 'true' }, [b])); }
     if (!geschlossen && r.inhalt.length) s.append(el('div', { class: 'vk-inhalt' }, r.inhalt));
     return s;
