@@ -566,18 +566,18 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 /* ---------- Jede Kachel auf Heute hat ihren Ton (31.12.2026): von oben nach unten ruhig von Blau nach Grün und etwas dunkler
    (kein Regenbogen). Orange bleibt allein „Braucht dich“.
    Der Ton hängt an der Kachel, nicht am Platz: auch umsortiert bleibt z. B. Sitzungen immer grün. ---------- */
-.rechner-huelle { --ton: 285; --hell: 0.385; }
-.hf { --ton: 272; --hell: 0.376; }
-#t-programm { --ton: 259; --hell: 0.367; }
-#t-kanaele { --ton: 246; --hell: 0.358; }
-#t-kontingent { --ton: 233; --hell: 0.349; }
-#t-heute { --ton: 220; --hell: 0.34; }
+.rechner-huelle { --ton: 253; --hell: 0.385; }
+.hf { --ton: 246; --hell: 0.376; }
+#t-programm { --ton: 238; --hell: 0.367; }
+#t-kanaele { --ton: 229; --hell: 0.358; }
+#t-kontingent { --ton: 220; --hell: 0.349; }
+#t-heute { --ton: 211; --hell: 0.34; }
 #t-braucht { --ton: 65; --hell: 0.37; }
-#t-vorschlaege { --ton: 207; --hell: 0.331; }
-#t-sitzungen { --ton: 194; --hell: 0.322; }
-#t-mac { --ton: 181; --hell: 0.313; }
-#t-ideen { --ton: 168; --hell: 0.304; }
-#platz-handy .vk { --ton: 255; --hell: 0.33; }
+#t-vorschlaege { --ton: 200; --hell: 0.331; }
+#t-sitzungen { --ton: 188; --hell: 0.322; }
+#t-mac { --ton: 176; --hell: 0.313; }
+#t-ideen { --ton: 164; --hell: 0.304; }
+#platz-handy .vk { --ton: 245; --hell: 0.33; }
 #platz-handy .vk:nth-of-type(3n+2) { --ton: 220; --hell: 0.32; }
 #platz-handy .vk:nth-of-type(3n) { --ton: 185; --hell: 0.31; }
 @media (max-width: 1099px) {
