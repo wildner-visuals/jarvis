@@ -1,3 +1,6 @@
+## 31.12.2026: Rechner-Karte sagt „Belegt bis“ und hat einen Fahrplan (v137)
+- Karte: belegt bis wann, wie lange noch, wie viele in der Schlange, was heute noch frei ist, wie viel geplant. Antippen: Fahrplan 24 Stunden mit Lücken. Warum: Julius will Lücken auf einen Blick finden. Nicht angesagte Arbeit und Mac-Dienste fehlen.
+
 ## 31.12.2026: „Serverfehler 400“ beim Aktualisieren behoben (v136)
 - Die App fragte beim zweiten Tipp eine Spalte `aktualisiert` ab, die es in der echten Datenbank nicht gibt. Der gemerkte Auftrag blieb liegen, deshalb kam der Fehler bei jedem Tipp. Warum wichtig: `supabase-auftraege.sql` beschreibt nicht den Live-Stand.
 

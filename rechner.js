@@ -5,7 +5,7 @@
   'use strict';
   const RECHNER = [['rechner_mini', 'Mac mini', 'mini'], ['rechner_macbook', 'MacBook', 'macbook']];
   const STUMM_S = 12 * 60;      // gemeldet wird spätestens alle 5 Minuten
-  const FENSTER_S = 12 * 3600;  // so weit reicht die Lückensuche
+  const FENSTER_S = 24 * 3600;  // so weit reicht die Lückensuche
   const NAH_S = 10 * 60;        // kleinere Lücken zählen als belegt
   const SVG = {
     mini: '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="4" y="9" width="40" height="16" rx="5"/><path d="M9 25v2h30v-2"/><circle cx="36" cy="17" r="1.6"/></svg>',
@@ -103,14 +103,35 @@
     if (l.art === 'nie') return ['Noch keine Meldung', 'Das Skript läuft dort noch nicht.'];
     if (l.art === 'stumm') return ['Meldet sich nicht', 'Zuletzt ' + uhr(l.stand) + ' Uhr. Aus oder im Ruhezustand.'];
     const jetzt = l.laeuft[0];
-    const gross = l.art === 'frei' ? 'Jetzt frei' : 'Frei ab ca. ' + uhr(l.freiAb);
+    const gross = l.art === 'frei' ? 'Jetzt frei' : 'Belegt bis ca. ' + uhr(l.freiAb);
     let klein;
     if (l.art === 'belegt') {
       const teile = [jetzt ? jetzt.titel + (l.laeuft.length > 1 ? ' +' + (l.laeuft.length - 1) : '') : 'Gleich geht es los'];
-      if (l.wartet.length) teile.push('danach ' + l.wartet.length + (l.wartet.length === 1 ? ' Aufgabe' : ' Aufgaben'));
+      if (l.wartet.length) teile.unshift(l.wartet.length + ' in der Schlange');
+      teile.unshift('noch ' + dauer(l.freiAb - Date.now() / 1000));
       klein = teile.join(' · ');
     } else klein = l.freiBis ? 'Platz für ' + dauer(l.freiBis - Date.now() / 1000) + ', dann ' + (l.geplant[0] ? l.geplant[0].titel : 'weiter') : 'Nichts geplant in den nächsten 24 Stunden';
     return [gross, klein];
+  }
+
+  /* Rest des Tages in einer Zeile: was bis Mitternacht noch frei ist und wie viel Geplantes folgt */
+  function ausblick(l, jetzt) {
+    const ende = grenzen(0).bis;
+    const zu = strecken(l.bloecke, jetzt).reduce((n, [a, b]) => n + Math.max(0, Math.min(b, ende) - a), 0);
+    const frei = ende - jetzt - zu, n = l.geplant.length;
+    return 'Heute noch frei: ' + (frei >= 300 ? dauer(frei) : 'nichts') + ' · ' + (n ? n + ' geplant bis ' + uhr(l.geplant[n - 1].von) : 'nichts geplant');
+  }
+
+  /* Alles Kommende der Reihe nach: Schlange, Geplantes und die freien Lücken dazwischen */
+  function fahrplan(box, l, jetzt) {
+    const punkte = l.wartet.concat(l.geplant).map((b) => ({ von: b.von, bau: () => zeile(b, true) }))
+      .concat(l.luecken.map(([von, bis]) => ({ von, bau: () => {
+        const z = el('div', 'r-zeile r-luecke'); z.append(el('b', '', 'Frei ' + (von <= jetzt + 60 ? 'ab jetzt' : uhr(von)) + ' bis ' + uhr(bis)), el('span', 'r-zeit', dauer(bis - von))); return z;
+      } })));
+    box.append(el('h3', '', 'Fahrplan (24 Std.)'));
+    if (!punkte.length) box.append(el('p', 'leise', 'Nichts wartet, nichts geplant.'));
+    punkte.sort((a, b) => a.von - b.von).forEach((p) => box.append(p.bau()));
+    box.append(el('p', 'leise', 'Enthält angesagte Aufgaben, große Jobs und geplante Claude-Läufe. Was ein Chat noch nicht angesagt hat, fehlt.'));
   }
 
   function zeile(b, mitDauer) {
@@ -140,11 +161,7 @@
         if (!liste.length) box.append(el('p', 'leise', leerText)); else liste.forEach((x) => box.append(bau(x)));
       };
       teil('Jetzt', l.laeuft, 'Gerade nichts.', (b) => zeile(b, true));
-      teil('Danach in der Schlange', l.wartet, 'Nichts wartet.', (b) => zeile(b, true));
-      teil('Lücken zum Einplanen (12 Std.)', l.luecken, 'Keine Lücke ab 15 Minuten.', ([von, bis]) => {
-        const z = el('div', 'r-zeile r-luecke'); z.append(el('b', '', (von <= jetzt + 60 ? 'jetzt' : uhr(von)) + ' bis ' + uhr(bis)), el('span', 'r-zeit', dauer(bis - von))); return z;
-      });
-      teil('Geplant (24 Std.)', l.geplant, 'Keine geplanten Aufgaben.', (b) => zeile(b, true));
+      fahrplan(box, l, jetzt);
     }
     if (frueher.length) {
       box.append(el('h3', '', 'Letzte Tage'));
@@ -172,6 +189,7 @@
       kopf.insertAdjacentHTML('beforeend', SVG[art]);
       kopf.append(el('span', 'r-name', name), el('em', 'r-marke', { belegt: 'arbeitet', frei: 'frei', stumm: 'aus', nie: 'fehlt' }[l.art]));
       k.append(kopf, el('strong', '', gross), el('span', 'r-klein', klein));
+      if (l.art === 'belegt' || l.art === 'frei') k.append(el('span', 'r-aus', ausblick(l, jetzt)));
       if (l.bloecke || (zuletzt[i] && zuletzt[i].verlauf)) k.append(heuteBalken(zuletzt[i], l, jetzt, false));
       return k;
     });
