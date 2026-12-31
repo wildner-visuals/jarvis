@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T07:26:36+01:00",
+  "stand": "2026-12-31T08:23:14+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 491,
+          "aufrufe": 515,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 367
+          "aufrufe": 393
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 822
+          "aufrufe": 823
         },
         {
           "id": "qsuVy_reGMM",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 605
+          "aufrufe": 612
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3147,7 +3147,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 607
+          "aufrufe": 602
         },
         {
           "id": "vptohcvhCSU",
@@ -3155,7 +3155,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 684
+          "aufrufe": 686
         },
         {
           "id": "fSeu-EjNyLk",
@@ -3171,7 +3171,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1347
+          "aufrufe": 1350
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3203,7 +3203,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 951
+          "aufrufe": 950
         },
         {
           "id": "q75EixWwZws",
@@ -4237,7 +4237,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 75
+          "aufrufe": 78
         },
         {
           "id": "LgTap0Kf83A",
@@ -5008,7 +5008,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 324
+          "aufrufe": 327
         },
         {
           "id": "R-NmEvUbszI",
@@ -5032,7 +5032,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 950
+          "aufrufe": 972
         },
         {
           "id": "inW6DXuQx0o",
@@ -5569,7 +5569,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 25,
+          "aufrufe": 28,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5730,7 +5730,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 707
+          "aufrufe": 705
         },
         {
           "id": "sI9RefCGRNA",
@@ -5787,6 +5787,118 @@
           "titel": "How Do Arctic Stones Sort Into Circles?",
           "datum": "2027-01-07",
           "zeit": "20:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "LkbhweM3l7o",
+          "titel": "Why Do Mentos Make Soda Explode?",
+          "datum": "2027-01-07",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "4zeV25AqG7E",
+          "titel": "How Old Is the Sunlight You See?",
+          "datum": "2027-01-07",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "syT-zw5E-lA",
+          "titel": "How Does a Chameleon Change Color?",
+          "datum": "2027-01-06",
+          "zeit": "20:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "pX_KLce8YTg",
+          "titel": "Why Does Thunder Come After Lightning?",
+          "datum": "2027-01-06",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "IEZQT-JQEA8",
+          "titel": "Why Is the Ocean Salty?",
+          "datum": "2027-01-06",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "IiEP0V-Ssvw",
+          "titel": "Why Do Bees Build Hexagons?",
+          "datum": "2027-01-05",
+          "zeit": "20:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "2_pj8o38Lkg",
+          "titel": "Why Do Leaves Change Color?",
+          "datum": "2027-01-05",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "oFsJeenyFZk",
+          "titel": "Mount Everest vs Olympus Mons",
+          "datum": "2027-01-05",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "QygwvAvqBg0",
+          "titel": "Why Do We Only See One Side of the Moon?",
+          "datum": "2027-01-04",
+          "zeit": "20:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "V5ptVZGwbCc",
+          "titel": "How Does a Firefly Make Light?",
+          "datum": "2027-01-04",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "w-4W0Xd3kts",
+          "titel": "Could Saturn Float in a Bathtub?",
+          "datum": "2027-01-04",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "DhzarsGISBE",
+          "titel": "How Can a Gecko Walk Up Glass?",
+          "datum": "2027-01-03",
+          "zeit": "20:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "cxEH-BVuduc",
+          "titel": "Why Is the Sky Blue?",
+          "datum": "2027-01-03",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "fhwDjxpWHjk",
+          "titel": "How Does a Boring Rock Grow Purple Crystals?",
+          "datum": "2027-01-03",
+          "zeit": "08:00",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -5859,8 +5971,8 @@
           "titel": "This Frog Freezes Solid and Wakes Up in Spring",
           "datum": "2026-12-31",
           "zeit": "08:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 18
         },
         {
           "id": "mmdrEL1OP80",
@@ -5868,7 +5980,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1022
+          "aufrufe": 1028
         },
         {
           "id": "T0FpPN_mco4",
@@ -5900,7 +6012,7 @@
           "datum": "2026-12-29",
           "zeit": "11:00",
           "status": "oeffentlich",
-          "aufrufe": 1077
+          "aufrufe": 1078
         },
         {
           "id": "_Z3KabNljZU",
