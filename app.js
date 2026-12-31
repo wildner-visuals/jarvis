@@ -64,9 +64,13 @@
   /* Blatt für Hilfe und Neuigkeiten */
   function blatt(titel, punkte, nachZu) {
     $('blatt-titel').textContent = titel;
-    const ul = el('ul');
-    punkte.forEach(([kopf, text]) => ul.append(el('li', null, [el('b', { text: kopf }), ' ' + text])));
-    $('blatt-inhalt').replaceChildren(ul);
+    let inhalt = punkte;
+    if (Array.isArray(punkte)) {
+      inhalt = el('ul');
+      punkte.forEach(([kopf, text]) => inhalt.append(el('li', null, [el('b', { text: kopf }), ' ' + text])));
+    }
+    $('blatt-inhalt').replaceChildren(inhalt);
+    $('blatt-zu').textContent = Array.isArray(punkte) ? 'Verstanden' : 'Schließen';
     const hg = $('blatt-hg');
     const herkunft = document.activeElement;
     hg.hidden = false;
@@ -77,6 +81,7 @@
     hg.onclick = (e) => { if (e.target === hg) zu(); };
     $('blatt-zu').focus({ preventScroll: true });   // sonst springt das Blatt ans Ende
   }
+  window.JBlatt = blatt;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('blatt-hg').hidden) $('blatt-zu').click(); });
   const HILFE = [
     ['Das Fenster:', 'Lampe und Lichterkette brennen, solange der Mac antwortet. Der Bildschirm leuchtet, wenn dort etwas arbeitet. Hat die Katze die Augen offen, wartet etwas auf dich.'],
@@ -90,8 +95,9 @@
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-30-sichten';
+  const NEWS_ID = '2026-12-31-rechner';
   const NEWS = [
+    ['Deine zwei Rechner:', 'Ganz oben auf Heute steht, ob Mac mini und MacBook arbeiten und ab wann sie frei sind. Antippen zeigt Schlange, Geplantes und Lücken.'],
     ['Zu sichten:', 'Fotos für „Foto erwacht“ wischst du jetzt hier durch, rechts Ja, links Nein. Unter Mac oder oben bei „Braucht dich“.'],
     ['Seite anpassen:', 'unten auf Heute oder unter Mac stellst du Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten selbst ein.'],
     ['Neuer Look:', 'ein warmes Lo-Fi-Zimmer mit Fenster, Lampe und Katze. Was darin leuchtet, zeigt den echten Stand vom Mac.'],
@@ -187,7 +193,7 @@
     return text ? JSON.parse(text) : null;
   }
 
-  let letzterStand = '';
+  let letzterStand = '', geholt = '';
   // Gibt { stand, alt, geaendert, leer } zurück, bei Fehler null
   async function datenLaden() {
     try {
@@ -200,8 +206,9 @@
       const neuster = neusterStand();
       if (zeilen.length) { try { localStorage.setItem('jarvis.daten', JSON.stringify(daten)); } catch (e) { /* Speicher voll: nur ohne Schnellstart */ } }
       const alt = !neuster || (Date.now() - new Date(neuster).getTime()) > 20 * 60 * 1000;
-      const geaendert = !!neuster && neuster !== letzterStand;
-      letzterStand = neuster;
+      const geaendert = !!neuster && neuster !== geholt;
+      geholt = neuster;
+      letzterStand = Object.values(daten).reduce((n, z) => (z.stand > n ? z.stand : n), '');   // Abholmarke: alle Zeilen
       const stand = standZeigen();
       meldung('');
       if (!neuerTag()) { if (zeilen.length || !gezeichnet) allesZeichnen(); else zeichneJetzt(); }
@@ -217,7 +224,7 @@
   // Abgehakte Ideen bleiben verborgen, bis der Mac sie aus den Daten genommen hat
   const w = (key) => { const v = (daten[key] && daten[key].wert) || null; return v && key === 'ideen' ? ideenOhneErledigte(v) : v; };
   let vollGeladen = false, gezeichnet = false;
-  function neusterStand() { return Object.values(daten).reduce((n, z) => (z.stand > n ? z.stand : n), ''); }
+  function neusterStand() { return Object.values(daten).reduce((n, z) => (z.stand > n && !String(z.key).startsWith('rechner_') ? z.stand : n), ''); }
   const ALT_MS = 20 * 60 * 1000;
   const uhrText = (d) => d.toLocaleTimeString('de-DE', { hour: 'numeric', minute: '2-digit' });
   // „vor 5 Min.“, „vor 3 Std.“, „vor 2 Tagen“
@@ -1919,7 +1926,7 @@
   /* Alles, was auf „Heute“ steht, samt Szene */
   function zeichneJetzt() {
     const l = lage(), n = zeichneBraucht();
-    zeichneTag(); zeichneMac(l); zeichneKontingent(); zeichneIdeenKurz(); zeichneHandy(l); standZeigen();
+    zeichneTag(); window.JRechner.zeichnen(w('rechner_mini'), w('rechner_macbook')); zeichneMac(l); zeichneKontingent(); zeichneIdeenKurz(); zeichneHandy(l); standZeigen();
     window.JSzene.setzen({ wach: l.wach, arbeitet: l.wach && !l.alt && l.laufend.length > 0, ruft: n > 0 });
     einpassen();
   }

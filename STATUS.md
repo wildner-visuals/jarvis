@@ -1,3 +1,8 @@
+## 31.12.2026: Zwei Rechner auf Heute (v132)
+- Oben auf „Heute“ je eine Karte für Mac mini und MacBook (`rechner.js`): arbeitet oder frei, ab wann frei, Zeitleiste 12 Stunden; antippen zeigt Jetzt, Schlange, Lücken und Geplantes. Warum: Julius will ohne Nachfragen im Chat sehen, wann er dem nächsten Rechner etwas geben kann.
+- Daten: `jarvis_daten` `rechner_mini` / `rechner_macbook`; jeder Mac meldet selbst jede Minute ohne Claude (`Jarvis-Cockpit/rechner-status/`, LaunchAgent `de.julius.rechner-status`). Schätzungen sagen die Chats an (`rechner_status.py start MINUTEN "Titel"`).
+- Meldungen der Rechner zählen nicht für „Stand vom Mac“, sonst sähe der Jarvis-Dienst immer wach aus.
+
 ## 30.12.2026: Zu sichten (v131)
 - Neuer Bereich „Zu sichten“ (unter Mac und bei „Braucht dich“), zuerst nur Fotos für „Foto erwacht“: Kartenstapel, rechts Ja, links Nein, Zurück, Wunsch je Foto, Übersicht, „Urteil abschicken“. Warum: Julius will sichten, ohne eine Claude-Sitzung zu öffnen.
 - Daten: `jarvis_daten` (Schlüssel `sichten` und `sichten_bild_<Nr>`, kein neues SQL); Mac-Seite `Jarvis-Cockpit/sichten.py`, Urteil kommt als Auftrag `bots` / `sichten_urteil` und landet in `Videos/Foto erwacht/Fotopool.md`.
