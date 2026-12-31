@@ -1,3 +1,6 @@
+## 31.12.2026: Fehlersuche (v144)
+- Rechner-Karten zeigen am schmalen Handy wieder den ganzen Namen; im Kanal-Dashboard meldet ein einzelnes 401 nicht mehr ganz Jarvis ab; große Zahlen in „Alle Kanäle“ brechen nicht mehr um.
+
 ## 31.12.2026: Upload-Kalender auf Heute (v143)
 - Neue Karte `programm.js`: Programm (YouTube/TikTok/Instagram) und 7-Tage-Kurven, Link ins Kanal-Dashboard, abschaltbar unter „Seite anpassen“. Am großen Bildschirm ersetzt sie die Kanal-Spalte und scrollt in sich. Warum: Julius will den Kalender sofort beim Öffnen sehen, Zahlen als 7-Tage-Tendenz.
 

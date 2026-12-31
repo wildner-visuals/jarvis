@@ -32,9 +32,10 @@
     if (!r.ok) throw Object.assign(new Error('Anmeldung'), { status: r.status });
     merken(d); return d.access_token;
   }
-  async function schluessel() {
+  // abgelehnt: dieses Token wollte die Datenbank nicht, also erneuern, auch wenn es laut Uhr noch gilt (wie in app.js)
+  async function schluessel(abgelehnt) {
     const s = lesen(); if (!s) return null;
-    if (s.ablauf - Date.now() > 60000) return s.access;
+    if (s.ablauf - Date.now() > 60000 && s.access !== abgelehnt) return s.access;
     try { return await auth('refresh_token', { refresh_token: s.refresh }); }
     catch (e) {
       const n = lesen(); if (n && n.access !== s.access) return n.access;   // ein anderer Tab war schneller
@@ -62,7 +63,9 @@
     if (!D) ausSpeicher();
     if (!D && F) F.leuchten(true);
     try {
-      const r = await fetch(C.url + '/rest/v1/jarvis_daten?select=wert&key=eq.kanal_dashboard', { headers: { apikey: C.key, Authorization: 'Bearer ' + t }, cache: 'no-store' });
+      const holen = (s) => fetch(C.url + '/rest/v1/jarvis_daten?select=wert&key=eq.kanal_dashboard', { headers: { apikey: C.key, Authorization: 'Bearer ' + s }, cache: 'no-store' });
+      let r = await holen(t);
+      if (r.status === 401) { const neu = await schluessel(t); if (!neu) return anmeldung(); r = await holen(neu); }   // erst das zweite 401 meldet ab
       if (r.status === 401) { localStorage.removeItem(SITZUNG); return anmeldung(); }
       if (!r.ok) throw new Error(r.status);
       const z = await r.json();

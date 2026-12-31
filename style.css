@@ -456,8 +456,8 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 .r-karte.r-ist-belegt { border-color: rgba(232, 162, 74, .55); box-shadow: inset 0 0 34px rgba(232, 162, 74, .10); }
 .r-karte.r-ist-frei { border-color: rgba(157, 184, 132, .55); box-shadow: inset 0 0 34px rgba(157, 184, 132, .10); }
 .r-karte.r-ist-stumm, .r-karte.r-ist-nie { opacity: .72; }
-.r-kopf { display: flex; align-items: center; gap: 8px; } .r-kopf svg { flex: none; width: 30px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.r-name { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .r-kopf svg { flex: none; width: 30px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.r-name { flex: 1 0 auto; max-width: 100%; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .r-marke { font-style: normal; font-size: .72em; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--flaeche2); color: var(--leise); }
 .r-ist-belegt .r-marke { background: var(--lampe); color: var(--auf-lampe); } .r-ist-frei .r-marke { background: var(--salbei); color: #11180c; }
 .r-karte strong { font-family: var(--schrift-gross); font-size: 1.3em; line-height: 1.15; }
@@ -493,6 +493,8 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
   .rechner .r-kopf { grid-area: kopf; } .rechner strong { grid-area: gross; } .rechner .r-klein { grid-area: klein; -webkit-line-clamp: 2; } .rechner .r-aus { grid-area: aus; } .rechner .r-leiste { grid-area: leiste; margin: 0; padding: 0; align-self: center; }
   .rechner .r-spur { height: 1.3em; } .rechner .r-skala { height: 1.4em; font-size: .7em; } .rechner .r-kopf svg { width: 1.6em; height: 1.1em; }
 }
+
+.kanal-tabelle td { white-space: nowrap; }
 
 /* ---------- Upload-Kalender (31.12.2026) ---------- */
 #programm-kachel { margin-top: 10px; }
