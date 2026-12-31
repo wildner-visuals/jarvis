@@ -563,14 +563,26 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 }
 @keyframes klapp-licht { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 0; background-position: -20% 0; } }
 
-/* ---------- Jede Kachel auf Heute hat ihren Ton (31.12.2026): von oben nach unten einmal durch den Farbkreis.
+/* ---------- Jede Kachel auf Heute hat ihren Ton (31.12.2026): von oben nach unten ruhig von Blau nach Grün und etwas dunkler
+   (kein Regenbogen). Orange bleibt allein „Braucht dich“.
    Der Ton hängt an der Kachel, nicht am Platz: auch umsortiert bleibt z. B. Sitzungen immer grün. ---------- */
-.rechner-huelle { --ton: 205; } .hf { --ton: 250; } #t-programm { --ton: 280; } #t-kanaele { --ton: 315; } #t-kontingent { --ton: 355; }
-#t-heute { --ton: 30; } #t-braucht { --ton: 62; } #t-vorschlaege { --ton: 100; } #t-sitzungen { --ton: 145; } #t-mac { --ton: 178; } #t-ideen { --ton: 230; }
-#platz-handy .vk { --ton: 265; } #platz-handy .vk:nth-of-type(3n+2) { --ton: 335; } #platz-handy .vk:nth-of-type(3n) { --ton: 120; }
+.rechner-huelle { --ton: 285; --hell: 0.385; }
+.hf { --ton: 272; --hell: 0.376; }
+#t-programm { --ton: 259; --hell: 0.367; }
+#t-kanaele { --ton: 246; --hell: 0.358; }
+#t-kontingent { --ton: 233; --hell: 0.349; }
+#t-heute { --ton: 220; --hell: 0.34; }
+#t-braucht { --ton: 65; --hell: 0.37; }
+#t-vorschlaege { --ton: 207; --hell: 0.331; }
+#t-sitzungen { --ton: 194; --hell: 0.322; }
+#t-mac { --ton: 181; --hell: 0.313; }
+#t-ideen { --ton: 168; --hell: 0.304; }
+#platz-handy .vk { --ton: 255; --hell: 0.33; }
+#platz-handy .vk:nth-of-type(3n+2) { --ton: 220; --hell: 0.32; }
+#platz-handy .vk:nth-of-type(3n) { --ton: 185; --hell: 0.31; }
 @media (max-width: 1099px) {
   .spalten .tafel.klapp, .rechner-huelle.klapp, #platz-handy .vk, .spalten #t-braucht.klapp, .spalten #t-braucht.klapp.klapp-ruft {
-    background: linear-gradient(160deg, oklch(.37 .07 var(--ton)), oklch(.29 .05 calc(var(--ton) + 22)));
+    background: linear-gradient(160deg, oklch(var(--hell) .065 var(--ton)), oklch(calc(var(--hell) - .06) .048 calc(var(--ton) - 8)));
     box-shadow: inset 0 0 0 1px oklch(.8 .09 var(--ton) / .22); }
   .spalten #t-braucht.klapp.klapp-ruft { box-shadow: inset 0 0 0 1.5px var(--lampe); }
   .klapp-wert { color: oklch(.86 .06 var(--ton)); }

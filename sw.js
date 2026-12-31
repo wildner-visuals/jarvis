@@ -1,5 +1,5 @@
 /* Netz zuerst, Cache nur als Rückfall. Daten (Supabase) werden nie gecacht. */
-const CACHE = 'jarvis-v148';
+const CACHE = 'jarvis-v149';
 const FILES = ['held.js', 'held.css', 'habit-fenster.js', 'habit-fenster.css', 'feinschliff.js', 'passwort-auge.js', 'update-sofort.js', './', 'index.html', 'style.css', 'config.js', 'sprache.js', 'plus.js', 'hub.js', 'heute-apps.js', 'sichten.js', 'rechner.js', 'apps/kochbuch/mengen.js', 'zurueck.js', 'klappen.js', 'programm.js', 'app.js', 'zoomsperre.js', 'szene.js', 'anpassen.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   // Symbole der Kacheln, damit das Dashboard auch ohne Netz vollständig ist

@@ -1,6 +1,6 @@
 /* Habit-Fenster auf „Heute“ (habit-fenster.js). Der Inhalt selbst kommt aus held.css. */
 .hf { min-width: 0; margin: 4px 0; scroll-margin-top: calc(var(--oben) + 8px); }
-.hf-kopf { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border: 0; border-radius: var(--r); background: linear-gradient(160deg, oklch(.37 .07 var(--ton)), oklch(.29 .05 calc(var(--ton) + 22))); box-shadow: inset 0 0 0 1px oklch(.8 .09 var(--ton) / .22); color: #eef6ff; text-align: left; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.hf-kopf { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border: 0; border-radius: var(--r); background: linear-gradient(160deg, oklch(var(--hell) .065 var(--ton)), oklch(calc(var(--hell) - .06) .048 calc(var(--ton) - 8))); box-shadow: inset 0 0 0 1px oklch(.8 .09 var(--ton) / .22); color: #eef6ff; text-align: left; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
 .hf-kopf:active { transform: scale(.975); }
 .hf-ring { --p: 0; flex: none; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(#8ff3ff calc(var(--p) * 1%), rgba(255, 255, 255, .16) 0); -webkit-mask: radial-gradient(circle, transparent 12px, #000 13px); mask: radial-gradient(circle, transparent 12px, #000 13px); }
 .hf-voll .hf-ring { background: #8affd0; }

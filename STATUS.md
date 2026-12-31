@@ -1,5 +1,5 @@
-## 31.12.2026: Kachelfarben (v148)
-- Am Handy hat jede Kachel auf „Heute“ ihren eigenen Ton als Verlauf, von oben nach unten einmal durch den Farbkreis (Ende von `style.css`). Habit-Tracker gleich kräftig wie die anderen. Warum: Julius will auf einen Blick unterscheiden, ohne dass eine Kachel heraussticht.
+## 31.12.2026: Kachelfarben (v149)
+- Am Handy hat jede Kachel auf „Heute“ ihren eigenen Ton als Verlauf, von oben nach unten von Blau nach Grün und etwas dunkler, Orange nur „Braucht dich“ (Ende von `style.css`; v148 mit ganzem Farbkreis war Julius zu sehr Regenbogen). Habit-Tracker gleich kräftig wie die anderen. Warum: Julius will auf einen Blick unterscheiden, ohne dass eine Kachel heraussticht.
 - Geprüft mit nachgebauten Kacheln in headless Chrome (390 px). Offen: Blick am iPhone.
 
 ## 31.12.2026: Habit-Tracker als Fenster auf Heute (v147)
