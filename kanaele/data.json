@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T04:50:37+01:00",
+  "stand": "2026-12-31T05:46:59+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1227,20 +1227,20 @@
           "id": "5UYTswymGF4"
         },
         {
-          "titel": "Abend über den Feldern: mein Foto erwacht",
+          "id": "9JaiogtUg2s",
+          "titel": "Abend über den Feldern: der Schwarm zieht",
           "datum": "2027-01-02",
           "zeit": "16:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "hXScLk-KiMU"
+          "aufrufe": 0
         },
         {
-          "titel": "Leuchtende Serpentine: mein Foto erwacht",
+          "id": "B-3HE8am0O8",
+          "titel": "Leuchtende Serpentine: warte auf die Autos",
           "datum": "2027-01-02",
           "zeit": "12:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "c3l6gt4gB9E"
+          "aufrufe": 0
         },
         {
           "titel": "Im Tonstudio Sie singt, die Monitore leuchten",
@@ -1295,7 +1295,7 @@
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 626,
+          "aufrufe": 633,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 632,
+          "aufrufe": 631,
           "id": "gyoTDV485i8"
         },
         {
@@ -1728,7 +1728,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 256
+          "aufrufe": 257
         },
         {
           "id": "wF-JE9_3lg8",
@@ -2162,7 +2162,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 32
+          "aufrufe": 33
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2491,14 +2491,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 320
+          "aufrufe": 323
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 240,
+          "aufrufe": 246,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2648,7 +2648,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 89
+          "aufrufe": 91
         },
         {
           "id": "7zO_GRyp3nY",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 360
+          "aufrufe": 367
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3099,7 +3099,7 @@
           "datum": "2026-12-30",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 20
+          "aufrufe": 23
         },
         {
           "id": "zRrd_YI6sJ0",
@@ -3107,7 +3107,7 @@
           "datum": "2026-12-30",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 950
+          "aufrufe": 944
         },
         {
           "id": "MPqb6Crx1x4",
@@ -3123,7 +3123,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 566
+          "aufrufe": 564
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3147,7 +3147,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 578
+          "aufrufe": 602
         },
         {
           "id": "vptohcvhCSU",
@@ -3171,7 +3171,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1341
+          "aufrufe": 1350
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3203,7 +3203,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 950
+          "aufrufe": 949
         },
         {
           "id": "q75EixWwZws",
@@ -3211,7 +3211,7 @@
           "datum": "2026-12-27",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 412
+          "aufrufe": 411
         },
         {
           "id": "DRhCTUZ2dKs",
@@ -4237,7 +4237,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 74
+          "aufrufe": 75
         },
         {
           "id": "LgTap0Kf83A",
@@ -4277,7 +4277,7 @@
           "datum": "2026-12-29",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 5
+          "aufrufe": 7
         },
         {
           "id": "34brhtQnRvg",
@@ -4309,7 +4309,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 118
+          "aufrufe": 119
         },
         {
           "id": "ZvwmBwAJVqw",
@@ -4396,7 +4396,7 @@
           "datum": "2026-12-26",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 52
+          "aufrufe": 51
         },
         {
           "titel": "Cruising in a Yellow Classic | Calm Lo-Fi to Breathe",
@@ -4984,7 +4984,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 200
+          "aufrufe": 203
         },
         {
           "id": "Dct61OXMkY0",
@@ -5008,7 +5008,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 306
+          "aufrufe": 322
         },
         {
           "id": "R-NmEvUbszI",
@@ -5602,7 +5602,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 3
         },
         {
           "titel": "Still angry? Stop pushing the snowball ❄️",
@@ -5730,7 +5730,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 687
+          "aufrufe": 705
         },
         {
           "id": "sI9RefCGRNA",
@@ -5746,7 +5746,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 100
+          "aufrufe": 103
         },
         {
           "id": "aWLpAADJRAc",
@@ -5762,7 +5762,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1006
+          "aufrufe": 1007
         },
         {
           "id": "Zps2I1kdTEc",
@@ -5868,7 +5868,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1022
+          "aufrufe": 1027
         },
         {
           "id": "T0FpPN_mco4",
@@ -5908,7 +5908,7 @@
           "datum": "2026-12-29",
           "zeit": "09:30",
           "status": "oeffentlich",
-          "aufrufe": 1072
+          "aufrufe": 1216
         },
         {
           "id": "lnzS3D75eEw",
