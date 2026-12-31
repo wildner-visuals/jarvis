@@ -374,6 +374,7 @@
       if (!S(key, d)) return;
       if (a) a.merken();
       zeichnen();
+      if (key === 'habit.v1') window.dispatchEvent(new Event('jarvis-habit'));
       if (a) { try { geholt.delete(a); await a.holen(); } catch (e) { H.toast('Auf diesem Gerät gespeichert, wird später gesendet.', 'warn'); } }
     }).catch(() => H.toast('Das hat nicht geklappt.', 'fehler'));
     return reihe;
@@ -904,9 +905,17 @@
     $('plus-hg').querySelector('.blatt').scrollTop = blattInhalt;
   }
 
-  // Für die 2027-Ansicht (jahr.js): gleiche Speicherlogik wie die Karten auf Heute
+  // Für das Habit-Fenster auf Heute (habit-fenster.js): gleiche Speicherlogik wie die Karten
+  const habitLeer = () => ({ routines: [], log: {}, petName: 'Capy', grenze: 0, v: 6 });
   window.JHabit = {
-    aendern: (tun) => aendern(habit, 'habit.v1', tun, () => ({ routines: [], log: {}, petName: 'Capy', grenze: 0, v: 6 })),
+    aendern: (tun) => aendern(habit, 'habit.v1', tun, habitLeer),
+    // Leer nur ohne Gruppe: sonst könnte vor dem ersten Abgleich ein leerer Stand entstehen
+    lesen: () => {
+      const d = L('habit.v1') || (localStorage.getItem('gruppe.habit.aktiv') ? null : habitLeer());
+      if (d) { d.routines = d.routines || []; d.log = d.log || {}; }
+      return d;
+    },
+    hinweis: (text, zurueck) => { if (H) H.toast(text, 'info', zurueck ? { text: 'Rückgängig', tun: zurueck } : undefined); },
     frisch: () => frisch(habit)
   };
 

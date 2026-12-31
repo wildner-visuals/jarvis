@@ -1,3 +1,8 @@
+## 31.12.2026: Habit-Tracker als Fenster auf Heute (v147)
+- Auf „Heute“ ein ausklappbares Fenster mit dem ganzen Habit-Tracker (`held.js`/`held.css` unverändert aus `Apps/Habit-Tracker` kopiert, Anschluss in `habit-fenster.js`/`.css`). Zugeklappt Karte mit „x von y erledigt“, keine Animationsschleifen. Am Handy ist dafür die Habit-Karte unter „Meine Apps“ ausgeblendet. Warum: Julius will denselben Tracker in Jarvis wie in der Einzel-App.
+- Reiter „2027“ (`jahr.js`/`jahr.css`) entfernt. Warum: sonst doppelt; liegt in der Git-Historie.
+- Änderungen am Tracker nur in `Apps/Habit-Tracker` machen, dann beide Dateien neu kopieren.
+
 ## 31.12.2026: Reiter 2027 (v146)
 - `jahr.js`/`jahr.css`: neuer Reiter „2027“ mit denselben Daten wie der Habit-Tracker (`habit.v1`, Schreiben über `window.JHabit` in `heute-apps.js`). Warum: Julius will den Tracker nach dem Vorbild-Reel schöner und bewegter; ein Reiter statt eines Felds auf Heute, weil die Ansicht eine eigene Bühne braucht und Heute voll ist.
 - 15 Ideen: 1 Wasserkugel mit Fortschrittsring, 2 Stadt aus 28 Tagen (Turm antippen), 3 rollende Zahlen, 4 Sonnenaufgang und Konfetti bei 100 %, 5 Satz-Eingabe mit Marken, 6 Marken fliegen in ihre Zeile, 7 Wasserglas mit Strahl, 8 Shaker mit Pulver, 9 Pillen zerplatzen zu einem 3D-Haken, 10 Serien-Münzen zum Umdrehen, 11 Weg durch 2027 mit wanderndem Licht, 12 Lichtkante folgt dem Finger, 13 Lichtstrahl wandert beim Scrollen, 14 Himmel nach Tageszeit, 15 gestaffelter Aufbau.

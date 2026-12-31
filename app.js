@@ -90,16 +90,16 @@
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
     ['Zu sichten:', 'Fotos mit Ja oder Nein durchwischen. Erst „Urteil abschicken“ zählt, ohne Urteil ist nichts freigegeben. Liegt unter Mac.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
-    ['2027:', 'Gewohnheiten abhaken, antippen oder als Satz schreiben. Ziele änderst du im Habit-Tracker.'],
+    ['Habit-Tracker:', 'auf Heute antippen, dann aufklappen: abhaken, zählen, Gewohnheiten anlegen und ändern.'],
     ['Upload-Kalender:', 'auf Heute zwischen Programm und Zahlen wechseln, beim Programm auch die Plattform. „Kanal-Dashboard“ darunter zeigt alles.'],
     ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps.'],
     ['Seite anpassen:', 'unten auf Heute oder unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten. Gilt nur für dieses Gerät.'],
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-31-2027';
+  const NEWS_ID = '2026-12-31-habit';
   const NEWS = [
-    ['Neu: der Reiter 2027.', 'Deine Gewohnheiten mit Wasserkugel und Tage-Stadt. Schreib in einem Satz, was du getan hast, oder tippe es an. Gleiche Daten wie im Habit-Tracker.'],
+    ['Habit-Tracker auf Heute:', 'ein Fenster zum Ausklappen mit allem aus dem Habit-Tracker. Der Reiter 2027 ist dafür weg, deine Daten bleiben gleich.'],
     ['Auf- und zuklappen:', 'Am Handy stehen auf Heute nur noch die Namen mit Kurzwert. Antippen klappt auf, Jarvis merkt sich, was offen war.'],
     ['Upload-Kalender:', 'Auf Heute steht jetzt das Programm für YouTube, TikTok und Instagram, daneben die Kurven der letzten 7 Tage. Ausblenden unter „Seite anpassen“.'],
     ['Aktualisieren mit Bericht:', 'Nach „Kostenlos aktualisieren“ siehst du, was neu ist, ob die Kanal-Zahlen geprüft sind und was jeder Rechner gemeldet hat.'],
@@ -108,7 +108,7 @@
     ['Seite anpassen:', 'unten auf Heute oder unter Mac stellst du Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten selbst ein.'],
     ['Neuer Look:', 'ein warmes Lo-Fi-Zimmer mit Fenster, Lampe und Katze. Was darin leuchtet, zeigt den echten Stand vom Mac.'],
     ['Ein Fenster für den großen Bildschirm:', 'alles Wichtige ohne Aufklappen, mit Vollbild und frischen Daten jede Minute.'],
-    ['Fünf Reiter am Handy:', 'Heute, 2027, Kanäle, Apps und Mac. Selteneres liegt oben unter Mac.'],
+    ['Vier Reiter am Handy:', 'Heute, Kanäle, Apps und Mac. Selteneres liegt oben unter Mac.'],
     ['Kanäle:', 'je Kanal das nächste Video und bis wann geplant ist.']
   ];
   function neuigkeitenZeigen() {
@@ -845,7 +845,7 @@
   })();
   // Gescrollter Text soll am iPhone nicht unter Uhrzeit und Akku stehen: dann deckt ein Streifen sie ab (style.css, body::before)
   addEventListener('scroll', () => document.body.classList.toggle('gerollt', window.scrollY > 12), { passive: true });
-  const HAUPT = ['heute', 'jahr', 'kanaele', 'start', 'mac'];
+  const HAUPT = ['heute', 'kanaele', 'start', 'mac'];
   let oben = 'mac';   // von welchem Reiter eine Unterseite geöffnet wurde
   const reiterStelle = {};   // wo man in jedem Reiter war
   function tab(name) {
@@ -866,12 +866,11 @@
     });
     $('kopf-titel').textContent = ansicht.dataset.titel || '';
     $('zurueck').hidden = haupt;
-    $('zurueck-text').textContent = { heute: 'Heute', jahr: '2027', kanaele: 'Kanäle', start: 'Apps', mac: 'Mac' }[oben];
+    $('zurueck-text').textContent = { heute: 'Heute', kanaele: 'Kanäle', start: 'Apps', mac: 'Mac' }[oben];
     sessionStorage.setItem('jarvis.tab', name);
     window.scrollTo(0, haupt ? reiterStelle[name] || 0 : 0);
     if (name === 'einstellungen') window.JHub.einstellungen();
     if (name === 'sichten') window.JSichten.zeichne();
-    if (name === 'jahr') window.J2027.oeffnen();
     if (name === 'start' && gross.matches && vorher) window.JVorne.laden();   // hier liegen die Karten der eigenen Apps, sonst stünde ein Stand vom Öffnen da
     if (name === 'heute' && admin && vorher) minutenTaktHeute();
     einpassen(); wachPruefen();

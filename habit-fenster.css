@@ -1,0 +1,34 @@
+/* Habit-Fenster auf „Heute“ (habit-fenster.js). Der Inhalt selbst kommt aus held.css. */
+.hf { min-width: 0; margin: 4px 0; scroll-margin-top: calc(var(--oben) + 8px); }
+.hf-kopf { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border: 0; border-radius: var(--r); background: linear-gradient(115deg, #0d2f7d, #14598f); box-shadow: inset 0 0 0 1px rgba(160, 225, 255, .25); color: #eef6ff; text-align: left; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.hf-kopf:active { transform: scale(.975); }
+.hf-ring { --p: 0; flex: none; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(#8ff3ff calc(var(--p) * 1%), rgba(255, 255, 255, .16) 0); -webkit-mask: radial-gradient(circle, transparent 12px, #000 13px); mask: radial-gradient(circle, transparent 12px, #000 13px); }
+.hf-voll .hf-ring { background: #8affd0; }
+.hf-text { flex: 1; min-width: 0; display: grid; }
+.hf-text b { font: 700 17px/1.25 var(--schrift-gross); }
+.hf-wert { color: #bcd6f5; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hf-voll .hf-wert { color: #8affd0; font-weight: 700; }
+.hf-pfeil { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .12); transition: transform .55s cubic-bezier(.3, 1.9, .45, 1); }
+.hf-pfeil::before { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid #eef6ff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.hf-kopf[aria-expanded="true"] .hf-pfeil { transform: rotate(180deg); }
+.hf-huelle { margin-top: 8px; }
+.hf-bewegt .hf-huelle { overflow: hidden; }
+
+/* Am Handy zeigt das Fenster alles: die Habit-Karte unter „Meine Apps“ wäre doppelt */
+#platz-handy [data-vk="habit"] { display: none; }
+#platz-handy #vorne:not(:has([data-vk]:not([data-vk="habit"]))):has([data-vk="habit"]) > .abschnitt { display: none; }
+
+@media (min-width: 1100px) {
+  .fenster { grid-template-rows: 32svh auto auto minmax(0, 1fr); }
+  .fenster > .szene { grid-row: 1; } .fenster > .rechner-huelle { grid-row: 2; } .fenster > .hf { grid-row: 3; } .fenster > .spalten { grid-row: 4; }
+  .fenster > .hf { margin: 0; padding: .7em 1.75em 0; }
+  .hf-kopf { min-height: 52px; padding: 6px 1.15em; }
+  .hf-ring { width: 34px; height: 34px; -webkit-mask-image: radial-gradient(circle, transparent 10px, #000 11px); mask-image: radial-gradient(circle, transparent 10px, #000 11px); }
+  .hf-text { display: flex; align-items: baseline; gap: 14px; }
+  .hf .held { max-height: none; }
+  /* Offen: die Seite darf scrollen, die vier Spalten behalten darunter ihre Höhe */
+  body[data-ansicht="heute"]:has(.fenster.habit-offen) { overflow: auto; }
+  .fenster.habit-offen { height: auto; min-height: 100svh; grid-template-rows: 32svh auto auto auto; }
+  .fenster.habit-offen > .spalten { height: max(460px, 62svh); }
+}
+@media (prefers-reduced-motion: reduce) { .hf-kopf, .hf-pfeil { transition: none; } }

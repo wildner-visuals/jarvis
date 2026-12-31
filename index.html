@@ -15,7 +15,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="jahr.css">
+  <link rel="stylesheet" href="held.css">
+  <link rel="stylesheet" href="habit-fenster.css">
   <link rel="preconnect" href="https://xgutbeabqmyvmvlgqlwu.supabase.co" crossorigin>
 </head>
 <body>
@@ -51,7 +52,6 @@
       </div>
       <nav class="tabs" aria-label="Bereiche">
         <button data-tab="heute" class="aktiv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M2 20h20M12 4v16M4 12h16"/></svg><span>Heute</span></button>
-        <button data-tab="jahr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg><span>2027</span></button>
         <button data-tab="kanaele"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.500 9.500l4 2.500-4 2.500z"/></svg><span>Kanäle</span></button>
         <button data-tab="start"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2.500"/><rect x="13" y="4" width="7" height="7" rx="2.500"/><rect x="4" y="13" width="7" height="7" rx="2.500"/><rect x="13" y="13" width="7" height="7" rx="2.500"/></svg><span>Apps</span></button>
         <button data-tab="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.500"/><path d="M9 20h6M12 16v4"/></svg><span>Mac</span></button>
@@ -86,6 +86,10 @@
         <button type="button" class="pille" id="zeit-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Ich habe Zeit</button>
         <button type="button" class="pille" id="fokus-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span id="fokus-text">Fokus</span></button>
       </div>
+      <section class="hf" id="t-habit">
+        <button type="button" class="hf-kopf" aria-expanded="false" aria-controls="hf-huelle"><span class="hf-ring" aria-hidden="true"></span><span class="hf-text"><b>Habit-Tracker</b><span class="hf-wert"></span></span><i class="hf-pfeil" aria-hidden="true"></i></button>
+        <div class="hf-huelle" id="hf-huelle" hidden><div id="hf-held"></div></div>
+      </section>
       <div class="spalten">
         <div class="spalte">
           <section class="tafel wichtig" id="t-braucht"><h2>Braucht dich<em id="braucht-zahl" class="marke warn" hidden></em></h2><div class="handy" id="h-braucht"></div><div id="braucht"><span class="skelett"></span><span class="skelett kurz"></span></div></section>
@@ -147,8 +151,6 @@
       <div class="meine-apps" id="platz-gross"></div>
     </section>
 
-    <section class="ansicht" data-ansicht="jahr" data-titel="2027" hidden><div id="jahr"></div></section>
-    <div id="j-hinweis" class="j-hinweis" role="status"></div>
 
     <section class="ansicht" data-ansicht="mac" data-titel="Mac" hidden>
       <p class="mac-lage" id="mac-lage"></p>
@@ -357,7 +359,8 @@
   <script src="sichten.js"></script>
   <script src="rechner.js"></script>
   <script src="programm.js"></script>
-  <script src="jahr.js"></script>
+  <script src="held.js"></script>
+  <script src="habit-fenster.js"></script>
   <script src="klappen.js"></script>
   <script src="app.js"></script>
   <script src="passwort-auge.js" defer></script>
