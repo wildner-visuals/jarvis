@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T07:20:37+01:00",
+  "stand": "2026-12-31T07:26:36+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1675,7 +1675,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 394,
+          "aufrufe": 395,
           "id": "4skPKiVTcDk"
         },
         {
@@ -3203,7 +3203,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 950
+          "aufrufe": 951
         },
         {
           "id": "q75EixWwZws",
@@ -4237,7 +4237,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 78
+          "aufrufe": 75
         },
         {
           "id": "LgTap0Kf83A",
@@ -5008,7 +5008,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 322
+          "aufrufe": 324
         },
         {
           "id": "R-NmEvUbszI",
@@ -5024,7 +5024,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 486
+          "aufrufe": 487
         },
         {
           "id": "F1DJee46IZs",
@@ -5569,7 +5569,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 28,
+          "aufrufe": 25,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5593,7 +5593,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 207,
+          "aufrufe": 206,
           "id": "ull8xm4yWaU"
         },
         {
@@ -5730,7 +5730,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 705
+          "aufrufe": 707
         },
         {
           "id": "sI9RefCGRNA",
@@ -5868,7 +5868,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1027
+          "aufrufe": 1022
         },
         {
           "id": "T0FpPN_mco4",
@@ -5908,7 +5908,7 @@
           "datum": "2026-12-29",
           "zeit": "09:30",
           "status": "oeffentlich",
-          "aufrufe": 1364
+          "aufrufe": 1137
         },
         {
           "id": "lnzS3D75eEw",

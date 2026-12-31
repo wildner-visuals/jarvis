@@ -1,3 +1,6 @@
+## 31.12.2026: Kanäle „Programm“ mit Instagram (v141)
+- Dritter Umschalter Instagram neben YouTube und TikTok, 3 Plätze am Tag (Entscheidung 31.12.). Verbunden ist nur Wildner Visuals, die anderen stehen darunter. Warum: Julius will auch Instagram vorgeplant sehen.
+
 ## 31.12.2026: Rechner-Zeiten berichtigt (v140)
 - Leerlauf zählt erst ab der ersten Messung. „Frei“ heißt jetzt „nicht verplant“ / „nichts angesagt“. Überzogene Aufgaben wachsen in Viertelstunden statt bei jedem Laden zu springen und bleiben, solange die Sitzung arbeitet. Warum: Julius fand 22 Stunden frei und wandernde Kacheln unglaubwürdig.
 

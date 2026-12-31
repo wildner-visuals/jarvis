@@ -208,10 +208,10 @@
       return el('a', { class: 'clip', href: clipLink(v), ...extern, f: k.farbe }, el('div', { class: 'foto' }, b, el('strong', {}, '+' + zahl(v.neu48))), el('p', {}, v.titel), el('small', {}, el('i', { class: 'punkt' }), k.name));
     }));
   }
-  let wo = localStorage.getItem('kanaele.programm') === 'TikTok' ? 'TikTok' : 'YouTube';
+  let wo = ['TikTok', 'Instagram'].includes(localStorage.getItem('kanaele.programm')) ? localStorage.getItem('kanaele.programm') : 'YouTube';
   function programm() {
     const heute = new Date(), tage = Array.from({ length: 7 }, (_, i) => { const d = new Date(heute); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
-    const tt = wo === 'TikTok', quelle = (k) => tt ? k.tiktok : k, wt = (d) => d.toLocaleDateString('de-DE', { weekday: 'long' });
+    const yt = wo === 'YouTube', quelle = (k) => yt ? k : k[wo.toLowerCase()], wt = (d) => d.toLocaleDateString('de-DE', { weekday: 'long' });
     document.querySelectorAll('#programm-wo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.wo === wo));
     const teile = [el('div', { class: 'kopf' }), ...tage.map((d, i) => el('div', { class: 'kopf' + (i ? '' : ' jetzt') }, i ? d.toLocaleDateString('de-DE', { weekday: 'short' }) + ' ' + d.getDate() : 'Heute'))];
     let luecken = 0, erste = 0;
@@ -219,7 +219,7 @@
     da.forEach((k) => {
       teile.push(el('div', { class: 'n' }, bild(k, 'bildchen'), el('span', {}, k.kurz || k.name)));
       tage.forEach((d, i) => {
-        const [o, p] = quelle(k).plaene[iso(d)] || [0, 0], frei = Math.max(0, k.menge - o - p), text = `${k.name}, ${tag(d)}: ${o} online, ${p} geplant, ${frei} frei`; luecken += frei; if (i < 2) erste += frei;
+        const [o, p] = quelle(k).plaene[iso(d)] || [0, 0], menge = quelle(k).menge || k.menge, frei = Math.max(0, menge - o - p), text = `${k.name}, ${tag(d)}: ${o} online, ${p} geplant, ${frei} frei`; luecken += frei; if (i < 2) erste += frei;
         teile.push(el('div', { class: 'tagfeld' + (i ? '' : ' jetzt') + (o + p + frei > 6 ? ' viele' : ''), f: k.farbe, role: 'img', title: text, 'aria-label': text },
           ...[['o', o], ['p', p], ['', frei]].flatMap(([c, n]) => Array.from({ length: n }, () => el('s', c ? { class: c } : {})))));
       });
@@ -227,9 +227,9 @@
     teile.push(el('div', { class: 'legende' }, el('span', {}, el('s', { class: 'o' }), 'online'), el('span', {}, el('s', { class: 'p' }), 'geplant'), el('span', {}, el('s'), 'noch frei')));
     // Ohne Daten wird nichts geraten, sondern gesagt, was fehlt
     const ohne = aktiv.filter((k) => !da.includes(k)).map((k) => k.name);
-    if (tt && ohne.length) teile.push(el('p', { class: 'einzeln leise' }, 'Kein TikTok-Konto verbunden: ' + ohne.join(', ') + '.'));
+    if (!yt && ohne.length) teile.push(el('p', { class: 'einzeln leise' }, `Kein ${wo}-Konto verbunden: ` + ohne.join(', ') + '.'));
     // Pausierte Kanäle haben keine festen Plätze, einzelne Folgen stehen mit Titel darunter
-    if (!tt) D.kanaele.filter((k) => k.pausiert || !k.menge).forEach((k) => k.naechste.filter((v) => new Date(v.wann) > heute && iso(new Date(v.wann)) <= iso(tage[6])).forEach((v) =>
+    if (yt) D.kanaele.filter((k) => k.pausiert || !k.menge).forEach((k) => k.naechste.filter((v) => new Date(v.wann) > heute && iso(new Date(v.wann)) <= iso(tage[6])).forEach((v) =>
       teile.push(el('div', { class: 'einzeln' }, bild(k, 'bildchen'), el('div', {}, v.titel, el('small', {}, `${k.name}, einzelne Folge am ${wt(new Date(v.wann))} um ${uhr(v.wann)} Uhr`))))));
     $('programm').replaceChildren(...teile);
     $('programm-satz').textContent = !da.length ? 'Noch keine Pläne gemessen.' : luecken ? `${luecken} freie Plätze in den nächsten 7 Tagen, davon ${erste} heute und morgen.` : 'Alle Plätze der nächsten 7 Tage sind belegt.';
