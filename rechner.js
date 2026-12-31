@@ -39,12 +39,14 @@
     if (!wert || !Array.isArray(wert.bloecke)) return { art: 'nie' };
     if (jetzt - wert.stand > STUMM_S) return { art: 'stumm', stand: wert.stand };
     // Vorbei ist vorbei; ein laufender Eintrag gilt bis zur nächsten Meldung weiter
-    const bloecke = wert.bloecke.filter((b) => b.status === 'laeuft' || b.bis > jetzt);
+    const bloecke = wert.bloecke.map((b) => (b.status === 'laeuft' ? Object.assign({}, b, { bis: Math.max(b.bis, jetzt + 60) }) : b)).filter((b) => b.bis > jetzt);
     const s = strecken(bloecke, jetzt);
     const belegt = s.length && s[0][0] <= jetzt + NAH_S;
     const luecken = [];
     let ab = jetzt;
-    s.forEach(([von, bis]) => { if (von - ab >= 15 * 60 && von < jetzt + FENSTER_S) luecken.push([ab, von]); ab = Math.max(ab, bis); });
+    const ende = jetzt + FENSTER_S, frei = (von, bis) => { if (Math.min(bis, ende) - von >= 15 * 60) luecken.push([von, Math.min(bis, ende)]); };
+    s.forEach(([von, bis]) => { frei(ab, von); ab = Math.max(ab, bis); });
+    frei(ab, ende);   // nach dem letzten Eintrag
     return {
       art: belegt ? 'belegt' : 'frei', stand: wert.stand, bloecke, luecken,
       freiAb: belegt ? s[0][1] : jetzt, freiBis: belegt ? (s[1] ? s[1][0] : null) : (s[0] ? s[0][0] : null),
@@ -115,7 +117,7 @@
       };
       teil('Jetzt', l.laeuft, 'Gerade nichts.', (b) => zeile(b, true));
       teil('Danach in der Schlange', l.wartet, 'Nichts wartet.', (b) => zeile(b, true));
-      teil('Lücken zum Einplanen (12 Std.)', l.luecken, l.art === 'frei' && l.freiBis === null ? 'Alles frei.' : 'Bis zum letzten Eintrag keine Lücke.', ([von, bis]) => {
+      teil('Lücken zum Einplanen (12 Std.)', l.luecken, 'Keine Lücke ab 15 Minuten.', ([von, bis]) => {
         const z = el('div', 'r-zeile r-luecke'); z.append(el('b', '', (von <= jetzt + 60 ? 'jetzt' : uhr(von)) + ' bis ' + uhr(bis)), el('span', 'r-zeit', dauer(bis - von))); return z;
       });
       teil('Geplant (24 Std.)', l.geplant, 'Keine geplanten Aufgaben.', (b) => zeile(b, true));
