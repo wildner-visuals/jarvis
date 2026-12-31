@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T02:46:04+01:00",
+  "stand": "2026-12-31T04:35:27+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1251,20 +1251,20 @@
           "id": "nMsB0dsoGxk"
         },
         {
-          "titel": "Vor dem Gletscher: mein Foto erwacht",
+          "id": "EiQSfeNKFs0",
+          "titel": "Vor dem Gletscher: bis das Eis leuchtet",
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "mntj7il9wow"
+          "aufrufe": 0
         },
         {
-          "titel": "Oberbaumbrücke bei Nacht: mein Foto erwacht",
+          "id": "nKqetn0P9Ok",
+          "titel": "Oberbaumbrücke bei Nacht: warte auf den Zug",
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "ieXt_AyT8bE"
+          "aufrufe": 0
         },
         {
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 434,
+          "aufrufe": 491,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1311,7 +1311,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 36,
+          "aufrufe": 39,
           "id": "b4qUaOdmV7g"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 619,
+          "aufrufe": 631,
           "id": "gyoTDV485i8"
         },
         {
@@ -1349,7 +1349,7 @@
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 887,
+          "aufrufe": 888,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1575,6 +1575,46 @@
           "aufrufe": 0
         },
         {
+          "id": "AZAYY6UhknI",
+          "titel": "Ukraine und Russland: Waffenruhe bis Freitagabend vereinbart",
+          "datum": "2027-01-01",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "KjFcs0eATQE",
+          "titel": "Kopfweh-Tabletten machen jetzt mehr Kopfweh (Karikatur)",
+          "datum": "2027-01-01",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "eGXlnABHHlE",
+          "titel": "Merz: \"Lassen wir nicht zu, dass die Spaltung unser Land prägt\"",
+          "datum": "2027-01-01",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ajGzppnvoEg",
+          "titel": "Tankrabatt weg: Spritpreisdeckel kommt erst am 6. Januar",
+          "datum": "2027-01-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "lGeSrosOe78",
+          "titel": "Ab 1. Januar: Mindestlohn steigt auf 14,60 Euro",
+          "datum": "2027-01-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "AC9YCHSUM9w",
           "titel": "1992: Um Mitternacht endet die Tschechoslowakei",
           "datum": "2026-12-31",
@@ -1627,7 +1667,7 @@
           "datum": "2026-12-30",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 36,
+          "aufrufe": 39,
           "id": "VPVdcP69ulM"
         },
         {
@@ -1635,7 +1675,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 381,
+          "aufrufe": 394,
           "id": "4skPKiVTcDk"
         },
         {
@@ -2366,6 +2406,38 @@
       "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
       "videos": [
         {
+          "id": "LhOnqLJ39U8",
+          "titel": "Robbie Williams trauert um seine Backgroundsängerin",
+          "datum": "2027-01-01",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "KjVi3mgYJ3k",
+          "titel": "Lando Norris bekommt einen Orden von König Charles",
+          "datum": "2027-01-01",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ohbJ-SeOCe4",
+          "titel": "Timothée Chalamet: „Dune 3“ startet doch in China",
+          "datum": "2027-01-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "GFpI8HnILf4",
+          "titel": "Taylor Swift feiert erstes Weihnachten als Ehefrau",
+          "datum": "2027-01-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "lwhZzUYGXjg",
           "titel": "Psy wird 49: geboren 1977, berühmt mit Gangnam Style",
           "datum": "2026-12-31",
@@ -2419,14 +2491,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 320
+          "aufrufe": 323
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 240,
+          "aufrufe": 229,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2576,7 +2648,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 89
+          "aufrufe": 91
         },
         {
           "id": "7zO_GRyp3nY",
@@ -2798,6 +2870,38 @@
           "aufrufe": 0
         },
         {
+          "id": "W5Ryo6huROw",
+          "titel": "GTA 6: He Wanted This Dog So Badly...",
+          "datum": "2027-01-02",
+          "zeit": "18:06",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "6yjHIHtD6Hw",
+          "titel": "GTA 6: One NPC Has YourRAGE Screaming for Help",
+          "datum": "2027-01-02",
+          "zeit": "18:04",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "AKYb_ONAH2o",
+          "titel": "One £1.79 Super Chat Had Yusuf7n Losing It",
+          "datum": "2027-01-02",
+          "zeit": "18:02",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "z__mZuBm7lQ",
+          "titel": "A Silver Surfer Confronts YourRAGE on Campus",
+          "datum": "2027-01-02",
+          "zeit": "18:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "scs4YSkYc_g",
           "titel": "Papaplatte in der Lava: Reicht die Zeit?",
           "datum": "2027-01-02",
@@ -2830,6 +2934,54 @@
           "aufrufe": 0
         },
         {
+          "id": "8IFBGtFw_Zw",
+          "titel": "He Studied 15 Hours for Calculus and Got a 52",
+          "datum": "2027-01-01",
+          "zeit": "18:10",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "PUSJljnz0jo",
+          "titel": "\"You Look 91\": Age Guessing Goes Wrong",
+          "datum": "2027-01-01",
+          "zeit": "18:08",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "avk0gl0q2Eg",
+          "titel": "This Car Confession Got Way Too Gross",
+          "datum": "2027-01-01",
+          "zeit": "18:06",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "O9WB0hzqZ9M",
+          "titel": "GTA 6: \"Did You Steal My Friend's Car?\"",
+          "datum": "2027-01-01",
+          "zeit": "18:04",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "m8F9pLMRup0",
+          "titel": "Yusuf7n: What the Cat Did to His Room",
+          "datum": "2027-01-01",
+          "zeit": "18:02",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "sxs5TPWOSb0",
+          "titel": "Deep Talk on YourRAGE's Stream: Where Does It Go?",
+          "datum": "2027-01-01",
+          "zeit": "18:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "DSM8ee5Be00",
           "titel": "Papaplatte: Kevin hat seinen Greif auf dem Gewissen",
           "datum": "2027-01-01",
@@ -2858,6 +3010,30 @@
           "titel": "Papaplatte fragt: Warum gibt es Raclette nicht im Sommer?",
           "datum": "2026-12-31",
           "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "k1dITqzXNdA",
+          "titel": "Yusuf7n Explains His Stream to an AI",
+          "datum": "2026-12-31",
+          "zeit": "18:10",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "16bUwVDMjKs",
+          "titel": "YourRAGE Takes On Creed With a Gold Glove",
+          "datum": "2026-12-31",
+          "zeit": "18:08",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "2wagk9rlJjA",
+          "titel": "GTA 6 NPC Snaps: \"Get Away From Me\"",
+          "datum": "2026-12-31",
+          "zeit": "18:06",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -2915,7 +3091,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 333
+          "aufrufe": 360
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -2923,7 +3099,7 @@
           "datum": "2026-12-30",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 14
+          "aufrufe": 23
         },
         {
           "id": "zRrd_YI6sJ0",
@@ -2931,7 +3107,7 @@
           "datum": "2026-12-30",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 731
+          "aufrufe": 950
         },
         {
           "id": "MPqb6Crx1x4",
@@ -2947,7 +3123,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 416
+          "aufrufe": 564
         },
         {
           "id": "Gj16CxjqO6U",
@@ -2955,7 +3131,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 526
+          "aufrufe": 559
         },
         {
           "id": "PRNFvEcZmSs",
@@ -2979,7 +3155,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 649
+          "aufrufe": 668
         },
         {
           "id": "fSeu-EjNyLk",
@@ -3003,7 +3179,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1448
+          "aufrufe": 1452
         },
         {
           "id": "HEaYqLxgnt8",
@@ -3027,7 +3203,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 949
+          "aufrufe": 950
         },
         {
           "id": "q75EixWwZws",
@@ -3051,7 +3227,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1445
+          "aufrufe": 1446
         },
         {
           "id": "2Yi_Jx7Zbss",
@@ -3174,7 +3350,7 @@
           "aufrufe": 413
         }
       ],
-      "abos": 7,
+      "abos": 8,
       "stunden28": 41.2
     },
     {
@@ -4085,7 +4261,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 83
+          "aufrufe": 82
         },
         {
           "id": "4FG8LoH76VE",
@@ -4816,7 +4992,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 901
+          "aufrufe": 905
         },
         {
           "id": "T8w0TaAbHQw",
@@ -4824,7 +5000,7 @@
           "datum": "2026-12-30",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 957
+          "aufrufe": 960
         },
         {
           "id": "suYemDvWDyY",
@@ -4832,7 +5008,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 314
+          "aufrufe": 322
         },
         {
           "id": "R-NmEvUbszI",
@@ -4848,7 +5024,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 472
+          "aufrufe": 486
         },
         {
           "id": "F1DJee46IZs",
@@ -4856,7 +5032,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 945
+          "aufrufe": 949
         },
         {
           "id": "inW6DXuQx0o",
@@ -5370,7 +5546,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 16
+          "aufrufe": 14
         },
         {
           "titel": "Missing someone? Listen to the wind 🎐",
@@ -5692,7 +5868,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1019
+          "aufrufe": 1022
         },
         {
           "id": "T0FpPN_mco4",
