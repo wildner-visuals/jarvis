@@ -1,3 +1,7 @@
+## 31.12.2026: Kachelfarben (v148)
+- Am Handy hat jede Kachel auf „Heute“ ihren eigenen Ton als Verlauf, von oben nach unten einmal durch den Farbkreis (Ende von `style.css`). Habit-Tracker gleich kräftig wie die anderen. Warum: Julius will auf einen Blick unterscheiden, ohne dass eine Kachel heraussticht.
+- Geprüft mit nachgebauten Kacheln in headless Chrome (390 px). Offen: Blick am iPhone.
+
 ## 31.12.2026: Habit-Tracker als Fenster auf Heute (v147)
 - Auf „Heute“ ein ausklappbares Fenster mit dem ganzen Habit-Tracker (`held.js`/`held.css` unverändert aus `Apps/Habit-Tracker` kopiert, Anschluss in `habit-fenster.js`/`.css`). Zugeklappt Karte mit „x von y erledigt“, keine Animationsschleifen. Am Handy ist dafür die Habit-Karte unter „Meine Apps“ ausgeblendet. Warum: Julius will denselben Tracker in Jarvis wie in der Einzel-App.
 - Reiter „2027“ (`jahr.js`/`jahr.css`) entfernt. Warum: sonst doppelt; liegt in der Git-Historie.
