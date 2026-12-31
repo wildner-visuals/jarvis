@@ -1,3 +1,7 @@
+## 31.12.2026: Qwen vom Handy (v151)
+- Kachel „Lokale KI“ (`lokal/`): Auftrag an Qwen schreiben (Fragen, Titel, Warum, Kürzen), Antwort kommt auf die Seite. Weg: `jarvis_auftraege` (art `bots`, payload `aktion: qwen`), der Mac mini rechnet (`Jarvis-Cockpit/jarvis_sync.py` + `qwen_auftrag.py`, über `grossjob`). Warum: läuft mit der vorhandenen Anmeldung auch im Mobilfunk, ohne neuen Server und ohne Claude-Kontingent. Das Lo-Fi Studio (Tailscale) steht darunter eingeklappt.
+- Geprüft: Mac-Seite mit einem echten Lauf ohne Datenbank (57 s), Seite in Handybreite mit nachgebauten Antworten. Offen: Jarvis-Dienst auf dem Mac mini neu starten, dann erster echter Auftrag vom iPhone. Antworten sind ungeprüfte Entwürfe.
+
 ## 31.12.2026: Kachelfarben (v150)
 - Am Handy hat jede Kachel auf „Heute“ ihren eigenen Ton als Verlauf, von oben nach unten von Blau nach Grün und etwas dunkler, Orange nur „Braucht dich“ (Ende von `style.css`; v148 mit ganzem Farbkreis war Julius zu sehr Regenbogen; oben kein Lila, v150). Habit-Tracker gleich kräftig wie die anderen. Warum: Julius will auf einen Blick unterscheiden, ohne dass eine Kachel heraussticht.
 - Geprüft mit nachgebauten Kacheln in headless Chrome (390 px). Offen: Blick am iPhone.

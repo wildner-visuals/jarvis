@@ -1,0 +1,41 @@
+:root{--nacht:#12181f;--flaeche:#1b242e;--flaeche2:#263240;--kreide:#e8e2d4;--leise:#a7b0b5;--linie:rgba(232,226,212,.14);--lampe:#e8a24a;--rost:#e07d5e;--salbei:#9db884}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--nacht);color:var(--kreide);font:17px/1.45 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+a{color:var(--lampe)}
+.zurueck{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+h1{font-size:40px;line-height:1.1;margin:8px 0 2px}
+.unter,.leise{color:var(--leise)}.unter{margin:0 0 20px}.leise{font-size:14px;margin:6px 2px 10px}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset{border:0;margin:0 0 10px;padding:4px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--flaeche);border-radius:16px}
+fieldset label{position:relative}
+fieldset input{position:absolute;opacity:0;inset:0;margin:0}
+fieldset span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-size:14px;font-weight:600;color:var(--leise);text-align:center}
+fieldset input:checked+span{background:var(--flaeche2);color:var(--kreide)}
+fieldset input:focus-visible+span{outline:2px solid var(--lampe)}
+textarea,input[type=url]{width:100%;font:inherit;color:var(--kreide);background:var(--flaeche);border:1px solid var(--linie);border-radius:16px;padding:14px}
+textarea{resize:vertical;min-height:130px}
+button,.knopf{display:block;width:100%;min-height:50px;font:600 17px ui-rounded,system-ui,sans-serif;border:0;border-radius:14px;background:var(--flaeche2);color:var(--kreide);text-align:center;text-decoration:none;padding:13px;margin:8px 0;cursor:pointer}
+#los,.knopf{background:var(--lampe);color:var(--nacht)}
+button:disabled{opacity:.55}
+:focus-visible{outline:2px solid var(--lampe);outline-offset:2px}
+#meldung{color:var(--rost);margin:4px 2px}
+.kasten{background:var(--flaeche);border-radius:16px;padding:14px 16px;margin:28px 0 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}li{margin:6px 0}
+
+/* Ein Auftrag: oben was gefragt wurde, darunter Lampe (Stand) oder Antwort */
+.auftrag{border-top:1px solid var(--linie);padding:16px 2px}
+.auftrag:first-child{margin-top:20px}
+.frage{margin:0 0 8px;color:var(--leise);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.stand{display:flex;align-items:center;gap:10px;margin:0;font-weight:600}
+.lampe{width:12px;height:12px;flex:none;border-radius:50%;background:var(--leise)}
+.denkt .lampe{background:var(--lampe);animation:glimmen 1.6s ease-in-out infinite}
+.fehler .lampe{background:var(--rost)}
+@keyframes glimmen{0%,100%{box-shadow:0 0 2px 0 var(--lampe);opacity:.6}50%{box-shadow:0 0 14px 4px var(--lampe);opacity:1}}
+@media (prefers-reduced-motion:reduce){.denkt .lampe{animation:none}}
+.antwort{white-space:pre-wrap;overflow-wrap:anywhere}
+.antwort h3{font-size:15px;margin:14px 0 4px;color:var(--salbei)}.antwort h3:first-child{margin-top:0}
+.antwort p{margin:4px 0}.antwort ol,.antwort ul{margin:4px 0;padding-left:22px}
+.fuss{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.fuss .leise{margin:0}
+.fuss button{width:auto;min-height:44px;margin:0;padding:0 18px;font-size:15px;flex:none}

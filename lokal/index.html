@@ -1,34 +1,56 @@
 <!doctype html>
 <html lang="de">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://xgutbeabqmyvmvlgqlwu.supabase.co; object-src 'none'; base-uri 'self'">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#12181f">
+<link rel="icon" href="../icons/icon-192.png">
 <title>Lokale KI</title>
-<style>
-body{font:17px/1.45 system-ui,sans-serif;background:#141a22;color:#e8edf2;margin:0 auto;max-width:560px;padding:calc(16px + env(safe-area-inset-top)) 16px 32px}
-a{color:#7fb0cc}input,button,.knopf{box-sizing:border-box;width:100%;font-size:17px;padding:13px;border-radius:12px;border:0;margin:6px 0;display:block;text-align:center}
-input{text-align:left}button,.knopf{background:#dba84a;color:#141a22;font-weight:600;text-decoration:none}button{background:#2c3847;color:#e8edf2}
-li{margin:6px 0}[hidden]{display:none}
-</style>
-<p><a href="../">‹ Jarvis</a></p>
-<h1>Lokale KI</h1>
-<p>Bilder ändern, Schleifen anpassen und Fragen stellen. Alles rechnet auf deinem Mac, ohne Claude.</p>
-<a id="auf" class="knopf" hidden>Studio öffnen</a>
-<input id="adr" type="url" inputmode="url" autocapitalize="off" placeholder="http://…ts.net" aria-label="Adresse deines Macs">
-<button id="ok">Adresse merken</button>
-<p id="hinweis" role="status"></p>
-<h2>Einmal einrichten</h2>
-<ol>
-<li>Mac: Tailscale einschalten.</li>
-<li>Mac: „Lo-Fi Studio“ doppelklicken. Es zeigt die Adresse.</li>
-<li>Handy: Tailscale installieren, mit demselben Konto anmelden, einschalten.</li>
-<li>Die Adresse oben eintragen.</li>
-</ol>
-<p>Der Mac muss an und wach sein. Die Adresse bleibt nur auf diesem Gerät.</p>
-<script>
-const gut = (a) => { try { const u = new URL(a); return (u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.endsWith('.ts.net') ? u.href : ''; } catch (e) { return ''; } };
-function zeige() { const a = gut(localStorage.getItem('jarvis.lokal') || ''); auf.hidden = !a; if (a) { auf.href = a; adr.value = a; } }
-ok.onclick = () => { const a = gut(adr.value.trim()); if (a) localStorage.setItem('jarvis.lokal', a); hinweis.textContent = a ? 'Gemerkt.' : 'Das ist keine Adresse von Tailscale (…ts.net).'; zeige(); };
-zeige();
-</script>
+<link rel="stylesheet" href="lokal.css?v=1">
+</head>
+<body>
+<main>
+  <a class="zurueck" href="../">‹ Jarvis</a>
+  <h1>Qwen</h1>
+  <p class="unter">Rechnet auf dem Mac mini und kostet kein Claude-Kontingent.</p>
+
+  <p id="anmelden" class="kasten" hidden>Bitte zuerst <a href="../">in Jarvis anmelden</a> und dann wieder hierher.</p>
+
+  <form id="neu" hidden>
+    <fieldset id="vorlagen">
+      <legend class="nur-vorlesen">Aufgabe</legend>
+      <label><input type="radio" name="vorlage" value="frei" checked><span>Fragen</span></label>
+      <label><input type="radio" name="vorlage" value="titel"><span>Titel</span></label>
+      <label><input type="radio" name="vorlage" value="warum-text"><span>Warum</span></label>
+      <label><input type="radio" name="vorlage" value="zusammenfassen"><span>Kürzen</span></label>
+    </fieldset>
+    <textarea id="text" rows="5" maxlength="8000" aria-label="Dein Auftrag"></textarea>
+    <p class="leise">Keine Bewohnernamen eintragen.</p>
+    <button id="los" type="submit">An Qwen schicken</button>
+    <p id="meldung" role="status"></p>
+  </form>
+
+  <section id="liste" aria-live="polite"></section>
+
+  <details class="kasten">
+    <summary>Bilder und Schleifen (Lo-Fi Studio)</summary>
+    <p>Dafür braucht das Handy einmal Tailscale.</p>
+    <a id="auf" class="knopf" hidden>Studio öffnen</a>
+    <input id="adr" type="url" inputmode="url" autocapitalize="off" placeholder="http://…ts.net" aria-label="Adresse deines Macs">
+    <button id="ok" type="button">Adresse merken</button>
+    <p id="hinweis" role="status"></p>
+    <ol>
+      <li>Mac: Tailscale einschalten.</li>
+      <li>Mac: „Lo-Fi Studio“ doppelklicken. Es zeigt die Adresse.</li>
+      <li>Handy: Tailscale installieren, mit demselben Konto anmelden, einschalten.</li>
+      <li>Die Adresse oben eintragen.</li>
+    </ol>
+  </details>
+</main>
+<script src="../zoomsperre.js"></script>
+<script src="../config.js"></script>
+<script src="lokal.js?v=1"></script>
+</body>
 </html>
