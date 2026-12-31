@@ -1872,6 +1872,12 @@
       const i = el('i', null); i.style.width = (100 - rest) + '%';
       return el('div', { class: 'meter' + (eng ? ' knapp' : '') }, [el('div', { class: 'meter-kopf' }, [el('span', { text: /woche/i.test(f.label) ? 'Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label }), el('b', { text: (100 - rest) + ' %' }), el('span', { class: 'leise', text: 'verbraucht' })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i]), el('small', { text: sub })]);
     }));
+    // Tagesbudget für Chats: der Mac mini schätzt es aus Wochenverbrauch und Protokollen
+    const c = (w('rechner_mini') || {}).chat;
+    if (c && c.bis > Date.now() / 1000) {
+      const i = el('i', null); i.style.width = (100 - c.rest) + '%';
+      box.append(el('div', { class: 'meter' + (c.rest <= 20 ? ' knapp' : '') }, [el('div', { class: 'meter-kopf' }, [el('span', { text: 'Chats heute' }), el('b', { text: c.rest + ' %' }), el('span', { class: 'leise', text: 'übrig' })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i]), el('small', { text: 'Geschätzt, neu ' + wannText(c.bis * 1000) })]));
+    }
     if (ko.stand && Date.now() / 1000 - ko.stand > 3600) box.append(el('small', { class: 'leise', text: 'Gemessen ' + vorText(ko.stand * 1000) }));
   }
   function zeichneIdeenKurz() {

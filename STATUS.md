@@ -1,3 +1,6 @@
+## 31.12.2026: Chat-Budget „Chats heute“ (v139)
+- 60 % vom Wochenlimit auf 7 Tage (8,6 Punkte je Tag, Tag ab 08:00 Uhr wie der Wochenreset). Bei 20 % Rest einmal Telegram. Rechnet `Jarvis-Cockpit/rechner-status/chat_budget.py` auf dem Mac mini, ohne Claude. Geschätzt: Wochenverbrauch mal Token-Anteil der Chats (MacBook und Cloud nicht trennbar). Warum: Julius will Wichtiges zuerst machen.
+
 ## 31.12.2026: Kanäle „Je Plattform“ (v138)
 - Umschalter YouTube / TikTok / Instagram: je Kanal wie oft am Tag (Schnitt nächste 7 Tage), online, vorgeplant bis. Instagram kommt aus Upload-Protokoll und Vorrat (`kanal_zahlen.py`), Meta wird nicht abgefragt. Warum: alle Kanäle ziehen nach und nach auf TikTok und Instagram.
 
