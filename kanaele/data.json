@@ -1,12 +1,12 @@
 {
-  "stand": "2026-12-31T13:54:26+01:00",
+  "stand": "2026-12-31T14:48:56+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
       "kurz": "Visuals",
       "farbe": "#7A8F5A",
       "id": "UCmPkaFmgpSmvKLMbgNI3Xng",
-      "abos": 1970,
+      "abos": 1980,
       "stunden28": 49.5,
       "hinweis": "Eigenes Google-Konto: Geplantes laut Notiz vom 23. Dezember, nicht neu im Studio geprüft.",
       "videos": [
@@ -1288,14 +1288,14 @@
           "datum": "2026-12-31",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 18
+          "aufrufe": 72
         },
         {
           "titel": "Hof zwischen den Etagen Zwei stehen am Rand",
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 651,
+          "aufrufe": 653,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 636,
+          "aufrufe": 642,
           "id": "gyoTDV485i8"
         },
         {
@@ -1644,7 +1644,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 7
         },
         {
           "id": "IgRQm267KeE",
@@ -1659,7 +1659,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1113,
+          "aufrufe": 1112,
           "id": "cBm_Stf2bFo"
         },
         {
@@ -1667,7 +1667,7 @@
           "datum": "2026-12-30",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 40,
+          "aufrufe": 39,
           "id": "VPVdcP69ulM"
         },
         {
@@ -1675,7 +1675,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 397,
+          "aufrufe": 401,
           "id": "4skPKiVTcDk"
         },
         {
@@ -2186,7 +2186,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 54
+          "aufrufe": 53
         },
         {
           "id": "5_PxkjXuE1o",
@@ -2459,7 +2459,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 10
+          "aufrufe": 45
         },
         {
           "id": "z8g-a2RK7ts",
@@ -3075,7 +3075,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 270
+          "aufrufe": 471
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3083,7 +3083,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 365
+          "aufrufe": 400
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 405
+          "aufrufe": 442
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3171,7 +3171,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1353
+          "aufrufe": 1356
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3179,7 +3179,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1460
+          "aufrufe": 1483
         },
         {
           "id": "HEaYqLxgnt8",
@@ -3187,7 +3187,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 624
+          "aufrufe": 625
         },
         {
           "id": "1jKynG_gjvs",
@@ -3211,7 +3211,7 @@
           "datum": "2026-12-27",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 414
+          "aufrufe": 416
         },
         {
           "id": "DRhCTUZ2dKs",
@@ -4221,7 +4221,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 74
+          "aufrufe": 100
         },
         {
           "id": "cBDM66q8TO0",
@@ -4237,7 +4237,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 80
+          "aufrufe": 82
         },
         {
           "id": "LgTap0Kf83A",
@@ -4967,8 +4967,8 @@
           "titel": "10 Schätze liegen unter dem Rasen | Riese unterm Rasen",
           "datum": "2026-12-31",
           "zeit": "14:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 3
         },
         {
           "id": "-0kJ85n84gw",
@@ -5000,7 +5000,7 @@
           "datum": "2026-12-30",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 960
+          "aufrufe": 963
         },
         {
           "id": "suYemDvWDyY",
@@ -5008,7 +5008,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 347
+          "aufrufe": 352
         },
         {
           "id": "R-NmEvUbszI",
@@ -5529,7 +5529,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 12,
+          "aufrufe": 38,
           "id": "B4cxz8m8wgs"
         },
         {
@@ -5537,7 +5537,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1,
+          "aufrufe": 0,
           "id": "b4EfSmkjnHs"
         },
         {
@@ -5722,7 +5722,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 149
+          "aufrufe": 152
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5963,8 +5963,8 @@
           "titel": "This Tiny Animal Can Pause Its Life for Years",
           "datum": "2026-12-31",
           "zeit": "14:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 177
         },
         {
           "id": "BcRn9aJpGMM",
@@ -5972,7 +5972,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 131
+          "aufrufe": 134
         },
         {
           "id": "mmdrEL1OP80",
@@ -6004,7 +6004,7 @@
           "datum": "2026-12-29",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1
+          "aufrufe": 624
         },
         {
           "id": "dO_bv62o5Pk",
@@ -6031,7 +6031,7 @@
           "aufrufe": 1244
         }
       ],
-      "abos": 3,
+      "abos": 5,
       "stunden28": 0.2
     }
   ],
