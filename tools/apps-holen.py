@@ -36,6 +36,7 @@ LISTE = {
     "lougenuss": ("Lougenuss-Cockpit", "lougenuss-cockpit-"),
     "arbeitsbuch": ("../Arbeitsbuch", "arbeitsbuch-"),
     "prompter": ("Daily-Prompter", "prompter-"),
+    "gesten": ("Gesten-Karte", "gesten-"),
 }
 EIGENER = """  async function eigenerWorker() {
     const reg = await navigator.serviceWorker.register('sw.js');

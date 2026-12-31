@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Gesten-Karte</title>
+<meta name="description" content="Alle Handgesten für die DJI Neo 2 als kleine Animationen. Läuft ohne Netz.">
+<meta name="theme-color" content="#bfe3f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gesten">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="../../zurueck.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="titel">Gesten</h1>
+  </header>
+  <section id="buehne" aria-live="off">
+    <svg id="szene" viewBox="24 56 312 372" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Animation der Geste"></svg>
+    <div id="leuchte"><i></i><span></span></div>
+    <button id="tempo" type="button" aria-pressed="false">Langsam</button>
+    <button id="pause" type="button" aria-label="Animation anhalten"></button>
+  </section>
+  <section id="anleitung">
+    <div id="schritte"></div>
+    <p id="satz"></p>
+  </section>
+  <nav id="wahl" aria-label="Gesten"></nav>
+  <button id="infoknopf" type="button">Wichtig vor dem Flug</button>
+</main>
+
+<dialog id="info">
+  <h2>Wichtig vor dem Flug</h2>
+  <ul>
+    <li>Die Gestensteuerung ist ab Werk aus. Einmal in DJI Fly das Tutorial machen.</li>
+    <li>Gesten gehen nur, während die Drohne dir folgt (Spotlight oder ActiveTrack).</li>
+    <li>Nicht zusammen mit Fernsteuerung oder Motion Controller.</li>
+    <li>Abstand 2 bis 5 m. Du musst ganz im Bild sein.</li>
+    <li>Finger ausstrecken, keine dicken Handschuhe.</li>
+    <li>Nicht nahe an Ästen, Leitungen, Glas oder Wasser.</li>
+    <li>Nicht bei Dunkelheit.</li>
+  </ul>
+  <p class="quelle">Stand 31.12.2026 nach DJI-Handbuch und DJI-FAQ. Nach Updates kann sich etwas ändern. Inoffizielle Merkhilfe, nicht von DJI.</p>
+  <form method="dialog"><button>Verstanden</button></form>
+</dialog>
+
+<script src="gesten.js"></script>
+<script src="figur.js"></script>
+<script src="app.js"></script>
+<script src="zoomsperre.js" defer></script>
+<script src="hilfe.js" data-app="Gesten-Karte" data-accent="#e85500" defer></script>
+<script src="update-sofort.js" defer></script>
+</body>
+</html>

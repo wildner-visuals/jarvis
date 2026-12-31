@@ -1,3 +1,7 @@
+## 31.12.2026: Gesten-Karte als Kachel (v152)
+- `Apps/Gesten-Karte` über `tools/apps-holen.py` nach `apps/gesten/`, nur für Julius (`nur: true`), mit QR. Warum: Julius will die Drohnen-Gesten in Jarvis.
+- Geprüft in Handybreite am Mac. Offen: iPhone und an der Drohne.
+
 ## 31.12.2026: Qwen vom Handy (v151)
 - Kachel „Lokale KI“ (`lokal/`): Auftrag an Qwen schreiben (Fragen, Titel, Warum, Kürzen), Antwort kommt auf die Seite. Weg: `jarvis_auftraege` (art `bots`, payload `aktion: qwen`), der Mac mini rechnet (`Jarvis-Cockpit/jarvis_sync.py` + `qwen_auftrag.py`, über `grossjob`). Warum: läuft mit der vorhandenen Anmeldung auch im Mobilfunk, ohne neuen Server und ohne Claude-Kontingent. Das Lo-Fi Studio (Tailscale) steht darunter eingeklappt.
 - Geprüft: Mac-Seite mit einem echten Lauf ohne Datenbank (57 s), Seite in Handybreite mit nachgebauten Antworten. Offen: Jarvis-Dienst auf dem Mac mini neu starten, dann erster echter Auftrag vom iPhone. Antworten sind ungeprüfte Entwürfe.

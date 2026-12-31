@@ -25,7 +25,8 @@
     { id: 'finanzrechner', name: 'Finanzrechner', farbe: '#4f9f94', ordner: 'finanzrechner', nur: true },
     { id: 'tagebuch', name: 'Tagebuch', farbe: '#9aa9b5', ordner: 'tagebuch', nur: true },
     { id: 'arbeitsbuch', name: 'Arbeitsbuch', farbe: '#c9a35e', ordner: 'arbeitsbuch', nur: true },
-    { id: 'prompter', name: 'Daily Prompter', farbe: '#cf7850', ordner: 'prompter', nur: true }
+    { id: 'prompter', name: 'Daily Prompter', farbe: '#cf7850', ordner: 'prompter', nur: true },
+    { id: 'gesten', name: 'Gesten-Karte', farbe: '#7fb7d9', ordner: 'gesten', nur: true }
   ];
   // Webseiten werden nicht kopiert, die Kachel führt direkt zur Seite
   const SEITEN = [
@@ -42,7 +43,7 @@
     { id: 'w-lokal', name: 'Lokale KI', farbe: '#7ba886', repo: 'jarvis/lokal' }
   ];
   // Adresse der Einzel-App zum Weitergeben
-  const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch', 'prompter': 'daily-prompter' };
+  const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch', 'prompter': 'daily-prompter', 'gesten': 'gesten-karte' };
   const adresse = (a) => 'https://wildner-visuals.github.io/' + (a.repo || WEB[a.id]) + '/';
   // Sichtbarkeit aus der Datenbank (Tabelle app_sichtbarkeit, nur Julius ändert sie). Ohne Eintrag gilt die alte Regel mit „nur“.
   let SICHT = {}, sichtDa = false;   // sichtDa: Stand aus der Datenbank ist da
