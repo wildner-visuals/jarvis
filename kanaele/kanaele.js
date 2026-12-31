@@ -267,6 +267,26 @@
       el('a', { class: 'tt', f: k.farbe, href: 'https://www.youtube.com/channel/' + k.yt, ...extern }, el('div', { class: 'wer' }, bild(k, 'bildchen'), el('span', {}, k.name, el('small', {}, k.handle))),
         ...[['Abos', zahl(k.abos) + (k.abos >= 1000 ? '+' : '')], ['Aufrufe, 30 Tage', zahl(summe(tageBis(k, 30)))], ['Likes', zahl(k.likes)], ['Videos', zahl(k.online)], ['geplant', zahl(k.geplant)]].map(([n, w]) => el('div', { class: 'tw' }, el('b', {}, w), el('small', {}, n))))));
   }
+  /* Je Plattform: wie oft jeder Kanal bespielt wird und bis wann vorgeplant ist */
+  let jeWo = ['tiktok', 'instagram'].includes(localStorage.getItem('kanaele.je')) ? localStorage.getItem('kanaele.je') : 'youtube';
+  function jePlattform() {
+    const jetzt = new Date(), yt = jeWo === 'youtube';
+    document.querySelectorAll('#je-wo button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wo === jeWo)));
+    const zeilen = D.kanaele.map((k) => {
+      const q = yt ? k : k[jeWo];
+      if (!q) return { k, ohne: true };
+      const bis = yt ? q.geplantBis : q.bis;
+      // Schnitt der nächsten 7 Tage ab morgen: heute ist schon halb vorbei
+      const woche = Array.from({ length: 7 }, (_, i) => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i + 1); const [o, p] = (q.plaene || {})[iso(d)] || [0, 0]; return o + p; }).reduce((a, b) => a + b, 0) / 7;
+      return { k, bis, woche, geplant: yt ? q.geplant : q.kommt, raus: yt ? q.online : q.raus !== undefined ? q.raus : q.videos, tage: bis ? Math.max(0, Math.round((new Date(bis) - jetzt) / 864e5)) : 0 };
+    }).sort((a, b) => !!a.ohne - !!b.ohne || (b.tage || 0) - (a.tage || 0));
+    const da = zeilen.filter((z) => !z.ohne), ohne = zeilen.filter((z) => z.ohne).map((z) => z.k.name);
+    $('je-satz').textContent = (da.length ? `${da.reduce((s, z) => s + (z.geplant || 0), 0)} Clips vorgeplant auf ${da.length} ${da.length === 1 ? 'Kanal' : 'Kanälen'}.` : 'Noch kein Konto verbunden.') + (ohne.length && da.length ? ' Nicht verbunden: ' + ohne.join(', ') + '.' : '');
+    $('je').replaceChildren(...da.map((z) => el('li', { f: z.k.farbe }, bild(z.k, 'bildchen'),
+      el('div', { class: 'wie' }, el('b', {}, z.k.name), el('small', {}, (z.woche ? z.woche.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' am Tag' : 'diese Woche nichts') + (z.raus === undefined || z.raus === null ? '' : ' · ' + zahl(z.raus) + ' online'))),
+      el('div', { class: 'weit' }, el('b', {}, z.bis ? 'bis ' + new Date(z.bis).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : 'leer'), el('small', {}, z.bis ? `${z.tage} ${z.tage === 1 ? 'Tag' : 'Tage'} · ${zahl(z.geplant)} Clips` : 'nichts geplant')))));
+  }
+  document.querySelectorAll('#je-wo button').forEach((b) => b.addEventListener('click', () => { jeWo = b.dataset.wo; localStorage.setItem('kanaele.je', jeWo); if (D) jePlattform(); }));
   function tiktok() {
     const k = D.kanaele.filter((x) => x.tiktok).sort((a, b) => b.tiktok.follower - a.tiktok.follower || b.tiktok.aufrufe30 - a.tiktok.aufrufe30), s = (f) => k.reduce((a, x) => a + (x.tiktok[f] || 0), 0);
     $('tt-teil').hidden = !k.length;
@@ -280,7 +300,7 @@
   function zeigen(d) {
     const erst = !D; if (D && D.stand === d.stand) return; D = d;
     $('login').hidden = true; $('app').hidden = false;
-    wand(erst); eckdaten(); youtube(); tiktok(); clips(); geld(); programm(); kampagnen(); check();
+    wand(erst); eckdaten(); jePlattform(); youtube(); tiktok(); clips(); geld(); programm(); kampagnen(); check();
   }
   document.querySelectorAll('[data-bereich]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.bereich === bereich));

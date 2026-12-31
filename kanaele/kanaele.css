@@ -126,3 +126,10 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
  .tt{grid-template-columns:repeat(5,auto);gap:.5rem .9rem;justify-content:space-between}.tt .wer{grid-column:1/-1}.tw b{font-size:1.1rem}.tt small{font-size:.72rem}#frisch-text{order:6;width:100%;text-align:center}#frisch-text:empty{display:none}
  .check li{grid-template-columns:1.6rem 1fr}.check span:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Je Plattform: eine Zeile je Kanal */
+.je { list-style: none; margin: 0; padding: 0; }
+.je li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(232, 226, 212, .14); }
+.je li > img { flex: none; width: 34px; height: 34px; border-radius: 50%; }
+.je .wie { flex: 1; min-width: 0; } .je b, .je small { display: block; } .je small { opacity: .7; font-size: .84em; }
+.je .weit { flex: none; text-align: right; font-variant-numeric: tabular-nums; }

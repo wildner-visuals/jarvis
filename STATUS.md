@@ -1,3 +1,6 @@
+## 31.12.2026: Kanäle „Je Plattform“ (v138)
+- Umschalter YouTube / TikTok / Instagram: je Kanal wie oft am Tag (Schnitt nächste 7 Tage), online, vorgeplant bis. Instagram kommt aus Upload-Protokoll und Vorrat (`kanal_zahlen.py`), Meta wird nicht abgefragt. Warum: alle Kanäle ziehen nach und nach auf TikTok und Instagram.
+
 ## 31.12.2026: Rechner-Karte sagt „Belegt bis“ und hat einen Fahrplan (v137)
 - Karte: belegt bis wann, wie lange noch, wie viele in der Schlange, was heute noch frei ist, wie viel geplant. Antippen: Fahrplan 24 Stunden mit Lücken. Warum: Julius will Lücken auf einen Blick finden. Nicht angesagte Arbeit und Mac-Dienste fehlen.
 
