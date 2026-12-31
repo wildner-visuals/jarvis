@@ -40,7 +40,7 @@
     { id: 'w-roblox', name: 'Roblox', farbe: '#6f9cc8', repo: 'jarvis/roblox' },
     // Kopie von Apps/LDS-Websites/docs/index.html: liegt in Jarvis, damit die Anmeldung mitgilt
     { id: 'w-lds', name: 'LDS neu gedacht', farbe: '#dba84a', repo: 'jarvis/lds' },
-    { id: 'w-lokal', name: 'Lokale KI', farbe: '#7ba886', repo: 'jarvis/lokal' }
+    { id: 'w-lokal', name: 'Qwen', farbe: '#7ba886', repo: 'jarvis/lokal', app: true }
   ];
   // Adresse der Einzel-App zum Weitergeben
   const WEB = { 'arbeitsbuch': 'arbeitsbuch', 'todo': 'to-do-app', 'habit': 'habit-tracker', 'anouk': 'anouk-app', 'meinbaby': 'mein-baby', 'kochbuch': 'kochbuch-app', 'vergissmeinnicht': 'vergissmeinnicht', 'haus': 'haus-cockpit', 'bugoutbag': 'bug-out-bag', 'fuerdich': 'fuer-dich', 'unterstuetzung': 'unterstuetzung', 'bucketshot': 'bucket-shot', 'wochenbild': 'wochenbild', 'levelirl': 'level-irl', 'rauchfrei': 'rauchfrei', 'lager': 'lager', 'kammer': 'kammer', 'lougenuss': 'lougenuss-cockpit', 'finanzrechner': 'finanzrechner', 'tagebuch': 'tagebuch', 'prompter': 'daily-prompter', 'gesten': 'gesten-karte' };
@@ -178,7 +178,7 @@
     const boxen = {};
     document.querySelectorAll('#dash-gruppen .gruppe').forEach((s) => { boxen[s.dataset.gruppe] = s.querySelector('.kacheln'); });
     boxen.apps.replaceChildren(); boxen.web.replaceChildren();
-    alle.forEach((a) => (boxen[g.zu[a.id]] || boxen[SEITEN.includes(a) ? 'web' : 'apps']).append(kachel(a)));
+    alle.forEach((a) => (boxen[g.zu[a.id]] || boxen[SEITEN.includes(a) && !a.app ? 'web' : 'apps']).append(kachel(a)));
     $('gruppe-web').hidden = !meineSeiten().length && !boxen.web.children.length;
     zuletztZeigen(alle);
     const anzahl = boxen.apps.children.length;

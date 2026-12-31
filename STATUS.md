@@ -1,3 +1,6 @@
+## 31.12.2026: Qwen bei den Apps (v155)
+- Kachel „Lokale KI“ heißt jetzt „Qwen“ und steht bei „Apps“ statt „Webseiten“. Warum: Julius hat sie nicht gefunden. Nicht am iPhone geprüft.
+
 ## 31.12.2026: Habit Tracker nachgezogen (v154)
 - Kopie auf habit-v40 (neue Heute-Seite, Kommas im „Neu“-Fenster weg). Nicht am iPhone geprüft.
 
