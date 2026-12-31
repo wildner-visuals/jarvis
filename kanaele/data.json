@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T18:43:15+01:00",
+  "stand": "2026-12-31T20:50:18+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1270,8 +1270,8 @@
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
           "datum": "2026-12-31",
           "zeit": "19:00",
-          "status": "geplant",
-          "aufrufe": 0,
+          "status": "oeffentlich",
+          "aufrufe": 226,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1295,7 +1295,7 @@
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 659,
+          "aufrufe": 651,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1311,7 +1311,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 39,
+          "aufrufe": 41,
           "id": "b4qUaOdmV7g"
         },
         {
@@ -1319,7 +1319,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 30,
+          "aufrufe": 26,
           "id": "SzyChVnAgMc"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 645,
+          "aufrufe": 646,
           "id": "gyoTDV485i8"
         },
         {
@@ -1335,7 +1335,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 47
+          "aufrufe": 48
         },
         {
           "titel": "Über den Wolken: mein Foto erwacht",
@@ -1349,7 +1349,7 @@
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 890,
+          "aufrufe": 891,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1619,7 +1619,7 @@
           "titel": "1992: Um Mitternacht endet die Tschechoslowakei",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -1628,7 +1628,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 32
+          "aufrufe": 36
         },
         {
           "id": "yyTKy_leWSU",
@@ -1636,7 +1636,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 8
+          "aufrufe": 7
         },
         {
           "id": "Hz9GiJ6MDDI",
@@ -1644,7 +1644,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 14
+          "aufrufe": 18
         },
         {
           "id": "IgRQm267KeE",
@@ -1659,7 +1659,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1113,
+          "aufrufe": 1110,
           "id": "cBm_Stf2bFo"
         },
         {
@@ -1675,7 +1675,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 397,
+          "aufrufe": 398,
           "id": "4skPKiVTcDk"
         },
         {
@@ -1706,7 +1706,7 @@
           "datum": "2026-12-29",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 200
+          "aufrufe": 202
         },
         {
           "titel": "36 Jahre Krieg: Als Guatemala 1996 Frieden schloss",
@@ -1989,10 +1989,82 @@
       "id": "UCiVtyrJJgm6_LareA0_EQYA",
       "videos": [
         {
+          "id": "iNjMI0FMbdA",
+          "titel": "Warum fühlt sich Wind im Winter so viel kälter an?",
+          "datum": "2027-01-06",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "BtUEPvx_lIc",
+          "titel": "Nutzen wir wirklich nur zehn Prozent unseres Gehirns?",
+          "datum": "2027-01-06",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "KwMRqsJA63Y",
+          "titel": "Ratespiel: Warum hat ein Golfball Dellen?",
+          "datum": "2027-01-06",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "aePy7ihEsOM",
+          "titel": "Sind Fledermäuse wirklich blind?",
+          "datum": "2027-01-06",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "S1PhYOEpspk",
+          "titel": "Warum ist Eis eigentlich so glatt?",
+          "datum": "2027-01-05",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "-s-k94zwBtk",
+          "titel": "Ratespiel: Wie kommen die Löcher in den Käse?",
+          "datum": "2027-01-05",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "rJO93abnWLo",
+          "titel": "Braucht man im Winter wirklich keinen Sonnenschutz?",
+          "datum": "2027-01-05",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "WkPWvTNdVFI",
+          "titel": "Ratespiel: Warum schmeckt Tomatensaft im Flugzeug?",
+          "datum": "2027-01-05",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "c7M_UEC45VA",
           "titel": "Warum klingt deine Stimme so fremd?",
           "datum": "2027-01-04",
           "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "gGKIcaA-AoQ",
+          "titel": "Warum reißen im Winter so schnell die Lippen auf?",
+          "datum": "2027-01-04",
+          "zeit": "16:00",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -2113,8 +2185,8 @@
           "titel": "Ratespiel: Warum beginnt das Jahr am 1. Januar?",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 7
         },
         {
           "id": "jEeat6pm46Y",
@@ -2122,7 +2194,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 9
+          "aufrufe": 24
         },
         {
           "id": "yjvJ19y8foM",
@@ -2170,7 +2242,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 22
+          "aufrufe": 23
         },
         {
           "id": "yhwm_uR6NeE",
@@ -2442,8 +2514,8 @@
           "titel": "Psy wird 49: geboren 1977, berühmt mit Gangnam Style",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 26
         },
         {
           "id": "EDeMFahU-zU",
@@ -2451,7 +2523,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 27
+          "aufrufe": 101
         },
         {
           "id": "lalDdJoo4t0",
@@ -2459,7 +2531,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 165
+          "aufrufe": 169
         },
         {
           "id": "z8g-a2RK7ts",
@@ -2467,7 +2539,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 85
+          "aufrufe": 108
         },
         {
           "id": "kGh4kmKushs",
@@ -2475,7 +2547,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 64
+          "aufrufe": 61
         },
         {
           "id": "WkIBD0oxVzg",
@@ -2483,7 +2555,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 440
+          "aufrufe": 441
         },
         {
           "id": "EcYdWrZQafU",
@@ -2491,14 +2563,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 335
+          "aufrufe": 337
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 261,
+          "aufrufe": 265,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2513,7 +2585,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 32
+          "aufrufe": 33
         },
         {
           "titel": "Rilke: Tötete ihn wirklich eine Rose?",
@@ -2624,7 +2696,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 114
+          "aufrufe": 116
         },
         {
           "id": "_T0_gg6q8gU",
@@ -3010,8 +3082,8 @@
           "titel": "Papaplatte fragt: Warum gibt es Raclette nicht im Sommer?",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 94
         },
         {
           "id": "k1dITqzXNdA",
@@ -3019,7 +3091,7 @@
           "datum": "2026-12-31",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 236
         },
         {
           "id": "16bUwVDMjKs",
@@ -3035,7 +3107,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 45
+          "aufrufe": 482
         },
         {
           "id": "9CQLRFojuY8",
@@ -3043,7 +3115,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 5
+          "aufrufe": 613
         },
         {
           "id": "Rx7McS3txKg",
@@ -3051,7 +3123,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 18
+          "aufrufe": 77
         },
         {
           "id": "vWucHvYfYKY",
@@ -3059,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 330
         },
         {
           "id": "po9865o2GRw",
@@ -3067,7 +3139,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 228
+          "aufrufe": 240
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3075,7 +3147,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 551
+          "aufrufe": 828
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3083,7 +3155,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 450
+          "aufrufe": 513
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3107,7 +3179,7 @@
           "datum": "2026-12-30",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 974
+          "aufrufe": 972
         },
         {
           "id": "MPqb6Crx1x4",
@@ -3123,7 +3195,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 884
+          "aufrufe": 905
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3131,7 +3203,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 711
+          "aufrufe": 746
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3139,7 +3211,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 18
+          "aufrufe": 19
         },
         {
           "id": "WC-zoR4Jl1U",
@@ -3147,7 +3219,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 645
+          "aufrufe": 657
         },
         {
           "id": "vptohcvhCSU",
@@ -3155,7 +3227,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 727
+          "aufrufe": 732
         },
         {
           "id": "fSeu-EjNyLk",
@@ -3171,7 +3243,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1360
+          "aufrufe": 1368
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3350,7 +3422,7 @@
           "aufrufe": 413
         }
       ],
-      "abos": 8,
+      "abos": 9,
       "stunden28": 41.2
     },
     {
@@ -4204,8 +4276,8 @@
           "titel": "Riding Under Heavy Clouds | Calm Lo-Fi to Breathe",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 80
         },
         {
           "id": "jBshOp9ZpaU",
@@ -4213,7 +4285,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 101
         },
         {
           "id": "wwUhdIRgR3c",
@@ -4221,7 +4293,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 100
+          "aufrufe": 110
         },
         {
           "id": "cBDM66q8TO0",
@@ -4229,7 +4301,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 55
+          "aufrufe": 54
         },
         {
           "id": "pAG55dqftMQ",
@@ -4237,7 +4309,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 83
+          "aufrufe": 80
         },
         {
           "id": "LgTap0Kf83A",
@@ -4261,7 +4333,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 87
+          "aufrufe": 85
         },
         {
           "id": "4FG8LoH76VE",
@@ -4301,7 +4373,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 98
+          "aufrufe": 97
         },
         {
           "id": "rsFCt0NqoPM",
@@ -4365,7 +4437,7 @@
           "datum": "2026-12-27",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 223
+          "aufrufe": 224
         },
         {
           "id": "92PsXNBQVZY",
@@ -4951,8 +5023,8 @@
           "titel": "Lo-Fi am Teich: Sternschnuppen zählen | Festivalwiese",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 8
         },
         {
           "id": "4ujzSQPgrlI",
@@ -4960,7 +5032,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 134
+          "aufrufe": 220
         },
         {
           "id": "kVTRyuvFvfU",
@@ -4992,7 +5064,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 908
+          "aufrufe": 896
         },
         {
           "id": "T8w0TaAbHQw",
@@ -5000,7 +5072,7 @@
           "datum": "2026-12-30",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 963
+          "aufrufe": 957
         },
         {
           "id": "suYemDvWDyY",
@@ -5024,7 +5096,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 509
+          "aufrufe": 515
         },
         {
           "id": "F1DJee46IZs",
@@ -5032,7 +5104,7 @@
           "datum": "2026-12-29",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 1035
+          "aufrufe": 1036
         },
         {
           "id": "inW6DXuQx0o",
@@ -5513,8 +5585,8 @@
           "titel": "Pulled back by life? Think of the arrow 🏹",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 30
         },
         {
           "titel": "Waiting to feel ready? Start walking 👣",
@@ -5529,7 +5601,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 52,
+          "aufrufe": 84,
           "id": "B4cxz8m8wgs"
         },
         {
@@ -5537,7 +5609,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1,
+          "aufrufe": 3,
           "id": "b4EfSmkjnHs"
         },
         {
@@ -5561,7 +5633,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 72,
+          "aufrufe": 70,
           "id": "SmZ5e6XaiZ0"
         },
         {
@@ -5705,8 +5777,8 @@
           "titel": "Baywatch ist zurück: die ersten Kritiken",
           "datum": "2026-12-31",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 157
         },
         {
           "id": "p06DDvNVPFo",
@@ -5714,7 +5786,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 252
+          "aufrufe": 257
         },
         {
           "id": "1HRKbQQMZpA",
@@ -5722,7 +5794,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 155
+          "aufrufe": 154
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5738,7 +5810,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1013
+          "aufrufe": 1014
         },
         {
           "id": "k9Mv2815PgA",
@@ -5762,7 +5834,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1189
+          "aufrufe": 1190
         },
         {
           "id": "Zps2I1kdTEc",
@@ -5770,7 +5842,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1204
+          "aufrufe": 1203
         }
       ],
       "abos": 0,
@@ -5955,8 +6027,8 @@
           "titel": "A Caterpillar Digests Itself to Become a Butterfly",
           "datum": "2026-12-31",
           "zeit": "20:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 116
         },
         {
           "id": "QWFkkUmF8wM",
@@ -5964,7 +6036,7 @@
           "datum": "2026-12-31",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 949
+          "aufrufe": 1215
         },
         {
           "id": "BcRn9aJpGMM",
@@ -5972,7 +6044,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 163
+          "aufrufe": 171
         },
         {
           "id": "mmdrEL1OP80",
@@ -5996,7 +6068,7 @@
           "datum": "2026-12-30",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1190
+          "aufrufe": 1185
         },
         {
           "id": "uDIh2xtiZcw",
@@ -6004,7 +6076,7 @@
           "datum": "2026-12-29",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 965
+          "aufrufe": 1293
         },
         {
           "id": "dO_bv62o5Pk",
