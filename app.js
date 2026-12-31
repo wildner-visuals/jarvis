@@ -348,6 +348,55 @@
     zeichneKontingentSeite();
     zeichneMeldungen();
   }
+  /* Wochenplan: unsere eigenen Tagesgrenzen, Stand bis Tagesende, Woche Do bis Do.
+     Quelle: Gedächtnis „Arbeitsweise Durcharbeiten nach Neustart“, Abschnitt Grenzen. Dort ändern, dann hier. */
+  const TAGESGRENZEN = [14, 29, 43, 57, 71, 86, 95];
+  function wochenplan(ko) {
+    const f = ko && (ko.fenster || []).find((x) => /woche/i.test(x.label));
+    if (!f) return null;
+    const p = P.prognose(f, ko.stand, new Date());
+    if (!p) return null;
+    const TAG = 86400000, neu = p.art === 'neu';
+    let start = p.reset - 7 * TAG;
+    if (neu) start = p.reset + Math.floor((Date.now() - p.reset) / (7 * TAG)) * 7 * TAG;
+    const heuteNr = Math.min(6, Math.max(0, Math.floor((Date.now() - start) / TAG)));
+    const benutzt = neu ? 0 : Math.round(f.verbraucht);
+    const tage = TAGESGRENZEN.map((grenze, i) => {
+      const von = start + i * TAG, werte = (ko.verlauf || []).filter((q) => q[0] * 1000 >= von && q[0] * 1000 < von + TAG && q[2] !== null && q[2] !== undefined);
+      return { von, grenze, anteil: grenze - (i ? TAGESGRENZEN[i - 1] : 0), stand: i === heuteNr ? benutzt : i < heuteNr && werte.length ? Math.round(100 - werte[werte.length - 1][2]) : null };
+    });
+    return { tage, heuteNr, benutzt, grenze: TAGESGRENZEN[heuteNr], ende: start + 7 * TAG };
+  }
+  const planSatz = (w_) => w_.benutzt <= w_.grenze ? 'Heute noch ' + (w_.grenze - w_.benutzt) + ' % frei' : (w_.benutzt - w_.grenze) + ' % über dem Plan';
+  function wochenKnopf(ko) {
+    const wp = wochenplan(ko);
+    if (!wp) return null;
+    return el('button', { type: 'button', class: 'wp-knopf' + (wp.benutzt > wp.grenze ? ' drueber' : ''), 'data-ziel': 'wochenplan' }, [el('b', { text: 'Wochenplan' }), el('span', { text: planSatz(wp) + ' ›' })]);
+  }
+  function zeichneWochenplan(ko) {
+    const box = $('wochenplan-inhalt'), wp = wochenplan(ko);
+    if (!wp) return box.replaceChildren(leer('Noch keine Werte vom Mac.'));
+    const tag = (ms, o) => new Date(ms).toLocaleDateString('de-DE', o);
+    const balken = (stand, grenze) => {
+      const i = el('i', null), m = el('u', null);
+      i.style.width = Math.min(100, stand || 0) + '%'; m.style.left = grenze + '%';
+      return el('div', { class: 'wp-bar', 'aria-hidden': 'true' }, [i, m]);
+    };
+    const teile = [
+      el('div', { class: 'limit-kopf' }, [el('span', { text: planSatz(wp) }), el('b', { text: wp.benutzt + ' von ' + wp.grenze + ' %' })]),
+      balken(wp.benutzt, wp.grenze),
+      el('div', { class: 'sub', text: 'Woche übrig: ' + (100 - wp.benutzt) + ' %. Neu am ' + tag(wp.ende, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + new Date(wp.ende).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr.' }),
+      el('h3', { text: 'Tag für Tag' }),
+      ...wp.tage.map((t, i) => el('div', { class: 'wp-tag' + (i === wp.heuteNr ? ' heute' : '') + (t.stand !== null && t.stand > t.grenze ? ' drueber' : '') }, [
+        el('div', { class: 'wp-kopf' }, [el('span', { text: tag(t.von, { weekday: 'short', day: '2-digit', month: '2-digit' }) + (i === wp.heuteNr ? ' · heute' : '') }), el('span', { class: 'leise', text: '+' + t.anteil + ' %' }), el('b', { text: (t.stand === null ? '' : t.stand + ' / ') + t.grenze + ' %' })]),
+        balken(t.stand, t.grenze)
+      ])),
+      el('h3', { text: 'Aufteilung' }),
+      el('p', { class: 'klein', text: 'Dauerläufe (Kanäle, Routinen): Ziel 20 %, höchstens 40 %, nie über 50 %. Der Rest ist für Chats. 5 % bleiben Reserve. Im 5-Stunden-Fenster ab 80 % nichts Neues.' })
+    ];
+    if (Date.now() < new Date(2027, 0, 4, 1).getTime()) teile.push(el('p', { class: 'leise klein', text: 'Bis 4. Januar, 01:00 Uhr, gilt das doppelte Kontingent.' }));
+    box.replaceChildren(...teile);
+  }
   // Eigene Funktion, weil sie jede Minute neu rechnet: Reset und Prognose hängen an der Uhr
   function zeichneKontingentSeite() {
     const ko = w('kontingent');
@@ -370,11 +419,14 @@
           el('div', { class: 'sub', text: prognoseText(p) })
         ]));
       });
+      const wk = wochenKnopf(ko);
+      if (wk) kk.append(wk);
       kk.append(kvLinie(ko));
       if (ko.stand) kk.append(el('div', { class: 'leise klein', text: 'Stand ' + new Date(ko.stand * 1000).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }));
     } else {
       kk.append(leer('Noch keine Werte. Erscheinen, sobald eine Claude-Code-Sitzung auf dem Mac läuft und der Sync hochlädt.'));
     }
+    zeichneWochenplan(ko);
     kurz('kontingent', stände.join(', ') || 'Noch keine Werte', knapp ? 'knapp' : '', knapp ? 'schlecht' : '');
   }
   /* Tagesbot, Wächter und Ideen */
@@ -1878,6 +1930,8 @@
       const i = el('i', null); i.style.width = (100 - rest) + '%';
       return el('div', { class: 'meter' + (eng ? ' knapp' : '') }, [el('div', { class: 'meter-kopf' }, [el('span', { text: /woche/i.test(f.label) ? 'Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label }), el('b', { text: (100 - rest) + ' %' }), el('span', { class: 'leise', text: 'verbraucht' })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i]), el('small', { text: sub })]);
     }));
+    const wk = wochenKnopf(ko);
+    if (wk) box.append(wk);
     // Tagesbudget für Chats: der Mac mini schätzt es aus Wochenverbrauch und Protokollen
     const c = (w('rechner_mini') || {}).chat;
     if (c && c.bis > Date.now() / 1000) {
@@ -1940,7 +1994,7 @@
       const i = el('i', null); i.style.width = (100 - rest) + '%';
       return el('div', { class: 'meter' + ((p && (p.art === 'knapp' || p.art === 'leer')) || rest < 15 ? ' knapp' : '') }, [el('p', null, [el('b', { text: (100 - rest) + ' %' }), el('span', { text: /woche/i.test(f.label) ? 'diese Woche' : /stunden/i.test(f.label) ? '5 Stunden' : f.label })]), el('div', { class: 'limit-bar', 'aria-hidden': 'true' }, [i])]);
     });
-    handyFuellen('h-kontingent', [handyKopf('Verbraucht bei Claude', 'kontingent'), frei.length ? el('div', { class: 'frei' }, frei) : leer('Noch keine Werte vom Mac.'),
+    handyFuellen('h-kontingent', [handyKopf('Verbraucht bei Claude', 'kontingent'), frei.length ? el('div', { class: 'frei' }, frei) : leer('Noch keine Werte vom Mac.'), ...[wochenKnopf(ko)].filter(Boolean),
       ...(frei.length && ko.stand && Date.now() / 1000 - ko.stand > 3600 ? [el('small', { class: 'leise', text: 'Gemessen ' + vorText(ko.stand * 1000) })] : [])]);
     const j = new Date(), min = j.getHours() * 60 + j.getMinutes(), z = terminZahlen();
     const heute = (((w('termine') || {}).naechste) || []).filter((x) => typeof x !== 'string').map((x) => ({ x, z: P.terminZeit(x, j) })).filter((t) => t.z.tage === 0 && (t.z.min === null || t.z.min >= min))

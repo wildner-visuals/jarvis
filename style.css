@@ -589,3 +589,17 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
   .klapp-pfeil { background: oklch(.9 .05 var(--ton) / .13); }
   .klapp-pfeil::before { border-color: oklch(.93 .04 var(--ton)); }
 }
+
+/* Wochenplan (Kontingent): Knopf als zweite Kachel, darunter je Tag ein Balken mit Grenzstrich */
+.wp-knopf { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin-top: 14px; padding: 10px 14px; border: 1px solid rgba(232, 226, 212, .16); border-radius: 14px; background: rgba(232, 226, 212, .07); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.wp-knopf span { color: var(--leise); text-align: right; }
+.wp-knopf.drueber span, .wp-tag.drueber b { color: var(--rost); }
+.wp-bar { position: relative; height: 8px; margin: 8px 0 6px; border-radius: 99px; background: rgba(232, 226, 212, .14); }
+.wp-bar i { display: block; height: 100%; border-radius: inherit; background: var(--salbei); }
+.wp-bar u { position: absolute; top: -3px; width: 2px; height: 14px; margin-left: -1px; background: var(--lampe); }
+.wp-tag { margin-top: 12px; }
+.wp-tag.drueber .wp-bar i { background: var(--rost); }
+.wp-tag.heute .wp-kopf { font-weight: 700; }
+.wp-kopf { display: flex; gap: 10px; font-variant-numeric: tabular-nums; }
+.wp-kopf b { margin-left: auto; }
+#wochenplan-inhalt h3 { margin: 22px 0 0; font-size: 15px; }

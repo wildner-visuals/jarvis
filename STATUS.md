@@ -1,3 +1,7 @@
+## 31.12.2026: Wochenplan beim Kontingent (v156)
+- Zweite Kachel „Wochenplan“ im Kontingent-Feld und auf der Seite: eigene Tagesgrenzen Do bis Do, Stand, Rest, Aufteilung. Grenzen stehen in `app.js` (`TAGESGRENZEN`), Quelle ist die Gedächtnisnotiz. Warum: Julius will mitverfolgen, ob wir im Plan liegen.
+- Mit nachgebauten Werten in headless Chrome geprüft. Offen: Blick am iPhone und am Mac mit echten Werten.
+
 ## 31.12.2026: Qwen bei den Apps (v155)
 - Kachel „Lokale KI“ heißt jetzt „Qwen“ und steht bei „Apps“ statt „Webseiten“. Warum: Julius hat sie nicht gefunden. Nicht am iPhone geprüft.
 
