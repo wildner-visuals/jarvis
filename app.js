@@ -95,8 +95,9 @@
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-31-rechner';
+  const NEWS_ID = '2026-12-31-bericht';
   const NEWS = [
+    ['Aktualisieren mit Bericht:', 'Nach „Kostenlos aktualisieren“ siehst du, was neu ist, ob die Kanal-Zahlen geprüft sind und was jeder Rechner gemeldet hat.'],
     ['Deine zwei Rechner:', 'Ganz oben auf Heute steht, ob Mac mini und MacBook arbeiten und ab wann sie frei sind. Antippen zeigt Schlange, Geplantes und Lücken.'],
     ['Zu sichten:', 'Fotos für „Foto erwacht“ wischst du jetzt hier durch, rechts Ja, links Nein. Unter Mac oder oben bei „Braucht dich“.'],
     ['Seite anpassen:', 'unten auf Heute oder unter Mac stellst du Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten selbst ein.'],
@@ -1173,6 +1174,29 @@
     merken(LAUF, { id, umfang, zeit: Date.now() });
     return { id, schonDa: false };
   }
+  /* Nach „Kostenlos aktualisieren“: was geklappt hat, wie frisch die Kanal-Zahlen sind und was jeder Rechner zuletzt gemeldet hat.
+     Warum: Julius will nach einem Tipp wissen, ob wirklich alles neu ist. Geräte, die schweigen, stehen als solche da. */
+  function berichtZeigen(erg) {
+    const zeile = (ok, titel, unter) => el('div', { class: 'eintrag' }, [el('div', null, [
+      el('span', { class: 'eintrag-titel', text: (ok ? '✓ ' : '✗ ') + titel }), unter ? el('small', { text: unter }) : null])]);
+    const wann = (ms) => new Date(ms).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+    const kinder = [el('h3', { class: 'zwischen', text: 'Schritte' }),
+      ...(erg.schritte || []).map((s) => zeile(s.status === 'fertig', s.text))];
+    const k = w('kanal_dashboard');
+    if (k) {
+      const offen = (k.pruefung || []).filter((p) => !p.ok);
+      kinder.push(el('h3', { class: 'zwischen', text: 'Kanal-Zahlen' }),
+        zeile(!offen.length, offen.length ? offen.length + ' Prüfungen offen' : 'Alle Prüfungen bestanden', 'Gemessen ' + wann(Date.parse(k.stand))),
+        ...offen.map((p) => zeile(false, p.was, p.text)));
+    }
+    kinder.push(el('h3', { class: 'zwischen', text: 'Rechner' }), ...[['rechner_mini', 'Mac mini'], ['rechner_macbook', 'MacBook']].map(([key, name]) => {
+      const r = w(key);
+      if (!r || !r.stand) return zeile(false, name, 'Noch nie gemeldet');
+      const frisch = Date.now() / 1000 - r.stand < 12 * 60;
+      return zeile(frisch, name, (frisch ? 'Gemeldet ' : 'Schweigt seit ') + wann(r.stand * 1000));
+    }));
+    plusZeigen('Aktualisiert', kinder);
+  }
   async function aktualisieren(umfang) {
     const k = $('neu-laden');
     k.classList.add('busy'); k.disabled = true;
@@ -1194,6 +1218,7 @@
     if (!ergebnis) verbergeAktualisieren();   // keine Antwort: keine Anzeige, die endlos weiterzählt
     if (ergebnis) macAntwort = ergebnis.status === 'fertig' ? 'da' : 'fehler'; else if (!grund) macAntwort = arbeitet ? 'fragt' : 'stumm';
     zeichneJetzt();
+    if (r && ergebnis && umfang === 'kostenlos' && (ergebnis.ergebnis || {}).modus === 'kostenlos' && $('plus-hg').hidden) berichtZeigen(ergebnis.ergebnis);
     if (!r) return toast('Aktualisieren hat nicht geklappt.', 'fehler');
     if (ergebnis && ergebnis.status === 'fertig' && umfang === 'kostenlos' && (ergebnis.ergebnis || {}).modus !== 'kostenlos') return toast('Nur Bots und Sitzungen sind neu. ' + DIENST_ALT, 'warn');
     // Der Mac meldet auch „fertig“, wenn ein einzelner Schritt scheitert (z. B. der Tagesbot)

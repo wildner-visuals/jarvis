@@ -230,6 +230,13 @@
 
 # Status: Jarvis
 
+## Stand 31.12.2026: Komplette Aktualisierung mit Bericht (v134)
+- Nach „Kostenlos aktualisieren“ erscheint ein Bericht: Schritte, Prüfungen der Kanal-Zahlen, letzte Meldung von Mac mini und MacBook. Warum: Julius will wissen, ob wirklich alles neu ist.
+- Ohne Handy und ohne Dienst: `Jarvis-Cockpit/Alles aktualisieren.command` (oder `jarvis_sync.py --komplett`), kostet kein Claude-Kontingent.
+- Offen: Der Dienst `de.julius.jarvis-sync` ist seit 30.12., 23:00 Uhr auf dem MacBook absichtlich aus (Umzug auf den Mac mini). Bis er auf einem Mac läuft, tut der Knopf am Handy nichts.
+- Geprüft: ein echter Komplettlauf am MacBook. Nicht geprüft: Bericht am iPhone.
+
+
 ## Stand 19.12.2026, Optik Runde 3 von 3: Feinschliff (Service Worker v80)
 - Chat: leerer Zustand mit drei Ringen, Überschrift und drei Vorschlags-Chips („Was ist heute offen?“ …), die den Text ins Feld setzen (nichts wird automatisch gesendet). Warum: ein leerer grauer Satz sah kaputt aus.
 - Offene Fächer auf Heute bekommen links einen Streifen in der Farbe ihres Symbols; Trennlinien in der Sitzungsliste sind gerade statt abgerundet. Aktiver Reiter unten mit feinem Schein, Beschriftung kräftiger. Kopfzeile: kleiner Punkt vor „Stand“ (grün frisch, gelb wenn der Mac nicht sendet). Warum: man sieht den Zustand, ohne zu lesen.
