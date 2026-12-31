@@ -90,9 +90,15 @@
   }
 
   const belegtS = (strecken2, bis) => (strecken2 || []).reduce((n, [a, b]) => n + Math.max(0, Math.min(b, bis) - a), 0);
-  function bilanz(tag, war, bis) {
-    const belegt = belegtS(war, bis), leer = Math.max(0, bis - tag.von - belegt);
-    return (belegt >= 150 ? dauer(belegt) : '0 Min.') + ' belegt · ' + (leer >= 150 ? dauer(leer) : '0 Min.') + ' Leerlauf';
+  /* Leerlauf zählt erst ab der ersten Messung: davor weiß niemand, was der Rechner tat */
+  function messBeginn(verlauf) {
+    const erster = Object.keys(verlauf).sort().find((t) => verlauf[t].length);
+    return erster ? verlauf[erster][0][0] : null;
+  }
+  function bilanz(tag, war, bis, ab) {
+    const von = Math.max(tag.von, ab || tag.von);
+    const belegt = belegtS(war, bis), leer = Math.max(0, bis - von - belegt);
+    return (belegt >= 150 ? dauer(belegt) : '0 Min.') + ' belegt · ' + (leer >= 150 ? dauer(leer) : '0 Min.') + ' Leerlauf' + (von > tag.von + 300 ? ' (erst ab ' + uhr(von).split(' ').pop() + ' gemessen)' : '');
   }
   const heuteBalken = (wert, l, jetzt, gross) => {
     const tag = grenzen(0);
@@ -119,14 +125,14 @@
     const ende = grenzen(0).bis;
     const zu = strecken(l.bloecke, jetzt).reduce((n, [a, b]) => n + Math.max(0, Math.min(b, ende) - a), 0);
     const frei = ende - jetzt - zu, n = l.geplant.length;
-    return 'Heute noch frei: ' + (frei >= 300 ? dauer(frei) : 'nichts') + ' · ' + (n ? n + ' geplant bis ' + uhr(l.geplant[n - 1].von) : 'nichts geplant');
+    return 'Heute noch nicht verplant: ' + (frei >= 300 ? dauer(frei) : 'nichts') + ' · ' + (n ? n + ' geplant bis ' + uhr(l.geplant[n - 1].von) : 'nichts geplant');
   }
 
   /* Alles Kommende der Reihe nach: Schlange, Geplantes und die freien Lücken dazwischen */
   function fahrplan(box, l, jetzt) {
     const punkte = l.wartet.concat(l.geplant).map((b) => ({ von: b.von, bau: () => zeile(b, true) }))
       .concat(l.luecken.map(([von, bis]) => ({ von, bau: () => {
-        const z = el('div', 'r-zeile r-luecke'); z.append(el('b', '', 'Frei ' + (von <= jetzt + 60 ? 'ab jetzt' : uhr(von)) + ' bis ' + uhr(bis)), el('span', 'r-zeit', dauer(bis - von))); return z;
+        const z = el('div', 'r-zeile r-luecke'); z.append(el('b', '', 'Nichts angesagt ' + (von <= jetzt + 60 ? 'ab jetzt' : uhr(von)) + ' bis ' + uhr(bis)), el('span', 'r-zeit', dauer(bis - von))); return z;
       } })));
     box.append(el('h3', '', 'Fahrplan (24 Std.)'));
     if (!punkte.length) box.append(el('p', 'leise', 'Nichts wartet, nichts geplant.'));
@@ -153,7 +159,7 @@
     const verlauf = (wert && wert.verlauf) || {}, heute = grenzen(0);
     box.append(el('h3', '', 'Heute'), heuteBalken(wert, l, jetzt, true));
     // Nach dem letzten Lebenszeichen ist nichts bekannt, deshalb zählt die Bilanz nur bis dahin
-    box.append(el('p', 'leise', verlauf[heute.name] ? 'Bis ' + uhr(wert.stand) + ' Uhr: ' + bilanz(heute, verlauf[heute.name], wert.stand) : 'Für diesen Rechner gibt es noch keinen Tagesverlauf.'));
+    box.append(el('p', 'leise', verlauf[heute.name] ? 'Bis ' + uhr(wert.stand) + ' Uhr: ' + bilanz(heute, verlauf[heute.name], wert.stand, messBeginn(verlauf)) : 'Für diesen Rechner gibt es noch keinen Tagesverlauf.'));
     const frueher = [1, 2, 3, 4, 5, 6, 7].map(grenzen).filter((t) => verlauf[t.name]);
     if (l.bloecke) {
       const teil = (kopf, liste, leerText, bau) => {
@@ -168,7 +174,7 @@
       frueher.forEach((t) => {
         const z = el('div', 'r-tag');
         z.append(el('b', '', t.datum.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })),
-          el('small', '', bilanz(t, verlauf[t.name], Math.min(t.bis, wert.stand))), balken(t, verlauf[t.name], [], jetzt, false));
+          el('small', '', bilanz(t, verlauf[t.name], Math.min(t.bis, wert.stand), messBeginn(verlauf))), balken(t, verlauf[t.name], [], jetzt, false));
         box.append(z);
       });
     }

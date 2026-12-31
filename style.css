@@ -472,7 +472,7 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 .r-spur i.r-wartet { background: var(--petrol); box-shadow: inset 1px 0 0 var(--tief); }
 .r-spur i.r-laeuft { background: linear-gradient(100deg, var(--lampe) 30%, #ffd9a3 50%, var(--lampe) 70%) 0 0 / 220px 100%; animation: r-lauf 2.6s linear infinite; }
 .r-spur b { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(232, 226, 212, .2); }
-.r-skala { position: relative; height: 15px; font-size: 11px; color: var(--leise); } .r-skala span { position: absolute; transform: translateX(-50%); } .r-skala .r-anfang { transform: none; } .r-skala .r-ende { transform: translateX(-100%); }
+.r-skala { position: relative; height: 15px; font-size: 11px; color: var(--leise); } .r-skala span { position: absolute; white-space: nowrap; transform: translateX(-50%); } .r-skala .r-anfang { transform: none; } .r-skala .r-ende { transform: translateX(-100%); }
 .r-tag { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--linie); } .r-tag small { color: var(--leise); text-align: right; } .r-tag .r-leiste { grid-column: 1 / -1; }
 @keyframes r-lauf { to { background-position: 220px 0; } }
 @media (prefers-reduced-motion: reduce) { .r-spur i.r-laeuft { animation: none; } }

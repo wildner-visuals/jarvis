@@ -1,3 +1,6 @@
+## 31.12.2026: Rechner-Zeiten berichtigt (v140)
+- Leerlauf zählt erst ab der ersten Messung. „Frei“ heißt jetzt „nicht verplant“ / „nichts angesagt“. Überzogene Aufgaben wachsen in Viertelstunden statt bei jedem Laden zu springen und bleiben, solange die Sitzung arbeitet. Warum: Julius fand 22 Stunden frei und wandernde Kacheln unglaubwürdig.
+
 ## 31.12.2026: Chat-Budget „Chats heute“ (v139)
 - 60 % vom Wochenlimit auf 7 Tage (8,6 Punkte je Tag, Tag ab 08:00 Uhr wie der Wochenreset). Bei 20 % Rest einmal Telegram. Rechnet `Jarvis-Cockpit/rechner-status/chat_budget.py` auf dem Mac mini, ohne Claude. Geschätzt: Wochenverbrauch mal Token-Anteil der Chats (MacBook und Cloud nicht trennbar). Warum: Julius will Wichtiges zuerst machen.
 
