@@ -904,6 +904,12 @@
     $('plus-hg').querySelector('.blatt').scrollTop = blattInhalt;
   }
 
+  // Für die 2027-Ansicht (jahr.js): gleiche Speicherlogik wie die Karten auf Heute
+  window.JHabit = {
+    aendern: (tun) => aendern(habit, 'habit.v1', tun, () => ({ routines: [], log: {}, petName: 'Capy', grenze: 0, v: 6 })),
+    frisch: () => frisch(habit)
+  };
+
   window.JVorne = {
     init(hilfen) {
       H = hilfen;

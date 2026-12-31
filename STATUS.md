@@ -1,3 +1,9 @@
+## 31.12.2026: Reiter 2027 (v146)
+- `jahr.js`/`jahr.css`: neuer Reiter „2027“ mit denselben Daten wie der Habit-Tracker (`habit.v1`, Schreiben über `window.JHabit` in `heute-apps.js`). Warum: Julius will den Tracker nach dem Vorbild-Reel schöner und bewegter; ein Reiter statt eines Felds auf Heute, weil die Ansicht eine eigene Bühne braucht und Heute voll ist.
+- 15 Ideen: 1 Wasserkugel mit Fortschrittsring, 2 Stadt aus 28 Tagen (Turm antippen), 3 rollende Zahlen, 4 Sonnenaufgang und Konfetti bei 100 %, 5 Satz-Eingabe mit Marken, 6 Marken fliegen in ihre Zeile, 7 Wasserglas mit Strahl, 8 Shaker mit Pulver, 9 Pillen zerplatzen zu einem 3D-Haken, 10 Serien-Münzen zum Umdrehen, 11 Weg durch 2027 mit wanderndem Licht, 12 Lichtkante folgt dem Finger, 13 Lichtstrahl wandert beim Scrollen, 14 Himmel nach Tageszeit, 15 gestaffelter Aufbau.
+- Getestet mit Probedaten in Chrome (390, 800, 1440 px): Satz absenden, Rückgängig, leerer Start, alles geschafft, Reiterwechsel, Speichern, reduzierte Bewegung. Nicht am echten iPhone, Flüssigkeit der Animationen dort ungeprüft.
+- Behoben aus den Runden: Prozentzahl winzig, Stadt überdeckte die Kugel, Neues aus dem Satz wurde nicht abgehakt, Meldung verdeckte Knöpfe, Münz-Namen abgeschnitten.
+
 ## 31.12.2026: Heute klappbar (v145)
 - `klappen.js`: am Handy jeder Bereich (auch Rechner und Meine Apps) zugeklappt mit Name und Kurzwert, federnde Höhe, Inhalte nacheinander; ab 1100 px wie bisher. Warum: Julius findet Heute am Handy sonst zu voll.
 
