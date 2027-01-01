@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T09:00+01:00",
+  "stand": "2027-01-01T12:07:11+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1263,15 +1263,15 @@
           "titel": "Oberbaumbrücke bei Nacht: warte auf den Zug",
           "datum": "2027-01-01",
           "zeit": "12:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 24
         },
         {
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 745,
+          "aufrufe": 750,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 708,
+          "aufrufe": 710,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1612,7 +1612,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 335
+          "aufrufe": 657
         },
         {
           "id": "AC9YCHSUM9w",
@@ -1636,7 +1636,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 11
+          "aufrufe": 12
         },
         {
           "id": "Hz9GiJ6MDDI",
@@ -1652,7 +1652,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 19
+          "aufrufe": 20
         },
         {
           "titel": "Russische Rakete über Finnland: Was Putin dazu sagt",
@@ -1683,7 +1683,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1015,
+          "aufrufe": 1019,
           "id": "aOsdDee1jJY"
         },
         {
@@ -1920,7 +1920,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 52
+          "aufrufe": 53
         },
         {
           "id": "73DUP2jIyyI",
@@ -1979,7 +1979,7 @@
           "aufrufe": 114
         }
       ],
-      "abos": 6,
+      "abos": 7,
       "stunden28": 25.2
     },
     {
@@ -2202,7 +2202,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 40
+          "aufrufe": 42
         },
         {
           "id": "yjvJ19y8foM",
@@ -2234,7 +2234,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 22
+          "aufrufe": 23
         },
         {
           "id": "lbMoawEGe64",
@@ -2515,7 +2515,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 18
+          "aufrufe": 112
         },
         {
           "id": "lwhZzUYGXjg",
@@ -2523,7 +2523,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 35
+          "aufrufe": 36
         },
         {
           "id": "EDeMFahU-zU",
@@ -2531,7 +2531,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 125
+          "aufrufe": 126
         },
         {
           "id": "lalDdJoo4t0",
@@ -2539,7 +2539,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 212
+          "aufrufe": 216
         },
         {
           "id": "z8g-a2RK7ts",
@@ -2547,7 +2547,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 217
+          "aufrufe": 220
         },
         {
           "id": "kGh4kmKushs",
@@ -2555,7 +2555,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 62
         },
         {
           "id": "WkIBD0oxVzg",
@@ -2571,7 +2571,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 359
+          "aufrufe": 370
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
@@ -2663,7 +2663,7 @@
           "datum": "2026-12-27",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 228,
+          "aufrufe": 229,
           "id": "YUzZhY3lwo4"
         },
         {
@@ -2696,7 +2696,7 @@
           "datum": "2026-12-25",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 42
+          "aufrufe": 43
         },
         {
           "id": "SOmYFhdDU1Q",
@@ -2704,7 +2704,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 117
+          "aufrufe": 118
         },
         {
           "id": "_T0_gg6q8gU",
@@ -2712,7 +2712,7 @@
           "datum": "2026-12-25",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 179
+          "aufrufe": 181
         },
         {
           "id": "3n1gjgBHtIg",
@@ -2728,7 +2728,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 92
+          "aufrufe": 93
         },
         {
           "id": "7zO_GRyp3nY",
@@ -3083,7 +3083,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 64
+          "aufrufe": 596
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 467
+          "aufrufe": 522
         },
         {
           "id": "k1dITqzXNdA",
@@ -3099,7 +3099,7 @@
           "datum": "2026-12-31",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 1060
+          "aufrufe": 1061
         },
         {
           "id": "16bUwVDMjKs",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 909
+          "aufrufe": 918
         },
         {
           "id": "9CQLRFojuY8",
@@ -3123,7 +3123,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 973
+          "aufrufe": 977
         },
         {
           "id": "Rx7McS3txKg",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 500
+          "aufrufe": 629
         },
         {
           "id": "vWucHvYfYKY",
@@ -3139,7 +3139,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 1050
+          "aufrufe": 1055
         },
         {
           "id": "po9865o2GRw",
@@ -3147,7 +3147,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 413
+          "aufrufe": 445
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3155,7 +3155,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1009
+          "aufrufe": 1018
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3163,7 +3163,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 620
+          "aufrufe": 626
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3171,7 +3171,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 480
+          "aufrufe": 483
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3187,7 +3187,7 @@
           "datum": "2026-12-30",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 972
+          "aufrufe": 1066
         },
         {
           "id": "MPqb6Crx1x4",
@@ -3195,7 +3195,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 820
+          "aufrufe": 973
         },
         {
           "id": "qsuVy_reGMM",
@@ -3203,7 +3203,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 967
+          "aufrufe": 990
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3211,7 +3211,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 787
+          "aufrufe": 806
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3227,7 +3227,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 695
+          "aufrufe": 701
         },
         {
           "id": "vptohcvhCSU",
@@ -3251,7 +3251,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1378
+          "aufrufe": 1385
         },
         {
           "id": "XGgAoir2Vp0",
@@ -4277,7 +4277,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 11
+          "aufrufe": 208
         },
         {
           "id": "WbnlJOiTC8g",
@@ -4285,7 +4285,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 94
+          "aufrufe": 95
         },
         {
           "id": "jBshOp9ZpaU",
@@ -4341,7 +4341,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 91
+          "aufrufe": 97
         },
         {
           "id": "4FG8LoH76VE",
@@ -4707,6 +4707,22 @@
       "stunden28": 5.9,
       "videos": [
         {
+          "id": "wvPIzwHM1nI",
+          "titel": "Schaffst du alle 4 Katapulte? | Festivalwiese",
+          "datum": "2027-02-02",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "pxmdT-anU7E",
+          "titel": "4 Felder, 1 Song: Klappt das? | Festivalwiese",
+          "datum": "2027-02-01",
+          "zeit": "12:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "CrL3E0pOdqk",
           "titel": "Arcade-Spaß: Schlägst du den Rekord? | Pixelpalast",
           "datum": "2027-01-13",
@@ -5023,7 +5039,7 @@
           "titel": "Was passiert bei 100 Prozent? | Riese unterm Rasen",
           "datum": "2027-01-01",
           "zeit": "12:00",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -5088,7 +5104,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 404
+          "aufrufe": 407
         },
         {
           "id": "R-NmEvUbszI",
@@ -5284,6 +5300,14 @@
       "abos": 2,
       "stunden28": 1.1,
       "videos": [
+        {
+          "id": "vDkD8wIwl9o",
+          "titel": "The squirrel lost every nut. Or did he?",
+          "datum": "2027-02-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "9CxRH4vJyGA",
           "titel": "He yelled at a frog. The frog yelled back.",
@@ -5609,7 +5633,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 98,
+          "aufrufe": 102,
           "id": "B4cxz8m8wgs"
         },
         {
@@ -5810,7 +5834,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 273
+          "aufrufe": 279
         },
         {
           "id": "p06DDvNVPFo",
@@ -5818,7 +5842,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 701
+          "aufrufe": 706
         },
         {
           "id": "1HRKbQQMZpA",
@@ -5826,7 +5850,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 170
+          "aufrufe": 175
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5842,7 +5866,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1015
+          "aufrufe": 1218
         },
         {
           "id": "k9Mv2815PgA",
@@ -5886,6 +5910,94 @@
       "farbe": "#E879F9",
       "id": "UCtl-m1EI4QAsnmGu81VOvuA",
       "videos": [
+        {
+          "id": "Wpzdf8bmqew",
+          "titel": "Why Do Fingers Wrinkle in Water?",
+          "datum": "2027-02-07",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "8Q4u9o0J708",
+          "titel": "Why Do Tea Leaves Gather in the Middle?",
+          "datum": "2027-02-07",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "FBldUnZis04",
+          "titel": "Why Do Wet Dogs Shake So Fast?",
+          "datum": "2027-02-06",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "VCmLK0E8gWI",
+          "titel": "Why Do Knuckles Pop?",
+          "datum": "2027-02-05",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "gnSvhmdw5Po",
+          "titel": "Why Do Onions Make You Cry?",
+          "datum": "2027-02-04",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "XkFgdQhgEcM",
+          "titel": "How a Bombardier Beetle Fires a Boiling Spray",
+          "datum": "2027-02-04",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "Kvua_DLAlCo",
+          "titel": "How Does a Cat Drink Water?",
+          "datum": "2027-02-03",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "lJ4bQHCDFWI",
+          "titel": "Why Is the Sunset Blue on Mars?",
+          "datum": "2027-02-02",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "eEOtW-G-0g8",
+          "titel": "Why Does a Wombat Poop Cubes?",
+          "datum": "2027-02-01",
+          "zeit": "20:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "h2f1tndVtvQ",
+          "titel": "Why Does the Golden Gate Bridge Grow?",
+          "datum": "2027-02-01",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "MPzG14PjIAc",
+          "titel": "Why Do Young Sunflowers Follow the Sun?",
+          "datum": "2027-02-01",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "JJp4iVnyM00",
           "titel": "How Do Arctic Stones Sort Into Circles?",
@@ -6052,7 +6164,7 @@
           "datum": "2027-01-01",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 19
+          "aufrufe": 393
         },
         {
           "id": "n9X_-J230WU",
@@ -6060,7 +6172,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 847
+          "aufrufe": 883
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6068,7 +6180,7 @@
           "datum": "2026-12-31",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1230
+          "aufrufe": 1232
         },
         {
           "id": "BcRn9aJpGMM",
@@ -6076,7 +6188,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 254
+          "aufrufe": 275
         },
         {
           "id": "mmdrEL1OP80",
@@ -6084,7 +6196,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1273
+          "aufrufe": 1275
         },
         {
           "id": "T0FpPN_mco4",
@@ -6092,7 +6204,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1100
+          "aufrufe": 1316
         },
         {
           "id": "flfjP18Tp_E",
@@ -6100,7 +6212,7 @@
           "datum": "2026-12-30",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1185
+          "aufrufe": 1186
         },
         {
           "id": "uDIh2xtiZcw",
@@ -6116,7 +6228,7 @@
           "datum": "2026-12-29",
           "zeit": "11:00",
           "status": "oeffentlich",
-          "aufrufe": 1336
+          "aufrufe": 1337
         },
         {
           "id": "_Z3KabNljZU",
