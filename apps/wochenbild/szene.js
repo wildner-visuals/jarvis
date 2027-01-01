@@ -139,14 +139,56 @@
         }
       };
     },
-    // Wochenbild: Unschärfekreise, die langsam scharf und wieder weich werden
-    bokeh() {
-      const b = viele(15, (i) => ({ x: rnd(0, w), y: rnd(0, h), r: rnd(16, 62), i, p: rnd(0, TAU), v: rnd(.05, .13) }));
-      return (t) => { for (const p of b) {
-        const x = p.x + sin(t * p.v + p.p) * 40, y = p.y + cos(t * p.v * .8 + p.p) * 34, q = (1 + sin(t * .22 + p.p)) / 2, a = .05 + .09 * q;
-        const v = g.createRadialGradient(x, y, p.r * .3, x, y, p.r); v.addColorStop(0, farbe(p.i, a * .7)); v.addColorStop(.86, farbe(p.i, a)); v.addColorStop(.94, farbe(p.i, a + .12 * q)); v.addColorStop(1, farbe(p.i, 0));
-        punkt(x, y, p.r, v);
-      } };
+    // Wochenbild: Kamera. Große Blende, die regelmäßig auslöst, laufende Filmstreifen, Autofokus-Rahmen
+    kamera() {
+      const N = 8, SCHRITT = TAU / N;
+      // Blende: N Lamellen um eine achteckige Öffnung (Radius a) im Objektiv (Radius R)
+      const blende = (R, a, dreh) => {
+        const P = (k) => [cos(dreh + k * SCHRITT) * a, sin(dreh + k * SCHRITT) * a];
+        const Q = (k) => { const p = P(k), n = P(k + 1); let dx = p[0] - n[0], dy = p[1] - n[1]; const l = Math.hypot(dx, dy); dx /= l; dy /= l; const pd = p[0] * dx + p[1] * dy, q = -pd + Math.sqrt(pd * pd - a * a + R * R); return [p[0] + dx * q, p[1] + dy * q]; };
+        for (let k = 0; k < N; k++) {
+          const q = Q(k), z = Q(k + 1), p = P(k + 1);
+          g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.arc(0, 0, R, Math.atan2(q[1], q[0]), Math.atan2(z[1], z[0])); g.closePath();
+          g.fillStyle = farbe(0, .035 + .05 * (k / N)); g.fill();
+          linie(farbe(0, .34), 1.2); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke();
+        }
+      };
+      const streifen = (y, neigung, v, t) => bei(w / 2, y, neigung, 1, () => {
+        const L = Math.hypot(w, h * .3) + 160, feld = 92;
+        g.fillStyle = farbe(0, .055); g.fillRect(-L / 2, -38, L, 76);
+        linie(farbe(0, .2), 1);
+        for (let x = -L / 2 - feld + mod(t * v, feld); x < L / 2 + feld; x += feld) { g.beginPath(); g.roundRect(x + 4, -24, feld - 8, 48, 4); g.stroke(); }
+        g.fillStyle = farbe(0, .22);
+        for (let x = -L / 2 - 23 + mod(t * v, 23); x < L / 2; x += 23) for (const o of [-34, 28]) g.fillRect(x, o, 9, 6);
+      });
+      // Autofokus: springt an eine neue Stelle, zieht sich zusammen und rastet grün ein
+      const fokus = (t) => {
+        const dauer = 3.6, n = Math.floor(t / dauer), q = (t % dauer) / dauer, z = (k) => mod(sin(k * 12.9898) * 43758.5453, 1);
+        const weich = 1 - Math.pow(1 - Math.min(1, q / .22), 3), ort = (k) => [w * (.18 + .64 * z(k)), h * (.16 + .62 * z(k + 57))];
+        const [x0, y0] = ort(n - 1), [x1, y1] = ort(n), x = x0 + (x1 - x0) * weich, y = y0 + (y1 - y0) * weich;
+        const r = 30 + 22 * (1 - Math.min(1, q / .3)), a = q > .85 ? (1 - q) / .15 * .4 + .15 : .55, i = q > .3 ? 1 : 0;
+        linie(farbe(i, a), 2);
+        for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.beginPath(); g.moveTo(x + sx * r, y + sy * (r - 12)); g.lineTo(x + sx * r, y + sy * r); g.lineTo(x + sx * (r - 12), y + sy * r); g.stroke(); }
+        punkt(x, y, 2, farbe(i, a));
+      };
+      return (t) => {
+        const u = Math.min(h, innerHeight), R = Math.min(w * .64, u * .42, 330), mx = w * .68, my = u * .4;
+        const q = t % 8, zu = q < .45 ? sin(Math.PI * q / .45) : 0;
+        streifen(u * .14, -.2, 16, t); streifen(u * .84, -.2, -12, t);
+        bei(mx, my, 0, 1, () => {
+          blende(R, R * (.5 + .08 * sin(t * .35)) * (1 - .93 * zu), t * .045 + zu * .7);
+          // Objektivringe mit Skala
+          for (const [r, a, b] of [[R, .45, 2], [R + 9, .16, 1], [R + 34, .22, 1]]) { linie(farbe(0, a), b); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); }
+          g.save(); g.rotate(-t * .03);
+          for (let k = 0; k < 90; k++) { const a = k / 90 * TAU, lang = k % 5 ? 5 : 11; linie(farbe(k % 15 ? 0 : 2, k % 5 ? .22 : .5), 1.2); g.beginPath(); g.moveTo(cos(a) * (R + 14), sin(a) * (R + 14)); g.lineTo(cos(a) * (R + 14 + lang), sin(a) * (R + 14 + lang)); g.stroke(); }
+          g.font = '600 11px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = farbe(0, .5);
+          ['f/1.4', '2', '2.8', '4', '5.6', '8', '11', '16'].forEach((s, k) => { g.save(); g.rotate(k * SCHRITT); g.fillText(s, 0, -R - 46); g.restore(); });
+          g.restore();
+        });
+        // Auslöser: schwaches Aufleuchten, wenn die Blende wieder öffnet
+        if (q > .22 && q < 1.1) schein(mx, my, R * 1.5, 0, .2 * (1 - (q - .22) / .88));
+        fokus(t);
+      };
     },
     // Habit-Tracker: Sternbilder, Tag für Tag verbunden
     kette() {
