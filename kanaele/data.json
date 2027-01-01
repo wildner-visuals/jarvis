@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T20:25:04+01:00",
+  "stand": "2027-01-01T22:10:05+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -7,7 +7,7 @@
       "farbe": "#7A8F5A",
       "id": "UCmPkaFmgpSmvKLMbgNI3Xng",
       "abos": 1970,
-      "stunden28": 50.1,
+      "stunden28": 48.1,
       "hinweis": "Eigenes Google-Konto: Geplantes laut Notiz vom 23. Dezember, nicht neu im Studio geprüft.",
       "videos": [
         {
@@ -1319,7 +1319,7 @@
           "datum": "2027-01-01",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 371,
+          "aufrufe": 841,
           "id": "nMsB0dsoGxk"
         },
         {
@@ -1328,7 +1328,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 1107
+          "aufrufe": 1112
         },
         {
           "id": "nKqetn0P9Ok",
@@ -1336,14 +1336,14 @@
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 1103
+          "aufrufe": 1102
         },
         {
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 817,
+          "aufrufe": 828,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1360,14 +1360,14 @@
           "datum": "2026-12-31",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 222
+          "aufrufe": 225
         },
         {
           "titel": "Hof zwischen den Etagen Zwei stehen am Rand",
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 683,
+          "aufrufe": 684,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1375,7 +1375,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 743,
+          "aufrufe": 745,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1623,6 +1623,14 @@
           "aufrufe": 0
         },
         {
+          "id": "7aOBlkjTREY",
+          "titel": "Der Staat spart mit, der Sparstrumpf tobt (Karikatur)",
+          "datum": "2027-01-02",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "1s7gFXXgylw",
           "titel": "1492: Ein Sultan übergibt Granada",
           "datum": "2027-01-02",
@@ -1652,7 +1660,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 650
+          "aufrufe": 794
         },
         {
           "id": "KjFcs0eATQE",
@@ -1660,7 +1668,7 @@
           "datum": "2027-01-01",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 30
+          "aufrufe": 75
         },
         {
           "id": "eGXlnABHHlE",
@@ -1676,7 +1684,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 969
+          "aufrufe": 968
         },
         {
           "id": "lGeSrosOe78",
@@ -1684,7 +1692,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 846
+          "aufrufe": 861
         },
         {
           "id": "AC9YCHSUM9w",
@@ -1692,7 +1700,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 9
+          "aufrufe": 10
         },
         {
           "id": "TloAFZk4gNw",
@@ -1724,14 +1732,14 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 21
+          "aufrufe": 22
         },
         {
           "titel": "Russische Rakete über Finnland: Was Putin dazu sagt",
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1116,
+          "aufrufe": 1137,
           "id": "cBm_Stf2bFo"
         },
         {
@@ -1755,7 +1763,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1023,
+          "aufrufe": 1027,
           "id": "aOsdDee1jJY"
         },
         {
@@ -1880,7 +1888,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 876
+          "aufrufe": 877
         },
         {
           "id": "n3ERLOk6f9Y",
@@ -2052,7 +2060,7 @@
         }
       ],
       "abos": 10,
-      "stunden28": 25.2
+      "stunden28": 29.7
     },
     {
       "name": "Warum eigentlich?",
@@ -2242,7 +2250,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 4
+          "aufrufe": 6
         },
         {
           "id": "6lZyXHD5Nvw",
@@ -2266,7 +2274,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 15
+          "aufrufe": 16
         },
         {
           "id": "jEeat6pm46Y",
@@ -2558,6 +2566,38 @@
       "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
       "videos": [
         {
+          "id": "uxcHPg2prBg",
+          "titel": "Erroll Garner, Schöpfer von „Misty“, starb vor 50 Jahren",
+          "datum": "2027-01-02",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "UIGfHf3n7v0",
+          "titel": "Paz Vega wurde vor 51 Jahren in Sevilla geboren",
+          "datum": "2027-01-02",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "nN3Oea_m6Vw",
+          "titel": "Tex Ritter, die Stimme von „High Noon“, starb vor 53 Jahren",
+          "datum": "2027-01-02",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ksg9H08voBA",
+          "titel": "The Beatles starteten vor 58 Jahren die „Get Back“-Proben",
+          "datum": "2027-01-02",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "LhOnqLJ39U8",
           "titel": "Robbie Williams trauert um seine Backgroundsängerin",
           "datum": "2027-01-01",
@@ -2579,7 +2619,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 162
+          "aufrufe": 166
         },
         {
           "id": "GFpI8HnILf4",
@@ -2876,7 +2916,7 @@
         }
       ],
       "abos": 4,
-      "stunden28": 3.9,
+      "stunden28": 5.2,
       "hinweis": "Upload-Limit seit 29.12., 30.12. 13:00 noch offen."
     },
     {
@@ -3115,7 +3155,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 348
+          "aufrufe": 444
         },
         {
           "id": "8IFBGtFw_Zw",
@@ -3123,7 +3163,7 @@
           "datum": "2027-01-01",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 192
+          "aufrufe": 363
         },
         {
           "id": "PUSJljnz0jo",
@@ -3131,7 +3171,7 @@
           "datum": "2027-01-01",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 865
+          "aufrufe": 1147
         },
         {
           "id": "avk0gl0q2Eg",
@@ -3139,7 +3179,7 @@
           "datum": "2027-01-01",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 665
+          "aufrufe": 917
         },
         {
           "id": "O9WB0hzqZ9M",
@@ -3147,7 +3187,7 @@
           "datum": "2027-01-01",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 676
+          "aufrufe": 858
         },
         {
           "id": "m8F9pLMRup0",
@@ -3155,7 +3195,7 @@
           "datum": "2027-01-01",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 175
+          "aufrufe": 365
         },
         {
           "id": "sxs5TPWOSb0",
@@ -3163,7 +3203,7 @@
           "datum": "2027-01-01",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 60
+          "aufrufe": 224
         },
         {
           "id": "DSM8ee5Be00",
@@ -3171,7 +3211,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 40
+          "aufrufe": 77
         },
         {
           "id": "AUNz_qV_GlU",
@@ -3187,7 +3227,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1027
+          "aufrufe": 1098
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3195,7 +3235,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 691
+          "aufrufe": 783
         },
         {
           "id": "k1dITqzXNdA",
@@ -3203,7 +3243,7 @@
           "datum": "2026-12-31",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 1073
+          "aufrufe": 1076
         },
         {
           "id": "16bUwVDMjKs",
@@ -3219,7 +3259,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 918
+          "aufrufe": 926
         },
         {
           "id": "9CQLRFojuY8",
@@ -3227,7 +3267,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 978
+          "aufrufe": 976
         },
         {
           "id": "Rx7McS3txKg",
@@ -3259,7 +3299,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1052
+          "aufrufe": 1067
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3291,7 +3331,7 @@
           "datum": "2026-12-30",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 1066
+          "aufrufe": 1067
         },
         {
           "id": "MPqb6Crx1x4",
@@ -3299,7 +3339,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 982
+          "aufrufe": 983
         },
         {
           "id": "qsuVy_reGMM",
@@ -3307,7 +3347,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 1022
+          "aufrufe": 1031
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3315,7 +3355,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 826
+          "aufrufe": 830
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3331,7 +3371,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 709
+          "aufrufe": 712
         },
         {
           "id": "vptohcvhCSU",
@@ -3419,7 +3459,7 @@
           "datum": "2026-12-26",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 218
+          "aufrufe": 219
         },
         {
           "id": "u4OLDObCDuQ",
@@ -3534,8 +3574,8 @@
           "aufrufe": 413
         }
       ],
-      "abos": 10,
-      "stunden28": 51.2
+      "abos": 11,
+      "stunden28": 70.3
     },
     {
       "name": "Lo-Fi Visuals",
@@ -4349,7 +4389,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 82
+          "aufrufe": 105
         },
         {
           "id": "biu206jAXsE",
@@ -4381,7 +4421,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 242
+          "aufrufe": 243
         },
         {
           "id": "WbnlJOiTC8g",
@@ -4389,7 +4429,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 95
+          "aufrufe": 96
         },
         {
           "id": "jBshOp9ZpaU",
@@ -4413,7 +4453,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 54
+          "aufrufe": 55
         },
         {
           "id": "pAG55dqftMQ",
@@ -4766,7 +4806,7 @@
         }
       ],
       "abos": 0,
-      "stunden28": 13.5
+      "stunden28": 13.8
     },
     {
       "name": "Wie war es wirklich?",
@@ -4808,7 +4848,7 @@
       "farbe": "#E5533D",
       "id": "UC__QQpgW3yy6zxv9ngoXKWw",
       "abos": 5,
-      "stunden28": 5.9,
+      "stunden28": 8.9,
       "videos": [
         {
           "id": "wvPIzwHM1nI",
@@ -5120,7 +5160,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 98
+          "aufrufe": 112
         },
         {
           "id": "IVchknF22R4",
@@ -5128,7 +5168,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 729
+          "aufrufe": 750
         },
         {
           "id": "nwaX-EhO0PY",
@@ -5168,7 +5208,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 31
+          "aufrufe": 35
         },
         {
           "id": "-0kJ85n84gw",
@@ -5272,7 +5312,7 @@
           "datum": "2026-12-28",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 150
+          "aufrufe": 151
         },
         {
           "id": "hgE6o1MyYD0",
@@ -5368,7 +5408,7 @@
           "datum": "2026-12-25",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 3
+          "aufrufe": 4
         },
         {
           "id": "bSbvxHWYKvI",
@@ -5402,7 +5442,7 @@
       "farbe": "#8BC34A",
       "id": "UCyVvlQs6ZIaPgsPvzdrKA6g",
       "abos": 2,
-      "stunden28": 1.1,
+      "stunden28": 1.3,
       "videos": [
         {
           "id": "tZBgJdCIxBY",
@@ -5778,7 +5818,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 13
         },
         {
           "titel": "Mind pulled everywhere? Watch one thing 🪡",
@@ -5825,7 +5865,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 104,
+          "aufrufe": 105,
           "id": "B4cxz8m8wgs"
         },
         {
@@ -6002,7 +6042,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 156
+          "aufrufe": 170
         },
         {
           "id": "Mx6jnxGub48",
@@ -6010,7 +6050,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 251
+          "aufrufe": 284
         },
         {
           "id": "-YR5Qsj5Twk",
@@ -6026,7 +6066,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 292
+          "aufrufe": 294
         },
         {
           "id": "p06DDvNVPFo",
@@ -6082,7 +6122,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1191
+          "aufrufe": 1192
         },
         {
           "id": "Zps2I1kdTEc",
@@ -6094,7 +6134,7 @@
         }
       ],
       "abos": 0,
-      "stunden28": 3.1
+      "stunden28": 6.0
     },
     {
       "name": "ExplainTheWorldHQ",
@@ -6340,7 +6380,7 @@
           "datum": "2027-01-01",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 33
+          "aufrufe": 43
         },
         {
           "id": "nI_rkolczVs",
@@ -6348,7 +6388,7 @@
           "datum": "2027-01-01",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1241
+          "aufrufe": 1248
         },
         {
           "id": "OMfQwA7l2Z8",
@@ -6356,7 +6396,7 @@
           "datum": "2027-01-01",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1013
+          "aufrufe": 1015
         },
         {
           "id": "n9X_-J230WU",
@@ -6364,7 +6404,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 949
+          "aufrufe": 970
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6440,7 +6480,7 @@
         }
       ],
       "abos": 7,
-      "stunden28": 8.0
+      "stunden28": 16.9
     }
   ],
   "ziele": {
