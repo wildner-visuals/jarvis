@@ -29,7 +29,7 @@
   c.id = 'szene'; c.setAttribute('aria-hidden', 'true');
   const g = c.getContext('2d');
   const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  let w, h, F, dunkel, a0, male, zuletzt = 0, lauf = 0, scrollt = 0;
+  let w, h, F, dunkel, a0, male, zuletzt = 0, lauf = 0;
 
   const rgb = (f) => { probe.clearRect(0, 0, 1, 1); probe.fillStyle = '#888'; probe.fillStyle = f; probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3); };
   const hell = (q) => (q[0] * .299 + q[1] * .587 + q[2] * .114) / 255;
@@ -172,7 +172,7 @@
         punkt(x, y, 2, farbe(i, a));
       };
       return (t) => {
-        const u = Math.min(h, innerHeight), R = Math.min(w * .64, u * .42, 330), mx = w * .68, my = u * .4;
+        const u = h, R = Math.min(w * .64, u * .42, 330), mx = w * .68, my = u * .4;
         const q = t % 8, zu = q < .45 ? sin(Math.PI * q / .45) : 0;
         streifen(u * .14, -.2, 16, t); streifen(u * .84, -.2, -12, t);
         bei(mx, my, 0, 1, () => {
@@ -347,8 +347,8 @@
   const bild = (t) => { g.clearRect(0, 0, w, h); male(t); };
   function takt(ms) {
     lauf = requestAnimationFrame(takt);
-    // 30 Bilder pro Sekunde reichen; beim Scrollen kurz still, damit die Liste flüssig bleibt
-    if (ms - zuletzt < 32 || ms - scrollt < 120) return;
+    // 30 Bilder pro Sekunde reichen; läuft auch beim Scrollen und Tippen weiter
+    if (ms - zuletzt < 32) return;
     zuletzt = ms; bild(ms / 1000 + 40);
   }
   function start() { cancelAnimationFrame(lauf); if (!bauen()) return; bild(performance.now() / 1000 + 40); if (!ruhe.matches) lauf = requestAnimationFrame(takt); }
@@ -361,7 +361,6 @@
   }
   let warte;
   addEventListener('resize', () => { clearTimeout(warte); warte = setTimeout(() => { if (c.clientWidth !== w || c.clientHeight !== h) start(); }, 160); });
-  addEventListener('scroll', () => { scrollt = performance.now(); }, { passive: true, capture: true });
   dunkelMq.addEventListener('change', () => setTimeout(start, 50)); ruhe.addEventListener('change', start);
   const los = () => { platz(); new MutationObserver(platz).observe(document.body, { childList: true }); };
   if (document.readyState === 'complete') los(); else { document.addEventListener('DOMContentLoaded', () => setTimeout(los)); }
