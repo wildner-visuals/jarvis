@@ -5,7 +5,7 @@
   'use strict';
   const RECHNER = [['rechner_mini', 'Mac mini', 'mini'], ['rechner_macbook', 'MacBook', 'macbook']];
   const STUMM_S = 12 * 60;      // gemeldet wird spätestens alle 5 Minuten
-  const FENSTER_S = 24 * 3600;  // so weit reicht die Lückensuche
+  const MAX_TAGE = 5;           // heute und höchstens vier weitere (der Mac meldet 4 Tage voraus)
   const NAH_S = 10 * 60;        // kleinere Lücken zählen als belegt
   const SVG = {
     mini: '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="4" y="9" width="40" height="16" rx="5"/><path d="M9 25v2h30v-2"/><circle cx="36" cy="17" r="1.6"/></svg>',
@@ -42,13 +42,8 @@
     const bloecke = wert.bloecke.map((b) => (b.status === 'laeuft' ? Object.assign({}, b, { bis: Math.max(b.bis, jetzt + 60) }) : b)).filter((b) => b.bis > jetzt);
     const s = strecken(bloecke, jetzt);
     const belegt = s.length && s[0][0] <= jetzt + NAH_S;
-    const luecken = [];
-    let ab = jetzt;
-    const ende = jetzt + FENSTER_S, frei = (von, bis) => { if (Math.min(bis, ende) - von >= 15 * 60) luecken.push([von, Math.min(bis, ende)]); };
-    s.forEach(([von, bis]) => { frei(ab, von); ab = Math.max(ab, bis); });
-    frei(ab, ende);   // nach dem letzten Eintrag
     return {
-      art: belegt ? 'belegt' : 'frei', stand: wert.stand, bloecke, luecken,
+      art: belegt ? 'belegt' : 'frei', stand: wert.stand, bloecke, voraus: wert.voraus_s || 86400,
       freiAb: belegt ? s[0][1] : jetzt, freiBis: belegt ? (s[1] ? s[1][0] : null) : (s[0] ? s[0][0] : null),
       laeuft: bloecke.filter((b) => b.status === 'laeuft'), wartet: bloecke.filter((b) => b.status === 'wartet'),
       geplant: bloecke.filter((b) => b.status === 'geplant').sort((a, b) => a.von - b.von)
@@ -116,7 +111,7 @@
       if (l.wartet.length) teile.unshift(l.wartet.length + ' in der Schlange');
       teile.unshift('noch ' + dauer(l.freiAb - Date.now() / 1000));
       klein = teile.join(' · ');
-    } else klein = l.freiBis ? 'Platz für ' + dauer(l.freiBis - Date.now() / 1000) + ', dann ' + (l.geplant[0] ? l.geplant[0].titel : 'weiter') : 'Nichts geplant in den nächsten 24 Stunden';
+    } else klein = l.freiBis ? 'Platz für ' + dauer(l.freiBis - Date.now() / 1000) + ', dann ' + (l.geplant[0] ? l.geplant[0].titel : 'weiter') : 'Nichts geplant';
     return [gross, klein];
   }
 
@@ -124,20 +119,94 @@
   function ausblick(l, jetzt) {
     const ende = grenzen(0).bis;
     const zu = strecken(l.bloecke, jetzt).reduce((n, [a, b]) => n + Math.max(0, Math.min(b, ende) - a), 0);
-    const frei = ende - jetzt - zu, n = l.geplant.length;
-    return 'Heute noch nicht verplant: ' + (frei >= 300 ? dauer(frei) : 'nichts') + ' · ' + (n ? n + ' geplant bis ' + uhr(l.geplant[n - 1].von) : 'nichts geplant');
+    const frei = ende - jetzt - zu, heute = l.geplant.filter((b) => b.von < ende), n = heute.length;
+    return 'Heute noch nicht verplant: ' + (frei >= 300 ? dauer(frei) : 'nichts') + ' · ' + (n ? n + ' geplant bis ' + uhr(heute[n - 1].von) : 'nichts geplant');
   }
 
-  /* Alles Kommende der Reihe nach: Schlange, Geplantes und die freien Lücken dazwischen */
-  function fahrplan(box, l, jetzt) {
-    const punkte = l.wartet.concat(l.geplant).map((b) => ({ von: b.von, bau: () => zeile(b, true) }))
-      .concat(l.luecken.map(([von, bis]) => ({ von, bau: () => {
-        const z = el('div', 'r-zeile r-luecke'); z.append(el('b', '', 'Nichts angesagt ' + (von <= jetzt + 60 ? 'ab jetzt' : uhr(von)) + ' bis ' + uhr(bis)), el('span', 'r-zeit', dauer(bis - von))); return z;
-      } })));
-    box.append(el('h3', '', 'Fahrplan (24 Std.)'));
-    if (!punkte.length) box.append(el('p', 'leise', 'Nichts wartet, nichts geplant.'));
-    punkte.sort((a, b) => a.von - b.von).forEach((p) => box.append(p.bau()));
-    box.append(el('p', 'leise', 'Enthält angesagte Aufgaben, große Jobs und geplante Claude-Läufe. Was ein Chat noch nicht angesagt hat, fehlt.'));
+  /* ---------- Tag für Tag: heute, morgen, übermorgen (wischen oder antippen) ---------- */
+  /* Mindestens drei Tage; weiter nur, wenn Laufendes oder Wartendes so weit reicht */
+  function anzahlTage(bloecke) {
+    const ende = Math.max(0, ...bloecke.filter((b) => b.status !== 'geplant').map((b) => b.bis));
+    let n = 3;
+    while (n < MAX_TAGE && ende > grenzen(1 - n).bis) n++;
+    return n;
+  }
+  const tagWort = (i, t) => (i === 0 ? 'Heute' : i === 1 ? 'Morgen' : t.datum.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }));
+  const imTag = (s, tag) => (s >= tag.bis ? '24:00' : new Date(rund(Math.max(s, tag.von)) * 1000).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }));
+
+  const mitTag = (s) => { const d = new Date(rund(s) * 1000); return d.toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '') + ' ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
+
+  function tagZeile(b, tag, jetzt) {
+    const z = el('div', 'r-zeile r-' + b.status), t = el('div', 'r-titel');
+    t.append(el('b', '', b.titel));
+    const info = [];
+    if (b.status === 'laeuft') info.push(b.art === 'sitzung' ? 'läuft, noch ohne Schätzung' : b.unsicher ? 'läuft, dauert länger als geschätzt' : 'läuft, noch ca. ' + dauer(b.bis - jetzt));
+    else info.push((b.status === 'wartet' ? 'wartet, ' : '') + 'etwa ' + dauer(b.bis - b.von) + (b.unsicher ? ' (geraten)' : ''));
+    if (b.von < tag.von && tag.von > jetzt) info.push('seit ' + mitTag(b.von));
+    if (b.bis > tag.bis) info.push('geht weiter bis ' + mitTag(b.bis));
+    t.append(el('small', '', info.join(' · ')));
+    const von = Math.max(b.von, tag.von);
+    z.append(t, el('span', 'r-zeit', b.status === 'laeuft' && von <= jetzt ? 'bis ' + imTag(b.bis, tag) : imTag(von, tag) + '–' + imTag(b.bis, tag)));
+    return z;
+  }
+
+  function tagSeite(i, l, wert, jetzt) {
+    const tag = grenzen(-i), seite = el('div', 'r-seite');
+    const verlauf = (wert && wert.verlauf) || {}, ab = Math.max(tag.von, jetzt);
+    seite.append(balken(tag, i === 0 ? verlauf[tag.name] : null, l.bloecke, jetzt, true));
+    const drin = l.bloecke.filter((b) => b.bis > ab && b.von < tag.bis)
+      .sort((a, b) => (a.status === 'laeuft' ? 0 : 1) - (b.status === 'laeuft' ? 0 : 1) || a.von - b.von);
+    const zu = strecken(drin, ab).map(([a, b]) => [a, Math.min(b, tag.bis)]).filter(([a, b]) => b > a);
+    const belegt = zu.reduce((n, [a, b]) => n + b - a, 0), frei = tag.bis - ab - belegt;
+    if (i === 0) {
+      // Nach dem letzten Lebenszeichen ist nichts bekannt, deshalb zählt die Bilanz nur bis dahin
+      seite.append(el('p', 'leise', verlauf[tag.name] ? 'Bis ' + uhr(wert.stand) + ' Uhr: ' + bilanz(tag, verlauf[tag.name], wert.stand, messBeginn(verlauf)) : 'Für diesen Rechner gibt es noch keinen Tagesverlauf.'));
+    }
+    seite.append(el('p', 'r-summe', (i === 0 ? 'Rest des Tages: ' : '') + (belegt >= 150 ? dauer(belegt) : 'nichts') + ' verplant · ' + (frei >= 300 ? dauer(frei) : 'nichts') + ' frei'));
+    const punkte = drin.map((b) => ({ von: Math.max(b.von, ab), bau: () => tagZeile(b, tag, jetzt) }));
+    let weiter = ab;
+    const luecke = (von, bis) => {
+      if (bis - von < 15 * 60) return;
+      punkte.push({ von, bau: () => {
+        const z = el('div', 'r-zeile r-luecke');
+        z.append(el('b', '', 'Nichts angesagt ' + (von <= jetzt + 60 ? 'ab jetzt' : imTag(von, tag)) + ' bis ' + imTag(bis, tag)), el('span', 'r-zeit', dauer(bis - von)));
+        return z;
+      } });
+    };
+    zu.forEach(([von, bis]) => { luecke(weiter, von); weiter = Math.max(weiter, bis); });
+    luecke(weiter, tag.bis);
+    punkte.sort((a, b) => a.von - b.von).forEach((p) => seite.append(p.bau()));
+    if (tag.bis > wert.stand + l.voraus) seite.append(el('p', 'leise', 'Geplante Läufe sind erst bis ' + mitTag(wert.stand + l.voraus) + ' bekannt.'));
+    return seite;
+  }
+
+  function tageBlock(l, wert, jetzt) {
+    const n = anzahlTage(l.bloecke), huelle = el('div', 'r-tage'), leiste = el('div', 'r-wahl'), buehne = el('div', 'r-buehne');
+    let nr = 0;
+    const zeig = (neu, richtung) => {
+      nr = Math.max(0, Math.min(n - 1, neu));
+      [...leiste.children].forEach((k, i) => k.setAttribute('aria-pressed', String(i === nr)));
+      const seite = tagSeite(nr, l, wert, jetzt);
+      if (richtung) seite.classList.add(richtung > 0 ? 'von-rechts' : 'von-links');
+      buehne.replaceChildren(seite);
+    };
+    for (let i = 0; i < n; i++) {
+      const k = el('button', '', tagWort(i, grenzen(-i)));
+      k.type = 'button'; k.onclick = () => zeig(i, i - nr); leiste.append(k);
+    }
+    let start = null;
+    buehne.addEventListener('touchstart', (e) => { start = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    buehne.addEventListener('touchend', (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start[0], dy = e.changedTouches[0].clientY - start[1];
+      start = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const ziel = nr + (dx < 0 ? 1 : -1);
+      if (ziel >= 0 && ziel < n) zeig(ziel, ziel - nr);
+    }, { passive: true });
+    huelle.append(leiste, buehne);
+    zeig(0, 0);
+    return huelle;
   }
 
   function zeile(b, mitDauer) {
@@ -156,19 +225,12 @@
     const jetzt = Date.now() / 1000, box = el('div', 'r-blatt');
     const [gross, klein] = satz(l);
     box.append(el('p', 'r-gross', gross), el('p', 'leise', l.art === 'belegt' || l.art === 'frei' ? 'Stand ' + uhr(l.stand) + ' Uhr, Zeiten grob' : klein));
-    const verlauf = (wert && wert.verlauf) || {}, heute = grenzen(0);
-    box.append(el('h3', '', 'Heute'), heuteBalken(wert, l, jetzt, true));
-    // Nach dem letzten Lebenszeichen ist nichts bekannt, deshalb zählt die Bilanz nur bis dahin
-    box.append(el('p', 'leise', verlauf[heute.name] ? 'Bis ' + uhr(wert.stand) + ' Uhr: ' + bilanz(heute, verlauf[heute.name], wert.stand, messBeginn(verlauf)) : 'Für diesen Rechner gibt es noch keinen Tagesverlauf.'));
+    const verlauf = (wert && wert.verlauf) || {};
     const frueher = [1, 2, 3, 4, 5, 6, 7].map(grenzen).filter((t) => verlauf[t.name]);
     if (l.bloecke) {
-      const teil = (kopf, liste, leerText, bau) => {
-        box.append(el('h3', '', kopf));
-        if (!liste.length) box.append(el('p', 'leise', leerText)); else liste.forEach((x) => box.append(bau(x)));
-      };
-      teil('Jetzt', l.laeuft, 'Gerade nichts.', (b) => zeile(b, true));
-      fahrplan(box, l, jetzt);
-    }
+      box.append(tageBlock(l, wert, jetzt));
+      box.append(el('p', 'leise', 'Enthält angesagte Aufgaben, große Jobs und geplante Claude-Läufe. Was ein Chat noch nicht angesagt hat, fehlt.'));
+    } else box.append(el('h3', '', 'Heute'), heuteBalken(wert, l, jetzt, true));
     if (frueher.length) {
       box.append(el('h3', '', 'Letzte Tage'));
       frueher.forEach((t) => {

@@ -621,3 +621,13 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 .stapel-knoepfe { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; } .stapel-knoepfe.zwei { grid-template-columns: 1fr 2fr; }
 .stapel-knoepfe .knopf { min-height: 56px; margin: 0; padding: 8px 4px; white-space: nowrap; } .stapel-knoepfe .knopf:disabled { opacity: 1; } .stapel-knoepfe .nein { color: var(--rost); }
 .stapel-zurueck { align-self: center; min-height: 44px; }
+
+/* Rechner: Tag für Tag */
+.r-wahl { display: flex; gap: 6px; margin: 14px 0 4px; }
+.r-wahl button { flex: 1; min-width: 0; min-height: 40px; padding: 4px 2px; border: 1px solid var(--linie); border-radius: 99px; background: var(--flaeche2); color: var(--leise); font: inherit; font-size: 12.5px; white-space: nowrap; cursor: pointer; }
+.r-wahl button[aria-pressed="true"] { background: var(--lampe); border-color: var(--lampe); color: var(--auf-lampe); font-weight: 700; }
+.r-buehne { touch-action: pan-y; overflow: hidden; min-height: 180px; }
+.r-summe { font-variant-numeric: tabular-nums; font-size: .9em; }
+.r-seite.von-rechts { animation: r-rein .22s ease-out; } .r-seite.von-links { animation: r-rein-l .22s ease-out; }
+@keyframes r-rein { from { transform: translateX(28px); opacity: 0; } } @keyframes r-rein-l { from { transform: translateX(-28px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .r-seite.von-rechts, .r-seite.von-links { animation: none; } }

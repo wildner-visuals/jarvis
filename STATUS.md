@@ -4,6 +4,12 @@
 - Mac: `Jarvis-Cockpit/entscheidungen.py` (Liste pflegen, Antworten lesen), Aktion `entscheidung` in `jarvis_sync.py`, kein neues SQL. Antworten werden nur notiert, sie starten nichts. Inhalte nur in der privaten Datenbank, nie in diesem Repo.
 - Mit erfundenen Daten und nachgebauter Datenbank in headless Chrome geprüft (390 und 1440 px). Offen: Jarvis-Dienst auf dem Mac mini neu starten (sonst kommt jede Antwort als Karte zurück), iPhone.
 
+## 01.01.2027: Rechner-Belegung Tag für Tag (v158)
+- Im Blatt je Rechner: Heute, Morgen, Übermorgen zum Antippen oder Wischen, bis zu fünf Tage, wenn Laufendes oder Wartendes so weit reicht. Aufgaben über Mitternacht stehen an jedem Tag mit dem passenden Stück. Warum im Blatt, nicht auf der Karte: die Karte ist am Handy halb breit und selbst ein Knopf.
+- rechner_status.py meldet geplante Läufe jetzt 4 Tage statt 24 Std. voraus (voraus_s), wartende Aufgaben bleiben bis zu 4 Tage. Warum: sonst wären die Folgetage falsch frei.
+- Mac mini eingesetzt. MacBook: dort Jarvis-Cockpit/rechner-status/einrichten.sh laufen lassen (iCloud-Kopie noch alt). Bis dahin sagt Jarvis, bis wann geplante Läufe bekannt sind.
+- Geprüft mit erfundenen Daten (30 und 70 Std.) in headless Chrome bei 390 px, nicht am iPhone.
+
 ## 01.01.2027: Kostenloses Aktualisieren schneller (46,7 s auf 25,5 s)
 - Festplatte, YouTube und Kanäle laufen gleichzeitig; Bots und Rechner danach. Warum: der längste Schritt bestimmt jetzt die Dauer, und die beiden melden so nicht den Lauf selbst.
 - Feeds, Video-Details und die Wiederholungs-Durchgänge der Videoliste werden gleichzeitig abgefragt. Warum gleiche Abfragen statt Zwischenspeicher: es darf keine Information verloren gehen. Alt gegen neu je Kanal: gleiche Videos, Reihenfolge und Angaben.
