@@ -1,12 +1,12 @@
 {
-  "stand": "2027-01-01T03:10:48+01:00",
+  "stand": "2027-01-01T06:00:19+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
       "kurz": "Visuals",
       "farbe": "#7A8F5A",
       "id": "UCmPkaFmgpSmvKLMbgNI3Xng",
-      "abos": 1980,
+      "abos": 1970,
       "stunden28": 50.1,
       "hinweis": "Eigenes Google-Konto: Geplantes laut Notiz vom 23. Dezember, nicht neu im Studio geprüft.",
       "videos": [
@@ -1271,7 +1271,7 @@
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 701,
+          "aufrufe": 716,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1280,7 +1280,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 110
+          "aufrufe": 111
         },
         {
           "id": "9cE7LwYyzA0",
@@ -1288,7 +1288,7 @@
           "datum": "2026-12-31",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 209
+          "aufrufe": 211
         },
         {
           "titel": "Hof zwischen den Etagen Zwei stehen am Rand",
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 702,
+          "aufrufe": 707,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1311,7 +1311,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 43,
+          "aufrufe": 44,
           "id": "b4qUaOdmV7g"
         },
         {
@@ -1628,7 +1628,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 68
+          "aufrufe": 70
         },
         {
           "id": "yyTKy_leWSU",
@@ -1667,7 +1667,7 @@
           "datum": "2026-12-30",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 39,
+          "aufrufe": 43,
           "id": "VPVdcP69ulM"
         },
         {
@@ -1920,7 +1920,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 51
+          "aufrufe": 52
         },
         {
           "id": "73DUP2jIyyI",
@@ -2202,7 +2202,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 37
+          "aufrufe": 40
         },
         {
           "id": "yjvJ19y8foM",
@@ -2234,7 +2234,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 21
+          "aufrufe": 22
         },
         {
           "id": "lbMoawEGe64",
@@ -2242,7 +2242,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 42
+          "aufrufe": 44
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2571,14 +2571,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 353
+          "aufrufe": 358
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 282,
+          "aufrufe": 297,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2800,7 +2800,7 @@
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 133
+          "aufrufe": 134
         }
       ],
       "abos": 4,
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 353
+          "aufrufe": 467
         },
         {
           "id": "k1dITqzXNdA",
@@ -3107,7 +3107,7 @@
           "datum": "2026-12-31",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 865
+          "aufrufe": 869
         },
         {
           "id": "2wagk9rlJjA",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 896
+          "aufrufe": 901
         },
         {
           "id": "9CQLRFojuY8",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 327
+          "aufrufe": 362
         },
         {
           "id": "vWucHvYfYKY",
@@ -3139,7 +3139,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 1001
+          "aufrufe": 995
         },
         {
           "id": "po9865o2GRw",
@@ -3147,7 +3147,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 329
+          "aufrufe": 413
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3155,7 +3155,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 994
+          "aufrufe": 1005
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3163,7 +3163,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 587
+          "aufrufe": 588
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3195,7 +3195,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 818
+          "aufrufe": 819
         },
         {
           "id": "qsuVy_reGMM",
@@ -3251,7 +3251,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1375
+          "aufrufe": 1378
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3259,7 +3259,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1543
+          "aufrufe": 1512
         },
         {
           "id": "HEaYqLxgnt8",
@@ -4317,7 +4317,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 83
+          "aufrufe": 85
         },
         {
           "id": "LgTap0Kf83A",
@@ -4341,7 +4341,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 88
+          "aufrufe": 90
         },
         {
           "id": "4FG8LoH76VE",
@@ -4522,7 +4522,7 @@
           "datum": "2026-12-25",
           "zeit": "18:15",
           "status": "oeffentlich",
-          "aufrufe": 51
+          "aufrufe": 53
         },
         {
           "id": "M_8zoFPBdVM",
@@ -5032,7 +5032,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 40
+          "aufrufe": 44
         },
         {
           "id": "4ujzSQPgrlI",
@@ -5048,7 +5048,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 28
+          "aufrufe": 30
         },
         {
           "id": "-0kJ85n84gw",
@@ -5080,7 +5080,7 @@
           "datum": "2026-12-30",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 957
+          "aufrufe": 1126
         },
         {
           "id": "suYemDvWDyY",
@@ -5088,7 +5088,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 403
+          "aufrufe": 404
         },
         {
           "id": "R-NmEvUbszI",
@@ -5152,7 +5152,7 @@
           "datum": "2026-12-28",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 148
+          "aufrufe": 149
         },
         {
           "id": "hgE6o1MyYD0",
@@ -5192,7 +5192,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 149
+          "aufrufe": 150
         },
         {
           "id": "tqUx1mHmFzc",
@@ -5609,7 +5609,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 97,
+          "aufrufe": 98,
           "id": "B4cxz8m8wgs"
         },
         {
@@ -5626,7 +5626,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 24
+          "aufrufe": 25
         },
         {
           "titel": "Missing someone? Listen to the wind 🎐",
@@ -5649,7 +5649,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 36,
+          "aufrufe": 37,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5810,7 +5810,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 255
+          "aufrufe": 264
         },
         {
           "id": "p06DDvNVPFo",
@@ -5826,7 +5826,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 164
+          "aufrufe": 165
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5834,7 +5834,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 735
+          "aufrufe": 739
         },
         {
           "id": "sI9RefCGRNA",
@@ -5850,7 +5850,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 108
+          "aufrufe": 109
         },
         {
           "id": "aWLpAADJRAc",
@@ -6060,7 +6060,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 821
+          "aufrufe": 829
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6068,7 +6068,7 @@
           "datum": "2026-12-31",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1226
+          "aufrufe": 1230
         },
         {
           "id": "BcRn9aJpGMM",
