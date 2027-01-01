@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T12:07:11+01:00",
+  "stand": "2027-01-01T14:05:25+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1264,14 +1264,14 @@
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 24
+          "aufrufe": 718
         },
         {
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 750,
+          "aufrufe": 765,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1295,7 +1295,7 @@
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 670,
+          "aufrufe": 671,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 710,
+          "aufrufe": 717,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1603,8 +1603,8 @@
           "titel": "Tankrabatt weg: Spritpreisdeckel kommt erst am 6. Januar",
           "datum": "2027-01-01",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 757
         },
         {
           "id": "lGeSrosOe78",
@@ -1612,7 +1612,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 657
+          "aufrufe": 670
         },
         {
           "id": "AC9YCHSUM9w",
@@ -1620,7 +1620,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 7
+          "aufrufe": 9
         },
         {
           "id": "TloAFZk4gNw",
@@ -1644,7 +1644,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 22
+          "aufrufe": 24
         },
         {
           "id": "IgRQm267KeE",
@@ -1683,7 +1683,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1019,
+          "aufrufe": 1020,
           "id": "aOsdDee1jJY"
         },
         {
@@ -2177,8 +2177,8 @@
           "titel": "Wäsche draußen bei Frost: Trocknet da überhaupt etwas?",
           "datum": "2027-01-01",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 8
         },
         {
           "id": "Wrc6GkqBVQA",
@@ -2186,7 +2186,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 35
         },
         {
           "id": "ylioxxpx8p4",
@@ -2202,7 +2202,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 42
+          "aufrufe": 43
         },
         {
           "id": "yjvJ19y8foM",
@@ -2210,7 +2210,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 12
+          "aufrufe": 14
         },
         {
           "id": "LD5SLnt5Gx4",
@@ -2234,7 +2234,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 23
+          "aufrufe": 24
         },
         {
           "id": "lbMoawEGe64",
@@ -2282,7 +2282,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 54
+          "aufrufe": 55
         },
         {
           "id": "ZqLqGojKT_o",
@@ -2506,8 +2506,8 @@
           "titel": "Timothée Chalamet: „Dune 3“ startet doch in China",
           "datum": "2027-01-01",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 120
         },
         {
           "id": "GFpI8HnILf4",
@@ -2515,7 +2515,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 112
+          "aufrufe": 129
         },
         {
           "id": "lwhZzUYGXjg",
@@ -2539,7 +2539,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 216
+          "aufrufe": 222
         },
         {
           "id": "z8g-a2RK7ts",
@@ -2547,7 +2547,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 220
+          "aufrufe": 229
         },
         {
           "id": "kGh4kmKushs",
@@ -2578,7 +2578,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 297,
+          "aufrufe": 298,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2720,7 +2720,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 105
+          "aufrufe": 108
         },
         {
           "id": "Zq6MX0s7o48",
@@ -3074,8 +3074,8 @@
           "titel": "Rocket League: Papaplatte kassiert nach 7 Sekunden ein Tor",
           "datum": "2027-01-01",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 299
         },
         {
           "id": "XXycvj182Dc",
@@ -3083,7 +3083,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 596
+          "aufrufe": 853
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 522
+          "aufrufe": 565
         },
         {
           "id": "k1dITqzXNdA",
@@ -3099,7 +3099,7 @@
           "datum": "2026-12-31",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 1061
+          "aufrufe": 1064
         },
         {
           "id": "16bUwVDMjKs",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 918
+          "aufrufe": 915
         },
         {
           "id": "9CQLRFojuY8",
@@ -3123,7 +3123,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 977
+          "aufrufe": 974
         },
         {
           "id": "Rx7McS3txKg",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 629
+          "aufrufe": 699
         },
         {
           "id": "vWucHvYfYKY",
@@ -3139,7 +3139,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 1055
+          "aufrufe": 1060
         },
         {
           "id": "po9865o2GRw",
@@ -3147,7 +3147,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 445
+          "aufrufe": 567
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3163,7 +3163,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 626
+          "aufrufe": 660
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3171,7 +3171,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 483
+          "aufrufe": 494
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3195,7 +3195,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 973
+          "aufrufe": 981
         },
         {
           "id": "qsuVy_reGMM",
@@ -3203,7 +3203,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 990
+          "aufrufe": 1007
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3211,7 +3211,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 806
+          "aufrufe": 807
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3227,7 +3227,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 701
+          "aufrufe": 702
         },
         {
           "id": "vptohcvhCSU",
@@ -3251,7 +3251,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1385
+          "aufrufe": 1388
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3430,7 +3430,7 @@
           "aufrufe": 413
         }
       ],
-      "abos": 9,
+      "abos": 10,
       "stunden28": 51.5
     },
     {
@@ -4268,8 +4268,8 @@
           "titel": "The City From Above | Calm Lo-Fi to Breathe",
           "datum": "2027-01-01",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 69
         },
         {
           "id": "7g-y0O--lKo",
@@ -4293,7 +4293,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 114
+          "aufrufe": 115
         },
         {
           "id": "wwUhdIRgR3c",
@@ -4325,7 +4325,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 100
+          "aufrufe": 101
         },
         {
           "id": "xTeYGyaKXeE",
@@ -4341,7 +4341,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 97
+          "aufrufe": 98
         },
         {
           "id": "4FG8LoH76VE",
@@ -4703,7 +4703,7 @@
       "kurz": "Blocks",
       "farbe": "#E5533D",
       "id": "UC__QQpgW3yy6zxv9ngoXKWw",
-      "abos": 3,
+      "abos": 4,
       "stunden28": 5.9,
       "videos": [
         {
@@ -5040,7 +5040,7 @@
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 369
         },
         {
           "id": "8R9UGsxIShk",
@@ -5048,7 +5048,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 44
+          "aufrufe": 47
         },
         {
           "id": "4ujzSQPgrlI",
@@ -5064,7 +5064,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 30
+          "aufrufe": 31
         },
         {
           "id": "-0kJ85n84gw",
@@ -5104,7 +5104,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 407
+          "aufrufe": 408
         },
         {
           "id": "R-NmEvUbszI",
@@ -5300,6 +5300,30 @@
       "abos": 2,
       "stunden28": 1.1,
       "videos": [
+        {
+          "id": "wdCceCsPEdw",
+          "titel": "A turtle was stuck on her back. He gave her a stick.",
+          "datum": "2027-02-02",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "XtsMcoU2SJU",
+          "titel": "A crab grabbed him. He stopped pulling.",
+          "datum": "2027-02-02",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "WIzqlP4xkKQ",
+          "titel": "A bee wanted to sting him. He offered tea.",
+          "datum": "2027-02-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "vDkD8wIwl9o",
           "titel": "The squirrel lost every nut. Or did he?",
@@ -5600,8 +5624,8 @@
           "titel": "Made a mistake? Paint it into the sun 🎨",
           "datum": "2027-01-01",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0,
+          "status": "oeffentlich",
+          "aufrufe": 4,
           "id": "gmeVYDQtidc"
         },
         {
@@ -5706,7 +5730,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 3
+          "aufrufe": 4
         },
         {
           "titel": "Still angry? Stop pushing the snowball ❄️",
@@ -5825,8 +5849,8 @@
           "titel": "Fluch der Karibik 6: Jack Sparrow nur Nebenrolle?",
           "datum": "2027-01-01",
           "zeit": "13:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 175
         },
         {
           "id": "cz7eFwqtUvs",
@@ -5834,7 +5858,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 279
+          "aufrufe": 289
         },
         {
           "id": "p06DDvNVPFo",
@@ -5842,7 +5866,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 706
+          "aufrufe": 710
         },
         {
           "id": "1HRKbQQMZpA",
@@ -5850,7 +5874,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 175
+          "aufrufe": 176
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5858,7 +5882,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 742
+          "aufrufe": 753
         },
         {
           "id": "sI9RefCGRNA",
@@ -5866,7 +5890,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1218
+          "aufrufe": 1223
         },
         {
           "id": "k9Mv2815PgA",
@@ -5874,7 +5898,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 111
+          "aufrufe": 119
         },
         {
           "id": "aWLpAADJRAc",
@@ -6155,8 +6179,8 @@
           "titel": "Why Don't Woodpeckers Knock Themselves Out?",
           "datum": "2027-01-01",
           "zeit": "14:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 17
         },
         {
           "id": "OMfQwA7l2Z8",
@@ -6164,7 +6188,7 @@
           "datum": "2027-01-01",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 393
+          "aufrufe": 592
         },
         {
           "id": "n9X_-J230WU",
@@ -6172,7 +6196,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 883
+          "aufrufe": 913
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6196,7 +6220,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1275
+          "aufrufe": 1278
         },
         {
           "id": "T0FpPN_mco4",
@@ -6204,7 +6228,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1316
+          "aufrufe": 1323
         },
         {
           "id": "flfjP18Tp_E",
@@ -6244,10 +6268,10 @@
           "datum": "2026-12-29",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1244
+          "aufrufe": 1245
         }
       ],
-      "abos": 5,
+      "abos": 6,
       "stunden28": 8.0
     }
   ],
