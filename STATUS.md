@@ -1,3 +1,6 @@
+## 01.01.2027: Social lokal und Social remote als Kacheln (v160)
+Beide unter „Apps“, nur für Julius sichtbar, führen zu github.io/social/. Warum: Julius will sie bei den Apps haben. Am iPhone ungeprüft.
+
 ## 01.01.2027: Entscheidungs-Stapel (v157)
 - Neu: `stapel.js`, Unterseite „Stapel“, am Handy Zahl oben auf „Heute“ („x Entscheidungen, etwa y Minuten“), am großen Bildschirm Zeile in „Braucht dich“. Karten: Entscheidung (Ja/Nein), Zum Ansehen (Passt/Ändern), Selber machen (Erledigt/Streichen), immer Später; dazu offene Sitzungsfragen und „Zu sichten“. Warum: Julius' Engpass ist das Abarbeiten offener Punkte.
 - Nur Knöpfe, kein Wischen. Warum: beim Scrollen soll nie versehentlich geantwortet werden. „Zurück“ nimmt die letzte Antwort zurück (nicht bei Sitzungsfragen, dort wartet schon jemand).
