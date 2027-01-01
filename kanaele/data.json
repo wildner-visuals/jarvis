@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T14:05:25+01:00",
+  "stand": "2027-01-01T15:07:43+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1264,14 +1264,14 @@
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 718
+          "aufrufe": 817
         },
         {
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 765,
+          "aufrufe": 776,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1288,14 +1288,14 @@
           "datum": "2026-12-31",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 211
+          "aufrufe": 216
         },
         {
           "titel": "Hof zwischen den Etagen Zwei stehen am Rand",
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 671,
+          "aufrufe": 672,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 717,
+          "aufrufe": 726,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -2210,7 +2210,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 14
+          "aufrufe": 15
         },
         {
           "id": "LD5SLnt5Gx4",
@@ -2507,7 +2507,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 120
+          "aufrufe": 140
         },
         {
           "id": "GFpI8HnILf4",
@@ -2531,7 +2531,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 126
+          "aufrufe": 127
         },
         {
           "id": "lalDdJoo4t0",
@@ -2539,7 +2539,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 222
+          "aufrufe": 224
         },
         {
           "id": "z8g-a2RK7ts",
@@ -2578,7 +2578,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 298,
+          "aufrufe": 299,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2624,7 +2624,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 124
+          "aufrufe": 125
         },
         {
           "id": "INWe9pD3Oos",
@@ -2720,7 +2720,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 108
+          "aufrufe": 110
         },
         {
           "id": "Zq6MX0s7o48",
@@ -3075,7 +3075,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 299
+          "aufrufe": 369
         },
         {
           "id": "XXycvj182Dc",
@@ -3083,7 +3083,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 853
+          "aufrufe": 927
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 565
+          "aufrufe": 604
         },
         {
           "id": "k1dITqzXNdA",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 915
+          "aufrufe": 919
         },
         {
           "id": "9CQLRFojuY8",
@@ -3123,7 +3123,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 974
+          "aufrufe": 978
         },
         {
           "id": "Rx7McS3txKg",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 699
+          "aufrufe": 749
         },
         {
           "id": "vWucHvYfYKY",
@@ -3155,7 +3155,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1018
+          "aufrufe": 1029
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3211,7 +3211,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 807
+          "aufrufe": 818
         },
         {
           "id": "PRNFvEcZmSs",
@@ -5031,8 +5031,8 @@
           "titel": "Kleider & Flügel: Style dein Outfit | Catwalk",
           "datum": "2027-01-01",
           "zeit": "14:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 33
         },
         {
           "id": "t75fdRzBrVk",
@@ -5048,7 +5048,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 47
+          "aufrufe": 53
         },
         {
           "id": "4ujzSQPgrlI",
@@ -5144,7 +5144,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 495
+          "aufrufe": 499
         },
         {
           "id": "Dk4_eJzP4no",
@@ -5300,6 +5300,14 @@
       "abos": 2,
       "stunden28": 1.1,
       "videos": [
+        {
+          "id": "fK31TfzZAg4",
+          "titel": "The rabbit could not sit still. He gave him a full cup.",
+          "datum": "2027-02-02",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "wdCceCsPEdw",
           "titel": "A turtle was stuck on her back. He gave her a stick.",
@@ -5850,7 +5858,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 175
+          "aufrufe": 177
         },
         {
           "id": "cz7eFwqtUvs",
@@ -5858,7 +5866,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 289
+          "aufrufe": 294
         },
         {
           "id": "p06DDvNVPFo",
@@ -5882,7 +5890,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 753
+          "aufrufe": 754
         },
         {
           "id": "sI9RefCGRNA",
@@ -6180,7 +6188,7 @@
           "datum": "2027-01-01",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 17
+          "aufrufe": 452
         },
         {
           "id": "OMfQwA7l2Z8",
@@ -6188,7 +6196,7 @@
           "datum": "2027-01-01",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 592
+          "aufrufe": 704
         },
         {
           "id": "n9X_-J230WU",
@@ -6212,7 +6220,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 275
+          "aufrufe": 307
         },
         {
           "id": "mmdrEL1OP80",
@@ -6220,7 +6228,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1278
+          "aufrufe": 1277
         },
         {
           "id": "T0FpPN_mco4",
@@ -6236,7 +6244,7 @@
           "datum": "2026-12-30",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1186
+          "aufrufe": 1188
         },
         {
           "id": "uDIh2xtiZcw",
@@ -6271,7 +6279,7 @@
           "aufrufe": 1245
         }
       ],
-      "abos": 6,
+      "abos": 7,
       "stunden28": 8.0
     }
   ],
