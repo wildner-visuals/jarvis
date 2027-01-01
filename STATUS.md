@@ -4,6 +4,12 @@
 - Mac: `Jarvis-Cockpit/entscheidungen.py` (Liste pflegen, Antworten lesen), Aktion `entscheidung` in `jarvis_sync.py`, kein neues SQL. Antworten werden nur notiert, sie starten nichts. Inhalte nur in der privaten Datenbank, nie in diesem Repo.
 - Mit erfundenen Daten und nachgebauter Datenbank in headless Chrome geprüft (390 und 1440 px). Offen: Jarvis-Dienst auf dem Mac mini neu starten (sonst kommt jede Antwort als Karte zurück), iPhone.
 
+## 01.01.2027: Kostenloses Aktualisieren schneller (46,7 s auf 25,5 s)
+- Festplatte, YouTube und Kanäle laufen gleichzeitig; Bots und Rechner danach. Warum: der längste Schritt bestimmt jetzt die Dauer, und die beiden melden so nicht den Lauf selbst.
+- Feeds, Video-Details und die Wiederholungs-Durchgänge der Videoliste werden gleichzeitig abgefragt. Warum gleiche Abfragen statt Zwischenspeicher: es darf keine Information verloren gehen. Alt gegen neu je Kanal: gleiche Videos, Reihenfolge und Angaben.
+- Code in Jarvis-Cockpit (nicht versioniert). Der Dienst de.julius.jarvis-sync braucht einen Neustart, damit der App-Knopf die Schritte gleichzeitig startet.
+- Bremse bleibt: Wildner Visuals, rund 18 s (Videoliste blättert Seite für Seite).
+
 ## 31.12.2026: Wochenplan beim Kontingent (v156)
 - Zweite Kachel „Wochenplan“ im Kontingent-Feld und auf der Seite: eigene Tagesgrenzen Do bis Do, Stand, Rest, Aufteilung. Grenzen stehen in `app.js` (`TAGESGRENZEN`), Quelle ist die Gedächtnisnotiz. Warum: Julius will mitverfolgen, ob wir im Plan liegen.
 - Mit nachgebauten Werten in headless Chrome geprüft. Offen: Blick am iPhone und am Mac mit echten Werten.
