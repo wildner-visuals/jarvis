@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T23:51:13+01:00",
+  "stand": "2027-01-01T02:51:49+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1011,12 +1011,12 @@
           "id": "fJt58j2YLz8"
         },
         {
-          "titel": "Kuppel im Schnee: mein Foto erwacht",
+          "id": "Mx8VbTGuewg",
+          "titel": "Kuppel im Schnee: bis es aufklart",
           "datum": "2027-01-09",
           "zeit": "16:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "hrPuRIh59ks"
+          "aufrufe": 0
         },
         {
           "id": "JUlIHgo6Ogk",
@@ -1027,12 +1027,12 @@
           "aufrufe": 0
         },
         {
-          "titel": "Rote Fenster: mein Foto erwacht",
+          "id": "PjdASB1XzPI",
+          "titel": "Rote Fenster: bis eines übrig bleibt",
           "datum": "2027-01-09",
           "zeit": "12:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "P_x_Hje8SFs"
+          "aufrufe": 0
         },
         {
           "titel": "Tiefroter Himmel über der Bucht",
@@ -1043,12 +1043,12 @@
           "id": "KgcJyIszWzI"
         },
         {
-          "titel": "Vor Anker in der Bucht: mein Foto erwacht",
+          "id": "_0Qv376vPE4",
+          "titel": "Vor Anker in der Bucht: bis an Bord Licht brennt",
           "datum": "2027-01-08",
           "zeit": "16:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "dUltPt9QA6I"
+          "aufrufe": 0
         },
         {
           "id": "1jylK1zEiF4",
@@ -1059,12 +1059,12 @@
           "aufrufe": 0
         },
         {
-          "titel": "Brücken über den Fluss: mein Foto erwacht",
+          "id": "7trdQO6sUNQ",
+          "titel": "Brücken über den Fluss: bis die Lampen angehen",
           "datum": "2027-01-08",
           "zeit": "12:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "ryhEhHa207M"
+          "aufrufe": 0
         },
         {
           "titel": "Blauer Wagen am Obststand Pfirsiche und Pekannüsse",
@@ -1075,12 +1075,12 @@
           "id": "1R2oMxS-Jt0"
         },
         {
-          "titel": "Zwei Paar Schuhe, ein Herz: mein Foto erwacht",
+          "id": "2pYqh0Y2nh4",
+          "titel": "Zwei Paar Schuhe, ein Herz: bis ein Stern hineinfällt",
           "datum": "2027-01-07",
           "zeit": "16:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "GDw8CujnLDI"
+          "aufrufe": 0
         },
         {
           "id": "THUdhn8pm4k",
@@ -1091,12 +1091,12 @@
           "aufrufe": 0
         },
         {
-          "titel": "Aussichtsturm am Morgen: mein Foto erwacht",
+          "id": "dB2tPkMSvL8",
+          "titel": "Aussichtsturm am Morgen: bis die Sternschnuppe fällt",
           "datum": "2027-01-07",
           "zeit": "12:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "ndwN0pAd1ac"
+          "aufrufe": 0
         },
         {
           "titel": "Wolkenturm über dem Meer bei Abendrot",
@@ -1107,12 +1107,12 @@
           "id": "E9sMpVEbeSY"
         },
         {
-          "titel": "Burg überm Wald: mein Foto erwacht",
+          "id": "Q6hTmwsPFx4",
+          "titel": "Burg überm Wald: bis oben Licht angeht",
           "datum": "2027-01-06",
           "zeit": "16:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "5KAPg7NkDrg"
+          "aufrufe": 0
         },
         {
           "id": "20zaKJDqO3s",
@@ -1123,12 +1123,12 @@
           "aufrufe": 0
         },
         {
-          "titel": "Radfahrer am See: mein Foto erwacht",
+          "id": "Yxoo8L2pFbY",
+          "titel": "Radfahrer am See: bis zur Sternschnuppe",
           "datum": "2027-01-06",
           "zeit": "12:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "wDdXndIUQf8"
+          "aufrufe": 0
         },
         {
           "titel": "Nachts am Balkon Rote Lichter und grünes Neon",
@@ -1139,12 +1139,12 @@
           "id": "2vMy2_UIwkE"
         },
         {
-          "titel": "Der Himmel brennt: mein Foto erwacht",
+          "id": "jqXKhd6E-9c",
+          "titel": "Der Himmel brennt: bis die Sternschnuppe fällt",
           "datum": "2027-01-05",
           "zeit": "16:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "f4BlJvgKthI"
+          "aufrufe": 0
         },
         {
           "id": "VIImv2vh4qE",
@@ -1155,12 +1155,12 @@
           "aufrufe": 0
         },
         {
-          "titel": "Leuchtturm unter Wolken: mein Foto erwacht",
+          "id": "2WwtySynt2E",
+          "titel": "Leuchtturm unter Wolken: bis er leuchtet",
           "datum": "2027-01-05",
           "zeit": "12:00",
           "status": "geplant",
-          "aufrufe": 0,
-          "id": "X4LBFhwY-G0"
+          "aufrufe": 0
         },
         {
           "titel": "Dragstrip bei Nacht unter Flutlicht",
@@ -1271,7 +1271,7 @@
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 490,
+          "aufrufe": 701,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1280,7 +1280,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 100
+          "aufrufe": 110
         },
         {
           "id": "9cE7LwYyzA0",
@@ -1288,7 +1288,7 @@
           "datum": "2026-12-31",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 206
+          "aufrufe": 209
         },
         {
           "titel": "Hof zwischen den Etagen Zwei stehen am Rand",
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 677,
+          "aufrufe": 679,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1327,7 +1327,7 @@
           "datum": "2026-12-29",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 646,
+          "aufrufe": 650,
           "id": "gyoTDV485i8"
         },
         {
@@ -1349,7 +1349,7 @@
           "datum": "2026-12-28",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 891,
+          "aufrufe": 894,
           "id": "IWn-84E8zVc"
         },
         {
@@ -1357,7 +1357,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 49
+          "aufrufe": 50
         },
         {
           "titel": "Meeresbecken von oben: mein Foto erwacht",
@@ -1620,7 +1620,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1
+          "aufrufe": 7
         },
         {
           "id": "TloAFZk4gNw",
@@ -1628,7 +1628,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 59
+          "aufrufe": 68
         },
         {
           "id": "yyTKy_leWSU",
@@ -1636,7 +1636,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 10
+          "aufrufe": 11
         },
         {
           "id": "Hz9GiJ6MDDI",
@@ -1652,14 +1652,14 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 15
+          "aufrufe": 19
         },
         {
           "titel": "Russische Rakete über Finnland: Was Putin dazu sagt",
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1112,
+          "aufrufe": 1116,
           "id": "cBm_Stf2bFo"
         },
         {
@@ -1675,7 +1675,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 399,
+          "aufrufe": 402,
           "id": "4skPKiVTcDk"
         },
         {
@@ -1691,7 +1691,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 6,
+          "aufrufe": 7,
           "id": "ujowdUIgcjU"
         },
         {
@@ -1728,7 +1728,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 257
+          "aufrufe": 258
         },
         {
           "id": "wF-JE9_3lg8",
@@ -1736,7 +1736,7 @@
           "datum": "2026-12-29",
           "zeit": "03:47",
           "status": "oeffentlich",
-          "aufrufe": 377
+          "aufrufe": 378
         },
         {
           "id": "qRg0ABcKxQo",
@@ -1752,7 +1752,7 @@
           "datum": "2026-12-28",
           "zeit": "23:15",
           "status": "oeffentlich",
-          "aufrufe": 495
+          "aufrufe": 496
         },
         {
           "id": "7zBLZZ7fXAc",
@@ -1760,7 +1760,7 @@
           "datum": "2026-12-28",
           "zeit": "22:39",
           "status": "oeffentlich",
-          "aufrufe": 1005
+          "aufrufe": 1006
         },
         {
           "id": "rkHuulBbdbg",
@@ -1768,7 +1768,7 @@
           "datum": "2026-12-28",
           "zeit": "21:05",
           "status": "oeffentlich",
-          "aufrufe": 868
+          "aufrufe": 867
         },
         {
           "id": "mgVFHMb2Irg",
@@ -1776,7 +1776,7 @@
           "datum": "2026-12-28",
           "zeit": "20:50",
           "status": "oeffentlich",
-          "aufrufe": 1053
+          "aufrufe": 1052
         },
         {
           "id": "uF6Hy2p_AZ0",
@@ -1792,7 +1792,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 528
+          "aufrufe": 530
         },
         {
           "id": "n6ZFB1-hz4Y",
@@ -1808,7 +1808,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 875
+          "aufrufe": 876
         },
         {
           "id": "n3ERLOk6f9Y",
@@ -1920,7 +1920,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 47
+          "aufrufe": 51
         },
         {
           "id": "73DUP2jIyyI",
@@ -1988,6 +1988,14 @@
       "farbe": "#C77B30",
       "id": "UCiVtyrJJgm6_LareA0_EQYA",
       "videos": [
+        {
+          "id": "wd0wv9ySLL0",
+          "titel": "Warum weinst du beim Zwiebelschneiden?",
+          "datum": "2027-02-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "iNjMI0FMbdA",
           "titel": "Warum fühlt sich Wind im Winter so viel kälter an?",
@@ -2186,7 +2194,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 8
+          "aufrufe": 16
         },
         {
           "id": "jEeat6pm46Y",
@@ -2194,7 +2202,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 27
+          "aufrufe": 37
         },
         {
           "id": "yjvJ19y8foM",
@@ -2202,7 +2210,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 8
+          "aufrufe": 12
         },
         {
           "id": "LD5SLnt5Gx4",
@@ -2226,7 +2234,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 20
+          "aufrufe": 21
         },
         {
           "id": "lbMoawEGe64",
@@ -2234,7 +2242,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 40
+          "aufrufe": 42
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2282,7 +2290,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 78
+          "aufrufe": 77
         },
         {
           "id": "FlWVvuGjoeo",
@@ -2290,7 +2298,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 157
+          "aufrufe": 156
         },
         {
           "id": "xBVP-borHE0",
@@ -2523,7 +2531,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 101
+          "aufrufe": 125
         },
         {
           "id": "lalDdJoo4t0",
@@ -2531,7 +2539,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 193
+          "aufrufe": 203
         },
         {
           "id": "z8g-a2RK7ts",
@@ -2539,7 +2547,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 130
+          "aufrufe": 172
         },
         {
           "id": "kGh4kmKushs",
@@ -2563,14 +2571,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 346
+          "aufrufe": 348
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 269,
+          "aufrufe": 281,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2592,7 +2600,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 164
+          "aufrufe": 165
         },
         {
           "id": "Vx0oPNAia58",
@@ -2616,7 +2624,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 118
+          "aufrufe": 121
         },
         {
           "id": "INWe9pD3Oos",
@@ -2639,7 +2647,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 116,
+          "aufrufe": 118,
           "id": "HIKXOpRURGI"
         },
         {
@@ -2655,7 +2663,7 @@
           "datum": "2026-12-27",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 230,
+          "aufrufe": 228,
           "id": "YUzZhY3lwo4"
         },
         {
@@ -2679,7 +2687,7 @@
           "datum": "2026-12-26",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 637,
+          "aufrufe": 638,
           "id": "YerbPnxWa4Y"
         },
         {
@@ -2688,7 +2696,7 @@
           "datum": "2026-12-25",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 40
+          "aufrufe": 43
         },
         {
           "id": "SOmYFhdDU1Q",
@@ -2696,7 +2704,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 116
+          "aufrufe": 117
         },
         {
           "id": "_T0_gg6q8gU",
@@ -2712,7 +2720,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 102
+          "aufrufe": 105
         },
         {
           "id": "Zq6MX0s7o48",
@@ -3083,7 +3091,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 264
+          "aufrufe": 353
         },
         {
           "id": "k1dITqzXNdA",
@@ -3091,7 +3099,7 @@
           "datum": "2026-12-31",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 650
+          "aufrufe": 1029
         },
         {
           "id": "16bUwVDMjKs",
@@ -3099,7 +3107,7 @@
           "datum": "2026-12-31",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 423
+          "aufrufe": 860
         },
         {
           "id": "2wagk9rlJjA",
@@ -3107,7 +3115,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 633
+          "aufrufe": 879
         },
         {
           "id": "9CQLRFojuY8",
@@ -3115,7 +3123,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 708
+          "aufrufe": 973
         },
         {
           "id": "Rx7McS3txKg",
@@ -3123,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 221
+          "aufrufe": 316
         },
         {
           "id": "vWucHvYfYKY",
@@ -3131,7 +3139,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 712
+          "aufrufe": 1000
         },
         {
           "id": "po9865o2GRw",
@@ -3139,7 +3147,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 240
+          "aufrufe": 329
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3147,7 +3155,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 975
+          "aufrufe": 995
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3155,7 +3163,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 555
+          "aufrufe": 582
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3163,7 +3171,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 458
+          "aufrufe": 473
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3195,7 +3203,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 955
+          "aufrufe": 950
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3203,7 +3211,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 773
+          "aufrufe": 772
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3211,7 +3219,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 19
+          "aufrufe": 23
         },
         {
           "id": "WC-zoR4Jl1U",
@@ -3219,7 +3227,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 690
+          "aufrufe": 694
         },
         {
           "id": "vptohcvhCSU",
@@ -3243,7 +3251,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1368
+          "aufrufe": 1375
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3259,7 +3267,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 628
+          "aufrufe": 630
         },
         {
           "id": "1jKynG_gjvs",
@@ -3283,7 +3291,7 @@
           "datum": "2026-12-27",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 417
+          "aufrufe": 415
         },
         {
           "id": "DRhCTUZ2dKs",
@@ -3299,7 +3307,7 @@
           "datum": "2026-12-26",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1447
+          "aufrufe": 1448
         },
         {
           "id": "2Yi_Jx7Zbss",
@@ -4285,7 +4293,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 101
+          "aufrufe": 114
         },
         {
           "id": "wwUhdIRgR3c",
@@ -4293,7 +4301,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 117
+          "aufrufe": 118
         },
         {
           "id": "cBDM66q8TO0",
@@ -4309,7 +4317,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 80
+          "aufrufe": 83
         },
         {
           "id": "LgTap0Kf83A",
@@ -4317,7 +4325,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 98
+          "aufrufe": 99
         },
         {
           "id": "xTeYGyaKXeE",
@@ -4325,7 +4333,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 97
+          "aufrufe": 98
         },
         {
           "id": "fYCIUnk16nA",
@@ -4333,7 +4341,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 86
+          "aufrufe": 88
         },
         {
           "id": "4FG8LoH76VE",
@@ -4381,7 +4389,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 121
+          "aufrufe": 120
         },
         {
           "id": "ZvwmBwAJVqw",
@@ -4413,7 +4421,7 @@
           "datum": "2026-12-28",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 43
+          "aufrufe": 44
         },
         {
           "id": "kdrd0y9CY5I",
@@ -4468,7 +4476,7 @@
           "datum": "2026-12-26",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 52
+          "aufrufe": 53
         },
         {
           "titel": "Cruising in a Yellow Classic | Calm Lo-Fi to Breathe",
@@ -5024,7 +5032,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 12
+          "aufrufe": 38
         },
         {
           "id": "4ujzSQPgrlI",
@@ -5040,7 +5048,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 20
+          "aufrufe": 28
         },
         {
           "id": "-0kJ85n84gw",
@@ -5056,7 +5064,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 200
+          "aufrufe": 201
         },
         {
           "id": "Dct61OXMkY0",
@@ -5064,7 +5072,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 896
+          "aufrufe": 897
         },
         {
           "id": "T8w0TaAbHQw",
@@ -5080,7 +5088,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 386
+          "aufrufe": 403
         },
         {
           "id": "R-NmEvUbszI",
@@ -5144,7 +5152,7 @@
           "datum": "2026-12-28",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 147
+          "aufrufe": 148
         },
         {
           "id": "hgE6o1MyYD0",
@@ -5586,7 +5594,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 68
+          "aufrufe": 118
         },
         {
           "titel": "Waiting to feel ready? Start walking 👣",
@@ -5601,7 +5609,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 92,
+          "aufrufe": 97,
           "id": "B4cxz8m8wgs"
         },
         {
@@ -5618,7 +5626,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 23
+          "aufrufe": 24
         },
         {
           "titel": "Missing someone? Listen to the wind 🎐",
@@ -5641,7 +5649,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 36,
+          "aufrufe": 37,
           "id": "JQEo74zzpp4"
         },
         {
@@ -5697,7 +5705,7 @@
           "datum": "2026-12-28",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1,
+          "aufrufe": 2,
           "id": "OeNYKrILjZo"
         },
         {
@@ -5802,7 +5810,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 164
+          "aufrufe": 217
         },
         {
           "id": "p06DDvNVPFo",
@@ -5810,7 +5818,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 468
+          "aufrufe": 677
         },
         {
           "id": "1HRKbQQMZpA",
@@ -5818,7 +5826,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 156
+          "aufrufe": 165
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5826,7 +5834,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 722
+          "aufrufe": 734
         },
         {
           "id": "sI9RefCGRNA",
@@ -5834,7 +5842,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1014
+          "aufrufe": 1015
         },
         {
           "id": "k9Mv2815PgA",
@@ -5842,7 +5850,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 105
+          "aufrufe": 109
         },
         {
           "id": "aWLpAADJRAc",
@@ -6052,7 +6060,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 550
+          "aufrufe": 825
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6060,7 +6068,7 @@
           "datum": "2026-12-31",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1217
+          "aufrufe": 1226
         },
         {
           "id": "BcRn9aJpGMM",
@@ -6068,7 +6076,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 219
+          "aufrufe": 240
         },
         {
           "id": "mmdrEL1OP80",
