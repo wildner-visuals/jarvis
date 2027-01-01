@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T06:00:19+01:00",
+  "stand": "2027-01-01T09:00+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1271,7 +1271,7 @@
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 716,
+          "aufrufe": 745,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1295,7 +1295,7 @@
           "datum": "2026-12-30",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 661,
+          "aufrufe": 670,
           "id": "_xAzDWeorc8"
         },
         {
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 707,
+          "aufrufe": 708,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1611,8 +1611,8 @@
           "titel": "Ab 1. Januar: Mindestlohn steigt auf 14,60 Euro",
           "datum": "2027-01-01",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 335
         },
         {
           "id": "AC9YCHSUM9w",
@@ -1628,7 +1628,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 70
+          "aufrufe": 71
         },
         {
           "id": "yyTKy_leWSU",
@@ -1683,7 +1683,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1014,
+          "aufrufe": 1015,
           "id": "aOsdDee1jJY"
         },
         {
@@ -2185,8 +2185,8 @@
           "titel": "Warum läuft dir in der Kälte die Nase?",
           "datum": "2027-01-01",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 2
         },
         {
           "id": "ylioxxpx8p4",
@@ -2194,7 +2194,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 16
+          "aufrufe": 19
         },
         {
           "id": "jEeat6pm46Y",
@@ -2514,8 +2514,8 @@
           "titel": "Taylor Swift feiert erstes Weihnachten als Ehefrau",
           "datum": "2027-01-01",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 18
         },
         {
           "id": "lwhZzUYGXjg",
@@ -2539,7 +2539,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 208
+          "aufrufe": 212
         },
         {
           "id": "z8g-a2RK7ts",
@@ -2547,7 +2547,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 178
+          "aufrufe": 217
         },
         {
           "id": "kGh4kmKushs",
@@ -2563,7 +2563,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 442
+          "aufrufe": 444
         },
         {
           "id": "EcYdWrZQafU",
@@ -2571,7 +2571,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 358
+          "aufrufe": 359
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
@@ -2600,7 +2600,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 165
+          "aufrufe": 166
         },
         {
           "id": "Vx0oPNAia58",
@@ -2608,7 +2608,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 335
+          "aufrufe": 336
         },
         {
           "id": "hKGXmzuTc0I",
@@ -2624,7 +2624,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 121
+          "aufrufe": 124
         },
         {
           "id": "INWe9pD3Oos",
@@ -3082,8 +3082,8 @@
           "titel": "Papaplatte sucht Zement, dann stirbt sein Level-219-Dino",
           "datum": "2027-01-01",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 64
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3099,7 +3099,7 @@
           "datum": "2026-12-31",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 1032
+          "aufrufe": 1060
         },
         {
           "id": "16bUwVDMjKs",
@@ -3107,7 +3107,7 @@
           "datum": "2026-12-31",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 869
+          "aufrufe": 870
         },
         {
           "id": "2wagk9rlJjA",
@@ -3115,7 +3115,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 901
+          "aufrufe": 909
         },
         {
           "id": "9CQLRFojuY8",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 362
+          "aufrufe": 500
         },
         {
           "id": "vWucHvYfYKY",
@@ -3139,7 +3139,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 995
+          "aufrufe": 1050
         },
         {
           "id": "po9865o2GRw",
@@ -3155,7 +3155,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1005
+          "aufrufe": 1009
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3163,7 +3163,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 588
+          "aufrufe": 620
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3171,7 +3171,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 474
+          "aufrufe": 480
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3195,7 +3195,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 819
+          "aufrufe": 820
         },
         {
           "id": "qsuVy_reGMM",
@@ -4276,8 +4276,8 @@
           "titel": "Past the Neon Signs | Calm Lo-Fi to Breathe",
           "datum": "2027-01-01",
           "zeit": "08:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 11
         },
         {
           "id": "WbnlJOiTC8g",
@@ -4317,7 +4317,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 85
+          "aufrufe": 86
         },
         {
           "id": "LgTap0Kf83A",
@@ -4325,7 +4325,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 99
+          "aufrufe": 100
         },
         {
           "id": "xTeYGyaKXeE",
@@ -4333,7 +4333,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 98
+          "aufrufe": 99
         },
         {
           "id": "fYCIUnk16nA",
@@ -4341,7 +4341,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 90
+          "aufrufe": 91
         },
         {
           "id": "4FG8LoH76VE",
@@ -5064,7 +5064,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 201
+          "aufrufe": 202
         },
         {
           "id": "Dct61OXMkY0",
@@ -5584,7 +5584,7 @@
           "titel": "Hiding your light? Open the jar ✨",
           "datum": "2027-01-01",
           "zeit": "08:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0,
           "id": "P_k0qQGgmSY"
         },
@@ -5626,7 +5626,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 25
+          "aufrufe": 26
         },
         {
           "titel": "Missing someone? Listen to the wind 🎐",
@@ -5810,7 +5810,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 264
+          "aufrufe": 273
         },
         {
           "id": "p06DDvNVPFo",
@@ -5818,7 +5818,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 677
+          "aufrufe": 701
         },
         {
           "id": "1HRKbQQMZpA",
@@ -5826,7 +5826,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 165
+          "aufrufe": 170
         },
         {
           "id": "XZWHImN-JtQ",
@@ -5834,7 +5834,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 739
+          "aufrufe": 742
         },
         {
           "id": "sI9RefCGRNA",
@@ -5850,7 +5850,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 109
+          "aufrufe": 111
         },
         {
           "id": "aWLpAADJRAc",
@@ -6051,8 +6051,8 @@
           "titel": "Why Are Flamingos Pink?",
           "datum": "2027-01-01",
           "zeit": "08:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 19
         },
         {
           "id": "n9X_-J230WU",
@@ -6060,7 +6060,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 829
+          "aufrufe": 847
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6076,7 +6076,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 240
+          "aufrufe": 254
         },
         {
           "id": "mmdrEL1OP80",
@@ -6084,7 +6084,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1041
+          "aufrufe": 1273
         },
         {
           "id": "T0FpPN_mco4",
