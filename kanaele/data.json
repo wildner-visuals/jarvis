@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T19:08:25+01:00",
+  "stand": "2027-01-01T20:25:04+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1267,6 +1267,14 @@
           "aufrufe": 0
         },
         {
+          "id": "pgI2jfWYabE",
+          "titel": "Dein Motiv ist zu klein",
+          "datum": "2027-01-03",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "MNHpD7LGkJg",
           "titel": "Wiesen unterm Wolkenhimmel: bis nachts ein Auto kommt",
           "datum": "2027-01-03",
@@ -1291,6 +1299,14 @@
           "aufrufe": 0
         },
         {
+          "id": "TwuA33rEgeI",
+          "titel": "Zwei Drittel Himmel",
+          "datum": "2027-01-02",
+          "zeit": "14:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "B-3HE8am0O8",
           "titel": "Leuchtende Serpentine: warte auf die Autos",
           "datum": "2027-01-02",
@@ -1303,7 +1319,7 @@
           "datum": "2027-01-01",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 27,
+          "aufrufe": 371,
           "id": "nMsB0dsoGxk"
         },
         {
@@ -1312,7 +1328,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 829
+          "aufrufe": 1107
         },
         {
           "id": "nKqetn0P9Ok",
@@ -1320,14 +1336,14 @@
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 1095
+          "aufrufe": 1103
         },
         {
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 813,
+          "aufrufe": 817,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1336,7 +1352,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 113
+          "aufrufe": 112
         },
         {
           "id": "9cE7LwYyzA0",
@@ -1344,7 +1360,7 @@
           "datum": "2026-12-31",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 218
+          "aufrufe": 222
         },
         {
           "titel": "Hof zwischen den Etagen Zwei stehen am Rand",
@@ -1635,8 +1651,8 @@
           "titel": "Ukraine und Russland: Waffenruhe bis Freitagabend vereinbart",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 650
         },
         {
           "id": "KjFcs0eATQE",
@@ -1644,7 +1660,7 @@
           "datum": "2027-01-01",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 24
+          "aufrufe": 30
         },
         {
           "id": "eGXlnABHHlE",
@@ -1652,7 +1668,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 986
+          "aufrufe": 1002
         },
         {
           "id": "ajGzppnvoEg",
@@ -1660,7 +1676,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 968
+          "aufrufe": 969
         },
         {
           "id": "lGeSrosOe78",
@@ -1668,7 +1684,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 840
+          "aufrufe": 846
         },
         {
           "id": "AC9YCHSUM9w",
@@ -1676,7 +1692,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 8
+          "aufrufe": 9
         },
         {
           "id": "TloAFZk4gNw",
@@ -2035,7 +2051,7 @@
           "aufrufe": 114
         }
       ],
-      "abos": 9,
+      "abos": 10,
       "stunden28": 25.2
     },
     {
@@ -2217,8 +2233,8 @@
           "titel": "Warum gibt es kaum noch Eisblumen am Fenster?",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 1
         },
         {
           "id": "dtHomyZRwwo",
@@ -2226,7 +2242,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 3
+          "aufrufe": 4
         },
         {
           "id": "6lZyXHD5Nvw",
@@ -2234,7 +2250,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 24
+          "aufrufe": 34
         },
         {
           "id": "Wrc6GkqBVQA",
@@ -2242,7 +2258,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 51
+          "aufrufe": 60
         },
         {
           "id": "ylioxxpx8p4",
@@ -2258,7 +2274,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 44
+          "aufrufe": 45
         },
         {
           "id": "yjvJ19y8foM",
@@ -2266,7 +2282,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 16
+          "aufrufe": 15
         },
         {
           "id": "LD5SLnt5Gx4",
@@ -2282,7 +2298,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 4
+          "aufrufe": 5
         },
         {
           "id": "GsQO0zJabZU",
@@ -2546,8 +2562,8 @@
           "titel": "Robbie Williams trauert um seine Backgroundsängerin",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 263
         },
         {
           "id": "KjVi3mgYJ3k",
@@ -2571,7 +2587,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 135
+          "aufrufe": 138
         },
         {
           "id": "lwhZzUYGXjg",
@@ -2627,7 +2643,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 372
+          "aufrufe": 373
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
@@ -2680,7 +2696,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 130
+          "aufrufe": 132
         },
         {
           "id": "INWe9pD3Oos",
@@ -2784,7 +2800,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 97
+          "aufrufe": 99
         },
         {
           "id": "7zO_GRyp3nY",
@@ -2856,7 +2872,7 @@
           "datum": "2026-12-21",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 134
+          "aufrufe": 135
         }
       ],
       "abos": 4,
@@ -3098,8 +3114,8 @@
           "titel": "Papaplatte will die Lava in WoW nur kurz testen",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 348
         },
         {
           "id": "8IFBGtFw_Zw",
@@ -3107,7 +3123,7 @@
           "datum": "2027-01-01",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 45
+          "aufrufe": 192
         },
         {
           "id": "PUSJljnz0jo",
@@ -3115,7 +3131,7 @@
           "datum": "2027-01-01",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 88
+          "aufrufe": 865
         },
         {
           "id": "avk0gl0q2Eg",
@@ -3123,7 +3139,7 @@
           "datum": "2027-01-01",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 665
         },
         {
           "id": "O9WB0hzqZ9M",
@@ -3131,7 +3147,7 @@
           "datum": "2027-01-01",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 72
+          "aufrufe": 676
         },
         {
           "id": "m8F9pLMRup0",
@@ -3139,7 +3155,7 @@
           "datum": "2027-01-01",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 33
+          "aufrufe": 175
         },
         {
           "id": "sxs5TPWOSb0",
@@ -3147,7 +3163,7 @@
           "datum": "2027-01-01",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 10
+          "aufrufe": 60
         },
         {
           "id": "DSM8ee5Be00",
@@ -3187,7 +3203,7 @@
           "datum": "2026-12-31",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 1070
+          "aufrufe": 1073
         },
         {
           "id": "16bUwVDMjKs",
@@ -3219,7 +3235,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 806
+          "aufrufe": 815
         },
         {
           "id": "vWucHvYfYKY",
@@ -3227,7 +3243,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 1063
+          "aufrufe": 1062
         },
         {
           "id": "po9865o2GRw",
@@ -3235,7 +3251,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 697
+          "aufrufe": 760
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3251,7 +3267,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 710
+          "aufrufe": 736
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3259,7 +3275,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 505
+          "aufrufe": 516
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3291,7 +3307,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 1024
+          "aufrufe": 1022
         },
         {
           "id": "Gj16CxjqO6U",
@@ -3519,7 +3535,7 @@
         }
       ],
       "abos": 10,
-      "stunden28": 51.5
+      "stunden28": 51.2
     },
     {
       "name": "Lo-Fi Visuals",
@@ -4324,16 +4340,16 @@
           "titel": "Candlelit Tavern 🕯️ fireplace and candlelight · Full hour January 8",
           "datum": "2027-01-01",
           "zeit": "20:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 2
         },
         {
           "id": "U_8ptWPdAjw",
           "titel": "Slow Traffic, Easy Mind | Calm Lo-Fi to Breathe",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 82
         },
         {
           "id": "biu206jAXsE",
@@ -4365,7 +4381,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 238
+          "aufrufe": 242
         },
         {
           "id": "WbnlJOiTC8g",
@@ -4373,7 +4389,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 93
+          "aufrufe": 95
         },
         {
           "id": "jBshOp9ZpaU",
@@ -4397,7 +4413,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 53
+          "aufrufe": 54
         },
         {
           "id": "pAG55dqftMQ",
@@ -4405,7 +4421,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 89
+          "aufrufe": 91
         },
         {
           "id": "LgTap0Kf83A",
@@ -4413,7 +4429,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 103
+          "aufrufe": 104
         },
         {
           "id": "xTeYGyaKXeE",
@@ -4549,7 +4565,7 @@
           "datum": "2026-12-27",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 648
+          "aufrufe": 649
         },
         {
           "titel": "Coastal City at Golden Hour | Calm Lo-Fi to Breathe",
@@ -5103,8 +5119,8 @@
           "titel": "Riesenrad: Alle Bühnen von oben | Festivalwiese",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 98
         },
         {
           "id": "IVchknF22R4",
@@ -5112,7 +5128,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 603
+          "aufrufe": 729
         },
         {
           "id": "nwaX-EhO0PY",
@@ -5120,7 +5136,7 @@
           "datum": "2027-01-01",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 73
+          "aufrufe": 74
         },
         {
           "id": "t75fdRzBrVk",
@@ -5144,7 +5160,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 255
+          "aufrufe": 256
         },
         {
           "id": "kVTRyuvFvfU",
@@ -5152,7 +5168,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 34
+          "aufrufe": 31
         },
         {
           "id": "-0kJ85n84gw",
@@ -5192,7 +5208,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 409
+          "aufrufe": 408
         },
         {
           "id": "R-NmEvUbszI",
@@ -5388,6 +5404,22 @@
       "abos": 2,
       "stunden28": 1.1,
       "videos": [
+        {
+          "id": "tZBgJdCIxBY",
+          "titel": "A Caterpillar Ate His Tea Leaf",
+          "datum": "2027-02-04",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "qzyAsnosBuQ",
+          "titel": "A Ladybug Fell Into His Tea",
+          "datum": "2027-02-04",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "R3g_7JPayU0",
           "titel": "An ant stole his crumb. Then he moved one pebble.",
@@ -5745,7 +5777,7 @@
           "titel": "Feeling different? Think of the crooked tree 🌳",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0
         },
         {
@@ -5753,7 +5785,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 0,
+          "aufrufe": 21,
           "id": "57G-_4BLOWw"
         },
         {
@@ -5969,8 +6001,8 @@
           "titel": "Alien Romulus 2: Kommt Rain zurück?",
           "datum": "2027-01-01",
           "zeit": "19:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 156
         },
         {
           "id": "Mx6jnxGub48",
@@ -5978,7 +6010,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 168
+          "aufrufe": 251
         },
         {
           "id": "-YR5Qsj5Twk",
@@ -6307,8 +6339,8 @@
           "titel": "How Can 500 Tonnes of Cloud Float?",
           "datum": "2027-01-01",
           "zeit": "20:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 33
         },
         {
           "id": "nI_rkolczVs",
@@ -6380,7 +6412,7 @@
           "datum": "2026-12-29",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1296
+          "aufrufe": 1286
         },
         {
           "id": "dO_bv62o5Pk",
