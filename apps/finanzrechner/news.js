@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-balken';
+  const NEWS_ID = '2027-01-01-fluessig';
   const TITLE = 'Neu im Finanzrechner';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Übersicht:', 'Ein Balken zeigt, wie viel von euren Einnahmen in diesem Monat schon verplant ist.'],
     ['Budgets:', 'Wird ein Budget knapp, steht das jetzt in Worten dabei.'],
     ['Sparziele:', 'Beim Einzahlen wächst der Balken. Ist das Ziel erreicht, bekommt ihr einen Haken.'],

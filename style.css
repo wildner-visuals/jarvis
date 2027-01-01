@@ -147,6 +147,7 @@ body.karten-offen .toast { bottom: calc(176px + env(safe-area-inset-bottom)); }
 
 /* ---------- 3 Szene ---------- */
 .szene { position: relative; overflow: hidden; isolation: isolate; background: #1c2935; }
+.szene.sz-weg path, .szene.sz-weg ellipse { animation-play-state: paused !important; }
 .szene > svg { stroke: none; stroke-width: 1; stroke-linecap: butt; position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .szene-bild { z-index: -2; will-change: transform; }
 .szene-leben { z-index: -1; }

@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-design';
+  const NEWS_ID = '2027-01-01-fluessig';
   const TITLE = 'Neu: Bucket Shot';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Stand:', 'Beim Scrollen siehst du oben immer, wie viele Shots schon im Kasten sind.'],
     ['Abhaken:', 'Ein Punkt fliegt vom Haken nach oben zum Stand.'],
     ['Alles gedreht?', 'Dann steht oben „Alles im Kasten“ mit Haken.'],

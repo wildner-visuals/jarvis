@@ -20,6 +20,9 @@
 - Zweite Kachel „Wochenplan“ im Kontingent-Feld und auf der Seite: eigene Tagesgrenzen Do bis Do, Stand, Rest, Aufteilung. Grenzen stehen in `app.js` (`TAGESGRENZEN`), Quelle ist die Gedächtnisnotiz. Warum: Julius will mitverfolgen, ob wir im Plan liegen.
 - Mit nachgebauten Werten in headless Chrome geprüft. Offen: Blick am iPhone und am Mac mit echten Werten.
 
+## 01.01.2027: Flüssiger (v159)
+- Alle App-Motive laufen beim Scrollen weiter, Lichtverläufe vorgezeichnet (Bucket-Shot, Tagebuch stockten stark). Jarvis hält die Fensterbewegungen nur an, wenn sie aus dem Bild gescrollt sind. Warum: Julius fand es nicht flüssig. Im Browser gemessen, nicht am iPhone.
+
 ## 31.12.2026: Qwen bei den Apps (v155)
 - Kachel „Lokale KI“ heißt jetzt „Qwen“ und steht bei „Apps“ statt „Webseiten“. Warum: Julius hat sie nicht gefunden. Nicht am iPhone geprüft.
 

@@ -291,6 +291,8 @@
       ausschnitt();
       breit.addEventListener('change', ausschnitt); mittel.addEventListener('change', ausschnitt);
       this.setzen({});
+      // Aus dem Bild gescrollt: die kleinen Bewegungen anhalten, das spart Rechenzeit beim Scrollen
+      if (window.IntersectionObserver) new IntersectionObserver((es) => box.classList.toggle('sz-weg', !es[es.length - 1].isIntersecting)).observe(box);
     },
     // Nur der Blick nach draußen, ohne Zimmer (Kopf von kanaele/)
     ausblick(el) {

@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-design';
+  const NEWS_ID = '2027-01-01-fluessig';
   const TITLE = 'Neu in der Anouk-App';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Start:', 'Ganz oben steht, was diese Woche noch offen ist. Ist alles gemacht, zeichnet sich ein Haken.'],
     ['Speichern:', 'Der Knopf zeigt kurz einen Haken, bevor das Fenster zugeht.'],
     ['Ideen:', 'Ist die Liste leer, führt ein Knopf direkt zu den Vorlagen.'],

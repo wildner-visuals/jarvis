@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-korb';
+  const NEWS_ID = '2027-01-01-fluessig';
   const TITLE = 'Neu im Kochbuch';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Einkauf:', 'Ein Balken zeigt, wie viel schon im Korb liegt. Abgehaktes fliegt in den Vorrat unter „Heute“.'],
     ['Kochen:', 'Tippe erledigte Schritte an. Oben siehst du, wie weit du bist.'],
   ];

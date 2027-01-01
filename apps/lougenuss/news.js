@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-design';
+  const NEWS_ID = '2027-01-01-fluessig';
   const TITLE = 'Neu im Lougenuss-Cockpit';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Bezahlt fühlt sich gut an:', 'Beim Markieren als bezahlt schließt sich ein Ring zum Haken, ebenso beim Speichern und Abhaken.'],
     ['Ruhiger in Bewegung:', 'Beträge rollen, wenn sie sich ändern, Fenster schließen weich.'],
   ];

@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-bereit';
+  const NEWS_ID = '2027-01-01-fluessig';
   const TITLE = 'Neu: Bug-Out-Bag';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Seid ihr bereit?', 'Oben steht jetzt zuerst, wie vollständig der Vorrat ist und was noch fehlt.'],
     ['Bei Alarm:', 'Ein Balken zeigt, wie viel schon gepackt ist. Ist alles drin, steht dort „Ihr könnt los“.'],
   ];

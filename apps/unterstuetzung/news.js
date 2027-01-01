@@ -1,9 +1,10 @@
 /* Neuigkeiten-Fenster nach einem Update. Bei jeder spürbaren Änderung NEWS_ID und NEWS ersetzen. */
 (() => {
   'use strict';
-  const NEWS_ID = '2026-12-29-balken';
+  const NEWS_ID = '2027-01-01-fluessig';
   const TITLE = 'Neu in Unterstützung';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Rate bezahlt:', 'Ist die Rate für den Monat eingetragen, steht das jetzt oben mit Haken.'],
     ['Fortschritt:', 'Nach einer Rückzahlung wächst der Balken sichtbar weiter. Ist alles zurückgezahlt, steht dort „Geschafft“.'],
   ];

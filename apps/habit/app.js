@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'habit.v1';
-  const NEWS_ID = '2026-12-31-heute';
+  const NEWS_ID = '2027-01-01-fluessig';
   const NEWS_KEY = 'habit.news';
   const NEWS = [
+    ['Flüssiger:', 'Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.'],
     ['Heute neu:', 'Glaskugel und Stadt aus deinen letzten 28 Tagen, Wasserglas, Serien und Münzen.'],
     ['Schreib einfach:', 'Zum Beispiel „Lesen, 500 ml Wasser“, und es landet an der richtigen Stelle.'],
     ['Direkt ändern:', 'Ziele, Namen und neue Gewohnheiten gehen jetzt auch unten auf der Heute-Seite.'],

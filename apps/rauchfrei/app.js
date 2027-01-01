@@ -4,9 +4,10 @@
   'use strict';
 
   const KEY = 'rauchfrei.v1';
-  const NEWS_ID = '2026-12-29-design';
+  const NEWS_ID = '2027-01-01-fluessig';
   const NEWS_KEY = 'rauchfrei.news';
   const NEWS = [
+    'Flüssiger: Der Hintergrund läuft beim Scrollen und Tippen weiter, ohne zu stocken.',
     'Unter Fortschritt steht jetzt groß, wie viel du gespart hast.',
     'Bei der Erholung siehst du sofort, welcher Schritt als Nächstes kommt.',
     'Hast du den Suchtdruck ausgehalten, zeichnet sich ein Haken. Das Aussehen ist ruhiger, mit einer Leuchtfarbe.',

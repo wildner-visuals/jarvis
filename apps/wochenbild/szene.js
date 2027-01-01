@@ -38,7 +38,14 @@
   // Anzahl passend zur Fläche: Handy = n, großer Bildschirm höchstens dreimal so viel
   const viele = (n, f) => Array.from({ length: Math.round(n * Math.min(3, Math.max(.8, w * h / 330000))) }, (_, i) => f(i));
   const punkt = (x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
-  const schein = (x, y, r, i, a) => { const v = g.createRadialGradient(x, y, 0, x, y, r); v.addColorStop(0, farbe(i, a)); v.addColorStop(1, farbe(i, 0)); g.fillStyle = v; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  // Lichtflecken und Lichtbahnen einmal vorzeichnen und dann nur noch kopieren: spart jedes Bild viel Rechenzeit
+  const vorlagen = {};
+  const vorlage = (name, b, h, male) => vorlagen[name] || (vorlagen[name] = (() => { const v = document.createElement('canvas'); v.width = b; v.height = h; male(v.getContext('2d')); return v; })());
+  const deck = (a) => Math.max(0, Math.min(1, a * a0));
+  const schein = (x, y, r, i, a) => {
+    const k = i % F.length, bild = vorlage('s' + k, 128, 128, (p) => { const v = p.createRadialGradient(64, 64, 0, 64, 64, 64); v.addColorStop(0, 'rgb(' + F[k] + ')'); v.addColorStop(1, 'rgba(' + F[k] + ',0)'); p.fillStyle = v; p.fillRect(0, 0, 128, 128); });
+    g.globalAlpha = deck(a); g.drawImage(bild, x - r, y - r, r * 2, r * 2); g.globalAlpha = 1;
+  };
   const linie = (f, b = 1) => { g.strokeStyle = f; g.lineWidth = b; g.lineCap = g.lineJoin = 'round'; };
   const bei = (x, y, dreh, gr, f) => { g.save(); g.translate(x, y); g.rotate(dreh); g.scale(gr, gr); f(); g.restore(); };
 
@@ -100,9 +107,9 @@
         const schritt = Math.max(5, w / 110);
         for (let b = 0; b < 3; b++) for (let x = -schritt; x < w + schritt; x += schritt) {
           const y = h * (.2 + b * .17) + sin(x * .006 + t * .16 + b * 2) * 46 + sin(x * .015 - t * .11 + b) * 18;
-          const lang = 120 + 70 * sin(x * .011 + t * .23 + b), v = g.createLinearGradient(0, y - lang, 0, y + 14);
-          v.addColorStop(0, farbe(b, 0)); v.addColorStop(.85, farbe(b, .13 + .08 * sin(x * .03 + t * .5 + b))); v.addColorStop(1, farbe(b, 0));
-          g.fillStyle = v; g.fillRect(x, y - lang, schritt + .6, lang + 14);
+          const lang = 120 + 70 * sin(x * .011 + t * .23 + b), k = b % F.length;
+          const bahn = vorlage('p' + k, 4, 256, (p) => { const v = p.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, 'rgba(' + F[k] + ',0)'); v.addColorStop(.85, 'rgb(' + F[k] + ')'); v.addColorStop(1, 'rgba(' + F[k] + ',0)'); p.fillStyle = v; p.fillRect(0, 0, 4, 256); });
+          g.globalAlpha = deck(.13 + .08 * sin(x * .03 + t * .5 + b)); g.drawImage(bahn, x, y - lang, schritt + .6, lang + 14); g.globalAlpha = 1;
         }
         const n = Math.floor(t / 9), q = (t % 9) / 1.1;
         if (q < 1) { const x = w * mod(n * .37, .7) + q * 190, y = h * (.08 + mod(n * .23, .3)) + q * 80, v = g.createLinearGradient(x, y, x - 80, y - 34); v.addColorStop(0, 'rgba(255,255,255,' + .8 * (1 - q) + ')'); v.addColorStop(1, 'rgba(255,255,255,0)'); linie(v, 1.6); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 80, y - 34); g.stroke(); }
@@ -331,13 +338,14 @@
   const imTor = () => c.parentElement && /^(gruppe-tor|anmeldung)$/.test(c.parentElement.id);
   function bauen() {
     w = c.clientWidth; h = c.clientHeight; if (!w || !h) return false;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = /^(wolken|polarlicht|dampf|tinte|huegel|atem)$/.test(SZENE) ? 1 : Math.min(devicePixelRatio || 1, SZENE === 'kamera' ? 1.25 : 2);
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const css = getComputedStyle(document.body), wert = (f) => f.startsWith('--') ? css.getPropertyValue(f).trim() || '#888' : f;
     const grund = css.backgroundColor;
     dunkel = imTor() || hell(rgb(/, 0\)$|transparent/.test(grund) ? getComputedStyle(document.documentElement).backgroundColor : grund)) < .45;
     F = FARBEN.map((f) => rgb(wert(f))).map((q) => dunkel ? auf(q, .5) : q);
     a0 = KRAFT;
+    for (const k in vorlagen) delete vorlagen[k];
     document.documentElement.style.setProperty('--tor-akzent', 'rgb(' + auf(F[0], .62).join(',') + ')');
     // Sehr helle App-Farbe (theme-color) gäbe am dunklen Tor einen grauen Schleier
     const tor = document.querySelector('meta[name="theme-color"]');
