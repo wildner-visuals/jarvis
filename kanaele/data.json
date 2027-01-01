@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T03:08:12+01:00",
+  "stand": "2027-01-01T03:10:48+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1628,7 +1628,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 61
+          "aufrufe": 68
         },
         {
           "id": "yyTKy_leWSU",
@@ -1683,7 +1683,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1009,
+          "aufrufe": 1014,
           "id": "aOsdDee1jJY"
         },
         {
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 325
+          "aufrufe": 327
         },
         {
           "id": "vWucHvYfYKY",
@@ -3139,7 +3139,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 995
+          "aufrufe": 1001
         },
         {
           "id": "po9865o2GRw",
@@ -3163,7 +3163,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 586
+          "aufrufe": 587
         },
         {
           "id": "GnSRNmRnkPk",
@@ -6060,7 +6060,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 829
+          "aufrufe": 821
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6084,7 +6084,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1022
+          "aufrufe": 1041
         },
         {
           "id": "T0FpPN_mco4",
