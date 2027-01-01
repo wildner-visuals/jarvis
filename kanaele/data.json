@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T03:00:00+01:00",
+  "stand": "2027-01-01T03:08:12+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1271,7 +1271,7 @@
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 716,
+          "aufrufe": 701,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1303,7 +1303,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 679,
+          "aufrufe": 702,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1628,7 +1628,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 68
+          "aufrufe": 61
         },
         {
           "id": "yyTKy_leWSU",
@@ -1683,7 +1683,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1014,
+          "aufrufe": 1009,
           "id": "aOsdDee1jJY"
         },
         {
@@ -3107,7 +3107,7 @@
           "datum": "2026-12-31",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 863
+          "aufrufe": 865
         },
         {
           "id": "2wagk9rlJjA",
@@ -3131,7 +3131,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 322
+          "aufrufe": 325
         },
         {
           "id": "vWucHvYfYKY",
@@ -3163,7 +3163,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 582
+          "aufrufe": 586
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3251,7 +3251,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1373
+          "aufrufe": 1375
         },
         {
           "id": "XGgAoir2Vp0",
@@ -3259,7 +3259,7 @@
           "datum": "2026-12-28",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1533
+          "aufrufe": 1543
         },
         {
           "id": "HEaYqLxgnt8",
@@ -4301,7 +4301,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 117
+          "aufrufe": 118
         },
         {
           "id": "cBDM66q8TO0",
@@ -5032,7 +5032,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 38
+          "aufrufe": 40
         },
         {
           "id": "4ujzSQPgrlI",
@@ -5040,7 +5040,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 220
+          "aufrufe": 258
         },
         {
           "id": "kVTRyuvFvfU",
@@ -5048,7 +5048,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 25
+          "aufrufe": 28
         },
         {
           "id": "-0kJ85n84gw",
@@ -5064,7 +5064,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 200
+          "aufrufe": 201
         },
         {
           "id": "Dct61OXMkY0",
@@ -5088,7 +5088,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 393
+          "aufrufe": 403
         },
         {
           "id": "R-NmEvUbszI",
@@ -5810,7 +5810,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 211
+          "aufrufe": 255
         },
         {
           "id": "p06DDvNVPFo",
@@ -5818,7 +5818,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 674
+          "aufrufe": 677
         },
         {
           "id": "1HRKbQQMZpA",
@@ -6084,7 +6084,7 @@
           "datum": "2026-12-30",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1020
+          "aufrufe": 1022
         },
         {
           "id": "T0FpPN_mco4",
