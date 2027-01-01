@@ -1,3 +1,9 @@
+## 01.01.2027: Entscheidungs-Stapel (v157)
+- Neu: `stapel.js`, Unterseite „Stapel“, am Handy Zahl oben auf „Heute“ („x Entscheidungen, etwa y Minuten“), am großen Bildschirm Zeile in „Braucht dich“. Karten: Entscheidung (Ja/Nein), Zum Ansehen (Passt/Ändern), Selber machen (Erledigt/Streichen), immer Später; dazu offene Sitzungsfragen und „Zu sichten“. Warum: Julius' Engpass ist das Abarbeiten offener Punkte.
+- Nur Knöpfe, kein Wischen. Warum: beim Scrollen soll nie versehentlich geantwortet werden. „Zurück“ nimmt die letzte Antwort zurück (nicht bei Sitzungsfragen, dort wartet schon jemand).
+- Mac: `Jarvis-Cockpit/entscheidungen.py` (Liste pflegen, Antworten lesen), Aktion `entscheidung` in `jarvis_sync.py`, kein neues SQL. Antworten werden nur notiert, sie starten nichts. Inhalte nur in der privaten Datenbank, nie in diesem Repo.
+- Mit erfundenen Daten und nachgebauter Datenbank in headless Chrome geprüft (390 und 1440 px). Offen: Jarvis-Dienst auf dem Mac mini neu starten (sonst kommt jede Antwort als Karte zurück), iPhone.
+
 ## 31.12.2026: Wochenplan beim Kontingent (v156)
 - Zweite Kachel „Wochenplan“ im Kontingent-Feld und auf der Seite: eigene Tagesgrenzen Do bis Do, Stand, Rest, Aufteilung. Grenzen stehen in `app.js` (`TAGESGRENZEN`), Quelle ist die Gedächtnisnotiz. Warum: Julius will mitverfolgen, ob wir im Plan liegen.
 - Mit nachgebauten Werten in headless Chrome geprüft. Offen: Blick am iPhone und am Mac mit echten Werten.

@@ -88,6 +88,7 @@
     ['Großer Bildschirm:', 'Lass Jarvis einfach offen, am besten mit „Vollbild“. Jede Minute holt der Mac frische Daten, alle 2 Stunden auch die Zahlen. Kostet kein Kontingent, und der Bildschirm bleibt an.'],
     ['Braucht dich:', 'Fragen beantwortest du mit Ja oder Nein, Sitzungen öffnest du mit einem Tipp. „Später“ blendet etwas bis morgen aus.'],
     ['Aktualisieren (Pfeil oben):', '„Kostenlos“ holt alles ohne Claude, „Mit Claude“ kostet Kontingent, „Arbeitsablauf“ zeigt, was der Mac gerade rechnet. Herunterziehen lädt nur neu, was schon da ist.'],
+    ['Entscheidungen:', 'oben auf Heute. Eine Karte nach der anderen mit Vorschlag und Warum. Die Antwort wird am Mac nur notiert, gestartet wird nichts. „Zurück“ nimmt die letzte zurück.'],
     ['Zu sichten:', 'Fotos mit Ja oder Nein durchwischen. Erst „Urteil abschicken“ zählt, ohne Urteil ist nichts freigegeben. Liegt unter Mac.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
     ['Habit-Tracker:', 'auf Heute antippen, dann aufklappen: abhaken, zählen, Gewohnheiten anlegen und ändern.'],
@@ -97,8 +98,9 @@
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2026-12-31-habit';
+  const NEWS_ID = '2027-01-01-stapel';
   const NEWS = [
+    ['Entscheidungen:', 'Alles, was auf dich wartet, liegt als Kartenstapel oben auf Heute: Vorschlag lesen, Ja, Nein oder Später.'],
     ['Habit-Tracker auf Heute:', 'ein Fenster zum Ausklappen mit allem aus dem Habit-Tracker. Der Reiter 2027 ist dafür weg, deine Daten bleiben gleich.'],
     ['Auf- und zuklappen:', 'Am Handy stehen auf Heute nur noch die Namen mit Kurzwert. Antippen klappt auf, Jarvis merkt sich, was offen war.'],
     ['Upload-Kalender:', 'Auf Heute steht jetzt das Programm für YouTube, TikTok und Instagram, daneben die Kurven der letzten 7 Tage. Ausblenden unter „Seite anpassen“.'],
@@ -923,6 +925,7 @@
     window.scrollTo(0, haupt ? reiterStelle[name] || 0 : 0);
     if (name === 'einstellungen') window.JHub.einstellungen();
     if (name === 'sichten') window.JSichten.zeichne();
+    if (name === 'stapel') window.JStapel.zeichne();
     if (name === 'start' && gross.matches && vorher) window.JVorne.laden();   // hier liegen die Karten der eigenen Apps, sonst stünde ein Stand vom Öffnen da
     if (name === 'heute' && admin && vorher) minutenTaktHeute();
     einpassen(); wachPruefen();
@@ -1019,6 +1022,8 @@
   $('konten-knopf').addEventListener('click', () => { tab('einstellungen'); $('konten-karte').open = true; $('konten-karte').scrollIntoView(); });
   window.JHub.init({ api, konto, el, toast, blatt });
   window.JSichten.init({ api, el, toast, senden: auftragSenden, neu: () => { zeichneSichten(); zeichneJetzt(); } });
+  window.JStapel.init({ api, el, toast, senden: auftragSenden, admin: () => admin, wert: w, fragen: fragenOffen, frageAntworten: frageBeantworten, zeigen: tab, neu: () => zeichneJetzt(),
+    sichten: () => ({ n: window.JSichten.offen(), stapel: (w('sichten') || {}).stapel, name: (w('sichten') || {}).name || 'Fotos' }) });
 
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
   /* Aufträge an den Mac: Stand wird abgefragt, bis der Mac fertig meldet */
@@ -1812,7 +1817,8 @@
     const sitz = sitzungenListe().filter((s) => s.status === 'wartet').map((s) => ({ id: 'sitzung:' + s.id, titel: s.titel || 'Sitzung', sub: s.braucht || 'Claude wartet auf dich', sitzung: s }));
     const ents = (handy ? [] : (w('tagesbot') || {}).entscheidungen || []).filter((e) => e.was).map((e) => ({ id: 'entscheidung:' + e.was, titel: e.was, sub: e.vorschlag || 'Deine Entscheidung', ziel: 'tagesbot' }));
     const n = window.JSichten.offen(), sicht = n ? [{ id: 'sichten:' + (w('sichten') || {}).stapel, titel: n + ' Fotos zu sichten', sub: 'Foto erwacht, wischen: Ja oder Nein', ziel: 'sichten' }] : [];
-    return [...meld.filter((x) => x.rot), ...sicht, ...sitz, ...ents, ...meld.filter((x) => !x.rot)].filter((x) => !weg.includes(x.id));
+    const z = window.JStapel.zahlen(), stapel = z.n && !handy ? [{ id: z.id, titel: z.titel, sub: z.sub, ziel: 'stapel' }] : [];
+    return [...meld.filter((x) => x.rot), ...stapel, ...sicht, ...sitz, ...ents, ...meld.filter((x) => !x.rot)].filter((x) => !weg.includes(x.id));
   }
   function spaeter(x) {
     merken('jarvis.spaeter', { tag: P.datum(new Date()), ids: [...spaeterLesen(), x.id] });
@@ -2018,6 +2024,7 @@
   /* Alles, was auf „Heute“ steht, samt Szene */
   function zeichneJetzt() {
     const l = lage(), n = zeichneBraucht();
+    window.JStapel.zeichne();
     zeichneTag(); window.JRechner.zeichnen(w('rechner_mini'), w('rechner_macbook')); zeichneMac(l); zeichneKontingent(); zeichneIdeenKurz(); zeichneHandy(l); standZeigen();
     window.JSzene.setzen({ wach: l.wach, arbeitet: l.wach && !l.alt && l.laufend.length > 0, ruft: n > 0 });
     einpassen();

@@ -86,6 +86,7 @@
         <button type="button" class="pille" id="zeit-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Ich habe Zeit</button>
         <button type="button" class="pille" id="fokus-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span id="fokus-text">Fokus</span></button>
       </div>
+      <button type="button" class="stapel-kopf" id="stapel-kopf" data-ziel="stapel" hidden><span><b></b><small></small></span><i aria-hidden="true">›</i></button>
       <section class="hf" id="t-habit">
         <button type="button" class="hf-kopf" aria-expanded="false" aria-controls="hf-huelle"><span class="hf-ring" aria-hidden="true"></span><span class="hf-text"><b>Habit-Tracker</b><span class="hf-wert"></span></span><i class="hf-pfeil" aria-hidden="true"></i></button>
         <div class="hf-huelle" id="hf-huelle" hidden><div id="hf-held"></div></div>
@@ -205,6 +206,10 @@
           </section>
         </div>
       </div>
+    </section>
+
+    <section class="ansicht unter" data-ansicht="stapel" data-titel="Stapel" hidden>
+      <div id="stapel"></div>
     </section>
 
     <section class="ansicht unter" data-ansicht="sichten" data-titel="Zu sichten" hidden>
@@ -361,6 +366,7 @@
   <script src="apps/kochbuch/mengen.js"></script>
   <script src="heute-apps.js"></script>
   <script src="sichten.js"></script>
+  <script src="stapel.js"></script>
   <script src="rechner.js"></script>
   <script src="programm.js"></script>
   <script src="held.js"></script>

@@ -603,3 +603,21 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 .wp-kopf { display: flex; gap: 10px; font-variant-numeric: tabular-nums; }
 .wp-kopf b { margin-left: auto; }
 #wochenplan-inhalt h3 { margin: 22px 0 0; font-size: 15px; }
+
+/* ---------- Entscheidungs-Stapel (1. Januar 2027) ---------- */
+.stapel-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 62px; margin: 0 0 12px; padding: 12px 16px; border: 1px solid color-mix(in oklab, var(--lampe) 45%, transparent); border-radius: var(--r); background: var(--tief); color: var(--text); font: inherit; text-align: left; }
+.stapel-kopf[hidden] { display: none; }
+.stapel-kopf b { display: block; font-size: 18px; color: var(--lampe); font-variant-numeric: tabular-nums; } .stapel-kopf small { color: var(--leise); } .stapel-kopf i { font-style: normal; font-size: 24px; color: var(--lampe); }
+@media (min-width: 1100px) { .stapel-kopf { display: none; } }
+#stapel { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 0 auto; padding-bottom: 24px; }
+.stapel-stand { color: var(--leise); font-variant-numeric: tabular-nums; }
+.stapel-halter { position: relative; }
+.stapel-halter.mehr::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -6px; height: 20px; border-radius: 0 0 var(--r) var(--r); background: var(--flaeche); border: 1px solid var(--linie); border-top: 0; opacity: .6; z-index: 0; }
+.stapel-karte { position: relative; z-index: 1; margin: 0; overflow-wrap: anywhere; }
+.stapel-marken { display: flex; flex-wrap: wrap; gap: 8px; color: var(--leise); font-size: 14px; } .stapel-frist.eilt { color: var(--rost); font-weight: 700; } .stapel-frist::before { content: '· '; }
+.stapel-frage { margin: 10px 0; font-size: 21px; line-height: 1.35; font-weight: 700; }
+.stapel-rat { padding: 10px 12px; border-radius: var(--r-innen); background: var(--tief); } .stapel-rat b { font-size: 13px; color: var(--salbei); } .stapel-rat p { margin: 2px 0 0; }
+.stapel-warum { margin: 10px 0 0; } .stapel-karte .klein { margin: 8px 0 0; }
+.stapel-knoepfe { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; } .stapel-knoepfe.zwei { grid-template-columns: 1fr 2fr; }
+.stapel-knoepfe .knopf { min-height: 56px; margin: 0; padding: 8px 4px; white-space: nowrap; } .stapel-knoepfe .knopf:disabled { opacity: 1; } .stapel-knoepfe .nein { color: var(--rost); }
+.stapel-zurueck { align-self: center; min-height: 44px; }
