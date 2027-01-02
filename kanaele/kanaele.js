@@ -212,18 +212,22 @@
     }));
   }
   let wo = ['TikTok', 'Instagram'].includes(localStorage.getItem('kanaele.programm')) ? localStorage.getItem('kanaele.programm') : 'YouTube';
+  let woche = 0;   // 0 = ab heute, bis 4: gut ein Monat voraus
   function programm() {
-    const heute = new Date(), tage = Array.from({ length: 7 }, (_, i) => { const d = new Date(heute); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+    const heute = new Date(), tage = Array.from({ length: 7 }, (_, i) => { const d = new Date(heute); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + woche * 7 + i); return d; });
+    const lang = (d) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }), spanne = lang(tage[0]) + ' bis ' + lang(tage[6]), jetzt = (i) => !woche && !i;
+    const pfeil = (z, name, schritt) => el('button', { type: 'button', 'aria-label': name, disabled: woche + schritt < 0 || woche + schritt > 4, onclick: () => { woche += schritt; programm(); } }, z);
+    const blaettern = el('div', { class: 'blaettern' }, pfeil('‹', 'Woche zurück', -1), el('span', { 'aria-live': 'polite' }, spanne), pfeil('›', 'Woche weiter', 1));
     const yt = wo === 'YouTube', quelle = (k) => yt ? k : k[wo.toLowerCase()], wt = (d) => d.toLocaleDateString('de-DE', { weekday: 'long' });
     document.querySelectorAll('#programm-wo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.wo === wo));
-    const teile = [el('div', { class: 'kopf' }), ...tage.map((d, i) => el('div', { class: 'kopf' + (i ? '' : ' jetzt') }, i ? d.toLocaleDateString('de-DE', { weekday: 'short' }) + ' ' + d.getDate() : 'Heute'))];
+    const teile = [blaettern, el('div', { class: 'kopf' }), ...tage.map((d, i) => el('div', { class: 'kopf' + (jetzt(i) ? ' jetzt' : '') }, jetzt(i) ? 'Heute' : d.toLocaleDateString('de-DE', { weekday: 'short' }) + ' ' + d.getDate()))];
     let luecken = 0, erste = 0;
     const aktiv = D.kanaele.filter((k) => k.menge && !k.pausiert), da = aktiv.filter((k) => quelle(k) && quelle(k).plaene);
     da.forEach((k) => {
       teile.push(el('div', { class: 'n' }, bild(k, 'bildchen'), el('span', {}, k.kurz || k.name)));
       tage.forEach((d, i) => {
         const [o, p] = quelle(k).plaene[iso(d)] || [0, 0], menge = quelle(k).menge || k.menge, frei = Math.max(0, menge - o - p), text = `${k.name}, ${tag(d)}: ${o} online, ${p} geplant, ${frei} frei`; luecken += frei; if (i < 2) erste += frei;
-        teile.push(el('div', { class: 'tagfeld' + (i ? '' : ' jetzt') + (o + p + frei > 6 ? ' viele' : ''), f: k.farbe, role: 'img', title: text, 'aria-label': text },
+        teile.push(el('div', { class: 'tagfeld' + (jetzt(i) ? ' jetzt' : '') + (o + p + frei > 6 ? ' viele' : ''), f: k.farbe, role: 'img', title: text, 'aria-label': text },
           ...[['o', o], ['p', p], ['', frei]].flatMap(([c, n]) => Array.from({ length: n }, () => el('s', c ? { class: c } : {})))));
       });
     });
@@ -232,10 +236,10 @@
     const ohne = aktiv.filter((k) => !da.includes(k)).map((k) => k.name);
     if (!yt && ohne.length) teile.push(el('p', { class: 'einzeln leise' }, `Kein ${wo}-Konto verbunden: ` + ohne.join(', ') + '.'));
     // Pausierte Kanäle haben keine festen Plätze, einzelne Folgen stehen mit Titel darunter
-    if (yt) D.kanaele.filter((k) => k.pausiert || !k.menge).forEach((k) => k.naechste.filter((v) => new Date(v.wann) > heute && iso(new Date(v.wann)) <= iso(tage[6])).forEach((v) =>
+    if (yt) D.kanaele.filter((k) => k.pausiert || !k.menge).forEach((k) => k.naechste.filter((v) => new Date(v.wann) > heute && iso(new Date(v.wann)) >= iso(tage[0]) && iso(new Date(v.wann)) <= iso(tage[6])).forEach((v) =>
       teile.push(el('div', { class: 'einzeln' }, bild(k, 'bildchen'), el('div', {}, v.titel, el('small', {}, `${k.name}, einzelne Folge am ${wt(new Date(v.wann))} um ${uhr(v.wann)} Uhr`))))));
     $('programm').replaceChildren(...teile);
-    $('programm-satz').textContent = !da.length ? 'Noch keine Pläne gemessen.' : luecken ? `${luecken} freie Plätze in den nächsten 7 Tagen, davon ${erste} heute und morgen.` : 'Alle Plätze der nächsten 7 Tage sind belegt.';
+    $('programm-satz').textContent = !da.length ? 'Noch keine Pläne gemessen.' : woche ? (luecken ? `${luecken} freie Plätze vom ${spanne}.` : `Vom ${spanne} ist alles belegt.`) : luecken ? `${luecken} freie Plätze in den nächsten 7 Tagen, davon ${erste} heute und morgen.` : 'Alle Plätze der nächsten 7 Tage sind belegt.';
     const kommt = D.kanaele.flatMap((k) => ((quelle(k) || {}).naechste || []).map((v) => ({ k, v }))).filter((x) => new Date(x.v.wann) > heute).sort((a, b) => new Date(a.v.wann) - new Date(b.v.wann)).slice(0, 9);
     $('naechste').replaceChildren(...kommt.map(({ k, v }) => el('li', { f: k.farbe }, el('time', { datetime: v.wann }, uhr(v.wann), el('small', {}, iso(new Date(v.wann)) === iso(heute) ? 'heute' : tag(v.wann))), bild(k, 'bildchen'), el('div', {}, v.titel, el('small', {}, k.name)))));
   }

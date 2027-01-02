@@ -503,6 +503,8 @@ body[data-ansicht="heute"] .meldung { position: fixed; z-index: 11; left: 50%; b
 .ka-wahl button { flex: 1; min-width: 0; min-height: 40px; padding: 0 4px; border: 0; border-radius: 999px; background: none; color: var(--leise); font: 600 14px/1.2 var(--schrift); cursor: pointer; }
 .ka-wahl button[aria-pressed=true] { background: var(--flaeche2); color: var(--lampe); }
 .ka-satz { margin: 6px 2px; color: var(--leise); font-size: 14px; } .ka-satz.alt { color: var(--lampe); }
+.ka-blaettern { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
+.ka-blaettern button { min-width: 44px; min-height: 40px; border: 0; border-radius: 999px; background: var(--tief); color: var(--text); font-size: 20px; cursor: pointer; } .ka-blaettern button:disabled { opacity: .3; cursor: default; }
 .ka-gitter { display: grid; grid-template-columns: 84px repeat(7, minmax(0, 1fr)); align-items: stretch; }
 .ka-gitter > span { display: flex; align-items: center; justify-content: center; min-width: 0; border-top: 1px solid var(--linie); }
 .ka-gitter .ka-tag, .ka-gitter > span:first-child { border: 0; color: var(--leise); font-size: 12px; min-height: 22px; } .ka-gitter .ka-tag.jetzt { color: var(--text); font-weight: 700; }

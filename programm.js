@@ -4,7 +4,7 @@
   const PLATT = ['YouTube', 'TikTok', 'Instagram'], NS = 'http://www.w3.org/2000/svg';
   const merk = (k, erlaubt) => { const v = localStorage.getItem('jarvis.kalender.' + k); return erlaubt.includes(v) ? v : erlaubt[0]; };
   const setze = (k, v) => { try { localStorage.setItem('jarvis.kalender.' + k, v); } catch (e) { /* Speicher voll */ } };
-  let D = null, ansicht = merk('ansicht', ['programm', 'zahlen']), wo = merk('wo', PLATT), box = null, gezeichnet = '';
+  let D = null, ansicht = merk('ansicht', ['programm', 'zahlen']), wo = merk('wo', PLATT), box = null, gezeichnet = '', woche = 0;   // 0 = ab heute, bis 4: gut ein Monat voraus
   const el = (t, a, ...k) => { const e = document.createElement(t); for (const n in a) n === 'f' ? e.style.setProperty('--f', a[n]) : e.setAttribute(n, a[n]); e.append(...k.filter((x) => x !== null)); return e; };
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const zahl = (n) => Math.round(n || 0).toLocaleString('de-DE');
@@ -19,24 +19,27 @@
   }
 
   function programm() {
-    const tage = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+    const tage = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + woche * 7 + i); return d; });
+    const kurzTag = (d) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }), spanne = kurzTag(tage[0]) + ' bis ' + kurzTag(tage[6]), jetzt = (i) => !woche && !i;
+    const pfeil = (z, name, schritt) => { const b = el('button', { type: 'button', 'aria-label': name }, z); b.disabled = woche + schritt < 0 || woche + schritt > 4; b.addEventListener('click', () => { woche += schritt; zeichne(true); }); return b; };
     const quelle = (k) => wo === 'YouTube' ? k : k[wo.toLowerCase()];
     const aktiv = D.kanaele.filter((k) => k.menge && !k.pausiert), da = aktiv.filter((k) => quelle(k) && quelle(k).plaene);
     let frei7 = 0, frei2 = 0;
-    const gitter = el('div', { class: 'ka-gitter' }, el('span', {}), ...tage.map((d, i) => el('span', { class: 'ka-tag' + (i ? '' : ' jetzt') }, i ? d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2) : 'Heute')));
+    const gitter = el('div', { class: 'ka-gitter' }, el('span', {}), ...tage.map((d, i) => el('span', { class: 'ka-tag' + (jetzt(i) ? ' jetzt' : '') }, jetzt(i) ? 'Heute' : d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2) + (woche ? ' ' + d.getDate() : ''))));
     da.forEach((k) => {
       gitter.append(el('span', { class: 'ka-name' }, k.kurz || k.name));
       tage.forEach((d, i) => {
         const q = quelle(k), [o, p] = q.plaene[iso(d)] || [0, 0], frei = Math.max(0, (q.menge || k.menge) - o - p);
         frei7 += frei; if (i < 2) frei2 += frei;
         const text = `${k.name}, ${d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}: ${o} online, ${p} geplant, ${frei} frei`;
-        gitter.append(el('span', { class: 'ka-feld' + (i ? '' : ' jetzt') + (o + p + frei > 6 ? ' viele' : ''), f: k.farbe, role: 'img', title: text, 'aria-label': text },
+        gitter.append(el('span', { class: 'ka-feld' + (jetzt(i) ? ' jetzt' : '') + (o + p + frei > 6 ? ' viele' : ''), f: k.farbe, role: 'img', title: text, 'aria-label': text },
           ...[['o', o], ['p', p], ['', frei]].flatMap(([c, n]) => Array.from({ length: n }, () => el('s', c ? { class: c } : {})))));
       });
     });
     const ohne = aktiv.length - da.length;
     return [schalter('Plattform', PLATT.map((p) => [p, p]), wo, (w) => { wo = w; setze('wo', w); }),
-      el('p', { class: 'ka-satz' }, !da.length ? `Noch kein ${wo}-Konto verbunden.` : frei7 ? `${frei7} frei in 7 Tagen, ${frei2} davon heute und morgen.` : 'Alle Plätze der nächsten 7 Tage sind belegt.'),
+      el('p', { class: 'ka-satz' }, !da.length ? `Noch kein ${wo}-Konto verbunden.` : woche ? (frei7 ? `${frei7} frei in dieser Woche.` : 'In dieser Woche ist alles belegt.') : frei7 ? `${frei7} frei in 7 Tagen, ${frei2} davon heute und morgen.` : 'Alle Plätze der nächsten 7 Tage sind belegt.'),
+      da.length ? el('div', { class: 'ka-blaettern' }, pfeil('‹', 'Woche zurück', -1), el('span', { 'aria-live': 'polite' }, spanne), pfeil('›', 'Woche weiter', 1)) : null,
       da.length ? gitter : null,
       da.length ? el('p', { class: 'ka-legende' }, el('s', { class: 'o' }), 'online', el('s', { class: 'p' }), 'geplant', el('s', {}), 'frei') : null,
       da.length && ohne ? el('p', { class: 'ka-satz' }, `${ohne} ${ohne === 1 ? 'Kanal' : 'Kanäle'} ohne ${wo}-Konto.`) : null];

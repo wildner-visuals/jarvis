@@ -96,6 +96,7 @@ main>section:not(.wand),.paar{margin:clamp(14px,1.3vw,28px) calc(var(--rand) - v
 .paar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,1.3vw,28px)}
 .titelzeile{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.4rem}.titelzeile .bereich{margin:0}
 .programm{display:grid;grid-template-columns:minmax(172px,1.7fr) repeat(7,minmax(0,1fr));margin-top:1rem;font-size:.9rem}
+.programm .blaettern{grid-column:1/-1;border:0;justify-content:center;gap:.6rem;font-weight:700}.blaettern span{min-width:12em;text-align:center}.blaettern button{border:0;background:var(--tief);color:var(--text);border-radius:99px;min-width:44px;min-height:44px;font-size:1.3rem}.blaettern button:disabled{opacity:.3}
 .programm>*{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--linie)}.programm .kopf{border:0;color:var(--leise);min-height:2rem;justify-content:center}.programm .kopf.jetzt{color:var(--text);font-weight:700}
 .programm .n{font-weight:600;line-height:1.15;gap:.6rem;min-width:0;padding-right:.5rem}.programm .bildchen{width:32px;box-shadow:none;flex:none}
 .programm .tagfeld{--k:clamp(11px,.9vw,22px);--sp:4;display:grid;grid-template-columns:repeat(var(--sp),var(--k));gap:4px;place-content:center;padding:.5rem 0}.programm .viele{--k:clamp(8px,.66vw,16px);--sp:5}.programm .jetzt.tagfeld{background:var(--hoch)}

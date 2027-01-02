@@ -92,14 +92,15 @@
     ['Zu sichten:', 'Fotos mit Ja oder Nein durchwischen. Erst „Urteil abschicken“ zählt, ohne Urteil ist nichts freigegeben. Liegt unter Mac.'],
     ['Idee:', 'einsprechen oder tippen. Sie wird gesammelt, umgesetzt wird nichts von allein. Lange auf eine Idee drücken kopiert sie.'],
     ['Habit-Tracker:', 'auf Heute antippen, dann aufklappen: abhaken, zählen, Gewohnheiten anlegen und ändern.'],
-    ['Upload-Kalender:', 'auf Heute zwischen Programm und Zahlen wechseln, beim Programm auch die Plattform. „Kanal-Dashboard“ darunter zeigt alles.'],
+    ['Upload-Kalender:', 'auf Heute zwischen Programm und Zahlen wechseln, beim Programm auch die Plattform und mit den Pfeilen bis 5 Wochen voraus. „Kanal-Dashboard“ darunter zeigt alles.'],
     ['Meine Apps:', 'Karten unter Heute, am großen Bildschirm unter Apps.'],
     ['Seite anpassen:', 'unten auf Heute oder unter Mac: Farbe, Himmel, Fensterbild, Schrift, Knöpfe und Karten. Gilt nur für dieses Gerät.'],
     ['Kacheln verschieben:', 'unter Apps lange drücken und ziehen, auch in eine eigene Gruppe.'],
     ['Alles andere:', 'Termine, Zahlen, Projekte, Briefing, Festplatte und Einstellungen findest du oben unter Mac. Die Lupe durchsucht alles.']
   ];
-  const NEWS_ID = '2027-01-01-stapel';
+  const NEWS_ID = '2027-01-02-programm';
   const NEWS = [
+    ['Programm blättern:', 'Mit den Pfeilen siehst du bis zu 5 Wochen voraus, auf Heute und im Kanal-Dashboard.'],
     ['Entscheidungen:', 'Alles, was auf dich wartet, liegt als Kartenstapel oben auf Heute: Vorschlag lesen, Ja, Nein oder Später.'],
     ['Habit-Tracker auf Heute:', 'ein Fenster zum Ausklappen mit allem aus dem Habit-Tracker. Der Reiter 2027 ist dafür weg, deine Daten bleiben gleich.'],
     ['Auf- und zuklappen:', 'Am Handy stehen auf Heute nur noch die Namen mit Kurzwert. Antippen klappt auf, Jarvis merkt sich, was offen war.'],

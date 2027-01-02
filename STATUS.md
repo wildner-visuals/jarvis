@@ -1,3 +1,6 @@
+## 02.01.2027: Programm 5 Wochen voraus blättern (v161)
+- Pfeile im Kanal-Dashboard und in der Kachel „Upload-Kalender“. Warum: Julius will einen Monat voraus sehen. `kanal_zahlen.py` speichert dafür 36 statt 11 Tage (`VORAUS`). Am iPhone ungeprüft.
+
 ## 01.01.2027: Social lokal und Social remote als Kacheln (v160)
 Beide unter „Apps“, nur für Julius sichtbar, führen zu github.io/social/. Warum: Julius will sie bei den Apps haben. Am iPhone ungeprüft.
 
