@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-02T09:42:03+01:00",
+  "stand": "2027-01-02T10:11:54+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1319,7 +1319,7 @@
           "datum": "2027-01-01",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 1552,
+          "aufrufe": 1550,
           "id": "nMsB0dsoGxk"
         },
         {
@@ -1932,7 +1932,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 264
+          "aufrufe": 342
         },
         {
           "id": "AZAYY6UhknI",
@@ -2923,7 +2923,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 3
+          "aufrufe": 24
         },
         {
           "id": "LhOnqLJ39U8",
@@ -3064,7 +3064,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 148
+          "aufrufe": 147
         },
         {
           "id": "INWe9pD3Oos",
@@ -3555,7 +3555,7 @@
           "datum": "2027-01-01",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 428
+          "aufrufe": 461
         },
         {
           "id": "DSM8ee5Be00",
@@ -3635,7 +3635,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 1078
+          "aufrufe": 1079
         },
         {
           "id": "po9865o2GRw",
@@ -3643,7 +3643,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 919
+          "aufrufe": 943
         },
         {
           "id": "_5FB1CMKu5U",
@@ -5813,6 +5813,14 @@
       "stunden28": 1.3,
       "videos": [
         {
+          "id": "T74j2bEMzKg",
+          "titel": "“I Never Turn Back!” Said the Little Goat",
+          "datum": "2027-02-07",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "8mUw2AHpS5g",
           "titel": "“I’ll Sink!” Cried a Little Otter",
           "datum": "2027-02-07",
@@ -6578,7 +6586,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 301
+          "aufrufe": 307
         },
         {
           "id": "p06DDvNVPFo",
@@ -6908,7 +6916,7 @@
           "datum": "2027-01-02",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 264
+          "aufrufe": 500
         },
         {
           "id": "de1lunj4YwI",
@@ -6940,7 +6948,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 991
+          "aufrufe": 996
         },
         {
           "id": "QWFkkUmF8wM",
@@ -6956,7 +6964,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 447
+          "aufrufe": 439
         },
         {
           "id": "mmdrEL1OP80",
@@ -7015,7 +7023,7 @@
           "aufrufe": 1246
         }
       ],
-      "abos": 7,
+      "abos": 8,
       "stunden28": 16.9
     }
   ],
