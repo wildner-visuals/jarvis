@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T22:10:05+01:00",
+  "stand": "2027-01-02T01:10:36+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1319,7 +1319,7 @@
           "datum": "2027-01-01",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 841,
+          "aufrufe": 1190,
           "id": "nMsB0dsoGxk"
         },
         {
@@ -1328,7 +1328,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 1112
+          "aufrufe": 1132
         },
         {
           "id": "nKqetn0P9Ok",
@@ -1336,14 +1336,14 @@
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 1102
+          "aufrufe": 1106
         },
         {
           "titel": "Auto im Graben und ich zücke zuerst die Kamera in GTA 6",
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 828,
+          "aufrufe": 897,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1615,6 +1615,286 @@
       "id": "UC2PjpN10UNRIk8LEJ-JqUjQ",
       "videos": [
         {
+          "id": "4QyaNAoOYdA",
+          "titel": "Vor 1 Jahr: Russland greift Ukraines Stromnetz massiv an",
+          "datum": "2027-02-07",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "q7_UftdQMK0",
+          "titel": "Das Gold sucht einen Hals (Karikatur)",
+          "datum": "2027-02-07",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "gRiq366UQ_o",
+          "titel": "Vor 10 Jahren: Putin entschärft Gesetz gegen häusliche Gewalt",
+          "datum": "2027-02-07",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "AQ0iRzTHBvQ",
+          "titel": "Vor 100 Jahren: In Lissabon bricht ein Aufstand aus",
+          "datum": "2027-02-07",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "O3KhxCMVeBw",
+          "titel": "Vor 10 Jahren: Pence rettet DeVos mit seiner Stimme",
+          "datum": "2027-02-07",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "8rddTAirTg0",
+          "titel": "Vor 10 Jahren: Die Queen ist 65 Jahre im Amt",
+          "datum": "2027-02-06",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "rAfPIndFk9A",
+          "titel": "Sind wir bald da? (Karikatur)",
+          "datum": "2027-02-06",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "dUaEGEc3fNY",
+          "titel": "Vor 10 Jahren: Israel legalisiert Siedlerhäuser per Gesetz",
+          "datum": "2027-02-06",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ApXqqNoNReI",
+          "titel": "Vor 100 Jahren: In Nicaragua brennt Chinandega",
+          "datum": "2027-02-06",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "mi3zLXECvks",
+          "titel": "Vor 1 Jahr: Iran und USA verhandeln in Oman",
+          "datum": "2027-02-06",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "RyLsa40B5Wo",
+          "titel": "Vor 1 Jahr: Russland und Ukraine tauschen 314 Gefangene",
+          "datum": "2027-02-05",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "5Q1epciV51g",
+          "titel": "Die Konfettikanone knallt zu früh (Karikatur)",
+          "datum": "2027-02-05",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "mVflV7sV-yE",
+          "titel": "Vor 100 Jahren: Buster Keatons General kommt nach New York",
+          "datum": "2027-02-05",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "rWgGIyviX0U",
+          "titel": "Vor 10 Jahren: Le Pen startet in Lyon ihren Wahlkampf",
+          "datum": "2027-02-05",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "-zxR8x9L2zg",
+          "titel": "Vor 1 Jahr: Der letzte Atomvertrag von USA und Russland endet",
+          "datum": "2027-02-05",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "mw03tjJbTmE",
+          "titel": "Vor 1 Jahr: Washington Post streicht ein Drittel der Stellen",
+          "datum": "2027-02-04",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "3AKxqlCXiSM",
+          "titel": "400 Milliarden und immer noch Hunger (Karikatur)",
+          "datum": "2027-02-04",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "3UZmUkrm9Ew",
+          "titel": "Vor 100 Jahren: Malcolm Campbell rast zum Tempo-Weltrekord",
+          "datum": "2027-02-04",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "hxHFdqbZeSU",
+          "titel": "Vor 10 Jahren: Rumäniens Regierung weicht Massenprotesten",
+          "datum": "2027-02-04",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "uis_fBHKU7U",
+          "titel": "Vor 1 Jahr: Xi spricht an einem Tag mit Putin und Trump",
+          "datum": "2027-02-04",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "KRgwSg4HmM0",
+          "titel": "Heute vor 10 Jahren: US-Richter stoppt Trumps Einreiseverbot",
+          "datum": "2027-02-03",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "XaohDB99Yf8",
+          "titel": "Ein Einkaufswagen im Billionen-Club (Karikatur)",
+          "datum": "2027-02-03",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "aU1c4zI1yC0",
+          "titel": "Heute vor 1 Jahr: Gaddafi-Sohn Saif al-Islam erschossen",
+          "datum": "2027-02-03",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "Fww8n0p1r8Q",
+          "titel": "Heute vor 10 Jahren: Machetenangriff am Louvre in Paris",
+          "datum": "2027-02-03",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "tM_f1lTavBk",
+          "titel": "Heute vor 100 Jahren: Porto erhebt sich gegen die Diktatur",
+          "datum": "2027-02-03",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "-vVr2u7s5gw",
+          "titel": "Heute vor 1 Jahr: Trump verkündet Zoll-Deal mit Indien",
+          "datum": "2027-02-02",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "R2Lt2mqAR6I",
+          "titel": "Der Schatten verlängert den Winter (Karikatur)",
+          "datum": "2027-02-02",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ww2aYuuSu7w",
+          "titel": "Heute vor 10 Jahren: Merkel mahnt Erdogan in Ankara",
+          "datum": "2027-02-02",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "s11GHp58mzI",
+          "titel": "Heute vor 100 Jahren: Österreich streikt nach Schattendorf",
+          "datum": "2027-02-02",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "BWxzIUZVa9Q",
+          "titel": "Heute vor 1 Jahr: Grenzübergang Rafah öffnet wieder",
+          "datum": "2027-02-02",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "4KMz3w68V6s",
+          "titel": "Heute vor 1 Jahr: Dänemark schlägt Deutschland im EM-Finale",
+          "datum": "2027-02-01",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "v_iIqplKkQI",
+          "titel": "K-Pop klopft beim Grammy an (Karikatur)",
+          "datum": "2027-02-01",
+          "zeit": "17:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "i7cRUMgxOy0",
+          "titel": "Heute vor 1 Jahr: Costa Rica wählt Laura Fernández",
+          "datum": "2027-02-01",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "ZInP0JlGSkM",
+          "titel": "Heute vor 10 Jahren: Unterhaus stimmt für den Brexit-Start",
+          "datum": "2027-02-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "uZCH4zX6Xqo",
+          "titel": "Heute vor 100 Jahren: Militärkontrolle in Deutschland endet",
+          "datum": "2027-02-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "PCNtUaAJyck",
           "titel": "1843: Welche Oper wurde im Sturm geboren?",
           "datum": "2027-01-02",
@@ -1660,7 +1940,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 794
+          "aufrufe": 1004
         },
         {
           "id": "KjFcs0eATQE",
@@ -1676,7 +1956,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 1002
+          "aufrufe": 1005
         },
         {
           "id": "ajGzppnvoEg",
@@ -1684,7 +1964,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 968
+          "aufrufe": 970
         },
         {
           "id": "lGeSrosOe78",
@@ -1692,7 +1972,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 861
+          "aufrufe": 867
         },
         {
           "id": "AC9YCHSUM9w",
@@ -1700,7 +1980,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 10
+          "aufrufe": 12
         },
         {
           "id": "TloAFZk4gNw",
@@ -1763,7 +2043,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1027,
+          "aufrufe": 1028,
           "id": "aOsdDee1jJY"
         },
         {
@@ -1808,7 +2088,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 259
+          "aufrufe": 260
         },
         {
           "id": "wF-JE9_3lg8",
@@ -1935,7 +2215,7 @@
           "datum": "2026-12-26",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 90,
+          "aufrufe": 91,
           "id": "tgCL9eBS6uk"
         },
         {
@@ -2242,7 +2522,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1
+          "aufrufe": 35
         },
         {
           "id": "dtHomyZRwwo",
@@ -2258,7 +2538,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 34
+          "aufrufe": 37
         },
         {
           "id": "Wrc6GkqBVQA",
@@ -2266,7 +2546,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 60
+          "aufrufe": 66
         },
         {
           "id": "ylioxxpx8p4",
@@ -2282,7 +2562,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 45
+          "aufrufe": 47
         },
         {
           "id": "yjvJ19y8foM",
@@ -2290,7 +2570,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 15
+          "aufrufe": 17
         },
         {
           "id": "LD5SLnt5Gx4",
@@ -2298,7 +2578,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 10
+          "aufrufe": 11
         },
         {
           "id": "_Y3RbDLeSLs",
@@ -2322,7 +2602,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 44
+          "aufrufe": 45
         },
         {
           "id": "ycVuxoFeOF8",
@@ -2346,7 +2626,7 @@
           "datum": "2026-12-29",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 54
+          "aufrufe": 55
         },
         {
           "id": "5_PxkjXuE1o",
@@ -2566,6 +2846,54 @@
       "id": "UC6Jp4XnNsSL8Rq9AHiFW0iw",
       "videos": [
         {
+          "id": "Fh5FGInW2PU",
+          "titel": "Arnold Schwarzenegger bot Trump vor 10 Jahren den Jobtausch an",
+          "datum": "2027-02-02",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "_LeHqTLIK4E",
+          "titel": "Michael Jackson: Vor 1 Jahr kam der große Film-Trailer",
+          "datum": "2027-02-02",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "dwsBVPbEMus",
+          "titel": "Kendrick Lamar holte vor 1 Jahr den Rap-Rekord",
+          "datum": "2027-02-01",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "3mvor5z903Y",
+          "titel": "Vor 100 Jahren: Galway Kinnell wird geboren",
+          "datum": "2027-02-01",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "eIvfmlKJwPM",
+          "titel": "Beyoncé verkündete vor 10 Jahren Zwillinge",
+          "datum": "2027-02-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "URb-tMvxVmg",
+          "titel": "Bad Bunny schrieb vor 1 Jahr Grammy-Geschichte",
+          "datum": "2027-02-01",
+          "zeit": "08:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "uxcHPg2prBg",
           "titel": "Erroll Garner, Schöpfer von „Misty“, starb vor 50 Jahren",
           "datum": "2027-01-02",
@@ -2603,7 +2931,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 263
+          "aufrufe": 321
         },
         {
           "id": "KjVi3mgYJ3k",
@@ -2611,7 +2939,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 100
+          "aufrufe": 118
         },
         {
           "id": "ohbJ-SeOCe4",
@@ -2619,7 +2947,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 166
+          "aufrufe": 167
         },
         {
           "id": "GFpI8HnILf4",
@@ -2627,7 +2955,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 138
+          "aufrufe": 142
         },
         {
           "id": "lwhZzUYGXjg",
@@ -2659,7 +2987,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 277
+          "aufrufe": 303
         },
         {
           "id": "kGh4kmKushs",
@@ -2675,7 +3003,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 444
+          "aufrufe": 445
         },
         {
           "id": "EcYdWrZQafU",
@@ -2683,14 +3011,14 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 373
+          "aufrufe": 381
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 299,
+          "aufrufe": 301,
           "id": "Y8Qaar3BP6c"
         },
         {
@@ -2720,7 +3048,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 336
+          "aufrufe": 339
         },
         {
           "id": "hKGXmzuTc0I",
@@ -2736,7 +3064,7 @@
           "datum": "2026-12-28",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 132
+          "aufrufe": 147
         },
         {
           "id": "INWe9pD3Oos",
@@ -2775,7 +3103,7 @@
           "datum": "2026-12-27",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 229,
+          "aufrufe": 230,
           "id": "YUzZhY3lwo4"
         },
         {
@@ -2832,7 +3160,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 110
+          "aufrufe": 113
         },
         {
           "id": "Zq6MX0s7o48",
@@ -2840,7 +3168,7 @@
           "datum": "2026-12-24",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 99
+          "aufrufe": 107
         },
         {
           "id": "7zO_GRyp3nY",
@@ -2856,7 +3184,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 112
+          "aufrufe": 113
         },
         {
           "id": "okUGjZAWM5I",
@@ -3062,6 +3390,14 @@
           "aufrufe": 0
         },
         {
+          "id": "KrpfJu61U6I",
+          "titel": "YourRAGE: he left his bag on the shuttle bus",
+          "datum": "2027-01-03",
+          "zeit": "18:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "Yke3pKSRnyw",
           "titel": "Papaplatte verliert beim Schiffe versenken die Ruhe",
           "datum": "2027-01-03",
@@ -3090,6 +3426,22 @@
           "titel": "Rocket League: Papaplatte zwischen Jubel und Nein",
           "datum": "2027-01-02",
           "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "OCPllk89L7o",
+          "titel": "Has he really never made 60K in a month?",
+          "datum": "2027-01-02",
+          "zeit": "18:10",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "UQgWupAU4Z4",
+          "titel": "YourRAGE's new Christmas ornament has a face on it",
+          "datum": "2027-01-02",
+          "zeit": "18:08",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -3155,7 +3507,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 444
+          "aufrufe": 762
         },
         {
           "id": "8IFBGtFw_Zw",
@@ -3163,7 +3515,7 @@
           "datum": "2027-01-01",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 363
+          "aufrufe": 639
         },
         {
           "id": "PUSJljnz0jo",
@@ -3171,7 +3523,7 @@
           "datum": "2027-01-01",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 1147
+          "aufrufe": 1175
         },
         {
           "id": "avk0gl0q2Eg",
@@ -3179,7 +3531,7 @@
           "datum": "2027-01-01",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 917
+          "aufrufe": 1000
         },
         {
           "id": "O9WB0hzqZ9M",
@@ -3187,7 +3539,7 @@
           "datum": "2027-01-01",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 858
+          "aufrufe": 871
         },
         {
           "id": "m8F9pLMRup0",
@@ -3195,7 +3547,7 @@
           "datum": "2027-01-01",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 365
+          "aufrufe": 804
         },
         {
           "id": "sxs5TPWOSb0",
@@ -3203,7 +3555,7 @@
           "datum": "2027-01-01",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 224
+          "aufrufe": 299
         },
         {
           "id": "DSM8ee5Be00",
@@ -3211,7 +3563,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 77
+          "aufrufe": 101
         },
         {
           "id": "AUNz_qV_GlU",
@@ -3219,7 +3571,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 622
+          "aufrufe": 665
         },
         {
           "id": "XXycvj182Dc",
@@ -3227,7 +3579,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1098
+          "aufrufe": 1149
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3235,7 +3587,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 783
+          "aufrufe": 814
         },
         {
           "id": "k1dITqzXNdA",
@@ -3259,7 +3611,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 926
+          "aufrufe": 933
         },
         {
           "id": "9CQLRFojuY8",
@@ -3267,7 +3619,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 976
+          "aufrufe": 978
         },
         {
           "id": "Rx7McS3txKg",
@@ -3275,7 +3627,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 815
+          "aufrufe": 816
         },
         {
           "id": "vWucHvYfYKY",
@@ -3283,7 +3635,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 1062
+          "aufrufe": 1065
         },
         {
           "id": "po9865o2GRw",
@@ -3291,7 +3643,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 760
+          "aufrufe": 804
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3299,7 +3651,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1067
+          "aufrufe": 1081
         },
         {
           "id": "7ZPhS2ZHP_I",
@@ -3307,7 +3659,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 736
+          "aufrufe": 762
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3315,7 +3667,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 516
+          "aufrufe": 518
         },
         {
           "id": "UX8OlD-Y8Iw",
@@ -3339,7 +3691,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 983
+          "aufrufe": 984
         },
         {
           "id": "qsuVy_reGMM",
@@ -3355,7 +3707,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 830
+          "aufrufe": 833
         },
         {
           "id": "PRNFvEcZmSs",
@@ -3395,7 +3747,7 @@
           "datum": "2026-12-29",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1392
+          "aufrufe": 1406
         },
         {
           "id": "XGgAoir2Vp0",
@@ -4381,7 +4733,7 @@
           "datum": "2027-01-01",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 2
+          "aufrufe": 9
         },
         {
           "id": "U_8ptWPdAjw",
@@ -4389,7 +4741,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 105
+          "aufrufe": 118
         },
         {
           "id": "biu206jAXsE",
@@ -4397,7 +4749,7 @@
           "datum": "2027-01-01",
           "zeit": "18:15",
           "status": "oeffentlich",
-          "aufrufe": 7
+          "aufrufe": 34
         },
         {
           "id": "VKWtqf3lXIQ",
@@ -4429,7 +4781,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 96
+          "aufrufe": 97
         },
         {
           "id": "jBshOp9ZpaU",
@@ -4461,7 +4813,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 91
+          "aufrufe": 93
         },
         {
           "id": "LgTap0Kf83A",
@@ -4469,7 +4821,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 104
+          "aufrufe": 106
         },
         {
           "id": "xTeYGyaKXeE",
@@ -4573,7 +4925,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 127
+          "aufrufe": 128
         },
         {
           "id": "4h7E8UMVF1k",
@@ -4714,7 +5066,7 @@
           "datum": "2026-12-24",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 242
+          "aufrufe": 243
         },
         {
           "id": "8n1CdpmWVWA",
@@ -5160,7 +5512,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 112
+          "aufrufe": 126
         },
         {
           "id": "IVchknF22R4",
@@ -5168,7 +5520,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 750
+          "aufrufe": 765
         },
         {
           "id": "nwaX-EhO0PY",
@@ -5176,7 +5528,7 @@
           "datum": "2027-01-01",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 74
+          "aufrufe": 75
         },
         {
           "id": "t75fdRzBrVk",
@@ -5184,7 +5536,7 @@
           "datum": "2027-01-01",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 417
+          "aufrufe": 418
         },
         {
           "id": "8R9UGsxIShk",
@@ -5208,7 +5560,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 35
+          "aufrufe": 36
         },
         {
           "id": "-0kJ85n84gw",
@@ -5232,7 +5584,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1155
+          "aufrufe": 1157
         },
         {
           "id": "T8w0TaAbHQw",
@@ -5280,7 +5632,7 @@
           "datum": "2026-12-29",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 736
+          "aufrufe": 735
         },
         {
           "id": "laktdIOMMy8",
@@ -5408,7 +5760,7 @@
           "datum": "2026-12-25",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 4
+          "aufrufe": 7
         },
         {
           "id": "bSbvxHWYKvI",
@@ -5444,6 +5796,22 @@
       "abos": 2,
       "stunden28": 1.3,
       "videos": [
+        {
+          "id": "boivMtzIJYU",
+          "titel": "\"Nobody listens to me!\" said the sparrow.",
+          "datum": "2027-02-04",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "4KysiH2Qcy4",
+          "titel": "A cricket sang in his quiet time",
+          "datum": "2027-02-04",
+          "zeit": "16:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
         {
           "id": "tZBgJdCIxBY",
           "titel": "A Caterpillar Ate His Tea Leaf",
@@ -5818,14 +6186,14 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 13
+          "aufrufe": 24
         },
         {
           "titel": "Mind pulled everywhere? Watch one thing 🪡",
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 21,
+          "aufrufe": 26,
           "id": "57G-_4BLOWw"
         },
         {
@@ -5850,7 +6218,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 116
+          "aufrufe": 120
         },
         {
           "titel": "Waiting to feel ready? Start walking 👣",
@@ -5929,7 +6297,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 207,
+          "aufrufe": 206,
           "id": "ull8xm4yWaU"
         },
         {
@@ -6037,6 +6405,54 @@
       "id": "UC-dNUMI3uYRITGyHrE-eTYQ",
       "videos": [
         {
+          "id": "zUKmYrXZ9hg",
+          "titel": "E.T.: Warum es Reese's Pieces statt M&Ms wurden",
+          "datum": "2027-02-01",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "_EZPjw-SuDo",
+          "titel": "Jurassic Park: Im T-Rex steckt ein Elefantenbaby",
+          "datum": "2027-02-01",
+          "zeit": "17:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "gna11QodH6E",
+          "titel": "Der Weiße Hai: Warum man ihn so selten sieht",
+          "datum": "2027-02-01",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "D08So3UPH6o",
+          "titel": "Kinojahr 2026: Über 10,5 Milliarden Dollar, Disney vorn",
+          "datum": "2027-01-02",
+          "zeit": "19:30",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "H-sQPGmQY6g",
+          "titel": "Ahsoka Staffel 2: Neuer Trailer, Start am 20. Januar",
+          "datum": "2027-01-02",
+          "zeit": "17:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "FOtpJ07rOXQ",
+          "titel": "Harry Potter Serie: 6 Folgen kommen noch, Finale am 7. Februar",
+          "datum": "2027-01-02",
+          "zeit": "13:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "G-Tm9pGEb-E",
           "titel": "Alien Romulus 2: Kommt Rain zurück?",
           "datum": "2027-01-01",
@@ -6050,7 +6466,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 284
+          "aufrufe": 293
         },
         {
           "id": "-YR5Qsj5Twk",
@@ -6058,7 +6474,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 182
+          "aufrufe": 191
         },
         {
           "id": "cz7eFwqtUvs",
@@ -6066,7 +6482,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 294
+          "aufrufe": 301
         },
         {
           "id": "p06DDvNVPFo",
@@ -6074,7 +6490,7 @@
           "datum": "2026-12-31",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 701
+          "aufrufe": 710
         },
         {
           "id": "1HRKbQQMZpA",
@@ -6082,7 +6498,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 176
+          "aufrufe": 179
         },
         {
           "id": "XZWHImN-JtQ",
@@ -6114,7 +6530,7 @@
           "datum": "2026-12-29",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 436
+          "aufrufe": 434
         },
         {
           "id": "n93ZqK7Up4k",
@@ -6122,7 +6538,7 @@
           "datum": "2026-12-29",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1192
+          "aufrufe": 1191
         },
         {
           "id": "Zps2I1kdTEc",
@@ -6380,7 +6796,7 @@
           "datum": "2027-01-01",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 43
+          "aufrufe": 71
         },
         {
           "id": "nI_rkolczVs",
@@ -6396,7 +6812,7 @@
           "datum": "2027-01-01",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1015
+          "aufrufe": 1019
         },
         {
           "id": "n9X_-J230WU",
@@ -6420,7 +6836,7 @@
           "datum": "2026-12-31",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 376
+          "aufrufe": 412
         },
         {
           "id": "mmdrEL1OP80",
@@ -6444,7 +6860,7 @@
           "datum": "2026-12-30",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1188
+          "aufrufe": 1189
         },
         {
           "id": "uDIh2xtiZcw",
@@ -6476,7 +6892,7 @@
           "datum": "2026-12-29",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1245
+          "aufrufe": 1246
         }
       ],
       "abos": 7,
