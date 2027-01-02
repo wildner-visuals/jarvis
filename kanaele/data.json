@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-02T14:52:26+01:00",
+  "stand": "2027-01-02T17:00:30+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1295,8 +1295,8 @@
           "titel": "Abend über den Feldern: der Schwarm zieht",
           "datum": "2027-01-02",
           "zeit": "16:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 28
         },
         {
           "id": "TwuA33rEgeI",
@@ -1304,7 +1304,7 @@
           "datum": "2027-01-02",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 40
+          "aufrufe": 41
         },
         {
           "id": "B-3HE8am0O8",
@@ -1312,14 +1312,14 @@
           "datum": "2027-01-02",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 312
+          "aufrufe": 351
         },
         {
           "titel": "Im Tonstudio Sie singt, die Monitore leuchten",
           "datum": "2027-01-01",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 2029,
+          "aufrufe": 2191,
           "id": "nMsB0dsoGxk"
         },
         {
@@ -1343,7 +1343,7 @@
           "datum": "2026-12-31",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 1206,
+          "aufrufe": 1227,
           "id": "rApYYGUPAiw"
         },
         {
@@ -1352,7 +1352,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 112
+          "aufrufe": 113
         },
         {
           "id": "9cE7LwYyzA0",
@@ -1375,7 +1375,7 @@
           "datum": "2026-12-30",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 747,
+          "aufrufe": 748,
           "id": "K7-bjKlmkJU"
         },
         {
@@ -1915,8 +1915,8 @@
           "titel": "1492: Ein Sultan übergibt Granada",
           "datum": "2027-01-02",
           "zeit": "16:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 233
         },
         {
           "id": "rkvg0reVrtw",
@@ -1924,7 +1924,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 503
+          "aufrufe": 825
         },
         {
           "id": "nH4w-dRw-8w",
@@ -1932,7 +1932,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 784
+          "aufrufe": 795
         },
         {
           "id": "AZAYY6UhknI",
@@ -1948,7 +1948,7 @@
           "datum": "2027-01-01",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 97
+          "aufrufe": 95
         },
         {
           "id": "eGXlnABHHlE",
@@ -1956,7 +1956,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 1009
+          "aufrufe": 1012
         },
         {
           "id": "ajGzppnvoEg",
@@ -1964,7 +1964,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 971
+          "aufrufe": 968
         },
         {
           "id": "lGeSrosOe78",
@@ -1988,7 +1988,7 @@
           "datum": "2026-12-31",
           "zeit": "17:30",
           "status": "oeffentlich",
-          "aufrufe": 71
+          "aufrufe": 73
         },
         {
           "id": "yyTKy_leWSU",
@@ -2019,7 +2019,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1221,
+          "aufrufe": 1226,
           "id": "cBm_Stf2bFo"
         },
         {
@@ -2577,8 +2577,8 @@
           "titel": "Warum zitterst du, wenn dir kalt ist?",
           "datum": "2027-01-02",
           "zeit": "16:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 16
         },
         {
           "id": "H1jUG_W2gKI",
@@ -2594,7 +2594,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 15
+          "aufrufe": 16
         },
         {
           "id": "W4vxHWKS66U",
@@ -2986,8 +2986,8 @@
           "titel": "Paz Vega wurde vor 51 Jahren in Sevilla geboren",
           "datum": "2027-01-02",
           "zeit": "16:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 182
         },
         {
           "id": "nN3Oea_m6Vw",
@@ -3003,7 +3003,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 159
+          "aufrufe": 227
         },
         {
           "id": "LhOnqLJ39U8",
@@ -3011,7 +3011,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 333
+          "aufrufe": 342
         },
         {
           "id": "KjVi3mgYJ3k",
@@ -3035,7 +3035,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 146
+          "aufrufe": 147
         },
         {
           "id": "lwhZzUYGXjg",
@@ -3091,7 +3091,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 385
+          "aufrufe": 388
         },
         {
           "titel": "Kommt Wetten, dass..? noch einmal?",
@@ -3224,7 +3224,7 @@
           "datum": "2026-12-25",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 118
+          "aufrufe": 120
         },
         {
           "id": "_T0_gg6q8gU",
@@ -3562,8 +3562,8 @@
           "titel": "Papaplatte in der Lava: Reicht die Zeit?",
           "datum": "2027-01-02",
           "zeit": "16:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 2
         },
         {
           "id": "JqYN7oc8M0s",
@@ -3571,7 +3571,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 274
+          "aufrufe": 469
         },
         {
           "id": "svXBdtd0uKE",
@@ -3579,7 +3579,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 92
+          "aufrufe": 146
         },
         {
           "id": "ZQDHSGDfVR4",
@@ -3587,7 +3587,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1011
+          "aufrufe": 1032
         },
         {
           "id": "8IFBGtFw_Zw",
@@ -3595,7 +3595,7 @@
           "datum": "2027-01-01",
           "zeit": "18:10",
           "status": "oeffentlich",
-          "aufrufe": 796
+          "aufrufe": 812
         },
         {
           "id": "PUSJljnz0jo",
@@ -3603,7 +3603,7 @@
           "datum": "2027-01-01",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 1259
+          "aufrufe": 1260
         },
         {
           "id": "avk0gl0q2Eg",
@@ -3611,7 +3611,7 @@
           "datum": "2027-01-01",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 1038
+          "aufrufe": 1039
         },
         {
           "id": "O9WB0hzqZ9M",
@@ -3619,7 +3619,7 @@
           "datum": "2027-01-01",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 1122
+          "aufrufe": 1142
         },
         {
           "id": "m8F9pLMRup0",
@@ -3635,7 +3635,7 @@
           "datum": "2027-01-01",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 472
+          "aufrufe": 513
         },
         {
           "id": "DSM8ee5Be00",
@@ -3643,7 +3643,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 634
+          "aufrufe": 735
         },
         {
           "id": "AUNz_qV_GlU",
@@ -3651,7 +3651,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 731
+          "aufrufe": 759
         },
         {
           "id": "XXycvj182Dc",
@@ -3659,7 +3659,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1213
+          "aufrufe": 1237
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3667,7 +3667,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 946
+          "aufrufe": 953
         },
         {
           "id": "k1dITqzXNdA",
@@ -3691,7 +3691,7 @@
           "datum": "2026-12-31",
           "zeit": "18:06",
           "status": "oeffentlich",
-          "aufrufe": 1026
+          "aufrufe": 1025
         },
         {
           "id": "9CQLRFojuY8",
@@ -3699,7 +3699,7 @@
           "datum": "2026-12-31",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 1027
+          "aufrufe": 1029
         },
         {
           "id": "Rx7McS3txKg",
@@ -3707,7 +3707,7 @@
           "datum": "2026-12-31",
           "zeit": "18:02",
           "status": "oeffentlich",
-          "aufrufe": 1002
+          "aufrufe": 999
         },
         {
           "id": "vWucHvYfYKY",
@@ -3715,7 +3715,7 @@
           "datum": "2026-12-31",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 1085
+          "aufrufe": 1092
         },
         {
           "id": "po9865o2GRw",
@@ -3723,7 +3723,7 @@
           "datum": "2026-12-31",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 988
+          "aufrufe": 1015
         },
         {
           "id": "_5FB1CMKu5U",
@@ -3739,7 +3739,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 827
+          "aufrufe": 829
         },
         {
           "id": "GnSRNmRnkPk",
@@ -3771,7 +3771,7 @@
           "datum": "2026-12-30",
           "zeit": "18:00",
           "status": "oeffentlich",
-          "aufrufe": 988
+          "aufrufe": 987
         },
         {
           "id": "qsuVy_reGMM",
@@ -3787,7 +3787,7 @@
           "datum": "2026-12-30",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 833
+          "aufrufe": 834
         },
         {
           "id": "PRNFvEcZmSs",
@@ -4797,7 +4797,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 12
+          "aufrufe": 62
         },
         {
           "id": "0bgbpOWiIcI",
@@ -4813,7 +4813,7 @@
           "datum": "2027-01-01",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 13
+          "aufrufe": 12
         },
         {
           "id": "U_8ptWPdAjw",
@@ -4853,7 +4853,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 255
+          "aufrufe": 257
         },
         {
           "id": "WbnlJOiTC8g",
@@ -4885,7 +4885,7 @@
           "datum": "2026-12-31",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 57
+          "aufrufe": 58
         },
         {
           "id": "pAG55dqftMQ",
@@ -4917,7 +4917,7 @@
           "datum": "2026-12-30",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 96
+          "aufrufe": 93
         },
         {
           "id": "4FG8LoH76VE",
@@ -5592,7 +5592,7 @@
           "datum": "2027-01-02",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 3
+          "aufrufe": 13
         },
         {
           "id": "rlmU8Xiet0I",
@@ -5600,7 +5600,7 @@
           "datum": "2027-01-02",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 90
+          "aufrufe": 97
         },
         {
           "id": "j9C_qt3gMEI",
@@ -5608,7 +5608,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 128
+          "aufrufe": 133
         },
         {
           "id": "IVchknF22R4",
@@ -5616,7 +5616,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 767
+          "aufrufe": 764
         },
         {
           "id": "nwaX-EhO0PY",
@@ -5656,7 +5656,7 @@
           "datum": "2026-12-31",
           "zeit": "14:30",
           "status": "oeffentlich",
-          "aufrufe": 43
+          "aufrufe": 44
         },
         {
           "id": "-0kJ85n84gw",
@@ -5696,7 +5696,7 @@
           "datum": "2026-12-30",
           "zeit": "12:00",
           "status": "oeffentlich",
-          "aufrufe": 408
+          "aufrufe": 407
         },
         {
           "id": "R-NmEvUbszI",
@@ -5768,7 +5768,7 @@
           "datum": "2026-12-27",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1052
+          "aufrufe": 1053
         },
         {
           "id": "mjm4MTXaE0I",
@@ -6368,7 +6368,7 @@
           "titel": "Too big to start? Weave one reed 🧺",
           "datum": "2027-01-02",
           "zeit": "16:00",
-          "status": "geplant",
+          "status": "oeffentlich",
           "aufrufe": 0,
           "id": "RU6RMORfXNQ"
         },
@@ -6377,7 +6377,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 2,
+          "aufrufe": 10,
           "id": "qQP5Fs4eBiY"
         },
         {
@@ -6394,14 +6394,14 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 30
+          "aufrufe": 28
         },
         {
           "titel": "Mind pulled everywhere? Watch one thing 🪡",
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 27,
+          "aufrufe": 24,
           "id": "57G-_4BLOWw"
         },
         {
@@ -6417,7 +6417,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1,
+          "aufrufe": 0,
           "id": "P_k0qQGgmSY"
         },
         {
@@ -6658,7 +6658,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 216
+          "aufrufe": 404
         },
         {
           "id": "G-Tm9pGEb-E",
@@ -6666,7 +6666,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 170
+          "aufrufe": 162
         },
         {
           "id": "Mx6jnxGub48",
@@ -6674,7 +6674,7 @@
           "datum": "2027-01-01",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 453
+          "aufrufe": 490
         },
         {
           "id": "-YR5Qsj5Twk",
@@ -6682,7 +6682,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 250
+          "aufrufe": 265
         },
         {
           "id": "cz7eFwqtUvs",
@@ -6690,7 +6690,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 315
+          "aufrufe": 321
         },
         {
           "id": "p06DDvNVPFo",
@@ -6706,7 +6706,7 @@
           "datum": "2026-12-31",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 193
+          "aufrufe": 196
         },
         {
           "id": "XZWHImN-JtQ",
@@ -6722,7 +6722,7 @@
           "datum": "2026-12-30",
           "zeit": "17:00",
           "status": "oeffentlich",
-          "aufrufe": 1226
+          "aufrufe": 1228
         },
         {
           "id": "k9Mv2815PgA",
@@ -6754,7 +6754,7 @@
           "datum": "2026-12-29",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 1206
+          "aufrufe": 1207
         }
       ],
       "abos": 0,
@@ -7052,7 +7052,7 @@
           "datum": "2027-01-02",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 136
+          "aufrufe": 137
         },
         {
           "id": "ZCng1xKvVEI",
@@ -7060,7 +7060,7 @@
           "datum": "2027-01-02",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1027
+          "aufrufe": 1053
         },
         {
           "id": "de1lunj4YwI",
@@ -7068,7 +7068,7 @@
           "datum": "2027-01-01",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 96
+          "aufrufe": 112
         },
         {
           "id": "nI_rkolczVs",
@@ -7084,7 +7084,7 @@
           "datum": "2027-01-01",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1019
+          "aufrufe": 1021
         },
         {
           "id": "n9X_-J230WU",
@@ -7092,7 +7092,7 @@
           "datum": "2026-12-31",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 1006
+          "aufrufe": 1021
         },
         {
           "id": "QWFkkUmF8wM",
@@ -7124,7 +7124,7 @@
           "datum": "2026-12-30",
           "zeit": "14:00",
           "status": "oeffentlich",
-          "aufrufe": 1317
+          "aufrufe": 1316
         },
         {
           "id": "flfjP18Tp_E",
