@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-02T13:59:54+01:00",
+  "stand": "2027-01-02T14:52:26+01:00",
   "kanaele": [
     {
       "name": "Wildner Visuals",
@@ -1303,8 +1303,8 @@
           "titel": "Zwei Drittel Himmel",
           "datum": "2027-01-02",
           "zeit": "14:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 40
         },
         {
           "id": "B-3HE8am0O8",
@@ -1319,7 +1319,7 @@
           "datum": "2027-01-01",
           "zeit": "19:00",
           "status": "oeffentlich",
-          "aufrufe": 1943,
+          "aufrufe": 2029,
           "id": "nMsB0dsoGxk"
         },
         {
@@ -1500,7 +1500,7 @@
           "datum": "2026-12-23",
           "zeit": "19:33",
           "status": "oeffentlich",
-          "aufrufe": 74
+          "aufrufe": 75
         },
         {
           "id": "TzdhzVo8WDY",
@@ -1924,7 +1924,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 352
+          "aufrufe": 503
         },
         {
           "id": "nH4w-dRw-8w",
@@ -1932,7 +1932,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 715
+          "aufrufe": 784
         },
         {
           "id": "AZAYY6UhknI",
@@ -1940,7 +1940,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1012
+          "aufrufe": 1013
         },
         {
           "id": "KjFcs0eATQE",
@@ -1964,7 +1964,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 970
+          "aufrufe": 971
         },
         {
           "id": "lGeSrosOe78",
@@ -2019,7 +2019,7 @@
           "datum": "2026-12-30",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1219,
+          "aufrufe": 1221,
           "id": "cBm_Stf2bFo"
         },
         {
@@ -2586,7 +2586,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 0
+          "aufrufe": 4
         },
         {
           "id": "x1Fvb-XgTNY",
@@ -2594,7 +2594,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 11
+          "aufrufe": 15
         },
         {
           "id": "W4vxHWKS66U",
@@ -2995,7 +2995,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 78
+          "aufrufe": 92
         },
         {
           "id": "ksg9H08voBA",
@@ -3003,7 +3003,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 138
+          "aufrufe": 159
         },
         {
           "id": "LhOnqLJ39U8",
@@ -3035,7 +3035,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 145
+          "aufrufe": 146
         },
         {
           "id": "lwhZzUYGXjg",
@@ -3571,7 +3571,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 192
+          "aufrufe": 274
         },
         {
           "id": "svXBdtd0uKE",
@@ -3587,7 +3587,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 1019
+          "aufrufe": 1011
         },
         {
           "id": "8IFBGtFw_Zw",
@@ -3603,7 +3603,7 @@
           "datum": "2027-01-01",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 1257
+          "aufrufe": 1259
         },
         {
           "id": "avk0gl0q2Eg",
@@ -3619,7 +3619,7 @@
           "datum": "2027-01-01",
           "zeit": "18:04",
           "status": "oeffentlich",
-          "aufrufe": 1126
+          "aufrufe": 1122
         },
         {
           "id": "m8F9pLMRup0",
@@ -3643,7 +3643,7 @@
           "datum": "2027-01-01",
           "zeit": "16:00",
           "status": "oeffentlich",
-          "aufrufe": 590
+          "aufrufe": 634
         },
         {
           "id": "AUNz_qV_GlU",
@@ -3651,7 +3651,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 740
+          "aufrufe": 731
         },
         {
           "id": "XXycvj182Dc",
@@ -3659,7 +3659,7 @@
           "datum": "2027-01-01",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 1205
+          "aufrufe": 1213
         },
         {
           "id": "TqZCAkzbhcE",
@@ -3667,7 +3667,7 @@
           "datum": "2026-12-31",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 947
+          "aufrufe": 946
         },
         {
           "id": "k1dITqzXNdA",
@@ -3683,7 +3683,7 @@
           "datum": "2026-12-31",
           "zeit": "18:08",
           "status": "oeffentlich",
-          "aufrufe": 1008
+          "aufrufe": 1011
         },
         {
           "id": "2wagk9rlJjA",
@@ -3955,7 +3955,7 @@
           "datum": "2026-12-23",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 208
+          "aufrufe": 209
         },
         {
           "id": "sj12Zk7Ez60",
@@ -5591,8 +5591,8 @@
           "titel": "Fotostudio: Posen und Hintergründe | Catwalk",
           "datum": "2027-01-02",
           "zeit": "14:30",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 3
         },
         {
           "id": "rlmU8Xiet0I",
@@ -6377,7 +6377,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 0,
+          "aufrufe": 2,
           "id": "qQP5Fs4eBiY"
         },
         {
@@ -6385,7 +6385,7 @@
           "datum": "2027-01-02",
           "zeit": "08:30",
           "status": "oeffentlich",
-          "aufrufe": 17,
+          "aufrufe": 19,
           "id": "tQCH_4qGwlM"
         },
         {
@@ -6394,7 +6394,7 @@
           "datum": "2027-01-01",
           "zeit": "19:30",
           "status": "oeffentlich",
-          "aufrufe": 29
+          "aufrufe": 30
         },
         {
           "titel": "Mind pulled everywhere? Watch one thing 🪡",
@@ -6409,7 +6409,7 @@
           "datum": "2027-01-01",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 17,
+          "aufrufe": 19,
           "id": "gmeVYDQtidc"
         },
         {
@@ -6658,7 +6658,7 @@
           "datum": "2027-01-02",
           "zeit": "13:00",
           "status": "oeffentlich",
-          "aufrufe": 104
+          "aufrufe": 216
         },
         {
           "id": "G-Tm9pGEb-E",
@@ -6791,10 +6791,26 @@
           "aufrufe": 0
         },
         {
+          "id": "O3x3DyXvK1s",
+          "titel": "Why Does Water Roll Off a Lotus Leaf?",
+          "datum": "2027-02-06",
+          "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
           "id": "VCmLK0E8gWI",
           "titel": "Why Do Knuckles Pop?",
           "datum": "2027-02-05",
           "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "JciOuc6e82A",
+          "titel": "Why Does a Slinky's Bottom Hover?",
+          "datum": "2027-02-04",
+          "zeit": "20:00",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -6811,6 +6827,14 @@
           "titel": "How a Bombardier Beetle Fires a Boiling Spray",
           "datum": "2027-02-04",
           "zeit": "08:00",
+          "status": "geplant",
+          "aufrufe": 0
+        },
+        {
+          "id": "C10D0GkFdoo",
+          "titel": "Why Does Wet Sand Hold a Castle?",
+          "datum": "2027-02-03",
+          "zeit": "20:00",
           "status": "geplant",
           "aufrufe": 0
         },
@@ -7027,8 +7051,8 @@
           "titel": "Why Does a Lake Freeze From the Top?",
           "datum": "2027-01-02",
           "zeit": "14:00",
-          "status": "geplant",
-          "aufrufe": 0
+          "status": "oeffentlich",
+          "aufrufe": 136
         },
         {
           "id": "ZCng1xKvVEI",
@@ -7036,7 +7060,7 @@
           "datum": "2027-01-02",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1050
+          "aufrufe": 1027
         },
         {
           "id": "de1lunj4YwI",
@@ -7044,7 +7068,7 @@
           "datum": "2027-01-01",
           "zeit": "20:00",
           "status": "oeffentlich",
-          "aufrufe": 88
+          "aufrufe": 96
         },
         {
           "id": "nI_rkolczVs",
@@ -7060,7 +7084,7 @@
           "datum": "2027-01-01",
           "zeit": "08:00",
           "status": "oeffentlich",
-          "aufrufe": 1021
+          "aufrufe": 1019
         },
         {
           "id": "n9X_-J230WU",
